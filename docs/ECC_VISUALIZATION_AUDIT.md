@@ -42,3 +42,27 @@ The displayed PnPoints array alternates between remainder states and subtracted 
 ## What this establishes
 
 It explains the endpoint of this particular reverse procedure exactly. It does not establish a closed orbit, a private-key shortcut, or a public-key-only recovery technique. The lookup indices Q_i are derived from the scalar bits in the forward computation; they are not available merely from the public key.
+
+## Coordinate-resolution audit
+
+A second regression test counts distinct coordinate pairs after retaining the highest
+4, 8, 12, 16, 32, 128, and 256 bits of each coordinate. The expected counts for the
+2752 table entries are:
+
+| Retained bits per coordinate | Distinct projected pairs |
+|---:|---:|
+| 4 | 256 |
+| 8 | 2660 |
+| 12 | 2710 |
+| 16 | 2710 |
+| 32 | 2710 |
+| 128 | 2710 |
+| 256 (full precision) | 2710 |
+
+At 4 bits per coordinate, the projection compresses 2752 entries into at most 256
+cells. At 12 bits and above, all 2710 distinct source points remain distinct. The
+42 repeated entries are source-table boundary duplicates, not collisions introduced
+by the high-bit projection.
+
+This is a point-cloud resolution check, not a trajectory-recovery result. It says
+nothing about whether an unknown scalar can be inferred from a public point.
