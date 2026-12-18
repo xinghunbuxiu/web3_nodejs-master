@@ -2,15 +2,30 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {audit,featureRow,FEATURES,OFFSETS}=require('../research/ecc-multipoint-coordinate-audit');
-const {mul,G,N,add}=require('../research/ecc-coordinate-leakage-audit');
+const {mul,G,N,add,P}=require('../research/ecc-coordinate-leakage-audit');
 
-test('multipoint sequence features are deterministic and finite-field exact',()=>{
+function mod(a){return ((a%P)+P)%P;}
+function powMod(a,e){let out=1n;a=mod(a);while(e){if(e&1n)out=mod(out*a);a=mod(a*a);e>>=1n;}return out;}
+function top32(v){return Number(v>>224n);}
+
+test('multipoint sequence features match independently calculated field differences and slopes',()=>{
   const q=mul(12345n),points=[];
   let p=q;for(let i=0;i<OFFSETS;i++){points.push(p);p=add(p,G);}
-  const a=featureRow(points),b=featureRow(points);
-  assert.deepEqual(a,b);
-  assert.deepEqual(Object.keys(a).sort(),FEATURES.slice().sort());
-  for(const value of Object.values(a))assert.ok(Number.isInteger(value)&&value>=0&&value<2**32);
+  const row=featureRow(points);
+  assert.deepEqual(Object.keys(row).sort(),FEATURES.slice().sort());
+
+  const dx0=mod(points[1].x-points[0].x);
+  const dy0=mod(points[1].y-points[0].y);
+  const dx1=mod(points[2].x-points[1].x);
+  const dy1=mod(points[2].y-points[1].y);
+  const slope0=mod(dy0*powMod(dx0,P-2n));
+  const slope1=mod(dy1*powMod(dx1,P-2n));
+  assert.equal(row.dx1Top32,top32(dx0));
+  assert.equal(row.dy1Top32,top32(dy0));
+  assert.equal(row.ddx1Top32,top32(mod(dx1-dx0)));
+  assert.equal(row.ddy1Top32,top32(mod(dy1-dy0)));
+  assert.equal(row.slope0Top32,top32(slope0));
+  assert.equal(row.slopeDeltaTop32,top32(mod(slope1-slope0)));
   assert.equal(mul(N),null);
 });
 
