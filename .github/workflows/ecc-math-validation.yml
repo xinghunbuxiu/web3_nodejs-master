@@ -1,4 +1,4 @@
-name: ECC math validation
+name: ECC math validation and experiments
 
 on:
   push:
@@ -7,10 +7,15 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   ecc-math-validation:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,3 +23,21 @@ jobs:
           node-version: 20
       - name: Run independent ECC arithmetic tests
         run: npm test
+      - name: Run public-coordinate leakage experiments
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-coordinate-audit
+          for seed in 20261218 20261219 20261220; do
+            printf '{"samples":1024,"seed":"%s"}\n' "$seed" \
+              | node research/ecc-coordinate-leakage-audit.js \
+              > "artifacts/ecc-coordinate-audit/seed-${seed}.json"
+          done
+      - name: Upload experiment reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-coordinate-audit-${{ github.run_id }}
+          path: artifacts/ecc-coordinate-audit/
+          if-no-files-found: warn
+          retention-days: 30
