@@ -51,16 +51,33 @@ function scalarMultiply(scalar, point) {
   return result;
 }
 
+function lookupIndexFromScalar(scalar, round) {
+  const words = Array.from({ length: 9 }, (_, index) => (
+    Number((scalar >> BigInt(index * 32)) & 0xffffffffn)
+  ));
+  let lookupIndex = 0;
+
+  for (let bitPosition = 257 - round; bitPosition >= 0; bitPosition -= 43) {
+    const secretBit = words[bitPosition >>> 5] >>> (bitPosition & 0x1f);
+    lookupIndex ^= secretBit >>> 1;
+    lookupIndex <<= 1;
+    lookupIndex ^= secretBit;
+  }
+
+  let expectedIndex = 0;
+  for (let bit = 0; bit < 6; bit += 1) {
+    const scalarBit = Number((scalar >> BigInt(42 - round + 43 * bit)) & 1n);
+    expectedIndex |= scalarBit << bit;
+  }
+  assert.equal(lookupIndex, expectedIndex, `lookup index bit order in round ${round}`);
+  return lookupIndex;
+}
+
 function combMultiply(scalar) {
   let result = null;
 
   for (let round = 0; round < 43; round += 1) {
-    let lookupIndex = 0;
-    for (let bitPosition = 257 - round; bitPosition >= 0; bitPosition -= 43) {
-      const bit = Number((scalar >> BigInt(bitPosition)) & 1n);
-      lookupIndex = (lookupIndex << 1) | bit;
-    }
-
+    const lookupIndex = lookupIndexFromScalar(scalar, round);
     assert.ok(lookupIndex >= 0 && lookupIndex < 64);
     result = add(add(result, result), p0[lookupIndex]);
   }
