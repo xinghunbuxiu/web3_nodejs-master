@@ -97,7 +97,17 @@ test('public point-table order and unrelated-point controls do not leak scalar t
   for (let scalar = 1; scalar < ORDER; scalar += 1) {
     publicTable.push(multiply(scalar, GENERATOR));
   }
-  const shuffledTable = [...publicTable].reverse();
+  // Fixed-seed Fisher-Yates shuffle preserves every coordinate pair but
+  // destroys its original table position association.
+  let shuffleState = 0x00c0ffee;
+  const shuffledTable = [...publicTable];
+  for (let index = shuffledTable.length - 1; index > 0; index -= 1) {
+    shuffleState = (Math.imul(shuffleState, 1664525) + 1013904223) >>> 0;
+    const swapIndex = shuffleState % (index + 1);
+    [shuffledTable[index], shuffledTable[swapIndex]] =
+      [shuffledTable[swapIndex], shuffledTable[index]];
+  }
+  assert.notDeepEqual(shuffledTable, publicTable);
   const unrelatedSubset = [
     { x: 0, y: 6 }, { x: 3, y: 1 }, { x: 6, y: 3 },
     { x: 7, y: 6 }, { x: 9, y: 1 }, { x: 10, y: 6 },
