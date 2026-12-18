@@ -19,7 +19,7 @@ function ceilSqrt(value) {
     x = next;
   }
 }
-function formatBytes(bytes) {
+function ceilLog2(value) {\n  if (value < 1n) throw new Error('value must be positive');\n  if (value === 1n) return 0;\n  const bits = value.toString(2).length;\n  return (value & (value - 1n)) === 0n ? bits - 1 : bits;\n}\nfunction formatBytes(bytes) {
   const units = ['B', 'KiB', 'MiB', 'TiB', 'PiB', 'EiB', 'ZiB', 'YiB'];
   let value = Number(bytes), index = 0;
   while (value >= 1024 && index < units.length - 1) { value /= 1024; index += 1; }
@@ -61,7 +61,7 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
     bytesPerEntry,
     genericBsgs: {
       babyStepEntries: bsgsEntries.toString(),
-      exponentCeilLog2: bsgsEntries.toString(2).length - (bsgsEntries & (bsgsEntries - 1n) === 0n ? 1 : 0),
+      exponentCeilLog2: bsgsExponent,
       estimatedTableBytes: (bsgsEntries * BigInt(bytesPerEntry)).toString(),
       estimatedTableSize: formatBytes(bsgsEntries * BigInt(bytesPerEntry))
     },
@@ -78,4 +78,4 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
 if (require.main === module) {
   process.stdout.write(JSON.stringify(analyze(), null, 2) + '\n');
 }
-module.exports = { analyze, ceilSqrt, SECP256K1_ORDER, LIMB_WIDTHS };
+module.exports = { analyze, ceilSqrt, ceilLog2, SECP256K1_ORDER, LIMB_WIDTHS };
