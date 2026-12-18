@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {audit,featureRow,FEATURES,OFFSETS}=require('../research/ecc-multipoint-coordinate-audit');
+const {audit,featureRow,FEATURES,OFFSETS,crossRatio}=require('../research/ecc-multipoint-coordinate-audit');
 const {mul,G,N,add,P}=require('../research/ecc-coordinate-leakage-audit');
 
 function mod(a){return ((a%P)+P)%P;}
@@ -40,6 +40,13 @@ test('multipoint feature extraction marks inverse-point vertical chords without 
   assert.equal(row.slopeDeltaTop32,0xffffffff);
 });
 
+test('finite-field cross ratio is invariant under a Mobius coordinate transform',()=>{
+  const values=[2n,5n,9n,14n],before=crossRatio(...values);
+  const [a,b,c,d]=[7n,11n,13n,17n];
+  const transformed=values.map(x=>mod((a*x+b)*powMod(c*x+d,P-2n)));
+  assert.equal(crossRatio(...transformed),before);
+});
+
 test('multipoint feature extraction rejects infinity and malformed sequences',()=>{
   assert.throws(()=>featureRow([]),/exactly 8/);
   assert.throws(()=>featureRow(Array(OFFSETS).fill(null)),/point at infinity/);
@@ -63,6 +70,13 @@ test('multipoint sequence features match independently calculated field differen
   assert.equal(row.ddy1Top32,top32(mod(dy1-dy0)));
   assert.equal(row.slope0Top32,top32(slope0));
   assert.equal(row.slopeDeltaTop32,top32(mod(slope1-slope0)));
+  const slopes=[];
+  for(let i=0;i<4;i++){
+    const dx=mod(points[i+1].x-points[i].x),dy=mod(points[i+1].y-points[i].y);
+    slopes.push(mod(dy*powMod(dx,P-2n)));
+  }
+  assert.equal(row.xCrossRatioTop32,top32(crossRatio(points[0].x,points[1].x,points[2].x,points[3].x)));
+  assert.equal(row.slopeCrossRatioTop32,top32(crossRatio(...slopes)));
   assert.equal(mul(N),null);
 });
 
