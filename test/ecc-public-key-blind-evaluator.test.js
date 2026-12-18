@@ -1,0 +1,102 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
+const path = require('node:path');
+
+const CANDIDATE = path.join(__dirname, '..', 'research', 'toy-public-key-baseline.js');
+
+// E: y^2 = x^3 + 2x + 2 over F_17; G=(5,1) has prime order 19.
+const PUBLIC_CURVE = Object.freeze({ p: 17, a: 2, b: 2 });
+const GENERATOR = Object.freeze({ x: 5, y: 1 });
+const ORDER = 19;
+
+function mod(value, modulus) {
+  return ((value % modulus) + modulus) % modulus;
+}
+function inverse(value, modulus) {
+  let a = mod(value, modulus), b = modulus, x = 1, y = 0;
+  while (b !== 0) {
+    const q = Math.floor(a / b);
+    [a, b] = [b, a - q * b];
+    [x, y] = [y, x - q * y];
+  }
+  assert.equal(a, 1);
+  return mod(x, modulus);
+}
+function add(left, right) {
+  if (left === null) return right;
+  if (right === null) return left;
+  const p = PUBLIC_CURVE.p;
+  if (left.x === right.x && mod(left.y + right.y, p) === 0) return null;
+  const slope = left.x === right.x
+    ? mod((3 * left.x * left.x + PUBLIC_CURVE.a) * inverse(2 * left.y, p), p)
+    : mod((right.y - left.y) * inverse(right.x - left.x, p), p);
+  const x = mod(slope * slope - left.x - right.x, p);
+  const y = mod(slope * (left.x - x) - left.y, p);
+  return { x, y };
+}
+function multiply(scalar, point) {
+  let result = null, addend = point, n = scalar;
+  while (n > 0) {
+    if (n & 1) result = add(result, addend);
+    addend = add(addend, addend);
+    n = Math.floor(n / 2);
+  }
+  return result;
+}
+function runCandidate(publicInput) {
+  const child = spawnSync(process.execPath, [CANDIDATE], {
+    input: JSON.stringify(publicInput),
+    encoding: 'utf8',
+    timeout: 3000,
+    maxBuffer: 1024 * 1024,
+  });
+  assert.equal(child.status, 0, child.stderr || 'candidate process failed');
+  return JSON.parse(child.stdout);
+}
+
+test('toy public-key baseline receives only public parameters across a process boundary', () => {
+  const forbiddenNames = /private|secret|scalar|seed|combIndex|trace|intermediate/i;
+  const observedInputs = [];
+
+  for (let expectedScalar = 1; expectedScalar < ORDER; expectedScalar += 1) {
+    const publicKey = multiply(expectedScalar, GENERATOR);
+    const publicInput = {
+      curve: PUBLIC_CURVE,
+      generator: GENERATOR,
+      publicKey,
+      order: ORDER,
+    };
+    const serialized = JSON.stringify(publicInput);
+    assert.doesNotMatch(serialized, forbiddenNames);
+    observedInputs.push(serialized);
+
+    // The expected scalar remains in this parent/evaluator process.
+    const result = runCandidate(publicInput);
+    assert.equal(result.scalar, expectedScalar);
+  }
+
+  assert.equal(observedInputs.length, ORDER - 1);
+});
+
+test('toy baseline refuses secp256k1-sized parameters', () => {
+  const input = {
+    curve: {
+      p: Number.MAX_SAFE_INTEGER,
+      a: 0,
+      b: 7,
+    },
+    generator: GENERATOR,
+    publicKey: GENERATOR,
+    order: 19,
+  };
+  const child = spawnSync(process.execPath, [CANDIDATE], {
+    input: JSON.stringify(input),
+    encoding: 'utf8',
+    timeout: 3000,
+  });
+  assert.equal(child.status, 2);
+  assert.match(child.stderr, /refuses large groups/);
+});
