@@ -36,32 +36,59 @@ function multiply(scalar, point) {
   }
   return result;
 }
-const basisPoints = Array.from({ length: 6 }, (_, index) => multiply(2 ** index, generator));
-function run(publicKey, extra = {}) {
-  const child = spawnSync(process.execPath, [CANDIDATE], {
-    input: JSON.stringify({ curve, generator, publicKey, order, basisPoints, limbBits: 1, ...extra }),
+function makeBasis(widths) {
+  let prefix = 0;
+  return widths.map(width => {
+    const point = multiply(2 ** prefix, generator);
+    prefix += width;
+    return point;
+  });
+}
+function run(publicKey, widths, basisPoints = makeBasis(widths)) {
+  return spawnSync(process.execPath, [CANDIDATE], {
+    input: JSON.stringify({ curve, generator, publicKey, order, basisPoints, limbWidths: widths }),
     encoding: 'utf8', timeout: 3000, maxBuffer: 1024 * 1024,
   });
-  return child;
 }
 
-test('six-limb public-only MITM recovers every nonzero scalar in the toy group', () => {
+test('six-limb public-only MITM recovers every nonzero scalar with equal limbs', () => {
+  const widths = [1, 1, 1, 1, 1, 1];
   for (let scalar = 1; scalar < order; scalar += 1) {
-    const child = run(multiply(scalar, generator));
+    const child = run(multiply(scalar, generator), widths);
     assert.equal(child.status, 0, child.stderr || 'MITM candidate failed');
     const result = JSON.parse(child.stdout);
     assert.equal(result.scalar, scalar);
     assert.equal(result.algorithm, 'six-limb-mitm');
-    assert.equal(result.lowEntries, 8);
-    assert.equal(result.highEntries, 8);
-    assert.ok(result.totalEnumerated <= 16);
+    assert.equal(result.tableSide, 'low');
+    assert.equal(result.tableEnumeratedEntries, 8);
+    assert.equal(result.searchEnumeratedEntries, 8);
+    assert.equal(result.totalEnumeratedEntries, 16);
+  }
+});
+
+test('MITM stores the smaller high half for asymmetric limb widths', () => {
+  const widths = [2, 2, 2, 1, 1, 1];
+  for (let scalar = 1; scalar < order; scalar += 1) {
+    const child = run(multiply(scalar, generator), widths);
+    assert.equal(child.status, 0, child.stderr || 'MITM candidate failed');
+    const result = JSON.parse(child.stdout);
+    assert.equal(result.scalar, scalar);
+    assert.equal(result.tableSide, 'high');
+    assert.equal(result.tableBits, 3);
+    assert.equal(result.searchBits, 6);
+    assert.equal(result.tableEnumeratedEntries, 8);
+    assert.equal(result.searchEnumeratedEntries, 64);
   }
 });
 
 test('toy comb MITM refuses secp256k1-sized parameters', () => {
-  const child = run(generator, {
-    curve: { p: Number.MAX_SAFE_INTEGER, a: 0, b: 7 },
-    order: 0xffffffffffffffff,
+  const child = spawnSync(process.execPath, [CANDIDATE], {
+    input: JSON.stringify({
+      curve: { p: Number.MAX_SAFE_INTEGER, a: 0, b: 7 },
+      generator, publicKey: generator, order: 0xffffffffffffffff,
+      basisPoints: makeBasis([1, 1, 1, 1, 1, 1]), limbWidths: [1, 1, 1, 1, 1, 1],
+    }),
+    encoding: 'utf8',
   });
   assert.equal(child.status, 2);
   assert.match(child.stderr, /refuses large/);
