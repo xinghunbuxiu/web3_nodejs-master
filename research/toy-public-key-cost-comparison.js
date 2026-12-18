@@ -31,11 +31,14 @@ function compare(publicInput) {
     },
     sixLimbMitm: {
       recovered: mitm.scalar !== null,
-      lowUniqueTableEntries: mitm.lowEntries,
-      lowEnumeratedEntries: mitm.lowEnumeratedEntries,
-      highEnumeratedEntries: mitm.highEntries,
-      totalEnumeratedEntries: mitm.totalEnumerated,
-      giantChecks: mitm.giantChecks
+      tableSide: mitm.tableSide,
+      tableBits: mitm.tableBits,
+      searchBits: mitm.searchBits,
+      tableUniqueEntries: mitm.tableUniqueEntries,
+      tableEnumeratedEntries: mitm.tableEnumeratedEntries,
+      searchEnumeratedEntries: mitm.searchEnumeratedEntries,
+      totalEnumeratedEntries: mitm.totalEnumeratedEntries,
+      verificationChecks: mitm.verificationChecks
     },
     sameRecoveredScalar: bsgs.scalar === mitm.scalar,
     interpretation: 'Toy-only measured comparison. Table entries are not directly equivalent to group-operation counts; no extrapolation to secp256k1.'
