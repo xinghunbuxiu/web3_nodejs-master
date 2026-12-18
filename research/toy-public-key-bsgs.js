@@ -19,7 +19,8 @@ try {
 const { curve, generator, publicKey, order } = input || {};
 if (!curve || !generator || !publicKey ||
     !Number.isSafeInteger(curve.p) || curve.p < 5 || curve.p > 10000 ||
-    !Number.isSafeInteger(curve.a) || curve.a < 0 || curve.a >= curve.p ||\n    !Number.isSafeInteger(curve.b) || curve.b < 0 || curve.b >= curve.p ||
+    !Number.isSafeInteger(curve.a) || curve.a < 0 || curve.a >= curve.p ||
+    !Number.isSafeInteger(curve.b) || curve.b < 0 || curve.b >= curve.p ||
     !Number.isSafeInteger(order) || order < 2 || order > 1000000) {
   fail('toy BSGS refuses large or malformed parameters');
 }
