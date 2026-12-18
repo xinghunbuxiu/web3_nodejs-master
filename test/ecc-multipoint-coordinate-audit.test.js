@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {audit,featureRow,FEATURES,OFFSETS,crossRatio,rng}=require('../research/ecc-multipoint-coordinate-audit');
+const {audit,featureRow,FEATURES,OFFSETS,INVALID_FEATURE,crossRatio,rng}=require('../research/ecc-multipoint-coordinate-audit');
 const {mul,G,N,add,P}=require('../research/ecc-coordinate-leakage-audit');
 
 function mod(a){return ((a%P)+P)%P;}
@@ -19,7 +19,7 @@ test('public Q+jG sequence follows the independently evaluated affine group-law 
         :mod(dy*powMod(dx,P-2n));
       const x=mod(lambda*lambda-a.x-G.x);
       const y=mod(lambda*(a.x-x)-a.y);
-      assert.deepEqual({x,y},points[j+1},`independent recurrence scalar=${scalar}, j=${j}`);
+      assert.deepEqual({x,y},points[j+1],`independent recurrence scalar=${scalar}, j=${j}`);
     }
   }
 });
@@ -36,8 +36,8 @@ test('multipoint feature extraction marks inverse-point vertical chords without 
   const negativeG={x:G.x,y:P-G.y};
   const points=[G,negativeG,G,G,G,G,G,G];
   const row=featureRow(points);
-  assert.equal(row.slope0Top32,0xffffffff);
-  assert.equal(row.slopeDeltaTop32,0xffffffff);
+  assert.equal(row.slope0Top32,INVALID_FEATURE);
+  assert.equal(row.slopeDeltaTop32,INVALID_FEATURE);
 });
 
 test('deterministic xorshift PRNG remains bounded to 256 bits',()=>{
@@ -111,4 +111,14 @@ test('multipoint audit is deterministic and includes both negative controls',()=
 test('multipoint audit rejects unbounded sample counts',()=>{
   assert.throws(()=>audit({samples:99}),/100\.\.2048/);
   assert.throws(()=>audit({samples:2049}),/100\.\.2048/);
+});
+
+
+test('invalid feature code is outside the full uint32 coordinate feature domain',()=>{
+  assert.equal(INVALID_FEATURE,0x100000000);
+  assert.ok(INVALID_FEATURE>0xffffffff);
+  const points=Array.from({length:OFFSETS},(_,i)=>({x:(1n<<256n)-1n-BigInt(i*3),y:BigInt(i+1)}));
+  const row=featureRow(points);
+  assert.equal(row.x0Top32,0xffffffff);
+  assert.notEqual(row.x0Top32,INVALID_FEATURE);
 });
