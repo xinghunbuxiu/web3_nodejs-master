@@ -19,7 +19,7 @@ const { curve, generator, publicKey, order } = input || {};
 if (!curve || !generator || !publicKey || !Number.isSafeInteger(order)) {
   fail('missing public parameters');
 }
-if (!Number.isSafeInteger(curve.p) || curve.p < 5 || curve.p > 1000000 ||
+if (!Number.isSafeInteger(curve.p) || curve.p < 5 || curve.p > 10000 ||
     !Number.isSafeInteger(curve.a) || !Number.isSafeInteger(curve.b) ||
     !Number.isSafeInteger(order) || order < 2 || order > 1000000) {
   fail('toy baseline refuses large or malformed parameters');
