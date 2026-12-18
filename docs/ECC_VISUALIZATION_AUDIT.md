@@ -112,3 +112,44 @@ cryptographic search complexity.
 A new test, `test/ecc-comb-layer-structure.test.js`, verifies the exact doubling
 identity and the offset metadata boundary. This is an arithmetic identity check,
 not a public-key-only recovery result.
+
+
+## Exact index ordering inside the 64-entry lookup table
+
+The 64 lookup points are not arranged as a conventional binary subset-sum table.
+Let (P_i) denote lookup entry (i), and define six public transition points:
+
+[
+B_k=P_{2^k}-P_{2^k-1},qquad k=0,ldots,5.
+]
+
+For every transition (i=1,ldots,63), full-precision group arithmetic verifies:
+
+[
+oxed{P_i-P_{i-1}=B_{v_2(i)}}
+]
+
+where (v_2(i)) is the number of trailing zero bits in the positive integer (i).
+In other words, the table is walked like a binary counter: incrementing the index
+adds (B_0) on odd steps, (B_1) when the step is divisible by 2 but not 4,
+(B_2) when divisible by 4 but not 8, and so on.
+
+Consequently, the exact point reconstruction is:
+
+[
+P_i=P_0+sum_{t=1}^{i}B_{v_2(t)}.
+]
+
+This is an index-to-point construction identity, not a discrete-log solution.
+It exposes the six transition points and the ordering rule using public table
+coordinates alone. It does not reveal the scalar bits that selected a sequence
+of table entries in a public-key multiplication.
+
+Two useful anchors are independently checked:
+- (B_0=P_1-P_0=P_0=G).
+- (B_1=P_2-P_1=-\mathrm{Offset}), where Offset is the 65th stored p0 entry.
+
+A new regression test, `test/ecc-comb-lookup-index-structure.test.js`, checks
+all 63 transitions and reconstructs all 64 lookup entries using only the public
+point table. It deliberately does not consume any scalar, lookup-index trace,
+or intermediate point from a forward multiplication.
