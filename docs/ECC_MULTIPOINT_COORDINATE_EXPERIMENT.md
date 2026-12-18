@@ -53,7 +53,7 @@ Delta_x(j) = x_(j+1) - x_j mod p
 Delta_y(j) = y_(j+1) - y_j mod p
 ```
 
-They are algebraic functions of the same starting public point and fixed generator. The implementation marks a vertical chord slope with the reserved 32-bit sentinel `0xffffffff`; it does not attempt to invert zero in the field. Feature extraction rejects infinity/malformed points rather than silently coercing missing coordinates. Scalar sampling is bounded to `1 <= d <= n-8`, so all eight points `Q+jG` remain affine and do not cross the group-order boundary.
+They are algebraic functions of the same starting public point and fixed generator. When consecutive points have equal x-coordinates, the implementation distinguishes point doubling (same y-coordinate, tangent slope `3x²/(2y)`) from inverse points (opposite y-coordinates, vertical chord sentinel `0xffffffff`). It never attempts to invert zero in the field. A regression vector with `Q=G` exercises the tangent branch. Feature extraction rejects infinity/malformed points rather than silently coercing missing coordinates. Scalar sampling is bounded to `1 <= d <= n-8`, so all eight points `Q+jG` remain affine and do not cross the group-order boundary.
 
 ## Current execution status
 
