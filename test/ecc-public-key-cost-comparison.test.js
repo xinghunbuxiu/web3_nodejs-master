@@ -32,7 +32,15 @@ function multiply(scalar, point) {
   }
   return result;
 }
-const basisPoints = Array.from({ length: 6 }, (_, index) => multiply(2 ** index, generator));
+function makeBasis(widths) {
+  let prefix = 0;
+  return widths.map(width => {
+    const point = multiply(2 ** prefix, generator);
+    prefix += width;
+    return point;
+  });
+}
+const basisPoints = makeBasis([1, 1, 1, 1, 1, 1]);
 
 test('public-only BSGS and six-limb MITM agree across every nonzero toy scalar', () => {
   for (let scalar = 1; scalar < order; scalar += 1) {
@@ -50,4 +58,21 @@ test('public-only BSGS and six-limb MITM agree across every nonzero toy scalar',
     assert.equal(result.sixLimbMitm.searchBits, 3);
     assert.match(result.interpretation, /Toy-only/);
   }
+});
+
+test('public-only BSGS and MITM agree when MITM stores the smaller asymmetric half', () => {
+  const limbWidths = [2, 2, 2, 1, 1, 1];
+  const result = compare({
+    curve, generator, publicKey: multiply(18, generator), order,
+    basisPoints: makeBasis(limbWidths), limbWidths,
+  });
+  assert.equal(result.sameRecoveredScalar, true);
+  assert.equal(result.bsgs.recovered, true);
+  assert.equal(result.sixLimbMitm.recovered, true);
+  assert.equal(result.sixLimbMitm.tableSide, 'high');
+  assert.equal(result.sixLimbMitm.tableBits, 3);
+  assert.equal(result.sixLimbMitm.searchBits, 6);
+  assert.equal(result.sixLimbMitm.tableEnumeratedEntries, 8);
+  assert.equal(result.sixLimbMitm.searchEnumeratedEntries, 64);
+  assert.equal(result.sixLimbMitm.totalEnumeratedEntries, 72);
 });
