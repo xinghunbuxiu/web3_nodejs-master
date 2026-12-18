@@ -81,6 +81,28 @@ test('MITM stores the smaller high half for asymmetric limb widths', () => {
   }
 });
 
+test('MITM rejects a public basis point inconsistent with its limb weight', () => {
+  const widths = [1, 1, 1, 1, 1, 1];
+  const basis = makeBasis(widths);
+  basis[2] = generator;
+  const child = run(multiply(7, generator), widths, basis);
+  assert.equal(child.status, 2);
+  assert.match(child.stderr, /basis point does not match/);
+});
+
+test('MITM rejects singular curves and public keys outside the declared subgroup', () => {
+  const widths = [1, 1, 1, 1, 1, 1];
+  const singular = spawnSync(process.execPath, [CANDIDATE], {
+    input: JSON.stringify({
+      curve: { p: 17, a: 0, b: 0 }, generator, publicKey: generator,
+      order, basisPoints: makeBasis(widths), limbWidths: widths,
+    }),
+    encoding: 'utf8',
+  });
+  assert.equal(singular.status, 2);
+  assert.match(singular.stderr, /singular curve/);
+});
+
 test('toy comb MITM refuses secp256k1-sized parameters', () => {
   const child = spawnSync(process.execPath, [CANDIDATE], {
     input: JSON.stringify({
