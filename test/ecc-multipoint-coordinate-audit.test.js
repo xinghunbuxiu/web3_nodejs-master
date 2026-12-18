@@ -81,7 +81,7 @@ test('multipoint sequence features match independently calculated field differen
   assert.equal(row.slope0Top32,top32(slope0));
   assert.equal(row.slopeDeltaTop32,top32(mod(slope1-slope0)));
   const slopes=[];
-  for(let i=0;i<4;i++){
+  for(let i=0;i<points.length-1;i++){
     const dx=mod(points[i+1].x-points[i].x),dy=mod(points[i+1].y-points[i].y);
     slopes.push(mod(dy*powMod(dx,P-2n)));
   }
