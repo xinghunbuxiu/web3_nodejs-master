@@ -41,10 +41,13 @@ test('public-only BSGS and six-limb MITM agree across every nonzero toy scalar',
     assert.equal(result.bsgs.recovered, true);
     assert.equal(result.sixLimbMitm.recovered, true);
     assert.equal(result.bsgs.babyTableEntries, 5);
-    assert.equal(result.sixLimbMitm.lowUniqueTableEntries, 8);
-    assert.equal(result.sixLimbMitm.lowEnumeratedEntries, 8);
-    assert.equal(result.sixLimbMitm.highEnumeratedEntries, 8);
+    assert.equal(result.sixLimbMitm.tableUniqueEntries, 8);
+    assert.equal(result.sixLimbMitm.tableEnumeratedEntries, 8);
+    assert.equal(result.sixLimbMitm.searchEnumeratedEntries, 8);
     assert.equal(result.sixLimbMitm.totalEnumeratedEntries, 16);
+    assert.equal(result.sixLimbMitm.tableSide, 'low');
+    assert.equal(result.sixLimbMitm.tableBits, 3);
+    assert.equal(result.sixLimbMitm.searchBits, 3);
     assert.match(result.interpretation, /Toy-only/);
   }
 });
