@@ -22,7 +22,7 @@ All arithmetic is exact BigInt arithmetic over the secp256k1 field. The cross ra
 
 ## Controls and split
 
-The experiment uses a deterministic 80/20 held-out split, a shuffled-label control, and a cross-sample shuffled-coordinate control. The 13 tested scalar bit positions match the previous coordinate leakage audit. Run independent seeds; do not select features on the held-out data and then report the same data as confirmation.
+The experiment uses a deterministic 80/20 held-out split, a shuffled-label control, and a cross-sample shuffled-coordinate control. Its xorshift PRNG explicitly masks state to 256 bits after each operation; a fixed-vector regression test prevents accidental growth of the BigInt state. The 13 tested scalar bit positions match the previous coordinate leakage audit. Run independent seeds; do not select features on the held-out data and then report the same data as confirmation.
 
 ## Interpretation constraint
 
@@ -60,4 +60,4 @@ They are algebraic functions of the same starting public point and fixed generat
 
 ## Current execution status
 
-The latest source and test changes include affine-point guards, a bounded scalar interval, an independent test of the public-step affine recurrence, and finite-field cross-ratio features with a Möbius-invariance regression test. The cross-ratio features aggregate all overlapping four-value windows, ensuring every x-coordinate and every one of the seven connecting slopes contributes. GitHub Actions has repeatedly created the job without assigning a runner (the latest job has `steps: null` and `logs_url: null`). This is an Actions execution/runner issue, not a passing test and not evidence about the experiment. Do not report numerical results until a runner actually executes the Node.js test and experiment steps.
+The latest source and test changes include affine-point guards, a bounded scalar interval, an independent test of the public-step affine recurrence, finite-field cross-ratio features with a Möbius-invariance regression test, and a bounded 256-bit deterministic PRNG with fixed-vector coverage. The cross-ratio features aggregate all overlapping four-value windows, ensuring every x-coordinate and every one of the seven connecting slopes contributes. GitHub Actions has repeatedly created the job without assigning a runner (the latest job has `steps: null` and `logs_url: null`). This is an Actions execution/runner issue, not a passing test and not evidence about the experiment. Do not report numerical results until a runner actually executes the Node.js test and experiment steps.
