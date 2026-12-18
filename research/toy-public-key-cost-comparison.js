@@ -43,8 +43,8 @@ function compare(publicInput) {
 if (require.main === module) {
   let input;
   try { input = JSON.parse(require('node:fs').readFileSync(0, 'utf8')); }
-  catch { process.stderr.write('invalid JSON input\\n'); process.exit(2); }
-  try { process.stdout.write(JSON.stringify(compare(input), null, 2) + '\\n'); }
-  catch (error) { process.stderr.write(error.message + '\\n'); process.exit(2); }
+  catch { process.stderr.write('invalid JSON input\n'); process.exit(2); }
+  try { process.stdout.write(JSON.stringify(compare(input), null, 2) + '\n'); }
+  catch (error) { process.stderr.write(error.message + '\n'); process.exit(2); }
 }
 module.exports = { compare };
