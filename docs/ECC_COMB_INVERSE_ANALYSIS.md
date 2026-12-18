@@ -43,11 +43,19 @@ For the actual 43-bit limb decomposition, a balanced 3+3 split has approximately
 - low half: `2^(43*3) = 2^129` combinations;
 - high half: `2^(43*2 + 41) = 2^127` combinations.
 
-The dominant enumeration/storage is therefore about `2^129`, while generic
-Baby-step Giant-step for a 256-bit prime-order group is about `2^128` time and
-memory. This direct limb MITM is not an improvement; its dominant side is roughly
-twice the BSGS exponent's operation count in the idealized comparison, before
-accounting for point encoding, hashing, and memory overhead.
+The larger side requires `2^129` enumeration work and the smaller side requires
+`2^127` entries. An implementation can store the smaller side and enumerate the
+larger side; generic Baby-step Giant-step for a 256-bit prime-order group is about
+`2^128` time and memory. This idealized trade-off therefore uses one exponent less
+of table space but one exponent more of enumeration work than BSGS.
+
+**Implementation caveat:** the current toy candidate always stores limbs 0–2
+and enumerates limbs 3–5. With the real widths `[43,43,43,43,43,41]`, that means
+it would store the 129-bit low half, not the 127-bit smaller half. The `2^127`
+table-space figure is achievable only after the candidate chooses the smaller
+half as its table dynamically (and enumerates the other half). The existing toy
+test uses equal-width one-bit limbs, so it cannot expose this asymmetry. Do not
+attribute the optimized `2^127` table-space figure to the current implementation.
 
 The table's 64 precomputed entries are only a tiny subset of the possible limb
 combinations. They cannot replace the `2^129`-entry low-half table. Treating
