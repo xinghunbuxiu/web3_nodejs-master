@@ -25,7 +25,10 @@ function featureRow(points){
   for(let i=0;i<points.length-1;i++){
     const a=points[i],b=points[i+1];
     dx.push(mod(b.x-a.x));dy.push(mod(b.y-a.y));
-    slopes.push(b.x===a.x?null:mod((b.y-a.y)*inv(b.x-a.x)));
+    if(b.x===a.x){
+      // Same point means tangent/doubling; opposite points mean a vertical chord.
+      slopes.push(b.y===a.y?mod(3n*a.x*a.x*inv(2n*a.y)):null);
+    }else slopes.push(mod((b.y-a.y)*inv(b.x-a.x)));
   }
   const ddx=mod(dx[1]-dx[0]),ddy=mod(dy[1]-dy[0]);
   return {
