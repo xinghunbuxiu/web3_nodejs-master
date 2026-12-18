@@ -66,3 +66,49 @@ by the high-bit projection.
 
 This is a point-cloud resolution check, not a trajectory-recovery result. It says
 nothing about whether an unknown scalar can be inferred from a public point.
+
+
+## Exact structure of the 43 public comb layers
+
+The source tables have a stronger relationship than a generic point-cloud resemblance.
+For every lookup index j in 0..63 and every layer i in 0..42, direct secp256k1
+field arithmetic verifies:
+
+`p_i[j] = 2^i * p_0[j]`
+
+The regression check covers all 43 x 64 = 2752 layer entries. It computes
+successive point doublings from the 64 active entries in p0 and compares full
+256-bit affine coordinates against every source table entry. All 2752 comparisons
+match.
+
+There is an important storage detail: `Ecc/points.js` stores 65 entries in p0.
+The first 64 are the comb lookup table. The 65th is the fixed offset point
+`(ed7f09...09c33, ffd05c...da5b7)`, which the implementation also stores
+separately as `precompute().offset`. It is not a valid 65th lookup index.
+Tables p1 through p42 each contain exactly 64 lookup entries.
+
+This means the 43 colored layers are not 43 independent clouds. They are 43
+doubling scales of one 64-point base table. The repeated boundary coordinates
+are a natural consequence of this construction: some entries in the base comb
+table are themselves powers/doubles that coincide with entries in adjacent
+layers.
+
+### What the structure means for scalar recovery
+
+The forward comb loop selects one of 64 points from the same base table per
+iteration, then applies `R <- 2R + Q_i`. Equivalently, the public point before
+the fixed offset is a weighted sum of selected base-table points:
+
+`R = 2^42 Q_0 + 2^41 Q_1 + ... + 2 Q_41 + Q_42`.
+
+Because each `Q_i` is itself one of the 64 public base points, the 43-layer
+representation is redundant: it does not add 2752 independent basis points.
+It is a structured representation of 43 hidden 6-bit comb selections. Recovering
+those selections from the final public point remains a discrete-logarithm problem;
+the public table by itself does not expose the selected indices. The relation
+reduces the description of the table, but has not been shown to reduce the
+cryptographic search complexity.
+
+A new test, `test/ecc-comb-layer-structure.test.js`, verifies the exact doubling
+identity and the offset metadata boundary. This is an arithmetic identity check,
+not a public-key-only recovery result.
