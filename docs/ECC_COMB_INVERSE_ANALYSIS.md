@@ -6,71 +6,67 @@ The fixed-point Comb table exposes six public basis points:
 
 `T[k] = 2^(43*k) * G`, for `k = 0..5`.
 
-A 256-bit scalar can therefore be written as six base-`2^43` limbs:
-
-`d = a[0] + a[1]*2^43 + ... + a[5]*2^215`.
-
-The final limb has at most 41 significant bits. The public key equation is:
-
-`Q = a[0]*T[0] + a[1]*T[1] + ... + a[5]*T[5]`.
-
-This is a change of representation of the ordinary scalar multiplication equation
-`Q=dG`. It does not add six independent unknowns or six independent group
-dimensions: each `T[k]` is a known scalar multiple of the same generator.
+A 256-bit scalar can be written as six mixed-radix limbs with widths
+`[43, 43, 43, 43, 43, 41]`. The public key equation is
+`Q = sum(a[k] * T[k]) = dG`. These are six representations of one scalar
+in the same cyclic subgroup, not six independent unknown dimensions.
 
 ## Six-limb meet-in-the-middle experiment
 
-A public-input-only candidate was added at `research/toy-comb-mitm.js`.
-It receives only the toy curve, generator, target public key, subgroup order, and
-six public basis points. The expected scalar is held by the parent test process
-and is never sent to the candidate.
+`research/toy-comb-mitm.js` is a public-input-only toy candidate. Its child
+process receives the toy curve, generator, target public key, subgroup order,
+six public basis points, and six limb widths. The expected scalar remains in
+the parent test process and is never sent to the candidate.
 
-The candidate splits six small limbs into two groups of three:
-- enumerate all low-half sums and store their encoded points;
-- enumerate high-half sums;
-- subtract each high-half point from Q and look for a low-half match;
-- verify any recovered scalar by independently checking `dG = Q`.
+The candidate divides the six limbs into contiguous groups of three. It sums
+the actual widths on both sides, stores the smaller side, enumerates the larger
+side, subtracts each search-side point from Q, and looks up a matching table
+point. Any recovered scalar is independently checked with `dG = Q`.
 
-The regression test `test/ecc-public-key-comb-mitm.test.js` checks all 18 nonzero
-scalars in the order-19 toy group. For the toy setup it enumerates 8 low and 8
-high combinations. This confirms the process boundary and the decomposition
-mechanics; it is not evidence of a practical secp256k1 attack.
+The table side is now selected dynamically:
+- equal side widths select the low side deterministically;
+- if the high side has fewer bits, the high side is stored;
+- if the low side has fewer bits, the low side is stored.
 
-## secp256k1 cost estimate
+The candidate reports `tableSide`, `tableBits`, `searchBits`,
+`tableEnumeratedEntries`, `tableUniqueEntries`,
+`searchEnumeratedEntries`, and `totalEnumeratedEntries`. This separates
+enumeration work from unique hash-table occupancy.
 
-For the actual 43-bit limb decomposition, a balanced 3+3 split has approximately:
+The regression suite `test/ecc-public-key-comb-mitm.test.js` checks all 18
+nonzero scalars in the order-19 toy group for both equal-width limbs and an
+asymmetric `[2, 2, 2, 1, 1, 1]` split. In the asymmetric case the high side
+is only 3 bits, so the expected behavior is to store its 8 combinations and
+enumerate the low side's 64 combinations. This validates the side-selection
+logic and public-input process boundary, not a practical secp256k1 attack.
 
-- low half: `2^(43*3) = 2^129` combinations;
-- high half: `2^(43*2 + 41) = 2^127` combinations.
+## secp256k1 cost estimate and implementation boundary
 
-The larger side requires `2^129` enumeration work and the smaller side requires
-`2^127` entries. An implementation can store the smaller side and enumerate the
-larger side; generic Baby-step Giant-step for a 256-bit prime-order group is about
-`2^128` time and memory. This idealized trade-off therefore uses one exponent less
-of table space but one exponent more of enumeration work than BSGS.
+For the actual widths `[43, 43, 43, 43, 43, 41]`, a 3+3 split gives:
+- low side: 129 bits, or `2^129` combinations;
+- high side: 127 bits, or `2^127` combinations.
 
-**Implementation caveat:** the current toy candidate always stores limbs 0–2
-and enumerates limbs 3–5. With the real widths `[43,43,43,43,43,41]`, that means
-it would store the 129-bit low half, not the 127-bit smaller half. The `2^127`
-table-space figure is achievable only after the candidate chooses the smaller
-half as its table dynamically (and enumerates the other half). The existing toy
-test uses equal-width one-bit limbs, so it cannot expose this asymmetry. Do not
-attribute the optimized `2^127` table-space figure to the current implementation.
+With dynamic table-side selection, the smaller high side can be stored
+(`2^127` entries) and the larger low side enumerated (`2^129` candidates).
+Generic BSGS for a 256-bit prime-order group is approximately `2^128` time
+and `2^128` table entries. Thus this split saves one exponent in idealized
+table size while costing one exponent more in enumeration work. It is not an
+overall asymptotic improvement over BSGS.
 
-The table's 64 precomputed entries are only a tiny subset of the possible limb
-combinations. They cannot replace the `2^129`-entry low-half table. Treating
-the six public basis points as independent dimensions does not reduce the search:
-the scalar limbs still encode one unknown scalar in the same cyclic subgroup.
+The toy candidate has strict toy limits and refuses large curve/order inputs.
+It is not a secp256k1 search implementation. The theoretical `2^127` table
+would also be far beyond practical memory. The public Comb table's 64 entries
+per layer cannot replace enumeration of the limb combinations.
 
 ## Current conclusion
 
-- The Comb table construction and scalar-bit mapping are now explicit.
+- The Comb table construction and scalar-bit mapping are explicit.
 - The six-limb decomposition is a valid public-key-only representation.
-- A straightforward 3+3 meet-in-the-middle implementation is no better than
-  generic BSGS at secp256k1 scale.
-- The toy MITM test validates implementation mechanics only.
+- The MITM implementation now chooses the smaller side for its table using
+  the supplied limb widths.
+- Toy tests exercise both balanced and unbalanced splits.
 - No faster-than-generic public-key-only recovery has been demonstrated.
 
-Further research should only promote a candidate if it reduces the measured
-operation or memory exponent on independent blind public keys, while using no
-secret-derived index, forward trace, or scalar-correlated metadata.
+Any proposed improvement must reduce measured operation or memory cost on
+independent blind public keys without secret-derived indices, forward traces,
+or scalar-correlated metadata.
