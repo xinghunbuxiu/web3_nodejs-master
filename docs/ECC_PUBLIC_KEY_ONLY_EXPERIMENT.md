@@ -108,3 +108,17 @@ The evaluator's 18 nonzero toy scalars are submitted in a fixed non-sequential
 permutation, and each generated public point is checked against the curve equation.
 A separate assertion checks (19G = mathcal{O}), consistent with the declared
 generator order. The expected scalar remains in the parent process for scoring.
+
+
+## Public point-table controls (toy experiment)
+
+The toy candidate protocol accepts an optional `publicPoints` array. Every supplied
+entry is checked as a point on the declared curve, but the exhaustive DLP baseline
+does not use table order or table contents to derive the answer. This is intentional:
+it establishes a control reference, not a proposed table-based attack.
+
+The evaluator compares the same target public key against (a) the full public
+multiple table, (b) the reversed table, and (c) a separately selected subset of
+valid curve points. The recovered scalar must remain identical. An invalid point
+in the supplied table must be rejected. These controls verify protocol invariance
+and input validation; they do not show that the table helps recover a scalar.
