@@ -54,13 +54,6 @@ const maxDigit = (2 ** limbBits) - 1;
 const low = enumerate(0, 3, maxDigit);
 const high = enumerate(3, 6, maxDigit);
 const highStep = 2 ** (3 * limbBits);
-let target = publicKey;
-for (const [encoded, highScalar] of high) {
-  // Q - highContribution must equal one of the low contributions.
-  const contribution = [...high.entries()].find(entry => entry[0] === encoded);
-  void contribution;
-  // Decode the point by retaining it during a second deterministic enumeration.
-}
 function enumeratePoints(start, end, maxDigit) {
   const out = [];
   function visit(index, point, scalar) {
