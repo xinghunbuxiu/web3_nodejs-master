@@ -42,7 +42,7 @@ test('public-only BSGS and six-limb MITM agree across every nonzero toy scalar',
     assert.equal(result.sixLimbMitm.recovered, true);
     assert.equal(result.bsgs.babyTableEntries, 5);
     assert.equal(result.sixLimbMitm.lowTableEntries, 8);
-    assert.equal(result.sixLimbMitm.highEnumeratedEntries, 8);
+    assert.equal(result.sixLimbMitm.lowEnumeratedEntries, 8);\n    assert.equal(result.sixLimbMitm.highEnumeratedEntries, 8);
     assert.equal(result.sixLimbMitm.totalEnumeratedEntries, 16);
     assert.match(result.interpretation, /Toy-only/);
   }
