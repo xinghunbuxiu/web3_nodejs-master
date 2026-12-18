@@ -28,8 +28,9 @@ test('multipoint feature extraction uses the tangent formula when Q equals G',()
   const points=[];let current=G;
   for(let j=0;j<OFFSETS;j++){points.push(current);current=add(current,G);}
   const row=featureRow(points);
-  const tangent=mod(3n*G.x*G.x*powMod(2n*G.y,P-2n));
-  assert.equal(row.slope0Top32,top32(tangent));
+  const twoG=add(G,G);
+  const firstChord=mod((twoG.y-G.y)*powMod(mod(twoG.x-G.x),P-2n));
+  assert.equal(row.slope0Top32,top32(firstChord));
 });
 
 test('multipoint feature extraction marks inverse-point vertical chords without inversion',()=>{
