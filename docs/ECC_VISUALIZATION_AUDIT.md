@@ -26,3 +26,19 @@ sequence semantics before it can be interpreted mathematically.
 
 These findings concern the visualization and public precomputation data only. They
 do not show a private-key recovery method or a weakness in secp256k1.
+
+## Reverse-trace algebra
+
+Let the 43 comb lookup points selected by the scalar bits be Q_0, Q_1, ..., Q_42. The forward routine repeatedly applies R <- 2R + Q_i, so before applying the fixed offset its result is
+
+R = 2^42 Q_0 + 2^41 Q_1 + ... + 2 Q_41 + Q_42.
+
+The reverse routine does not walk one continuous sequence of group-operation states. At iteration i = 1..42, it records the current remainder, separately records the term 2^(i-1) Q_(42-i+1), and subtracts that term. It therefore removes Q_42, 2 Q_41, ..., 2^41 Q_1 and ends at
+
+R_final = 2^42 Q_0.
+
+The displayed PnPoints array alternates between remainder states and subtracted terms. Drawing straight Euclidean segments between those entries does not turn them into elliptic-curve group-operation edges. The final remainder is not expected to be the point at infinity; it is the unremoved first comb contribution. Regression tests now verify this identity for several scalars.
+
+## What this establishes
+
+It explains the endpoint of this particular reverse procedure exactly. It does not establish a closed orbit, a private-key shortcut, or a public-key-only recovery technique. The lookup indices Q_i are derived from the scalar bits in the forward computation; they are not available merely from the public key.
