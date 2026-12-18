@@ -210,3 +210,94 @@ test('the comb index recurrence is equivalent to appending each extracted low bi
     }
   }
 });
+
+
+function combIndices(scalar) {
+  const bits = DEPTH * WIDTH;
+  const words = new Array(Math.ceil(bits / 32)).fill(0);
+  let remaining = scalar;
+  for (let i = 0; i < words.length; i += 1) {
+    words[i] = Number(remaining & 0xffffffffn);
+    remaining >>= 32n;
+  }
+  const indices = [];
+  for (let i = 0; i < DEPTH; i += 1) {
+    let index = 0;
+    for (let bit = bits - 1 - i; bit >= 0; bit -= DEPTH) {
+      const extracted = words[bit >>> 5] >>> (bit & 0x1f);
+      index = ((index ^ (extracted >>> 1)) << 1) ^ extracted;
+    }
+    indices.push(index);
+  }
+  return indices;
+}
+
+function subtractPoint(left, right) {
+  if (right === INF) return left;
+  return pointAdd(left, { x: right.x, y: mod(-right.y) });
+}
+
+function multiplyPowerOfTwo(point, exponent) {
+  let result = point;
+  for (let i = 0; i < exponent; i += 1) result = pointDouble(result);
+  return result;
+}
+
+test('calcPnPoints removes the final 42 comb contributions and leaves exactly 2^42 times Q0', () => {
+  const vectors = [
+    1n, 0x123456789abcdefn,
+    0x5349400f912a9c2a3e787a9fe2a8af118b9500d7c1ae00655edaed52e53deb4n,
+    GROUP_N - 1n,
+  ];
+
+  for (const scalar of vectors) {
+    const indices = combIndices(scalar);
+    let residual = INF;
+    for (let i = 0; i < DEPTH; i += 1) {
+      residual = pointAdd(pointDouble(residual), baseTable[indices[i]]);
+    }
+
+    for (let i = 1; i < DEPTH; i += 1) {
+      const selected = baseTable[indices[DEPTH - i]];
+      residual = subtractPoint(residual, multiplyPowerOfTwo(selected, i - 1));
+    }
+
+    const expectedResidual = multiplyPowerOfTwo(baseTable[indices[0]], DEPTH - 1);
+    assert.ok(samePoint(residual, expectedResidual),
+      'residual decomposition mismatch for 0x' + scalar.toString(16));
+  }
+});
+
+test('the reverse trace alternates residual states and removed terms', () => {
+  const scalar = 0x123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefn;
+  const indices = combIndices(scalar);
+  let residual = INF;
+  for (let i = 0; i < DEPTH; i += 1) {
+    residual = pointAdd(pointDouble(residual), baseTable[indices[i]]);
+  }
+
+  const trace = [];
+  for (let i = 1; i < DEPTH; i += 1) {
+    const term = multiplyPowerOfTwo(baseTable[indices[DEPTH - i]], i - 1);
+    trace.push({ kind: 'residual', point: residual });
+    trace.push({ kind: 'removed-term', point: term });
+    residual = subtractPoint(residual, term);
+  }
+  trace.push({ kind: 'final-residual', point: residual });
+
+  assert.equal(trace.length, 85);
+  assert.equal(trace.filter(item => item.kind === 'residual').length, 42);
+  assert.equal(trace.filter(item => item.kind === 'removed-term').length, 42);
+  assert.ok(samePoint(trace.at(-1).point,
+    multiplyPowerOfTwo(baseTable[indices[0]], DEPTH - 1)));
+});
+
+test('12-bit high-coordinate projection keeps all 2710 distinct table points distinct', () => {
+  const points = [...tables.values()].flat();
+  const shift = 256n - 12n;
+  const bins = new Set(points.map(point =>
+    (point.x >> shift).toString() + ':' + (point.y >> shift).toString()
+  ));
+  assert.equal(points.length, 2752);
+  assert.equal(bins.size, 2710);
+});
