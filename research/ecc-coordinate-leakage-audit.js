@@ -30,8 +30,14 @@ function mul(k,point=G){
   return r;
 }
 function rng(seed){
-  let x=BigInt(seed)||1n;
-  return()=>{x^=x<<13n;x^=x>>7n;x^=x<<17n;return x&((1n<<256n)-1n);};
+  const mask=(1n<<256n)-1n;
+  let x=(BigInt(seed)&mask)||1n;
+  return()=>{
+    x^=x<<13n;x&=mask;
+    x^=x>>7n;x&=mask;
+    x^=x<<17n;x&=mask;
+    return x;
+  };
 }
 function pearson(xs,ys){
   const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
@@ -115,4 +121,4 @@ if(require.main===module){
   let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}
   process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');
 }
-module.exports={audit,add,mul,G,P,N,LABEL_BITS};
+module.exports={audit,add,mul,G,P,N,LABEL_BITS,rng};
