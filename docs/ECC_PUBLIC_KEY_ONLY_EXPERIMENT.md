@@ -122,3 +122,24 @@ multiple table, (b) a fixed-seed Fisher-Yates permutation of the same coordinate
 valid curve points. The recovered scalar must remain identical. An invalid point
 in the supplied table must be rejected. These controls verify protocol invariance
 and input validation; they do not show that the table helps recover a scalar.
+
+
+## BSGS reference baseline (toy experiment)
+
+A second independent candidate, `research/toy-public-key-bsgs.js`, implements
+Baby-step Giant-step using only the public curve, generator, public key, and
+declared group order. It does not read the expected scalar or the repository's
+Comb selection trace. Its table contains locally computed multiples of G, not
+the repository's precomputed Comb points.
+
+For group order n, the implementation uses approximately sqrt(n) baby steps and
+sqrt(n) giant steps, trading memory for fewer group operations than exhaustive
+search. The evaluator test checks all 18 nonzero scalars in the order-19 toy group
+and verifies the reported baby/giant step bounds. The candidate explicitly refuses
+large field/order inputs.
+
+This is a generic algorithmic baseline, not a geometric method and not a practical
+attack on secp256k1. In a prime-order group near 2^256, generic BSGS still requires
+on the order of 2^128 operations and comparable memory; this toy test says nothing
+about recovering real secp256k1 keys. The repository's public Comb point table is
+not yet used to reduce that complexity.
