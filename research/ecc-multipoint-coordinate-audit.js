@@ -14,8 +14,14 @@ function inv(a){
   return mod(x);
 }
 function rng(seed){
-  let x=BigInt(seed)||1n;
-  return()=>{x^=x<<13n;x^=x>>7n;x^=x<<17n;return x&((1n<<256n)-1n);};
+  const mask=(1n<<256n)-1n;
+  let x=(BigInt(seed)&mask)||1n;
+  return()=>{
+    x^=x<<13n;x&=mask;
+    x^=x>>7n;x&=mask;
+    x^=x<<17n;x&=mask;
+    return x;
+  };
 }
 function top32(v){return Number((v&((1n<<256n)-1n))>>224n);}
 function crossRatio(a,b,c,d){
@@ -122,4 +128,4 @@ if(require.main===module){
   let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}
   process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');
 }
-module.exports={audit,featureRow,FEATURES,OFFSETS,crossRatio,crossRatioWindowSum,mod,inv};
+module.exports={audit,featureRow,FEATURES,OFFSETS,crossRatio,crossRatioWindowSum,mod,inv,rng};
