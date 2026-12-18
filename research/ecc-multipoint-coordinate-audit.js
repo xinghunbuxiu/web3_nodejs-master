@@ -97,6 +97,6 @@ function audit({samples=512,seed='20261221'}={}){
 }
 if(require.main===module){
   let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}
-  process.stdout.write(JSON.stringify(audit(input),null,2)+'\\n');
+  process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');
 }
 module.exports={audit,featureRow,FEATURES,OFFSETS};
