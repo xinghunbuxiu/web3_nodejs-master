@@ -9,16 +9,18 @@ function powMod(a,e){let out=1n;a=mod(a);while(e){if(e&1n)out=mod(out*a);a=mod(a
 function top32(v){return Number(v>>224n);}
 
 test('public Q+jG sequence follows the independently evaluated affine group-law recurrence',()=>{
-  const q=mul(987654321n),points=[];
-  let current=q;
-  for(let j=0;j<OFFSETS;j++){points.push(current);current=add(current,G);}
-  for(let j=0;j<OFFSETS-1;j++){
-    const a=points[j],dx=mod(a.x-G.x),dy=mod(a.y-G.y);
-    assert.notEqual(dx,0n,'test vector must not hit a vertical generator chord');
-    const lambda=mod(dy*powMod(dx,P-2n));
-    const x=mod(lambda*lambda-a.x-G.x);
-    const y=mod(lambda*(a.x-x)-a.y);
-    assert.deepEqual({x,y},points[j+1],`independent recurrence at j=${j}`);
+  for(const scalar of [1n,987654321n]){
+    const points=[];let current=mul(scalar);
+    for(let j=0;j<OFFSETS;j++){points.push(current);current=add(current,G);}
+    for(let j=0;j<OFFSETS-1;j++){
+      const a=points[j],dx=mod(a.x-G.x),dy=mod(a.y-G.y);
+      const lambda=dx===0n&&dy===0n
+        ?mod(3n*a.x*a.x*powMod(2n*a.y,P-2n))
+        :mod(dy*powMod(dx,P-2n));
+      const x=mod(lambda*lambda-a.x-G.x);
+      const y=mod(lambda*(a.x-x)-a.y);
+      assert.deepEqual({x,y},points[j+1},`independent recurrence scalar=${scalar}, j=${j}`);
+    }
   }
 });
 
