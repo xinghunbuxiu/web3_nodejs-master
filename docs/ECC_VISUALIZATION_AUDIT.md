@@ -168,7 +168,7 @@ against an independently implemented double-and-add multiplier. The deterministi
 fixtures include 0, 1, 2, 3, 7, a small nontrivial scalar, a fixed 256-bit scalar,
 `n/2`, and `n-1`. All nine results match in the independent arithmetic run.
 
-The comb routine processes 258 padded bit positions because `43 * 6 = 258`.
+The regression also executes the original `secretIndex` XOR/shift recurrence and checks every round against the derived six scalar-bit positions. The comb routine processes 258 padded bit positions because `43 * 6 = 258`.
 For a 256-bit scalar, positions 257 and 256 are zero padding; the remaining
 positions are consumed exactly once. This validates the forward bit layout and
 the fixed-offset cancellation. It is not a public-key-only private-key recovery
