@@ -39,6 +39,10 @@ Observed on 1,024 samples, 13 bit labels × 4 features = 52 comparisons:
 
 This is not a positive leakage result. The isolated best score is compatible with sampling noise and multiple-comparison selection; it does not replicate as a stable feature in this run. The mean classifier score is below chance, and the shuffled controls show that finite-sample MI can be nonzero even without a meaningful signal.
 
+## Reproducibility note after PRNG correction
+
+The numeric results above were produced before the sampler's xorshift state was masked to 256 bits after each operation. The old implementation allowed its internal BigInt state to grow beyond 256 bits, so those figures are retained only as historical exploratory output and must not be treated as the current baseline. The sampler is now a fixed-width 256-bit xorshift with a regression vector. Re-run the audit on independent seeds before comparing or citing numeric results. The generator remains non-cryptographic.
+
 ## Interpretation and next gate
 
 1. Do not infer scalar recovery from coordinate patterns, correlations, or a single favorable comparison.
