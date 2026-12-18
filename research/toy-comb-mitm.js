@@ -57,7 +57,7 @@ for (const width of limbWidths) { weights.push(2 ** prefix); prefix += width; }
 if (multiply(order, generator) !== null) fail('generator is outside declared subgroup order');
 if (multiply(order, publicKey) !== null) fail('public key is outside declared subgroup');
 for (let index = 0; index < 6; index += 1) {
-  if (key(basisPoints[index]) !== key(multiply(2 ** weights[index], generator))) {
+  if (key(basisPoints[index]) !== key(multiply(weights[index], generator))) {
     fail('basis point does not match its declared limb weight');
   }
 }
