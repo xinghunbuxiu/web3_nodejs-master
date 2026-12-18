@@ -5,6 +5,8 @@
 // The feature extractor receives public curve points, never scalar labels.
 const {add,mul,G,P,N,LABEL_BITS}=require('./ecc-coordinate-leakage-audit');
 const OFFSETS=8;
+// 2^32 is outside the complete uint32 feature domain (0..2^32-1).
+const INVALID_FEATURE=0x100000000;
 const FEATURES=['x0Top32','y0Top32','dx1Top32','dy1Top32','ddx1Top32','ddy1Top32','slope0Top32','slopeDeltaTop32','xCrossRatioSumTop32','slopeCrossRatioSumTop32'];
 const mod=(a)=>((a%P)+P)%P;
 function inv(a){
@@ -55,18 +57,18 @@ function featureRow(points){
     x0Top32:top32(points[0].x),y0Top32:top32(points[0].y),
     dx1Top32:top32(dx[0]),dy1Top32:top32(dy[0]),
     ddx1Top32:top32(ddx),ddy1Top32:top32(ddy),
-    slope0Top32:slopes[0]===null?0xffffffff:top32(slopes[0]),
-    slopeDeltaTop32:slopes[0]===null||slopes[1]===null?0xffffffff:top32(mod(slopes[1]-slopes[0])),
-    xCrossRatioSumTop32:(()=>{const v=crossRatioWindowSum(points.map(point=>point.x));return v===null?0xffffffff:top32(v);})(),
-    slopeCrossRatioSumTop32:(()=>{if(slopes.some(v=>v===null))return 0xffffffff;const v=crossRatioWindowSum(slopes);return v===null?0xffffffff:top32(v);})()
+    slope0Top32:slopes[0]===null?INVALID_FEATURE:top32(slopes[0]),
+    slopeDeltaTop32:slopes[0]===null||slopes[1]===null?INVALID_FEATURE:top32(mod(slopes[1]-slopes[0])),
+    xCrossRatioSumTop32:(()=>{const v=crossRatioWindowSum(points.map(point=>point.x));return v===null?INVALID_FEATURE:top32(v);})(),
+    slopeCrossRatioSumTop32:(()=>{if(slopes.some(v=>v===null))return INVALID_FEATURE;const v=crossRatioWindowSum(slopes);return v===null?INVALID_FEATURE:top32(v);})()
   };
 }
-function bin(v){return v>>>28;}
+function bin(v){return v===INVALID_FEATURE?16:v>>>28;}
 function mi(values,labels,indices){
-  const joint=Array.from({length:16},()=>[0,0]),tot=[0,0],n=indices.length;
+  const joint=Array.from({length:17},()=>[0,0]),tot=[0,0],n=indices.length;
   for(const i of indices){const b=bin(values[i]),y=labels[i];joint[b][y]++;tot[y]++;}
   let out=0;
-  for(let b=0;b<16;b++)for(let y=0;y<2;y++){
+  for(let b=0;b<17;b++)for(let y=0;y<2;y++){
     const c=joint[b][y];if(!c||!tot[y])continue;
     const pb=(joint[b][0]+joint[b][1])/n,py=tot[y]/n,p=c/n;
     out+=p*Math.log2(p/(pb*py));
@@ -128,4 +130,4 @@ if(require.main===module){
   let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}
   process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');
 }
-module.exports={audit,featureRow,FEATURES,OFFSETS,crossRatio,crossRatioWindowSum,mod,inv,rng};
+module.exports={audit,featureRow,FEATURES,OFFSETS,INVALID_FEATURE,crossRatio,crossRatioWindowSum,mod,inv,rng};
