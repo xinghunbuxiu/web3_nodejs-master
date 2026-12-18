@@ -19,7 +19,13 @@ function ceilSqrt(value) {
     x = next;
   }
 }
-function ceilLog2(value) {\n  if (value < 1n) throw new Error('value must be positive');\n  if (value === 1n) return 0;\n  const bits = value.toString(2).length;\n  return (value & (value - 1n)) === 0n ? bits - 1 : bits;\n}\nfunction formatBytes(bytes) {
+function ceilLog2(value) {
+  if (value < 1n) throw new Error('value must be positive');
+  if (value === 1n) return 0;
+  const bits = value.toString(2).length;
+  return (value & (value - 1n)) === 0n ? bits - 1 : bits;
+}
+function formatBytes(bytes) {
   const units = ['B', 'KiB', 'MiB', 'TiB', 'PiB', 'EiB', 'ZiB', 'YiB'];
   let value = Number(bytes), index = 0;
   while (value >= 1024 && index < units.length - 1) { value /= 1024; index += 1; }
@@ -38,8 +44,7 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
     const leftBits = limbWidths.slice(0, cut).reduce((a, b) => a + b, 0);
     const rightBits = totalBits - leftBits;
     const storedBits = Math.max(leftBits, rightBits);
-    const entries = pow2(leftBits);
-    const memoryBytes = entries * BigInt(bytesPerEntry);
+    const memoryBytes = pow2(leftBits) * BigInt(bytesPerEntry);
     splits.push({
       cutAfterLimb: cut,
       leftBits,
@@ -54,6 +59,7 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
   }
   splits.sort((a, b) => a.dominantExponent - b.dominantExponent);
   const bsgsEntries = ceilSqrt(order);
+  const bsgsExponent = ceilLog2(bsgsEntries);
   return {
     curve: order === SECP256K1_ORDER ? 'secp256k1' : 'custom',
     scalarBitWidth: totalBits,
@@ -67,9 +73,9 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
     },
     limbMitmSplits: splits,
     bestLimbMitmDominantExponent: splits[0].dominantExponent,
-    comparison: splits[0].dominantExponent < (bsgsEntries.toString(2).length - 1)
+    comparison: splits[0].dominantExponent < bsgsExponent
       ? 'limb MITM has a lower idealized table exponent than BSGS'
-      : splits[0].dominantExponent === (bsgsEntries.toString(2).length - 1)
+      : splits[0].dominantExponent === bsgsExponent
         ? 'limb MITM ties the BSGS table exponent; no asymptotic memory improvement'
         : 'limb MITM has a higher idealized table exponent than BSGS',
     caveat: 'Lower-bound arithmetic only. Real memory includes hash-table overhead, point encoding, allocator overhead, and collision handling. No secp256k1 search is run.'
