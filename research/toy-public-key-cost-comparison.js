@@ -31,7 +31,8 @@ function compare(publicInput) {
     },
     sixLimbMitm: {
       recovered: mitm.scalar !== null,
-      lowTableEntries: mitm.lowEntries,
+      lowUniqueTableEntries: mitm.lowEntries,
+      lowEnumeratedEntries: mitm.lowEnumeratedEntries,
       highEnumeratedEntries: mitm.highEntries,
       totalEnumeratedEntries: mitm.totalEnumerated,
       giantChecks: mitm.giantChecks
