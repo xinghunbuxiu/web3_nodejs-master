@@ -53,8 +53,8 @@ Delta_x(j) = x_(j+1) - x_j mod p
 Delta_y(j) = y_(j+1) - y_j mod p
 ```
 
-They are algebraic functions of the same starting public point and fixed generator. The implementation marks a vertical chord slope with the reserved 32-bit sentinel `0xffffffff`; it does not attempt to invert zero in the field.
+They are algebraic functions of the same starting public point and fixed generator. The implementation marks a vertical chord slope with the reserved 32-bit sentinel `0xffffffff`; it does not attempt to invert zero in the field. Feature extraction rejects infinity/malformed points rather than silently coercing missing coordinates. Scalar sampling is bounded to `1 <= d <= n-8`, so all eight points `Q+jG` remain affine and do not cross the group-order boundary.
 
 ## Current execution status
 
-The latest source and test changes are committed, but GitHub Actions has repeatedly created the job without assigning a runner (`runner_id=0`, no steps, no downloadable job log). This is an Actions execution/runner issue, not a passing test and not evidence about the experiment. Do not report numerical results until a runner actually executes the Node.js test and experiment steps.
+The latest source and test changes include affine-point guards, a bounded scalar interval, and an independent test of the public-step affine recurrence. GitHub Actions has repeatedly created the job without assigning a runner (the latest job has `steps: null` and `logs_url: null`). This is an Actions execution/runner issue, not a passing test and not evidence about the experiment. Do not report numerical results until a runner actually executes the Node.js test and experiment steps.
