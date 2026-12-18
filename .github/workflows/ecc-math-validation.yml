@@ -1,0 +1,20 @@
+name: ECC math validation
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ecc-math-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run independent ECC arithmetic tests
+        run: npm test
