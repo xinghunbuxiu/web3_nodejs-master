@@ -118,7 +118,7 @@ does not use table order or table contents to derive the answer. This is intenti
 it establishes a control reference, not a proposed table-based attack.
 
 The evaluator compares the same target public key against (a) the full public
-multiple table, (b) the reversed table, and (c) a separately selected subset of
+multiple table, (b) a fixed-seed Fisher-Yates permutation of the same coordinate pairs, and (c) a separately selected subset of
 valid curve points. The recovered scalar must remain identical. An invalid point
 in the supplied table must be rejected. These controls verify protocol invariance
 and input validation; they do not show that the table helps recover a scalar.
