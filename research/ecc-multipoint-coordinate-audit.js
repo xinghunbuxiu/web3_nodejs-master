@@ -30,7 +30,8 @@ function featureRow(points){
     x0Top32:top32(points[0].x),y0Top32:top32(points[0].y),
     dx1Top32:top32(dx[0]),dy1Top32:top32(dy[0]),
     ddx1Top32:top32(ddx),ddy1Top32:top32(ddy),
-    slope0Top32:slopes[0]===null?0xffffffff:top32(slopes[0]),\n    slopeDeltaTop32:slopes[0]===null||slopes[1]===null?0xffffffff:top32(mod(slopes[1]-slopes[0]))
+    slope0Top32:slopes[0]===null?0xffffffff:top32(slopes[0]),
+    slopeDeltaTop32:slopes[0]===null||slopes[1]===null?0xffffffff:top32(mod(slopes[1]-slopes[0]))
   };
 }
 function bin(v){return v>>>28;}
