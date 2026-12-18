@@ -61,7 +61,7 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
     bytesPerEntry,
     genericBsgs: {
       babyStepEntries: bsgsEntries.toString(),
-      exponentCeilLog2: bsgsEntries.toString(2).length - (bsgsEntries & (bsgsEntries - 1n) === 0n ? 0 : 1),
+      exponentCeilLog2: bsgsEntries.toString(2).length - (bsgsEntries & (bsgsEntries - 1n) === 0n ? 1 : 0),
       estimatedTableBytes: (bsgsEntries * BigInt(bytesPerEntry)).toString(),
       estimatedTableSize: formatBytes(bsgsEntries * BigInt(bytesPerEntry))
     },
