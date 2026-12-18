@@ -55,6 +55,15 @@ jobs:
               | node research/ecc-independent-seed-audit.js \
               > "artifacts/ecc-independent-seed-audit/seed-\${seed}.json"
           done
+      - name: Aggregate independent-seed replication results
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/ecc-independent-seed-aggregate.js \
+            artifacts/ecc-independent-seed-audit/seed-20261224.json \
+            artifacts/ecc-independent-seed-audit/seed-20261225.json \
+            artifacts/ecc-independent-seed-audit/seed-20261226.json \
+            > artifacts/ecc-independent-seed-audit/replication-summary.json
       - name: Upload independent-seed audit reports
         if: always()
         uses: actions/upload-artifact@v4
