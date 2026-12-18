@@ -30,6 +30,12 @@ function add(left, right) {
   const x = mod(slope * slope - left.x - right.x, curve.p);
   return { x, y: mod(slope * (left.x - x) - left.y, curve.p) };
 }
+function validPoint(point) {
+  return point && Number.isSafeInteger(point.x) && Number.isSafeInteger(point.y) &&
+    point.x >= 0 && point.x < curve.p && point.y >= 0 && point.y < curve.p &&
+    mod(point.y * point.y - point.x * point.x * point.x - curve.a * point.x - curve.b, curve.p) === 0;
+}
+if (![generator, publicKey, ...basisPoints].every(validPoint)) fail('invalid public curve point');
 function negate(point) { return point === null ? null : { x: point.x, y: mod(-point.y, curve.p) }; }
 function key(point) { return point === null ? 'O' : point.x + ':' + point.y; }
 function multiply(scalar, point) {
@@ -52,7 +58,7 @@ function enumerate(start, end, maxDigit) {
 }
 const maxDigit = (2 ** limbBits) - 1;
 const low = enumerate(0, 3, maxDigit);
-const high = enumerate(3, 6, maxDigit);
+const target = publicKey;
 const highStep = 2 ** (3 * limbBits);
 function enumeratePoints(start, end, maxDigit) {
   const out = [];
