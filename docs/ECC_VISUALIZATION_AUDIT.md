@@ -5,10 +5,11 @@ This audit is separate from the arithmetic validation. It checks what the origin
 
 ## Findings
 
-- The projection divisor is `2^252 - 1`. Since each secp256k1 field coordinate is
-  below the field prime, integer division maps each coordinate into only 16 buckets
-  (0 through 15). The chart therefore displays at most a 16 x 16 grid, not the
-  high-resolution coordinate geometry.
+- The projection divisor in `Ecc/sketch2.js` is `2^236 - 1` (59 hexadecimal `f`
+  digits), not `2^252 - 1`. A 256-bit field coordinate can therefore map to values
+  up to `2^20`, giving up to `2^20 + 1` integer buckets per axis. The original chart
+  is still a lossy integer projection, but the earlier claim that it collapses the
+  cloud into a 16 x 16 grid was incorrect.
 - The source has 43 real tables, `p0` through `p42`, with 64 active points each.
   There are 2752 table entries but only 2710 distinct affine points: 42 points are
   repeated exactly twice at adjacent table-layer boundaries.
@@ -59,8 +60,8 @@ A second regression test counts distinct coordinate pairs after retaining the hi
 | 128 | 2710 |
 | 256 (full precision) | 2710 |
 
-At 4 bits per coordinate, the projection compresses 2752 entries into at most 256
-cells. At 12 bits and above, all 2710 distinct source points remain distinct. The
+At 4 bits per coordinate, the separate high-bit audit compresses 2752 entries into
+at most 256 cells. At 12 bits and above, all 2710 distinct source points remain distinct. The
 42 repeated entries are source-table boundary duplicates, not collisions introduced
 by the high-bit projection.
 
@@ -173,3 +174,14 @@ For a 256-bit scalar, positions 257 and 256 are zero padding; the remaining
 positions are consumed exactly once. This validates the forward bit layout and
 the fixed-offset cancellation. It is not a public-key-only private-key recovery
 experiment.
+
+
+## Correction: original sketch2 divisor
+
+A direct re-read of the source literal establishes that `xyScale` is `2^236 - 1`.
+The earlier 16-bucket interpretation confused the source divisor with a different
+252-bit scale. Dividing a 256-bit coordinate by this divisor retains roughly 20
+high-order bits (the quotient is at most `2^20`), so the chart is not a 16 x 16
+projection. The 4/8/12/16/32/128/256-bit table above is a separate controlled
+projection-resolution experiment and remains valid. The regression test now checks
+the literal divisor and its quotient bound directly.
