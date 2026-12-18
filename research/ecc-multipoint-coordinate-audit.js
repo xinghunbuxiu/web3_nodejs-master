@@ -78,7 +78,7 @@ function mi(values,labels,indices){
 function evaluate(values,labels){
   const train=[],test=[];
   for(let i=0;i<labels.length;i++)(i%5===0?test:train).push(i);
-  const counts=Array.from({length:16},()=>[0,0]);let pos=0;
+  const counts=Array.from({length:17},()=>[0,0]);let pos=0;
   for(const i of train){const y=labels[i];counts[bin(values[i])][y]++;pos+=y;}
   const fallback=pos*2>=train.length?1:0;
   let tp=0,tn=0,np=0,nn=0;
