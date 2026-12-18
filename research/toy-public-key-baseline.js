@@ -15,8 +15,8 @@ try {
   fail('invalid JSON input');
 }
 
-const { curve, generator, publicKey, order } = input || {};
-if (!curve || !generator || !publicKey || !Number.isSafeInteger(order)) {
+const { curve, generator, publicKey, order, publicPoints = [] } = input || {};
+if (!curve || !generator || !publicKey || !Number.isSafeInteger(order) || !Array.isArray(publicPoints)) {
   fail('missing public parameters');
 }
 if (!Number.isSafeInteger(curve.p) || curve.p < 5 || curve.p > 10000 ||
@@ -99,6 +99,10 @@ if (mod(4 * a * a * a + 27 * b * b, curve.p) === 0) {
 }
 validatePoint(generator, 'generator');
 validatePoint(publicKey, 'public key');
+if (publicPoints.length > 100000) fail('public point table exceeds toy baseline limit');
+for (let index = 0; index < publicPoints.length; index += 1) {
+  validatePoint(publicPoints[index], 'public table point ' + index);
+}
 
 // Verify that G has exactly the declared order, not merely an order dividing it.
 if (multiply(order, generator) !== null) fail('generator does not have the declared order');
