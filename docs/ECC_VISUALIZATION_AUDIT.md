@@ -159,3 +159,17 @@ the forward multiplication, not an additional source of information about K.
 The regression test `test/ecc-comb-lookup-index-structure.test.js` now checks
 both the 63 transition steps and the direct six-basis formula for all 64 entries,
 including the offset identity.
+
+
+### End-to-end forward arithmetic regression
+
+`test/ecc-comb-scalar-bit-layout.test.js` compares the table-driven comb routine
+against an independently implemented double-and-add multiplier. The deterministic
+fixtures include 0, 1, 2, 3, 7, a small nontrivial scalar, a fixed 256-bit scalar,
+`n/2`, and `n-1`. All nine results match in the independent arithmetic run.
+
+The comb routine processes 258 padded bit positions because `43 * 6 = 258`.
+For a 256-bit scalar, positions 257 and 256 are zero padding; the remaining
+positions are consumed exactly once. This validates the forward bit layout and
+the fixed-offset cancellation. It is not a public-key-only private-key recovery
+experiment.
