@@ -50,7 +50,7 @@ function validatePoint(point, label) {
     fail(label + ' coordinates are outside the declared field');
   }
   const lhs = mod(point.y * point.y, curve.p);
-  const rhs = mod(point.x * point.x * point.x + curve.a * point.x + curve.b, curve.p);
+  const rhs = mod(point.x * point.x * point.x + mod(curve.a, curve.p) * point.x + mod(curve.b, curve.p), curve.p);
   if (lhs !== rhs) fail(label + ' is not on the declared curve');
 }
 function add(left, right) {
