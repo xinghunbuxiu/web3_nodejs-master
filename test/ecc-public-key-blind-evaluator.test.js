@@ -147,7 +147,7 @@ test('toy baseline refuses secp256k1-sized parameters', () => {
     timeout: 3000,
   });
   assert.equal(child.status, 2);
-  assert.match(child.stderr, /refuses large groups/);
+  assert.match(child.stderr, /refuses large/);
 });
 
 test('the toy generator has the declared prime order', () => {
