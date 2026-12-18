@@ -1,7 +1,7 @@
 'use strict';
 
-// Transparent operation/memory lower-bound model for public-key DLP strategies.
-// This is arithmetic only: it never attempts secp256k1 key recovery.
+// Transparent operation/memory model for generic DLP and six-limb MITM.
+// Arithmetic only: this module never attempts secp256k1 key recovery.
 const SECP256K1_ORDER = BigInt('0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141');
 const LIMB_WIDTHS = Object.freeze([43, 43, 43, 43, 43, 41]);
 
@@ -43,23 +43,29 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
   for (let cut = 1; cut < limbWidths.length; cut += 1) {
     const leftBits = limbWidths.slice(0, cut).reduce((a, b) => a + b, 0);
     const rightBits = totalBits - leftBits;
-    const storedBits = Math.max(leftBits, rightBits);
-    const memoryBytes = pow2(leftBits) * BigInt(bytesPerEntry);
+    const timeExponent = Math.max(leftBits, rightBits);
+    const tableExponent = Math.min(leftBits, rightBits);
+    const tableEntries = pow2(tableExponent);
+    const memoryBytes = tableEntries * BigInt(bytesPerEntry);
     splits.push({
       cutAfterLimb: cut,
       leftBits,
       rightBits,
-      dominantExponent: storedBits,
+      timeExponent,
+      tableExponent,
       leftEntries: pow2(leftBits).toString(),
       rightEntries: pow2(rightBits).toString(),
-      dominantTableEntries: pow2(storedBits).toString(),
+      estimatedTableEntries: tableEntries.toString(),
       estimatedTableBytes: memoryBytes.toString(),
       estimatedTableSize: formatBytes(memoryBytes)
     });
   }
-  splits.sort((a, b) => a.dominantExponent - b.dominantExponent);
+  // First minimize the larger enumeration side (time); then prefer less table memory.
+  splits.sort((a, b) => a.timeExponent - b.timeExponent || a.tableExponent - b.tableExponent);
   const bsgsEntries = ceilSqrt(order);
   const bsgsExponent = ceilLog2(bsgsEntries);
+  const bsgsBytes = bsgsEntries * BigInt(bytesPerEntry);
+  const best = splits[0];
   return {
     curve: order === SECP256K1_ORDER ? 'secp256k1' : 'custom',
     scalarBitWidth: totalBits,
@@ -68,17 +74,18 @@ function analyze({ order = SECP256K1_ORDER, limbWidths = LIMB_WIDTHS, bytesPerEn
     genericBsgs: {
       babyStepEntries: bsgsEntries.toString(),
       exponentCeilLog2: bsgsExponent,
-      estimatedTableBytes: (bsgsEntries * BigInt(bytesPerEntry)).toString(),
-      estimatedTableSize: formatBytes(bsgsEntries * BigInt(bytesPerEntry))
+      estimatedTableBytes: bsgsBytes.toString(),
+      estimatedTableSize: formatBytes(bsgsBytes)
     },
     limbMitmSplits: splits,
-    bestLimbMitmDominantExponent: splits[0].dominantExponent,
-    comparison: splits[0].dominantExponent < bsgsExponent
-      ? 'limb MITM has a lower idealized table exponent than BSGS'
-      : splits[0].dominantExponent === bsgsExponent
-        ? 'limb MITM ties the BSGS table exponent; no asymptotic memory improvement'
-        : 'limb MITM has a higher idealized table exponent than BSGS',
-    caveat: 'Lower-bound arithmetic only. Real memory includes hash-table overhead, point encoding, allocator overhead, and collision handling. No secp256k1 search is run.'
+    bestLimbMitmTimeExponent: best.timeExponent,
+    bestLimbMitmTableExponent: best.tableExponent,
+    comparison: best.timeExponent < bsgsExponent
+      ? 'limb MITM has a lower idealized enumeration exponent than BSGS'
+      : best.timeExponent === bsgsExponent
+        ? 'limb MITM matches the BSGS enumeration exponent; its table-memory exponent is reported separately'
+        : 'limb MITM has a higher idealized enumeration exponent than BSGS',
+    caveat: 'Idealized exponent model only. MITM can store the smaller side and enumerate the larger side; BSGS and MITM constants differ. Real memory includes hash-table, point-encoding, allocator, and collision overhead. No secp256k1 search is run.'
   };
 }
 if (require.main === module) {
