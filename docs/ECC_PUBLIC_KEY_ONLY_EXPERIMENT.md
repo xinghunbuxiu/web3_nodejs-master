@@ -81,3 +81,25 @@ private-key weakness.
 The next implementation step is to build a blind evaluator that physically separates
 the candidate process from the scalar mapping, rather than merely promising not to
 read secret fields.
+
+## First isolated evaluator: tiny toy group
+
+The repository now includes an executable process-boundary prototype:
+
+- `research/toy-public-key-baseline.js` is a separate candidate process. It receives
+  only the toy curve, generator, public point, and group order over standard input.
+- `test/ecc-public-key-blind-evaluator.test.js` acts as the evaluator. It retains
+  the expected scalar in the parent test process and checks the child's answer.
+- The toy curve is (y^2=x^3+2x+2) over (mathbb{F}_{17}), with (G=(5,1))
+  of prime order 19. The exhaustive solver is intentionally capped at tiny groups
+  and explicitly rejects large field parameters.
+
+The test covers every nonzero scalar in this 19-element group and a guard that
+rejects secp256k1-sized input. This validates the data boundary and evaluator plumbing,
+not a cryptanalytic shortcut: exhaustive search is trivial at this toy size and is
+computationally irrelevant to secp256k1.
+
+The evaluator's expected scalar is never serialized into the child input. This is a
+useful first isolation boundary, though it is not a hardened sandbox: the candidate
+still runs under the same operating-system user and machine. Stronger experiments
+should use an OS/container sandbox and a one-way public-input channel.
