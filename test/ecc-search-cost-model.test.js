@@ -15,17 +15,29 @@ test('ceilLog2 handles powers of two and adjacent values',()=>{
   assert.equal(ceilLog2(8n),3);
   assert.equal(ceilLog2(9n),4);
 });
-test('balanced six-limb split is 129 bits versus 128-bit BSGS table',()=>{
+test('six-limb MITM stores the smaller side but enumerates the larger side',()=>{
   const result=analyze();
   assert.equal(result.curve,'secp256k1');
   assert.deepEqual(result.limbWidths,[43,43,43,43,43,41]);
-  assert.equal(result.bestLimbMitmDominantExponent,129);
+  assert.equal(result.bestLimbMitmTimeExponent,129);
+  assert.equal(result.bestLimbMitmTableExponent,127);
   assert.equal(result.limbMitmSplits[0].leftBits,129);
   assert.equal(result.limbMitmSplits[0].rightBits,127);
+  assert.equal(result.limbMitmSplits[0].estimatedTableEntries,(1n<<127n).toString());
   assert.equal(result.genericBsgs.exponentCeilLog2,128);
-  assert.match(result.comparison,/higher idealized table exponent/);
+  assert.match(result.comparison,/higher idealized enumeration exponent/);
 });
-test('custom toy dimensions are accepted without changing the model',()=>{
+test('asymmetric splits estimate memory from the smaller enumerated side',()=>{
+  const result=analyze({order:19n,limbWidths:[1,1,4],bytesPerEntry:16});
+  const split=result.limbMitmSplits.find(item=>item.cutAfterLimb===1);
+  assert.equal(split.leftBits,1);
+  assert.equal(split.rightBits,5);
+  assert.equal(split.timeExponent,5);
+  assert.equal(split.tableExponent,1);
+  assert.equal(split.estimatedTableEntries,'2');
+  assert.equal(split.estimatedTableBytes,'32');
+});
+test('custom toy dimensions are accepted',()=>{
   const result=analyze({order:19n,limbWidths:[2,2,1],bytesPerEntry:16});
   assert.equal(result.curve,'custom');
   assert.equal(result.scalarBitWidth,5);
