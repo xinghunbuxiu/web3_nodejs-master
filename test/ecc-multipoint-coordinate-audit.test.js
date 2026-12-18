@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {audit,featureRow,FEATURES,OFFSETS,crossRatio}=require('../research/ecc-multipoint-coordinate-audit');
+const {audit,featureRow,FEATURES,OFFSETS,crossRatio,rng}=require('../research/ecc-multipoint-coordinate-audit');
 const {mul,G,N,add,P}=require('../research/ecc-coordinate-leakage-audit');
 
 function mod(a){return ((a%P)+P)%P;}
@@ -38,6 +38,16 @@ test('multipoint feature extraction marks inverse-point vertical chords without 
   const row=featureRow(points);
   assert.equal(row.slope0Top32,0xffffffff);
   assert.equal(row.slopeDeltaTop32,0xffffffff);
+});
+
+test('deterministic xorshift PRNG remains bounded to 256 bits',()=>{
+  const next=rng('123');
+  assert.deepEqual([next(),next(),next(),next()],[
+    133101616827n,
+    141817993929058370182n,
+    153446729133674535049069407619n,
+    163495200111607786583952470912346881816n
+  ]);
 });
 
 test('finite-field cross ratio is invariant under a Mobius coordinate transform',()=>{
