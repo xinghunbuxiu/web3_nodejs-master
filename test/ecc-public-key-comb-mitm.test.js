@@ -90,7 +90,7 @@ test('MITM rejects a public basis point inconsistent with its limb weight', () =
   assert.match(child.stderr, /basis point does not match/);
 });
 
-test('MITM rejects singular curves and public keys outside the declared subgroup', () => {
+test('MITM rejects singular curves', () => {
   const widths = [1, 1, 1, 1, 1, 1];
   const singular = spawnSync(process.execPath, [CANDIDATE], {
     input: JSON.stringify({
@@ -101,6 +101,19 @@ test('MITM rejects singular curves and public keys outside the declared subgroup
   });
   assert.equal(singular.status, 2);
   assert.match(singular.stderr, /singular curve/);
+});
+
+test('MITM rejects a generator with an incorrect declared subgroup order', () => {
+  const widths = [1, 1, 1, 1, 1, 1];
+  const child = spawnSync(process.execPath, [CANDIDATE], {
+    input: JSON.stringify({
+      curve, generator, publicKey: multiply(3, generator),
+      order: 18, basisPoints: makeBasis(widths), limbWidths: widths,
+    }),
+    encoding: 'utf8',
+  });
+  assert.equal(child.status, 2);
+  assert.match(child.stderr, /generator is outside declared subgroup order/);
 });
 
 test('toy comb MITM refuses secp256k1-sized parameters', () => {
