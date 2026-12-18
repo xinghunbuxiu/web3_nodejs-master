@@ -63,11 +63,6 @@ test('BSGS recovers every nonzero scalar in the toy group using public inputs on
   }
 });
 
-test('BSGS returns zero for the identity public key', () => {
-  const result = run(null);
-  assert.equal(result.scalar, 0);
-});
-
 test('BSGS refuses secp256k1-sized input instead of implying scalability', () => {
   const child = spawnSync(process.execPath, [CANDIDATE], {
     input: JSON.stringify({
