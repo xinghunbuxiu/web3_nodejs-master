@@ -41,6 +41,8 @@ function validPoint(point) {
     point.x >= 0 && point.x < curve.p && point.y >= 0 && point.y < curve.p &&
     mod(point.y * point.y - point.x * point.x * point.x - curve.a * point.x - curve.b, curve.p) === 0;
 }
+const discriminant = mod(4 * curve.a ** 3 + 27 * curve.b ** 2, curve.p);
+if (discriminant === 0) fail('singular curve is not supported');
 if (![generator, publicKey, ...basisPoints].every(validPoint)) fail('invalid public curve point');
 function negate(point) { return point === null ? null : { x: point.x, y: mod(-point.y, curve.p) }; }
 function key(point) { return point === null ? 'O' : point.x + ':' + point.y; }
@@ -52,8 +54,6 @@ function multiply(scalar, point) {
 const weights = [];
 let prefix = 0;
 for (const width of limbWidths) { weights.push(2 ** prefix); prefix += width; }
-const discriminant = mod(4 * curve.a ** 3 + 27 * curve.b ** 2, curve.p);
-if (discriminant === 0) fail('singular curve is not supported');
 if (multiply(order, generator) !== null) fail('generator is outside declared subgroup order');
 if (multiply(order, publicKey) !== null) fail('public key is outside declared subgroup');
 for (let index = 0; index < 6; index += 1) {
