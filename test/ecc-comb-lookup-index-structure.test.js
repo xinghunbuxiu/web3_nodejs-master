@@ -89,3 +89,34 @@ test('the 64 lookup entries follow a six-increment binary-counter walk', () => {
     );
   }
 });
+
+test('all 64 lookup entries encode six scalar bits spaced 43 positions apart', () => {
+  const lookup = p0.slice(0, 64);
+  const combBasis = [lookup[0]];
+
+  for (let bit = 1; bit < 6; bit += 1) {
+    let point = combBasis[bit - 1];
+    for (let step = 0; step < 43; step += 1) {
+      point = add(point, point);
+    }
+    combBasis.push(point);
+  }
+
+  for (let index = 0; index < 64; index += 1) {
+    let expected = lookup[0];
+    for (let bit = 0; bit < 6; bit += 1) {
+      if ((index & (1 << bit)) !== 0) {
+        expected = add(expected, combBasis[bit]);
+      }
+    }
+    assert.ok(
+      samePoint(expected, lookup[index]),
+      `lookup[${index}] must equal G plus its selected 43-spaced comb basis points`,
+    );
+  }
+
+  assert.ok(
+    samePoint(p0[64], subtract(lookup[0], combBasis[1])),
+    'the stored offset must equal G - 2^43*G',
+  );
+});
