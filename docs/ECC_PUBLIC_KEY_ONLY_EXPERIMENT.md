@@ -103,3 +103,8 @@ The evaluator's expected scalar is never serialized into the child input. This i
 useful first isolation boundary, though it is not a hardened sandbox: the candidate
 still runs under the same operating-system user and machine. Stronger experiments
 should use an OS/container sandbox and a one-way public-input channel.
+
+The evaluator's 18 nonzero toy scalars are submitted in a fixed non-sequential
+permutation, and each generated public point is checked against the curve equation.
+A separate assertion checks (19G = mathcal{O}), consistent with the declared
+generator order. The expected scalar remains in the parent process for scoring.
