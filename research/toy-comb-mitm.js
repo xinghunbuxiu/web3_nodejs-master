@@ -49,6 +49,9 @@ function multiply(scalar, point) {
   while (n > 0) { if (n % 2) result = add(result, addend); addend = add(addend, addend); n = Math.floor(n / 2); }
   return result;
 }
+const weights = [];
+let prefix = 0;
+for (const width of limbWidths) { weights.push(2 ** prefix); prefix += width; }
 const discriminant = mod(4 * curve.a ** 3 + 27 * curve.b ** 2, curve.p);
 if (discriminant === 0) fail('singular curve is not supported');
 if (multiply(order, generator) !== null) fail('generator is outside declared subgroup order');
@@ -58,9 +61,6 @@ for (let index = 0; index < 6; index += 1) {
     fail('basis point does not match its declared limb weight');
   }
 }
-const weights = [];
-let prefix = 0;
-for (const width of limbWidths) { weights.push(2 ** prefix); prefix += width; }
 const cut = 3;
 const leftBits = limbWidths.slice(0, cut).reduce((sum, width) => sum + width, 0);
 const rightBits = prefix - leftBits;
