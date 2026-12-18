@@ -18,11 +18,11 @@ The feature extractor receives only eight public curve points. Scalar values are
 - Modular sum of every sliding four-value cross-ratio window over all eight x-coordinates.
 - Modular sum of every sliding four-value cross-ratio window over all seven consecutive chord slopes.
 
-All arithmetic is exact BigInt arithmetic over the secp256k1 field. The cross ratio is `(a-c)(b-d)/((a-d)(b-c)) mod p`; each feature sums all overlapping four-value windows modulo p, so all eight points (and all seven connecting slopes) contribute. A zero denominator or vertical slope is encoded with the reserved `0xffffffff` sentinel. Cross ratio is invariant under a fractional-linear (Möbius) transformation of its four inputs, which gives an independent coordinate-structure diagnostic. This invariance does not imply that the transformed coordinates remain points on the original elliptic curve.
+All arithmetic is exact BigInt arithmetic over the secp256k1 field. The cross ratio is `(a-c)(b-d)/((a-d)(b-c)) mod p`; each feature sums all overlapping four-value windows modulo p, so all eight points (and all seven connecting slopes) contribute. A zero denominator or vertical slope is encoded as `2^32`, a separate invalid bucket outside the complete uint32 value range (`0..2^32-1`); valid `0xffffffff` feature values remain representable. Cross ratio is invariant under a fractional-linear (Möbius) transformation of its four inputs, which gives an independent coordinate-structure diagnostic. This invariance does not imply that the transformed coordinates remain points on the original elliptic curve.
 
 ## Controls and split
 
-The experiment uses a deterministic 80/20 held-out split, a shuffled-label control, and a cross-sample shuffled-coordinate control. Its xorshift PRNG explicitly masks state to 256 bits after each operation; a fixed-vector regression test prevents accidental growth of the BigInt state. The 13 tested scalar bit positions match the previous coordinate leakage audit. Run independent seeds; do not select features on the held-out data and then report the same data as confirmation.
+The experiment uses a deterministic 80/20 held-out split, a shuffled-label control, and a cross-sample shuffled-coordinate control. Its deterministic xorshift PRNG (not cryptographically secure and used only for reproducible sampling) explicitly masks state to 256 bits after each operation; a fixed-vector regression test prevents accidental growth of the BigInt state. The 13 tested scalar bit positions match the previous coordinate leakage audit. Run independent seeds; do not select features on the held-out data and then report the same data as confirmation.
 
 ## Interpretation constraint
 
@@ -56,7 +56,7 @@ Delta_x(j) = x_(j+1) - x_j mod p
 Delta_y(j) = y_(j+1) - y_j mod p
 ```
 
-They are algebraic functions of the same starting public point and fixed generator. When consecutive points have equal x-coordinates, the implementation distinguishes point doubling (same y-coordinate, tangent slope `3x²/(2y)`) from inverse points (opposite y-coordinates, vertical chord sentinel `0xffffffff`). It never attempts to invert zero in the field. A regression vector with `Q=G` exercises the tangent branch. Feature extraction rejects infinity/malformed points rather than silently coercing missing coordinates. Scalar sampling is bounded to `1 <= d <= n-8`, so all eight points `Q+jG` remain affine and do not cross the group-order boundary.
+They are algebraic functions of the same starting public point and fixed generator. When consecutive points have equal x-coordinates, the implementation distinguishes point doubling (same y-coordinate, tangent slope `3x²/(2y)`) from inverse points (opposite y-coordinates, vertical chord encoded in the separate invalid bucket `2^32`). It never attempts to invert zero in the field. A regression vector with `Q=G` exercises the tangent branch. Feature extraction rejects infinity/malformed points rather than silently coercing missing coordinates. Scalar sampling is bounded to `1 <= d <= n-8`, so all eight points `Q+jG` remain affine and do not cross the group-order boundary.
 
 ## Current execution status
 
