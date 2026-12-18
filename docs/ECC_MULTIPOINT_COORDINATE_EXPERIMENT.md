@@ -15,8 +15,10 @@ The feature extractor receives only eight public curve points. Scalar values are
 - Second coordinate differences modulo p.
 - Consecutive chord slope modulo p: (y[i+1]-y[i])/(x[i+1]-x[i]).
 - Difference between consecutive slopes modulo p.
+- Finite-field cross ratio of four consecutive x-coordinates.
+- Finite-field cross ratio of four consecutive chord slopes.
 
-All arithmetic is exact BigInt arithmetic over the secp256k1 field.
+All arithmetic is exact BigInt arithmetic over the secp256k1 field. The cross ratio is `(a-c)(b-d)/((a-d)(b-c)) mod p`; a zero denominator or vertical slope is encoded with the reserved `0xffffffff` sentinel. Cross ratio is invariant under a fractional-linear (Möbius) transformation of its four inputs, which gives an independent coordinate-structure diagnostic. This invariance does not imply that the transformed coordinates remain points on the original elliptic curve.
 
 ## Controls and split
 
@@ -58,4 +60,4 @@ They are algebraic functions of the same starting public point and fixed generat
 
 ## Current execution status
 
-The latest source and test changes include affine-point guards, a bounded scalar interval, and an independent test of the public-step affine recurrence. GitHub Actions has repeatedly created the job without assigning a runner (the latest job has `steps: null` and `logs_url: null`). This is an Actions execution/runner issue, not a passing test and not evidence about the experiment. Do not report numerical results until a runner actually executes the Node.js test and experiment steps.
+The latest source and test changes include affine-point guards, a bounded scalar interval, an independent test of the public-step affine recurrence, and finite-field cross-ratio features with a Möbius-invariance regression test. The cross-ratio features use the first four x-coordinates and first four consecutive chord slopes from the eight-point sequence. GitHub Actions has repeatedly created the job without assigning a runner (the latest job has `steps: null` and `logs_url: null`). This is an Actions execution/runner issue, not a passing test and not evidence about the experiment. Do not report numerical results until a runner actually executes the Node.js test and experiment steps.
