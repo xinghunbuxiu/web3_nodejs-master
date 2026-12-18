@@ -87,6 +87,7 @@ for (const entry of highEntries) {
 }
 process.stdout.write(JSON.stringify({
   scalar: result, algorithm: 'six-limb-mitm', lowEntries: low.size,
+  lowEnumeratedEntries: (maxDigit + 1) ** 3,
   highEntries: highEntries.length, giantChecks: checks,
-  totalEnumerated: low.size + highEntries.length, highLimbWeight: highStep
+  totalEnumerated: ((maxDigit + 1) ** 3) + highEntries.length, highLimbWeight: highStep
 }) + '\n');
