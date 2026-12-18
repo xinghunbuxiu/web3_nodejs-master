@@ -1,16 +1,20 @@
 'use strict';
 
-// Public-input-only meet-in-the-middle solver for tiny comb-style limb groups.
-// It is a toy experiment, not a secp256k1 solver.
+// Public-input-only MITM solver for tiny comb-style limb groups.
+// This is a toy experiment, not a secp256k1 solver.
 const fs = require('node:fs');
 function fail(message) { process.stderr.write(message + '\n'); process.exit(2); }
 let input;
 try { input = JSON.parse(fs.readFileSync(0, 'utf8')); } catch { fail('invalid JSON input'); }
-const { curve, generator, publicKey, order, basisPoints, limbBits = 1 } = input || {};
+const { curve, generator, publicKey, order, basisPoints } = input || {};
+let limbWidths = input && input.limbWidths;
+if (!limbWidths && Number.isSafeInteger(input && input.limbBits)) limbWidths = Array(6).fill(input.limbBits);
 if (!curve || !generator || !publicKey || !Array.isArray(basisPoints) ||
     basisPoints.length !== 6 || !Number.isSafeInteger(order) || order < 2 || order > 1000000 ||
     !Number.isSafeInteger(curve.p) || curve.p < 5 || curve.p > 10000 ||
-    !Number.isSafeInteger(limbBits) || limbBits < 1 || limbBits > 8) {
+    !Array.isArray(limbWidths) || limbWidths.length !== 6 ||
+    limbWidths.some(width => !Number.isSafeInteger(width) || width < 1 || width > 8) ||
+    limbWidths.reduce((sum, width) => sum + width, 0) > 24) {
   fail('toy comb MITM refuses large or malformed parameters');
 }
 const mod = (x, m) => ((x % m) + m) % m;
@@ -43,51 +47,56 @@ function multiply(scalar, point) {
   while (n > 0) { if (n % 2) result = add(result, addend); addend = add(addend, addend); n = Math.floor(n / 2); }
   return result;
 }
-function enumerate(start, end, maxDigit) {
-  const out = new Map();
+const weights = [];
+let prefix = 0;
+for (const width of limbWidths) { weights.push(2 ** prefix); prefix += width; }
+const cut = 3;
+const leftBits = limbWidths.slice(0, cut).reduce((sum, width) => sum + width, 0);
+const rightBits = prefix - leftBits;
+const tableSide = leftBits <= rightBits ? 'low' : 'high';
+const tableStart = tableSide === 'low' ? 0 : cut;
+const tableEnd = tableSide === 'low' ? cut : 6;
+const searchStart = tableSide === 'low' ? cut : 0;
+const searchEnd = tableSide === 'low' ? 6 : cut;
+function enumerate(start, end, store) {
+  const entries = store ? new Map() : [];
+  let enumerated = 0;
   function visit(index, point, scalar) {
-    if (index === end) { const k = key(point); if (!out.has(k)) out.set(k, scalar); return; }
+    if (index === end) {
+      enumerated += 1;
+      const normalized = mod(scalar, order);
+      if (store) { const k = key(point); if (!entries.has(k)) entries.set(k, normalized); }
+      else entries.push({ point, scalar: normalized });
+      return;
+    }
     let term = null;
-    for (let digit = 0; digit <= maxDigit; digit += 1) {
-      visit(index + 1, add(point, term), scalar + digit * (2 ** (limbBits * index)));
+    const limit = 2 ** limbWidths[index];
+    for (let digit = 0; digit < limit; digit += 1) {
+      visit(index + 1, add(point, term), scalar + digit * weights[index]);
       term = add(term, basisPoints[index]);
     }
   }
   visit(start, null, 0);
-  return out;
+  return { entries, enumerated };
 }
-const maxDigit = (2 ** limbBits) - 1;
-const low = enumerate(0, 3, maxDigit);
-const target = publicKey;
-const highStep = 2 ** (3 * limbBits);
-function enumeratePoints(start, end, maxDigit) {
-  const out = [];
-  function visit(index, point, scalar) {
-    if (index === end) { out.push({ point, scalar }); return; }
-    let term = null;
-    for (let digit = 0; digit <= maxDigit; digit += 1) {
-      visit(index + 1, add(point, term), scalar + digit * (2 ** (limbBits * index)));
-      term = add(term, basisPoints[index]);
-    }
-  }
-  visit(start, null, 0);
-  return out;
-}
-const highEntries = enumeratePoints(3, 6, maxDigit);
+const table = enumerate(tableStart, tableEnd, true);
+const search = enumerate(searchStart, searchEnd, false);
 let result = null, checks = 0;
-for (const entry of highEntries) {
-  const wanted = add(target, negate(entry.point));
+for (const entry of search.entries) {
+  const wanted = add(publicKey, negate(entry.point));
   checks += 1;
-  const lowScalar = low.get(key(wanted));
-  if (lowScalar === undefined) continue;
-  const scalar = lowScalar + entry.scalar;
-  if (scalar < order && key(multiply(scalar, generator)) === key(publicKey)) {
-    result = scalar; break;
-  }
+  const storedScalar = table.entries.get(key(wanted));
+  if (storedScalar === undefined) continue;
+  const scalar = mod(storedScalar + entry.scalar, order);
+  if (key(multiply(scalar, generator)) === key(publicKey)) { result = scalar; break; }
 }
 process.stdout.write(JSON.stringify({
-  scalar: result, algorithm: 'six-limb-mitm', lowEntries: low.size,
-  lowEnumeratedEntries: (maxDigit + 1) ** 3,
-  highEntries: highEntries.length, giantChecks: checks,
-  totalEnumerated: ((maxDigit + 1) ** 3) + highEntries.length, highLimbWeight: highStep
+  scalar: result, algorithm: 'six-limb-mitm',
+  tableSide, tableBits: Math.min(leftBits, rightBits),
+  searchBits: Math.max(leftBits, rightBits),
+  tableEnumeratedEntries: table.enumerated,
+  tableUniqueEntries: table.entries.size,
+  searchEnumeratedEntries: search.enumerated,
+  totalEnumeratedEntries: table.enumerated + search.enumerated,
+  verificationChecks: checks
 }) + '\n');
