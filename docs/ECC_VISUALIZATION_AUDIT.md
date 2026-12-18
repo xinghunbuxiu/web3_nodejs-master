@@ -114,36 +114,48 @@ identity and the offset metadata boundary. This is an arithmetic identity check,
 not a public-key-only recovery result.
 
 
-## Exact index ordering inside the 64-entry lookup table
+## Exact index ordering and scalar-bit mapping inside the lookup table
 
-The 64 lookup points are not arranged as a conventional binary subset-sum table.
-Let `P[i]` denote lookup entry `i`, and define six public transition points:
+The original `precomb.js` contains the table-generation procedure. It sets
+`width = 6`, `d = ceil(256 / 6) = 43`, starts with `pow2Table[0] = G`,
+and repeatedly doubles each basis point 43 times:
 
-`B[k] = P[2^k] - P[2^k - 1]`, for `k = 0..5`.
+`T[k] = 2^(43*k) * G`, for `k = 0..5`.
 
-For every transition `i = 1..63`, full-precision group arithmetic verifies:
+The 64 lookup points are a conventional binary subset-sum table with a nonzero
+base point:
 
-`P[i] - P[i - 1] = B[ctz(i)]`
+`P[index] = G + sum(bit_k(index) * T[k], k = 0..5)`.
 
-where `ctz(i)` is the number of trailing zero bits in positive integer `i`.
-In other words, the table is walked like a binary counter: incrementing the index
-adds `B[0]` on odd steps, `B[1]` when the step is divisible by 2 but not 4,
-`B[2]` when divisible by 4 but not 8, and so on.
+This identity has been independently checked against all 64 stored lookup
+coordinates using full-precision secp256k1 point addition and doubling. No
+private scalar or forward-operation trace is used in the check.
 
-Consequently, the exact point reconstruction is:
+The 65th p0 entry is the offset:
 
-`P[i] = P[0] + sum(B[ctz(t)] for t = 1..i)`.
+`Offset = G - T[1] = -(2^43 - 1) * G`.
 
-This is an index-to-point construction identity, not a discrete-log solution.
-It exposes the six transition points and the ordering rule using public table
-coordinates alone. It does not reveal the scalar bits that selected a sequence
-of table entries in a public-key multiplication.
+It cancels the 43 copies of the baseline G introduced by the 43 lookup rounds.
 
-Two useful anchors are independently checked:
-- `B[0] = P[1] - P[0] = P[0] = G`.
-- `B[1] = P[2] - P[1] = -Offset`, where Offset is the 65th stored p0 entry.
+The source's `secretIndex` recurrence appends the six scalar bits encountered
+from high to low. Since the lookup index is a normal six-bit integer, its bit
+`k` is the scalar bit at position `42 - i + 43*k` in round `i`, where
+`i = 0..42`. Thus the selected lookup point is:
 
-A new regression test, `test/ecc-comb-lookup-index-structure.test.js`, checks
-all 63 transitions and reconstructs all 64 lookup entries using only the public
-point table. It deliberately does not consume any scalar, lookup-index trace,
-or intermediate point from a forward multiplication.
+`Q[i] = G + sum(K[42 - i + 43*k] * 2^(43*k) * G, k = 0..5)`.
+
+The forward loop computes `R <- 2R + Q[i]`. Expanding all 43 rounds gives
+`(2^43 - 1)G` from the repeated baseline terms, plus each scalar bit
+`K[j]` multiplied by `2^j G`. The fixed offset cancels the baseline, leaving
+exactly `K * G`.
+
+This resolves the lookup-table construction and the precise relationship
+between each six-bit lookup index and the scalar bits. It explains why the
+table has its observed binary-counter transition pattern. It does **not** solve
+the inverse problem: given only `K*G`, recovering K remains the secp256k1
+discrete-logarithm problem. The table is a public acceleration structure for
+the forward multiplication, not an additional source of information about K.
+
+The regression test `test/ecc-comb-lookup-index-structure.test.js` now checks
+both the 63 transition steps and the direct six-basis formula for all 64 entries,
+including the offset identity.
