@@ -41,7 +41,8 @@ GitHub Actions archives per-seed JSON output as an artifact.
 For a public point (A_j=(x_j,y_j)=Q+jG) and fixed (G=(x_G,y_G)), except for the point-at-infinity / vertical exceptional case, the affine group law gives
 
 ```
-lambda_j = (y_j - y_G) / (x_j - x_G) mod p
+lambda_j = 3*x_j^2 / (2*y_j) mod p, if A_j = G (point doubling)
+lambda_j = (y_j - y_G) / (x_j - x_G) mod p, otherwise
 x_(j+1) = lambda_j^2 - x_j - x_G mod p
 y_(j+1) = lambda_j * (x_j - x_(j+1)) - y_j mod p
 ```
