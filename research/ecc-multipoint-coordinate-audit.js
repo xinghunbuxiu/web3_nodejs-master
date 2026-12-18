@@ -19,6 +19,8 @@ function rng(seed){
 }
 function top32(v){return Number((v&((1n<<256n)-1n))>>224n);}
 function featureRow(points){
+  if(!Array.isArray(points)||points.length!==OFFSETS)throw Error(`expected exactly ${OFFSETS} finite public points`);
+  if(points.some(point=>!point||typeof point.x!=='bigint'||typeof point.y!=='bigint'))throw Error('point at infinity or malformed affine point in public sequence');
   const dx=[],dy=[],slopes=[];
   for(let i=0;i<points.length-1;i++){
     const a=points[i],b=points[i+1];
@@ -68,7 +70,8 @@ function audit({samples=512,seed='20261221'}={}){
   const next=rng(seed),features=Object.fromEntries(FEATURES.map(k=>[k,[]]));
   const labels=Object.fromEntries(LABEL_BITS.map(b=>[b,[]]));
   for(let i=0;i<samples;i++){
-    const d=(next()%(N-1n))+1n;
+    // Keep d+7 below the group order so every Q+jG remains affine.
+    const d=(next()%(N-BigInt(OFFSETS)))+1n;
     let q=mul(d),points=[];
     for(let j=0;j<OFFSETS;j++){points.push(q);q=add(q,G);}
     const row=featureRow(points);
