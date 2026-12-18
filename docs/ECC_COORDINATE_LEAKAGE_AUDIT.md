@@ -14,6 +14,7 @@ Extend the earlier one-bit Pearson probe into a controlled diagnostic: test whet
 - Predictor: per-bin majority classifier, evaluated with held-out balanced accuracy.
 - Information metric: held-out empirical mutual information in bits.
 - Negative control: shuffle the scalar labels while keeping coordinates unchanged.
+- Sampling PRNG: deterministic 256-bit xorshift with state masked after each operation. It is for reproducible experiments only, not cryptographic randomness.
 
 The candidate feature extractor uses Q.x and Q.y. Scalar labels are used only by the evaluator after feature extraction; no scalar, Comb index, intermediate point, decrement count, or forward trace is passed to a recovery candidate.
 
@@ -46,4 +47,4 @@ This is not a positive leakage result. The isolated best score is compatible wit
 4. Correct for the 52 simultaneous comparisons and report per-class counts and uncertainty.
 5. Only proceed to a recovery claim if a preselected signal replicates and measurably reduces the candidate space versus shuffled-coordinate and random-point controls.
 
-The experiment does not establish independence of coordinates and scalar bits, and it does not improve secp256k1 discrete-log recovery.
+The experiment does not establish independence of coordinates and scalar bits, and it does not improve secp256k1 discrete-log recovery. The deterministic xorshift generator is not a cryptographic random-number generator.
