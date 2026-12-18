@@ -39,8 +39,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-multipoint-audit
           for seed in 20261221 20261222 20261223; do
-            printf '{"samples":512,"seed":"%s"}\\n' "$seed" \\
-              | node research/ecc-multipoint-coordinate-audit.js \\
+            printf '{"samples":512,"seed":"%s"}\n' "$seed" \
+              | node research/ecc-multipoint-coordinate-audit.js \
               > "artifacts/ecc-multipoint-audit/seed-${seed}.json"
           done
       - name: Upload multi-point experiment reports
