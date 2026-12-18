@@ -1,0 +1,30 @@
+{
+  "name": "web3js",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "anynumber": "^1.0.2",
+    "axios": "^1.7.7",
+    "big-integer": "^1.6.52",
+    "bignumber.js": "^7.2.1",
+    "crypto-js": "^4.2.0",
+    "csv-parser": "^3.0.0",
+    "elliptic": "^6.6.1",
+    "ethers": "^6.13.5",
+    "express": "^4.21.1",
+    "glob": "^11.0.0",
+    "mathjs": "^13.2.0",
+    "mongodb": "^6.9.0",
+    "pickleparser": "^0.2.1",
+    "playwright": "^1.47.1",
+    "secp256k1": "^5.0.1",
+    "web3": "^1.0.0-beta.34"
+  }
+}

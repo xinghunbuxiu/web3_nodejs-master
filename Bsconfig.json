@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "info": "com.netflix.mediaclient",
+        "adType": "image",
+        "adUri": "file://system/icon/icon1.webp",
+        "appUrl": "",
+        "appVersion": 0,
+        "appSize": 0,
+        "adSize": 0,
+        "state": 0,
+        "adId": 0,
+        "adResourceId": 0,
+        "adVersion": "0"
+    },
+    {
+        "id": 8,
+        "info": "com.google.android.youtube.tv",
+        "adType": "image",
+        "adUri": "file://system/icon/icon8.webp",
+        "appUrl": null,
+        "appVersion": null,
+        "appSize": null,
+        "adSize": 1907419,
+        "state": 1,
+        "adId": 272,
+        "adResourceId": 208,
+        "adVersion": "1728958688140"
+    }
+]
