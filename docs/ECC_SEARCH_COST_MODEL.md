@@ -34,3 +34,22 @@ node --test test/ecc-search-cost-model.test.js
 ## Interpretation boundary
 
 The public Comb table is a representation of known multiples of one generator. Changing the scalar into six limbs does not create six independent unknowns or reduce the generic discrete-log search space. A future candidate is interesting only if it demonstrates lower measured time/memory exponents on independent public-key-only tests against a generic baseline, without secret-derived traces or metadata.
+
+
+## Toy-group measured comparison
+
+`research/toy-public-key-cost-comparison.js` runs the generic BSGS and six-limb MITM candidates as separate child processes. Both children receive only the curve, generator, public key, subgroup order, and public basis points. The parent test process retains the expected scalar only to construct blind test cases; it never sends that scalar to either candidate.
+
+For the order-19 toy group with six one-bit limbs, the comparison test checks all 18 nonzero public keys:
+
+- BSGS stores 5 baby-step entries and performs at most 5 giant-step checks.
+- Six-limb MITM stores 8 low-half entries and enumerates 8 high-half entries, for 16 total enumerated combinations.
+- Both candidates recover the same scalar on every toy test.
+
+These counts are algorithm-specific and not directly interchangeable: MITM's total enumerations and BSGS's group operations have different costs. The experiment demonstrates only that the six-limb representation does not automatically outperform a generic solver even on a tiny group. It is not a secp256k1 benchmark.
+
+Run with:
+
+```sh
+node --test test/ecc-public-key-cost-comparison.test.js
+```
