@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { p0 } = require('../Ecc/points');
 
-const FIELD = 0xfffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn;
+const FIELD = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2Fn;
 const ORDER = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
 const GENERATOR = p0[0];
 const OFFSET = p0[64];
