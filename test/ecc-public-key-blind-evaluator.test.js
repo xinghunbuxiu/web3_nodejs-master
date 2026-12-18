@@ -91,6 +91,45 @@ test('toy public-key baseline receives only public parameters across a process b
   assert.equal(observedInputs.length, ORDER - 1);
 });
 
+test('toy baseline rejects invalid curve and point inputs', () => {
+  const invalidInputs = [
+    {
+      curve: { ...PUBLIC_CURVE, p: 18 },
+      generator: GENERATOR,
+      publicKey: GENERATOR,
+      order: ORDER,
+    },
+    {
+      curve: PUBLIC_CURVE,
+      generator: { x: 5, y: 2 },
+      publicKey: GENERATOR,
+      order: ORDER,
+    },
+    {
+      curve: PUBLIC_CURVE,
+      generator: GENERATOR,
+      publicKey: { x: 0, y: 0 },
+      order: ORDER,
+    },
+    {
+      curve: PUBLIC_CURVE,
+      generator: GENERATOR,
+      publicKey: GENERATOR,
+      order: 18,
+    },
+  ];
+
+  for (const publicInput of invalidInputs) {
+    const child = spawnSync(process.execPath, [CANDIDATE], {
+      input: JSON.stringify(publicInput),
+      encoding: 'utf8',
+      timeout: 3000,
+    });
+    assert.equal(child.status, 2);
+    assert.ok(child.stderr.length > 0);
+  }
+});
+
 test('toy baseline refuses secp256k1-sized parameters', () => {
   const input = {
     curve: {
