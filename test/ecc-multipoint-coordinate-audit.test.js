@@ -32,6 +32,14 @@ test('multipoint feature extraction uses the tangent formula when Q equals G',()
   assert.equal(row.slope0Top32,top32(tangent));
 });
 
+test('multipoint feature extraction marks inverse-point vertical chords without inversion',()=>{
+  const negativeG={x:G.x,y:P-G.y};
+  const points=[G,negativeG,G,G,G,G,G,G];
+  const row=featureRow(points);
+  assert.equal(row.slope0Top32,0xffffffff);
+  assert.equal(row.slopeDeltaTop32,0xffffffff);
+});
+
 test('multipoint feature extraction rejects infinity and malformed sequences',()=>{
   assert.throws(()=>featureRow([]),/exactly 8/);
   assert.throws(()=>featureRow(Array(OFFSETS).fill(null)),/point at infinity/);
