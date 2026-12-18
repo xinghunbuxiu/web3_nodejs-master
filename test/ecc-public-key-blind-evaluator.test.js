@@ -91,6 +91,46 @@ test('toy public-key baseline receives only public parameters across a process b
   assert.equal(observedInputs.length, ORDER - 1);
 });
 
+
+test('public point-table order and unrelated-point controls do not leak scalar to baseline', () => {
+  const publicTable = [];
+  for (let scalar = 1; scalar < ORDER; scalar += 1) {
+    publicTable.push(multiply(scalar, GENERATOR));
+  }
+  const shuffledTable = [...publicTable].reverse();
+  const unrelatedSubset = [
+    { x: 0, y: 6 }, { x: 3, y: 1 }, { x: 6, y: 3 },
+    { x: 7, y: 6 }, { x: 9, y: 1 }, { x: 10, y: 6 },
+  ];
+
+  const targetScalar = 11;
+  const publicKey = multiply(targetScalar, GENERATOR);
+  const baseInput = { curve: PUBLIC_CURVE, generator: GENERATOR, publicKey, order: ORDER };
+  const withOriginal = runCandidate({ ...baseInput, publicPoints: publicTable });
+  const withShuffled = runCandidate({ ...baseInput, publicPoints: shuffledTable });
+  const withUnrelated = runCandidate({ ...baseInput, publicPoints: unrelatedSubset });
+
+  assert.equal(withOriginal.scalar, targetScalar);
+  assert.deepEqual(withShuffled, withOriginal);
+  assert.deepEqual(withUnrelated, withOriginal);
+});
+
+test('toy baseline rejects an invalid point inside the public point table', () => {
+  const child = spawnSync(process.execPath, [CANDIDATE], {
+    input: JSON.stringify({
+      curve: PUBLIC_CURVE,
+      generator: GENERATOR,
+      publicKey: GENERATOR,
+      order: ORDER,
+      publicPoints: [{ x: 0, y: 0 }],
+    }),
+    encoding: 'utf8',
+    timeout: 3000,
+  });
+  assert.equal(child.status, 2);
+  assert.match(child.stderr, /public table point/);
+});
+
 test('toy baseline rejects invalid curve and point inputs', () => {
   const invalidInputs = [
     {
