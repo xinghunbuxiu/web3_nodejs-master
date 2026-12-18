@@ -75,8 +75,13 @@ test('multipoint sequence features match independently calculated field differen
     const dx=mod(points[i+1].x-points[i].x),dy=mod(points[i+1].y-points[i].y);
     slopes.push(mod(dy*powMod(dx,P-2n)));
   }
-  assert.equal(row.xCrossRatioTop32,top32(crossRatio(points[0].x,points[1].x,points[2].x,points[3].x)));
-  assert.equal(row.slopeCrossRatioTop32,top32(crossRatio(...slopes)));
+  const independentCrossRatio=(a,b,c,d)=>mod(mod((a-c)*(b-d))*powMod(mod((a-d)*(b-c)),P-2n));
+  const xRatios=[];
+  for(let i=0;i<=points.length-4;i++)xRatios.push(independentCrossRatio(points[i].x,points[i+1].x,points[i+2].x,points[i+3].x));
+  const slopeRatios=[];
+  for(let i=0;i<=slopes.length-4;i++)slopeRatios.push(independentCrossRatio(slopes[i],slopes[i+1],slopes[i+2],slopes[i+3]));
+  assert.equal(row.xCrossRatioSumTop32,top32(xRatios.reduce((a,b)=>mod(a+b),0n)));
+  assert.equal(row.slopeCrossRatioSumTop32,top32(slopeRatios.reduce((a,b)=>mod(a+b),0n)));
   assert.equal(mul(N),null);
 });
 
