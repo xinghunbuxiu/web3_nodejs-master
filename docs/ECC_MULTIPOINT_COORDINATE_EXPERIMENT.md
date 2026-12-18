@@ -35,3 +35,26 @@ printf '{"samples":512,"seed":"20261221"}\n' | node research/ecc-multipoint-coor
 ```
 
 GitHub Actions archives per-seed JSON output as an artifact.
+
+## Exact recurrence for each public step
+
+For a public point (A_j=(x_j,y_j)=Q+jG) and fixed (G=(x_G,y_G)), except for the point-at-infinity / vertical exceptional case, the affine group law gives
+
+```
+lambda_j = (y_j - y_G) / (x_j - x_G) mod p
+x_(j+1) = lambda_j^2 - x_j - x_G mod p
+y_(j+1) = lambda_j * (x_j - x_(j+1)) - y_j mod p
+```
+
+Consequently the measured first differences are not independent observations:
+
+```
+Delta_x(j) = x_(j+1) - x_j mod p
+Delta_y(j) = y_(j+1) - y_j mod p
+```
+
+They are algebraic functions of the same starting public point and fixed generator. The implementation marks a vertical chord slope with the reserved 32-bit sentinel `0xffffffff`; it does not attempt to invert zero in the field.
+
+## Current execution status
+
+The latest source and test changes are committed, but GitHub Actions has repeatedly created the job without assigning a runner (`runner_id=0`, no steps, no downloadable job log). This is an Actions execution/runner issue, not a passing test and not evidence about the experiment. Do not report numerical results until a runner actually executes the Node.js test and experiment steps.
