@@ -119,7 +119,7 @@ function audit({samples=512,seed='20261221'}={}){
   }
   return {
     curve:'secp256k1',samples,seed:String(seed),sequence:'Q+jG, j=0..7',
-    offsets:OFFSETS,features:FEATURES,labelBits:LABEL_BITS,
+    offsets:OFFSETS,features:FEATURES,labelBits:LABEL_BITS,results,
     arithmetic:'All differences and slopes are exact modulo p. Slope is (y[i+1]-y[i])/(x[i+1]-x[i]) mod p.',
     split:'Deterministic 80/20 held-out split by sample index. Scalar bits are evaluator-only labels.',
     controls:'Label-shuffled and cross-sample coordinate-shuffled controls; each control breaks the original sample-to-label association.',
