@@ -8,6 +8,25 @@ function mod(a){return ((a%P)+P)%P;}
 function powMod(a,e){let out=1n;a=mod(a);while(e){if(e&1n)out=mod(out*a);a=mod(a*a);e>>=1n;}return out;}
 function top32(v){return Number(v>>224n);}
 
+test('public Q+jG sequence follows the independently evaluated affine group-law recurrence',()=>{
+  const q=mul(987654321n),points=[];
+  let current=q;
+  for(let j=0;j<OFFSETS;j++){points.push(current);current=add(current,G);}
+  for(let j=0;j<OFFSETS-1;j++){
+    const a=points[j],dx=mod(a.x-G.x),dy=mod(a.y-G.y);
+    assert.notEqual(dx,0n,'test vector must not hit a vertical generator chord');
+    const lambda=mod(dy*powMod(dx,P-2n));
+    const x=mod(lambda*lambda-a.x-G.x);
+    const y=mod(lambda*(a.x-x)-a.y);
+    assert.deepEqual({x,y},points[j+1],`independent recurrence at j=${j}`);
+  }
+});
+
+test('multipoint feature extraction rejects infinity and malformed sequences',()=>{
+  assert.throws(()=>featureRow([]),/exactly 8/);
+  assert.throws(()=>featureRow(Array(OFFSETS).fill(null)),/point at infinity/);
+});
+
 test('multipoint sequence features match independently calculated field differences and slopes',()=>{
   const q=mul(12345n),points=[];
   let p=q;for(let i=0;i<OFFSETS;i++){points.push(p);p=add(p,G);}
