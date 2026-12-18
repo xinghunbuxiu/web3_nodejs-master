@@ -45,6 +45,24 @@ jobs:
               | node research/ecc-multipoint-coordinate-audit.js \
               > "artifacts/ecc-multipoint-audit/seed-${seed}.json"
           done
+      - name: Run independent-seed generalization audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-independent-seed-audit
+          for seed in 20261224 20261225 20261226; do
+            printf '{"seed":"%s","trainSamples":512,"testSamples":256,"permutations":999}\n' "$seed" \
+              | node research/ecc-independent-seed-audit.js \
+              > "artifacts/ecc-independent-seed-audit/seed-\${seed}.json"
+          done
+      - name: Upload independent-seed audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-independent-seed-audit-\${{ github.run_id }}
+          path: artifacts/ecc-independent-seed-audit/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Upload multi-point experiment reports
         if: always()
         uses: actions/upload-artifact@v4
