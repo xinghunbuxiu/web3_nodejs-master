@@ -33,6 +33,24 @@ jobs:
               | node research/ecc-coordinate-leakage-audit.js \
               > "artifacts/ecc-coordinate-audit/seed-${seed}.json"
           done
+      - name: Run multi-point coordinate sequence experiments
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-multipoint-audit
+          for seed in 20261221 20261222 20261223; do
+            printf '{"samples":512,"seed":"%s"}\\n' "$seed" \\
+              | node research/ecc-multipoint-coordinate-audit.js \\
+              > "artifacts/ecc-multipoint-audit/seed-${seed}.json"
+          done
+      - name: Upload multi-point experiment reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-multipoint-audit-${{ github.run_id }}
+          path: artifacts/ecc-multipoint-audit/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Upload experiment reports
         if: always()
         uses: actions/upload-artifact@v4
