@@ -5,7 +5,7 @@
 // The feature extractor receives public curve points, never scalar labels.
 const {add,mul,G,P,N,LABEL_BITS}=require('./ecc-coordinate-leakage-audit');
 const OFFSETS=8;
-const FEATURES=['x0Top32','y0Top32','dx1Top32','dy1Top32','ddx1Top32','ddy1Top32','slope0Top32','slopeDeltaTop32'];
+const FEATURES=['x0Top32','y0Top32','dx1Top32','dy1Top32','ddx1Top32','ddy1Top32','slope0Top32','slopeDeltaTop32','xCrossRatioTop32','slopeCrossRatioTop32'];
 const mod=(a)=>((a%P)+P)%P;
 function inv(a){
   let b=P,x=1n,y=0n;a=mod(a);
@@ -18,6 +18,11 @@ function rng(seed){
   return()=>{x^=x<<13n;x^=x>>7n;x^=x<<17n;return x&((1n<<256n)-1n);};
 }
 function top32(v){return Number((v&((1n<<256n)-1n))>>224n);}
+function crossRatio(a,b,c,d){
+  const denominator=mod((a-d)*(b-c));
+  if(denominator===0n)return null;
+  return mod(mod((a-c)*(b-d))*inv(denominator));
+}
 function featureRow(points){
   if(!Array.isArray(points)||points.length!==OFFSETS)throw Error(`expected exactly ${OFFSETS} finite public points`);
   if(points.some(point=>!point||typeof point.x!=='bigint'||typeof point.y!=='bigint'))throw Error('point at infinity or malformed affine point in public sequence');
@@ -36,7 +41,9 @@ function featureRow(points){
     dx1Top32:top32(dx[0]),dy1Top32:top32(dy[0]),
     ddx1Top32:top32(ddx),ddy1Top32:top32(ddy),
     slope0Top32:slopes[0]===null?0xffffffff:top32(slopes[0]),
-    slopeDeltaTop32:slopes[0]===null||slopes[1]===null?0xffffffff:top32(mod(slopes[1]-slopes[0]))
+    slopeDeltaTop32:slopes[0]===null||slopes[1]===null?0xffffffff:top32(mod(slopes[1]-slopes[0])),
+    xCrossRatioTop32:(()=>{const v=crossRatio(points[0].x,points[1].x,points[2].x,points[3].x);return v===null?0xffffffff:top32(v);})(),
+    slopeCrossRatioTop32:(()=>{if(slopes.slice(0,4).some(v=>v===null))return 0xffffffff;const v=crossRatio(slopes[0],slopes[1],slopes[2],slopes[3]);return v===null?0xffffffff:top32(v);})()
   };
 }
 function bin(v){return v>>>28;}
@@ -106,4 +113,4 @@ if(require.main===module){
   let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}
   process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');
 }
-module.exports={audit,featureRow,FEATURES,OFFSETS};
+module.exports={audit,featureRow,FEATURES,OFFSETS,crossRatio,mod,inv};
