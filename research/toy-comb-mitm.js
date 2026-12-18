@@ -12,6 +12,8 @@ if (!limbWidths && Number.isSafeInteger(input && input.limbBits)) limbWidths = A
 if (!curve || !generator || !publicKey || !Array.isArray(basisPoints) ||
     basisPoints.length !== 6 || !Number.isSafeInteger(order) || order < 2 || order > 1000000 ||
     !Number.isSafeInteger(curve.p) || curve.p < 5 || curve.p > 10000 ||
+    !Number.isSafeInteger(curve.a) || curve.a < 0 || curve.a >= curve.p ||
+    !Number.isSafeInteger(curve.b) || curve.b < 0 || curve.b >= curve.p ||
     !Array.isArray(limbWidths) || limbWidths.length !== 6 ||
     limbWidths.some(width => !Number.isSafeInteger(width) || width < 1 || width > 8) ||
     limbWidths.reduce((sum, width) => sum + width, 0) > 24) {
@@ -46,6 +48,15 @@ function multiply(scalar, point) {
   let result = null, addend = point, n = scalar;
   while (n > 0) { if (n % 2) result = add(result, addend); addend = add(addend, addend); n = Math.floor(n / 2); }
   return result;
+}
+const discriminant = mod(4 * curve.a ** 3 + 27 * curve.b ** 2, curve.p);
+if (discriminant === 0) fail('singular curve is not supported');
+if (multiply(order, generator) !== null) fail('generator is outside declared subgroup order');
+if (multiply(order, publicKey) !== null) fail('public key is outside declared subgroup');
+for (let index = 0; index < 6; index += 1) {
+  if (key(basisPoints[index]) !== key(multiply(2 ** weights[index], generator))) {
+    fail('basis point does not match its declared limb weight');
+  }
 }
 const weights = [];
 let prefix = 0;
