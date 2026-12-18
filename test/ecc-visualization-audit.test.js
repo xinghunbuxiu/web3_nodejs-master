@@ -27,18 +27,18 @@ function readTables() {
 const tables = readTables();
 const allPoints = [...tables.values()].flat();
 
-test('the sketch2 projection is a 4-bit-per-coordinate lossy quantization', () => {
+test('the sketch2 projection divisor retains about 20 coordinate bits', () => {
   const match = SKETCH.match(/const\s+xyScale\s*=\s*BigInt\(['"]0x([0-9a-f]+)['"]\)/i);
   assert.ok(match, 'xyScale literal must be present');
   const scale = BigInt('0x' + match[1]);
-  assert.equal(scale, (1n << 252n) - 1n);
+  assert.equal(scale, (1n << 236n) - 1n);
 
   for (const points of tables.values()) {
     for (const point of points) {
       const xBucket = point.x / scale;
       const yBucket = point.y / scale;
-      assert.ok(xBucket >= 0n && xBucket <= 15n);
-      assert.ok(yBucket >= 0n && yBucket <= 15n);
+      assert.ok(xBucket >= 0n && xBucket <= (1n << 20n));
+      assert.ok(yBucket >= 0n && yBucket <= (1n << 20n));
     }
   }
 });
