@@ -78,10 +78,11 @@ function permutationPValue(predictions,labels,permutations,next){
   return{observed,pValue:(exceed+1)/(permutations+1),exceedances:exceed};
 }
 function benjaminiHochberg(rows){
-  const ordered=rows.slice().sort((a,b)=>a.pValue-b.pValue);
+  const pValue = row => row.permutationPValue ?? row.pValue;
+  const ordered=rows.slice().sort((a,b)=>pValue(a)-pValue(b));
   let nextQ=1;
   for(let i=ordered.length-1;i>=0;i--){
-    nextQ=Math.min(nextQ,ordered[i].pValue*ordered.length/(i+1));
+    nextQ=Math.min(nextQ,pValue(ordered[i])*ordered.length/(i+1));
     ordered[i].qValueBH=Math.min(1,nextQ);
   }
 }
