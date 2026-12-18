@@ -61,8 +61,18 @@ test('toy public-key baseline receives only public parameters across a process b
   const forbiddenNames = /private|secret|scalar|seed|combIndex|trace|intermediate/i;
   const observedInputs = [];
 
-  for (let expectedScalar = 1; expectedScalar < ORDER; expectedScalar += 1) {
+  // Deliberately non-sequential order: the candidate receives no dataset index.
+  const blindedScalars = [7, 1, 16, 4, 12, 2, 18, 5, 9, 3, 14, 6, 17, 8, 11, 10, 15, 13];
+  assert.equal(new Set(blindedScalars).size, ORDER - 1);
+
+  for (const expectedScalar of blindedScalars) {
     const publicKey = multiply(expectedScalar, GENERATOR);
+    assert.notEqual(publicKey, null);
+    assert.equal(
+      mod(publicKey.y * publicKey.y - publicKey.x ** 3 - PUBLIC_CURVE.a * publicKey.x - PUBLIC_CURVE.b, PUBLIC_CURVE.p),
+      0,
+      'generated public key must lie on the declared curve'
+    );
     const publicInput = {
       curve: PUBLIC_CURVE,
       generator: GENERATOR,
@@ -99,4 +109,10 @@ test('toy baseline refuses secp256k1-sized parameters', () => {
   });
   assert.equal(child.status, 2);
   assert.match(child.stderr, /refuses large groups/);
+});
+
+test('the toy generator has the declared prime order', () => {
+  assert.notEqual(multiply(1, GENERATOR), null);
+  assert.equal(multiply(ORDER, GENERATOR), null);
+  assert.equal(multiply(ORDER - 1, GENERATOR) === null, false);
 });
