@@ -1,0 +1,83 @@
+# Public-key-only ECC experiment protocol
+
+## Research question
+
+Given only a secp256k1 public point Q, the public generator G, and the repository's
+published precomputation tables, can a geometric or sequence-based method recover
+the scalar d in Q = dG more efficiently than established discrete-log baselines?
+
+This is deliberately a stricter question than reconstructing the internal path after
+d is already known.
+
+## Input boundary
+
+A valid recovery experiment may receive only:
+
+- the public curve parameters and generator G;
+- the public key Q;
+- the published point tables and their documented construction;
+- fixed algorithm parameters declared before the test set is opened.
+
+The recovery function must not receive:
+
+- the private scalar d or its bytes/bits;
+- comb indices, table-selection indices, or bit windows;
+- forward multiplication intermediate points;
+- a reverse trace generated using d;
+- filenames, row order, labels, seeds, or metadata correlated with d.
+
+The public table is allowed because it is part of the scheme's public data. It must
+not be confused with the secret-dependent selection of entries from that table.
+
+## Dataset construction
+
+1. Generate independent private scalars uniformly from [1, n-1] using a cryptographic
+   random generator. Keep the scalar-to-public-key mapping in a sealed evaluator file.
+2. Publish only Q and the fixed public data to the candidate algorithm.
+3. Split by scalar before any feature fitting. No scalar, public key, or derived
+   intermediate trace may cross from the test partition into training.
+4. Use separate scalar sets for development, validation, and final blind evaluation.
+5. Repeat with independently generated sets and publish the exact generator/version
+   and reproducibility metadata after the blind run.
+
+Do not use sequential scalars as the only dataset. Include random scalars, boundary
+values, and independently sampled values. Boundary cases are diagnostic, not a
+substitute for uniform random testing.
+
+## Required controls
+
+- **Randomized-coordinate control:** preserve the number of points and coordinate
+  distribution while destroying their original table/order association.
+- **Random-order control:** shuffle public table order with a recorded seed.
+- **Unrelated-point control:** replace the public table with points sampled from the
+  same curve, where feasible, without preserving its comb construction.
+- **Known-path positive control:** provide secret-derived indices only in a separate
+  positive-control experiment to verify that the evaluator can recognize a
+  secret-dependent signal. Results from this control must never be counted as
+  public-key-only recovery.
+- **Baseline:** compare against a correctly implemented generic discrete-log
+  baseline appropriate to the tested group size. Small-curve exhaustive recovery
+  validates the harness only; it does not establish a secp256k1 attack.
+
+## Metrics
+
+Report exact private-scalar recovery rate, candidate rank when exact recovery fails,
+candidate-set size, runtime, peak memory, and success probability over independent
+uniform samples. Report confidence intervals for success rates. Record every
+algorithmic operation that uses the public key or public tables.
+
+A geometric score, visual loop, nearest-neighbor match, or correlation is not a
+recovery result unless it predicts the exact scalar on previously unseen blind
+samples and beats the baseline under all relevant controls.
+
+## Current status
+
+No public-key-only recovery algorithm has been demonstrated in this repository.
+The current reverse-trace identity starts from secret-dependent comb selections and
+therefore does not satisfy this input boundary. The coordinate-resolution audit
+establishes that the original 4-bit plot is highly lossy; it does not establish a
+private-key weakness.
+
+The next implementation step is to build a blind evaluator that physically separates
+the candidate process from the scalar mapping, rather than merely promising not to
+read secret fields.
