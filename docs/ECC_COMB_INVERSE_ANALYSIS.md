@@ -50,7 +50,7 @@ twice the BSGS exponent's operation count in the idealized comparison, before
 accounting for point encoding, hashing, and memory overhead.
 
 The table's 64 precomputed entries are only a tiny subset of the possible limb
-combinations. They cannot replace the `2^129)-entry low-half table. Treating
+combinations. They cannot replace the `2^129`-entry low-half table. Treating
 the six public basis points as independent dimensions does not reduce the search:
 the scalar limbs still encode one unknown scalar in the same cyclic subgroup.
 
