@@ -1,0 +1,47 @@
+name: ECC 2D coordinate bit audit
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - 'research/ecc-2d-coordinate-bit-audit.js'
+      - 'test/ecc-2d-coordinate-bit-audit.test.js'
+      - 'docs/ECC_2D_COORDINATE_BIT_AUDIT.md'
+      - '.github/workflows/ecc-2d-coordinate-bit-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coordinate-2d-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run focused and full regression tests
+        run: |
+          node --test test/ecc-2d-coordinate-bit-audit.test.js
+          npm test
+      - name: Run three preregistered independent seeds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-2d-coordinate-bit-audit
+          for seed in 20270110 20270111 20270112; do
+            printf '{"seed":"%s","trainSamples":2048,"testSamples":2048,"permutations":999}' "$seed" | node research/ecc-2d-coordinate-bit-audit.js > "artifacts/ecc-2d-coordinate-bit-audit/seed-${seed}.json"
+          done
+      - name: Upload 2D coordinate audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-2d-coordinate-bit-audit-${{ github.run_id }}
+          path: artifacts/ecc-2d-coordinate-bit-audit/
+          if-no-files-found: warn
+          retention-days: 30
