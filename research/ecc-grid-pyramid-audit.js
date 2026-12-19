@@ -29,12 +29,31 @@ function correlation(xs,ys){
   for(let i=0;i<n;i++){const x=xs[i]-mx,y=ys[i]-my;cov+=x*y;vx+=x*x;vy+=y*y;}
   return vx===0||vy===0?0:cov/Math.sqrt(vx*vy);
 }
+function convexHull(points){
+  const sorted=[...new Map(points.map(p=>[p.x+','+p.y,p])).values()].sort((a,b)=>a.x-b.x||a.y-b.y);
+  if(sorted.length<=1)return sorted;
+  const cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+  const lower=[],upper=[];
+  for(const p of sorted){while(lower.length>=2&&cross(lower[lower.length-2],lower[lower.length-1],p)<=0)lower.pop();lower.push(p);}
+  for(let i=sorted.length-1;i>=0;i--){const p=sorted[i];while(upper.length>=2&&cross(upper[upper.length-2],upper[upper.length-1],p)<=0)upper.pop();upper.push(p);}
+  lower.pop();upper.pop();return lower.concat(upper);
+}
+function polygonMetrics(points){
+  const hull=convexHull(points);let twiceArea=0,perimeter=0;
+  if(hull.length>=3)for(let i=0;i<hull.length;i++){
+    const a=hull[i],b=hull[(i+1)%hull.length];
+    twiceArea+=a.x*b.y-b.x*a.y;
+    perimeter+=Math.hypot(b.x-a.x,b.y-a.y);
+  }
+  return {hull,area:Math.abs(twiceArea)/2,perimeter};
+}
 function summarize(points,width,factor){
   if(!Array.isArray(points)||points.length<2)throw Error('at least two points are required');
   const mapped=points.map(p=>mapPointToGrid(p,width));
   const coarse=mapped.map(p=>downsampleGridPoint(p,factor));
   const reconstructed=coarse.map(p=>({x:p.x*factor+p.remainderX,y:p.y*factor+p.remainderY}));
   const coarseOnly=coarse.map(p=>({x:p.x*factor,y:p.y*factor}));
+  const hullBefore=polygonMetrics(mapped),hullAfter=polygonMetrics(coarseOnly);
   const key=p=>p.x+','+p.y;
   const uniqueBefore=new Set(mapped.map(key)).size,uniqueCoarse=new Set(coarse.map(key)).size;
   let maxCoordinateError=0,sumCoordinateErrorSquared=0;
@@ -81,6 +100,11 @@ function summarize(points,width,factor){
     nearestNeighborIdentityPreserved:nearestPreserved,
     nearestNeighborIdentityRate:nearestPreserved/limit,
     pairwiseDistanceCorrelation:correlation(beforeDistances,afterDistances),
+    convexHullVertexCountBefore:hullBefore.hull.length,convexHullVertexCountAfter:hullAfter.hull.length,
+    convexHullAreaBefore:hullBefore.area,convexHullAreaAfter:hullAfter.area,
+    convexHullAreaRelativeErrorPpm:hullBefore.area?Math.floor(Math.abs(hullAfter.area-hullBefore.area)*1000000/hullBefore.area):0,
+    convexHullPerimeterBefore:hullBefore.perimeter,convexHullPerimeterAfter:hullAfter.perimeter,
+    convexHullPerimeterRelativeErrorPpm:hullBefore.perimeter?Math.floor(Math.abs(hullAfter.perimeter-hullBefore.perimeter)*1000000/hullBefore.perimeter):0,
     exactReconstructionWithRemainders:reconstructed.every((p,i)=>p.x===mapped[i].x&&p.y===mapped[i].y)};
 }
 function tablePoints(){
