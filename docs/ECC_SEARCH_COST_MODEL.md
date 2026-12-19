@@ -59,3 +59,10 @@ underlying discrete-log problem. A proposed improvement must report measured
 operation count and peak memory on independent public-key-only tests against
 generic BSGS and appropriate controls. No secret-derived traces or scalar
 labels may enter the candidate process.
+## Generic Pollard-rho baseline
+
+Baby-step giant-step uses O(sqrt(n)) group operations and O(sqrt(n)) stored points. Pollard rho for a prime-order subgroup has expected O(sqrt(n)) group operations but can use O(1) point storage (with distinguished-point parallelization, memory and communication depend on the chosen distinguished-point rate). Therefore BSGS is not the only generic baseline, and a claimed improvement must compare both time and memory rather than only table size.
+
+For a roughly 256-bit prime subgroup order, both generic methods have a square-root work exponent near 128. Pollard rho is generally the more relevant memory-efficient baseline. The six-limb MITM split's idealized 2^129 enumeration is one exponent worse in work than the 2^128 generic square-root baseline, while still requiring a 2^127-entry table. It therefore does not provide a practical or asymptotic improvement.
+
+These are generic-group complexity estimates, not a claim that a concrete 256-bit attack can be run with current commodity hardware. Parallelism changes wall-clock time and resource cost, not the exponent.
