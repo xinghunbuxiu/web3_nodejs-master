@@ -1,0 +1,46 @@
+name: ECC multi-scale coordinate focused validation
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - 'research/ecc-multiscale-coordinate-audit.js'
+      - 'test/ecc-multiscale-coordinate-audit.test.js'
+      - '.github/workflows/ecc-multiscale-coordinate-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  multiscale-coordinate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run multi-scale unit tests
+        run: node --test test/ecc-multiscale-coordinate-audit.test.js
+      - name: Run quotient-only reconstruction at independent seeds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-multiscale-coordinate-audit
+          for seed in 20261230 20261231 20270101; do
+            printf '{"samples":512,"seed":"%s"}' "$seed" \
+              | node research/ecc-multiscale-coordinate-audit.js \
+              > "artifacts/ecc-multiscale-coordinate-audit/seed-${seed}.json"
+          done
+      - name: Upload multi-scale reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-multiscale-focused-${{ github.run_id }}
+          path: artifacts/ecc-multiscale-coordinate-audit/
+          if-no-files-found: warn
+          retention-days: 30
