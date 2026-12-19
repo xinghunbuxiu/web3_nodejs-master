@@ -77,6 +77,16 @@ jobs:
               | node research/ecc-multiscale-coordinate-audit.js \
               > "artifacts/ecc-multiscale-coordinate-audit/seed-${seed}.json"
           done
+      - name: Run preregistered public-point stride shape sweep
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-stride-shape-audit
+          for seed in 20270105 20270106 20270107; do
+            printf '{"seed":"%s","trainSamples":2048,"testSamples":2048,"permutations":999}\\n' "$seed" \\
+              | node research/ecc-stride-shape-audit.js \\
+              > "artifacts/ecc-stride-shape-audit/seed-${seed}.json"
+          done
       - name: Run normalized grid-pyramid geometry audit
         shell: bash
         run: |
@@ -101,6 +111,14 @@ jobs:
         with:
           name: ecc-multiscale-coordinate-audit-${{ github.run_id }}
           path: artifacts/ecc-multiscale-coordinate-audit/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload stride shape sweep reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-stride-shape-audit-${{ github.run_id }}
+          path: artifacts/ecc-stride-shape-audit/
           if-no-files-found: warn
           retention-days: 30
       - name: Upload grid-pyramid geometry reports
