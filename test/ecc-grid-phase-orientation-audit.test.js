@@ -32,6 +32,7 @@ test('public phase-orientation audit compares Comb and matched random controls',
   const differentSeed=audit({seed:'124',randomSamples:20,sampleSize:10,factors:[3]});
   assert.notDeepEqual(a.datasets[0].cases,differentSeed.datasets[0].cases);
   assert.deepEqual(a.datasets.map(d=>d.name),['comb-public-table','random-public-points']);
+  assert.equal(a.datasets[0].pointCount,2710);
   assert.equal(a.datasets[0].cases.length,72);
   assert.equal(a.datasets[1].cases.length,72);
 });
