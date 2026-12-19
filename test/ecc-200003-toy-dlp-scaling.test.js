@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 // E: y^2 = x^3 + x over F_800011.
-// Since p=3 mod 4, #E(F_p)=p+1=800012=4*200003; G=4*(3,162307)=(645159,39812) has prime order 200003.
+// Since p=3 mod 4, #E(F_p)=p+1=800012=4*200003. G is verified to have exact prime order 200003.
 const curve = { p: 800011n, a: 1n, b: 0n };
 const G = { x: 645159n, y: 39812n };
 const n = 200003;
@@ -185,6 +185,6 @@ test('200003-order toy prime-order subgroup: public-key-only solver scaling audi
       maxMemoryEntries: Math.max(...group.map(row => row.memoryEntries))
     };
   }
-  console.log('LARGER_TOY_DLP_200003_AUDIT=' + JSON.stringify({ curve, subgroupOrder: n, sampleCount: scalars.length, boundarySampleCount: boundaryScalars.length, deterministicRandomSampleCount: randomScalars.size, randomSeed: 20261219, summary }));
+  console.log('LARGER_TOY_DLP_200003_AUDIT=' + JSON.stringify({ curve: { p: Number(curve.p), a: Number(curve.a), b: Number(curve.b) }, subgroupOrder: n, sampleCount: scalars.length, boundarySampleCount: boundaryScalars.length, deterministicRandomSampleCount: randomScalars.size, randomSeed: 20261220, summary }));
   assert.deepEqual(Object.values(summary).map(row => row.successRate), [1, 1, 1, 1]);
 });
