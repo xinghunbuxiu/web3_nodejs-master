@@ -21,8 +21,9 @@ function shapeCompactness(points){
   }
   const max=Math.max(...distances);
   if(!Number.isFinite(max)||max===0)return INVALID;
-  // Sum of all pairwise distances divided by the diameter: translation,
-  // reflection, axis-swap and uniform-similarity invariant.
+  // Sum of all pairwise distances divided by the diameter: invariant under
+  // toroidal translation, reflection and axis swaps; scale-invariant when
+  // scaling does not change the chosen modular geodesic branches.
   return distances.reduce((a,b)=>a+b,0)/max;
 }
 function makeRng(seed,domain){
