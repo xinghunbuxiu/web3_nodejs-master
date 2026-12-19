@@ -66,3 +66,26 @@ Baby-step giant-step uses O(sqrt(n)) group operations and O(sqrt(n)) stored poin
 For a roughly 256-bit prime subgroup order, both generic methods have a square-root work exponent near 128. Pollard rho is generally the more relevant memory-efficient baseline. The six-limb MITM split's idealized 2^129 enumeration is one exponent worse in work than the 2^128 generic square-root baseline, while still requiring a 2^127-entry table. It therefore does not provide a practical or asymptotic improvement.
 
 These are generic-group complexity estimates, not a claim that a concrete 256-bit attack can be run with current commodity hardware. Parallelism changes wall-clock time and resource cost, not the exponent.
+
+
+## Executable Pollard-rho toy baseline
+
+`research/toy-public-key-pollard-rho.js` implements a deterministic three-partition
+Pollard-rho walk for a prime-order subgroup. Each state stores
+`X = aG + bQ`; a collision between two states yields a linear congruence
+for the discrete logarithm. The candidate verifies the recovered scalar by
+checking `dG == Q` before returning it.
+
+The implementation is intentionally restricted to toy fields (prime
+`p <= 10000`) and prime subgroup orders (`n <= 1000000`). It rejects
+secp256k1-sized inputs. Its reported `storedWalkStates: 2` describes the
+Floyd cycle-detection state, not total process memory or a production
+distinguished-point implementation. The toy benchmark validates correctness
+and illustrates the low-memory walk; it does not measure or extrapolate a
+practical 256-bit attack.
+
+Reproduce with:
+
+```sh
+node --test test/ecc-public-key-pollard-rho.test.js
+```
