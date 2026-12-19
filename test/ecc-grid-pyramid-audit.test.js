@@ -25,6 +25,10 @@ test('quotient and per-cell remainders reconstruct every grid point exactly',()=
     const result=summarize(points,1000,factor);
     assert.equal(result.exactReconstructionWithRemainders,true);
     assert.ok(result.maxCoordinateLossInGridUnits<=factor-1);
+    assert.ok(result.convexHullVertexCountBefore>=3);
+    assert.ok(result.convexHullAreaBefore>0);
+    assert.ok(result.convexHullAreaRelativeErrorPpm>=0);
+    assert.ok(result.convexHullPerimeterRelativeErrorPpm>=0);
   }
 });
 test('public Comb table fixture contains 43 groups of 64 points',()=>{
