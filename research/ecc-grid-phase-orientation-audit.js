@@ -59,7 +59,10 @@ function audit({seed='20270105',gridWidth=1000,factors=[3,5,10],randomSamples=51
   const datasets=[{name:'comb-public-table',points:comb},{name:'random-public-points',points:random}];
   return {curve:'secp256k1',seed:String(seed),gridWidth,factors,sampleSize,
     datasets:datasets.map(ds=>{
-      const mapped=ds.points.map(p=>mapPointToGrid(p,gridWidth));
+      const sourcePoints=ds.name==='comb-public-table'
+        ? [...new Map(ds.points.map(p=>[p.x.toString()+','+p.y.toString(),p])).values()]
+        : ds.points;
+      const mapped=sourcePoints.map(p=>mapPointToGrid(p,gridWidth));
       const sampleCount=Math.min(sampleSize,mapped.length);
       const domain=ds.name==='comb-public-table'?101n:211n;
       const choose=rng((BigInt(seed)+domain).toString());
@@ -74,7 +77,7 @@ function audit({seed='20270105',gridWidth=1000,factors=[3,5,10],randomSamples=51
           cases.push({factor,orientation,phaseX,phaseY,...metrics(oriented,coarse)});
         }
       }
-      return {name:ds.name,pointCount:ds.points.length,uniqueGridCells:new Set(mapped.map(p=>p.x+','+p.y)).size,cases};
+      return {name:ds.name,pointCount:sourcePoints.length,uniqueGridCells:new Set(mapped.map(p=>p.x+','+p.y)).size,cases};
     }),
     interpretation:'Phase/orientation stability is a property of the chosen finite grid representation. Compare the complete phase distributions between Comb and matched random public-point controls; this is not a discrete-logarithm solver.'};
 }
