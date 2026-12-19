@@ -7,7 +7,7 @@ The earlier grid-pyramid experiment found that coarse 1000×1000 quantization pr
 ## Protocol
 
 - Inputs are public affine coordinates only.
-- Compare all 2,752 public Comb lookup entries against an independently generated, matched random public-point control.
+- Deduplicate the 2,752 public Comb lookup entries by affine `(x,y)` first (2,710 unique points), then compare against an independently generated random public-point control.
 - Map both datasets to the same 1000×1000 integer grid.
 - Use seed-derived, independent random samples without replacement for both datasets; use the same sample size (128) for distance and nearest-neighbor metrics. Comb and random controls use separate sampling seed domains.
 - Evaluate downsampling factors 3, 5, and 10.
