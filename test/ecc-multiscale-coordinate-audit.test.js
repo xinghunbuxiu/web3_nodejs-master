@@ -29,6 +29,8 @@ test('coordinate remainder is bounded by scale minus one for a point cloud',()=>
     const result=pairGeometry(points,scale);
     assert.equal(result.allCoordinatesWithinBound,true);
     assert.ok(BigInt(result.maxAbsoluteCoordinateRemainder)<=BigInt(scale-1));
+    assert.equal(result.pairwiseDistancePairs,6);
+    assert.ok(BigInt(result.maxPairwiseSquaredDistanceRelativeErrorPpm)>=0n);
   }
 });
 test('audit is deterministic, bounded, and reports reconstruction separately from curve membership',()=>{
