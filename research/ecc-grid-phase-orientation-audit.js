@@ -1,7 +1,7 @@
 'use strict';
 
 // Grid-origin and orientation sensitivity audit. All inputs are public affine points.
-const {P,N,mul}=require('./ecc-coordinate-leakage-audit');
+const {N,mul}=require('./ecc-coordinate-leakage-audit');
 const {tablePoints,mapPointToGrid}=require('./ecc-grid-pyramid-audit');
 
 function transform(point,width,orientation){
@@ -60,7 +60,12 @@ function audit({seed='20270105',gridWidth=1000,factors=[3,5,10],randomSamples=51
   return {curve:'secp256k1',seed:String(seed),gridWidth,factors,sampleSize,
     datasets:datasets.map(ds=>{
       const mapped=ds.points.map(p=>mapPointToGrid(p,gridWidth));
-      const sample=Array.from({length:Math.min(sampleSize,mapped.length)},(_,i)=>mapped[Math.floor(i*mapped.length/Math.min(sampleSize,mapped.length))]);
+      const sampleCount=Math.min(sampleSize,mapped.length);
+      const domain=ds.name==='comb-public-table'?101n:211n;
+      const choose=rng((BigInt(seed)+domain).toString());
+      const indices=Array.from({length:mapped.length},(_,i)=>i);
+      for(let i=indices.length-1;i>0;i--){const j=Number(choose()%BigInt(i+1));[indices[i],indices[j]]=[indices[j],indices[i]];}
+      const sample=indices.slice(0,sampleCount).map(i=>mapped[i]);
       const cases=[];
       for(const factor of factors)for(const orientation of orientations){
         const oriented=sample.map(p=>transform(p,gridWidth,orientation));
