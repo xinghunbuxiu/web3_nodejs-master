@@ -31,8 +31,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-coordinate-audit
           for seed in 20261218 20261219 20261220; do
-            printf '{"samples":1024,"seed":"%s"}\\n' "$seed" \\
-              | node research/ecc-coordinate-leakage-audit.js \\
+            printf '{"samples":1024,"seed":"%s"}\n' "$seed" \
+              | node research/ecc-coordinate-leakage-audit.js \
               > "artifacts/ecc-coordinate-audit/seed-${seed}.json"
           done
       - name: Run multi-point coordinate sequence experiments
@@ -41,8 +41,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-multipoint-audit
           for seed in 20261221 20261222 20261223; do
-            printf '{"samples":512,"seed":"%s"}\\n' "$seed" \\
-              | node research/ecc-multipoint-coordinate-audit.js \\
+            printf '{"samples":512,"seed":"%s"}\n' "$seed" \
+              | node research/ecc-multipoint-coordinate-audit.js \
               > "artifacts/ecc-multipoint-audit/seed-${seed}.json"
           done
       - name: Run independent-seed generalization audit
@@ -51,8 +51,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-independent-seed-audit
           for seed in 20261224 20261225 20261226; do
-            printf '{"seed":"%s","trainSamples":512,"testSamples":256,"permutations":999}\\n' "$seed" \\
-              | node research/ecc-independent-seed-audit.js \\
+            printf '{"seed":"%s","trainSamples":512,"testSamples":256,"permutations":999}\n' "$seed" \
+              | node research/ecc-independent-seed-audit.js \
               > "artifacts/ecc-independent-seed-audit/seed-${seed}.json"
           done
       - name: Run preregistered ddx1 bit-42 confirmation
@@ -61,8 +61,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-targeted-confirmation
           for seed in 20261227 20261228 20261229; do
-            printf '{"seed":"%s","trainSamples":4096,"testSamples":4096,"permutations":999}\\n' "$seed" \\
-              | node research/ecc-targeted-feature-confirmation.js \\
+            printf '{"seed":"%s","trainSamples":4096,"testSamples":4096,"permutations":999}\n' "$seed" \
+              | node research/ecc-targeted-feature-confirmation.js \
               > "artifacts/ecc-targeted-confirmation/seed-${seed}.json"
           done
       - name: Run multi-scale integer-coordinate geometry audit
@@ -71,8 +71,8 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-multiscale-coordinate-audit
           for seed in 20261230 20261231 20270101; do
-            printf '{"samples":512,"seed":"%s"}\\n' "$seed" \\
-              | node research/ecc-multiscale-coordinate-audit.js \\
+            printf '{"samples":512,"seed":"%s"}\n' "$seed" \
+              | node research/ecc-multiscale-coordinate-audit.js \
               > "artifacts/ecc-multiscale-coordinate-audit/seed-${seed}.json"
           done
       - name: Upload targeted confirmation reports
@@ -95,10 +95,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node research/ecc-independent-seed-aggregate.js \\
-            artifacts/ecc-independent-seed-audit/seed-20261224.json \\
-            artifacts/ecc-independent-seed-audit/seed-20261225.json \\
-            artifacts/ecc-independent-seed-audit/seed-20261226.json \\
+          node research/ecc-independent-seed-aggregate.js \
+            artifacts/ecc-independent-seed-audit/seed-20261224.json \
+            artifacts/ecc-independent-seed-audit/seed-20261225.json \
+            artifacts/ecc-independent-seed-audit/seed-20261226.json \
             > artifacts/ecc-independent-seed-audit/replication-summary.json
       - name: Upload independent-seed audit reports
         if: always()
