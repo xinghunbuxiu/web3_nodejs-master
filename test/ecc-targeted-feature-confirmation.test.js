@@ -47,5 +47,5 @@ test('targeted confirmation CLI emits parseable JSON with a real newline',()=>{
     encoding:'utf8'
   });
   assert.doesNotThrow(()=>JSON.parse(output));
-  assert.equal(output.endsWith('\\n'),true);
+  assert.equal(output.endsWith('\n'),true);
 });
