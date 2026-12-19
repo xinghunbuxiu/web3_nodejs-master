@@ -53,10 +53,15 @@ function audit({seed='20270105',gridWidth=1000,factors=[3,5,10],randomSamples=51
   if(!Array.isArray(factors)||!factors.length||factors.some(f=>!Number.isSafeInteger(f)||f<2||f>100))throw Error('invalid factors');
   if(!Number.isSafeInteger(randomSamples)||randomSamples<10||randomSamples>4096)throw Error('invalid randomSamples');
   if(!Number.isSafeInteger(sampleSize)||sampleSize<10||sampleSize>256)throw Error('sampleSize must be 10..256');
-  const next=rng(seed),comb=tablePoints(),random=[];
+  const next=rng(seed),comb=tablePoints(),random=[],sequential=[];
   for(let i=0;i<randomSamples;i++)random.push(mul(next()%(N-1n)+1n));
+  for(let i=1;i<=2710;i++)sequential.push(mul(BigInt(i)));
   const orientations=['identity','rotate90','rotate180','rotate270','reflectX','reflectY','transpose','antiTranspose'];
-  const datasets=[{name:'comb-public-table',points:comb},{name:'random-public-points',points:random}];
+  const datasets=[
+    {name:'comb-public-table',points:comb},
+    {name:'random-public-points',points:random},
+    {name:'sequential-public-multiples',points:sequential}
+  ];
   return {curve:'secp256k1',seed:String(seed),gridWidth,factors,sampleSize,
     datasets:datasets.map(ds=>{
       const sourcePoints=ds.name==='comb-public-table'
@@ -64,7 +69,7 @@ function audit({seed='20270105',gridWidth=1000,factors=[3,5,10],randomSamples=51
         : ds.points;
       const mapped=sourcePoints.map(p=>mapPointToGrid(p,gridWidth));
       const sampleCount=Math.min(sampleSize,mapped.length);
-      const domain=ds.name==='comb-public-table'?101n:211n;
+      const domain=ds.name==='comb-public-table'?101n:ds.name==='random-public-points'?211n:307n;
       const choose=rng((BigInt(seed)+domain).toString());
       const indices=Array.from({length:mapped.length},(_,i)=>i);
       for(let i=indices.length-1;i>0;i--){const j=Number(choose()%BigInt(i+1));[indices[i],indices[j]]=[indices[j],indices[i]];}
