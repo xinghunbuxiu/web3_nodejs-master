@@ -4,30 +4,30 @@ const assert = require('node:assert/strict');
 
 // E: y^2 = x^3 + x over F_800011.
 // Since p=3 mod 4, #E(F_p)=p+1=800012=4*200003; G=4*(3,162307)=(645159,39812) has prime order 200003.
-const curve = { p: 800011, a: 1, b: 0 };
-const G = { x: 645159, y: 39812 };
+const curve = { p: 800011n, a: 1n, b: 0n };
+const G = { x: 645159n, y: 39812n };
 const n = 200003;
 let ops = 0;
 
 function reset() { ops = 0; }
 function mod(x) { return ((x % curve.p) + curve.p) % curve.p; }
 function inv(x) {
-  let a = mod(x), b = curve.p, u = 1, v = 0;
-  while (b) {
-    const q = Math.floor(a / b);
+  let a = mod(x), b = curve.p, u = 1n, v = 0n;
+  while (b !== 0n) {
+    const q = a / b;
     [a, b] = [b, a - q * b];
     [u, v] = [v, u - q * v];
   }
-  if (a !== 1) throw new Error('non-invertible field element');
+  if (a !== 1n) throw new Error('non-invertible field element');
   return mod(u);
 }
 function add(P, Q) {
   ops++;
   if (P === null) return Q;
   if (Q === null) return P;
-  if (P.x === Q.x && mod(P.y + Q.y) === 0) return null;
+  if (P.x === Q.x && mod(P.y + Q.y) === 0n) return null;
   const slope = P.x === Q.x
-    ? mod((3 * P.x * P.x + curve.a) * inv(2 * P.y))
+    ? mod((3n * P.x * P.x + curve.a) * inv(2n * P.y))
     : mod((Q.y - P.y) * inv(Q.x - P.x));
   const x = mod(slope * slope - P.x - Q.x);
   return { x, y: mod(slope * (P.x - x) - P.y) };
@@ -42,7 +42,7 @@ function mul(k, P = G) {
   }
   return R;
 }
-function key(P) { return P === null ? 'O' : P.x + ':' + P.y; }
+function key(P) { return P === null ? 'O' : P.x.toString() + ':' + P.y.toString(); }
 function same(P, Q) { return key(P) === key(Q); }
 function modOrder(x) { return ((x % n) + n) % n; }
 function invOrder(x) {
@@ -106,7 +106,7 @@ function pollardRho(Q) {
         break;
       }
       seen.set(id, { a, b });
-      const partition = P === null ? 0 : P.x % 3;
+      const partition = P === null ? 0 : Number(P.x % 3n);
       if (partition === 0) { P = add(P, G); a = modOrder(a + 1); }
       else if (partition === 1) { P = add(P, P); a = modOrder(2 * a); b = modOrder(2 * b); }
       else { P = add(P, Q); b = modOrder(b + 1); }
