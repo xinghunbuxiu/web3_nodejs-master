@@ -38,3 +38,8 @@ The initial artifact writer appended the two literal characters `\\n` after JSON
 ## Security interpretation
 
 Even a reproducible ability to predict one scalar bit would not recover a 256-bit private scalar. This run does not establish a reproducible bit-prediction signal, a private-key recovery method, or a practical discrete-logarithm attack.
+
+
+## CLI regression follow-up
+
+The report generator previously appended a literal backslash-n sequence rather than a newline, which made the artifact fail strict JSON parsing. The writer now emits a real newline, and the regression test checks both `JSON.parse(output)` and the final newline. The assertion was corrected in commit `c9b87ad0fe01e43659b4b9992fccfcbdde34f959`; validation of that exact branch head is pending the subsequent CI run.
