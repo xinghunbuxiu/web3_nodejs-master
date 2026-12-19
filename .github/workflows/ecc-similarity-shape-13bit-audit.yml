@@ -1,0 +1,44 @@
+name: ECC similarity-shape 13-bit audit
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - research/ecc-similarity-shape-13bit-audit.js
+      - research/ecc-similarity-shape-audit.js
+      - test/ecc-similarity-shape-13bit-audit.test.js
+      - test/ecc-similarity-shape-audit.test.js
+      - docs/ECC_SIMILARITY_SHAPE_13BIT_AUDIT.md
+      - .github/workflows/ecc-similarity-shape-13bit-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shape-13bit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Focused and full regression tests
+        run: |
+          node --test test/ecc-similarity-shape-audit.test.js test/ecc-similarity-shape-13bit-audit.test.js
+          npm test
+      - name: Run three preregistered seeds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-similarity-shape-13bit-audit
+          for seed in 20270130 20270131 20270201; do
+            printf '{"seed":"%s","trainSamples":2048,"testSamples":2048,"permutations":999}' "$seed" | node research/ecc-similarity-shape-13bit-audit.js > "artifacts/ecc-similarity-shape-13bit-audit/seed-${seed}.json"
+          done
+      - name: Upload raw reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-similarity-shape-13bit-audit-${{ github.run_id }}
+          path: artifacts/ecc-similarity-shape-13bit-audit/
+          if-no-files-found: warn
+          retention-days: 30
