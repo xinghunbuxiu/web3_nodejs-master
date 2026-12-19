@@ -80,5 +80,5 @@ function audit({seed='20261227',trainSamples=4096,testSamples=4096,permutations=
     interpretation:'A targeted statistical confirmation only. Even a positive result predicts one scalar bit; it does not recover the scalar or establish a practical discrete-logarithm attack.'
   };
 }
-if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2)+'\\n');}
+if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');}
 module.exports={audit,makeRng,bin,fit,predict,balancedAccuracy,permutation};
