@@ -1,0 +1,50 @@
+name: ECC grid-pyramid focused validation
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - 'research/ecc-grid-pyramid-audit.js'
+      - 'test/ecc-grid-pyramid-audit.test.js'
+      - 'Ecc/points.js'
+      - 'docs/ECC_GRID_PYRAMID_AUDIT.md'
+      - '.github/workflows/ecc-grid-pyramid-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  grid-pyramid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run grid-pyramid unit tests
+        run: node --test test/ecc-grid-pyramid-audit.test.js
+      - name: Run full regression tests
+        run: npm test
+      - name: Run three independent grid-pyramid seeds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-grid-pyramid-audit
+          for seed in 20270102 20270103 20270104; do
+            printf '{"seed":"%s","gridWidth":1000,"randomSamples":512}\n' "$seed" \
+              | node research/ecc-grid-pyramid-audit.js \
+              > "artifacts/ecc-grid-pyramid-audit/seed-${seed}.json"
+          done
+      - name: Upload grid-pyramid reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-grid-pyramid-focused-${{ github.run_id }}
+          path: artifacts/ecc-grid-pyramid-audit/
+          if-no-files-found: warn
+          retention-days: 30
