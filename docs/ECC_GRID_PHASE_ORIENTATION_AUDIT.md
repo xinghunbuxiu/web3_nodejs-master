@@ -9,7 +9,7 @@ The earlier grid-pyramid experiment found that coarse 1000×1000 quantization pr
 - Inputs are public affine coordinates only.
 - Compare all 2,752 public Comb lookup entries against an independently generated, matched random public-point control.
 - Map both datasets to the same 1000×1000 integer grid.
-- Use the same deterministic 128-point evenly spaced sample for distance and nearest-neighbor metrics.
+- Use seed-derived, independent random samples without replacement for both datasets; use the same sample size (128) for distance and nearest-neighbor metrics. Comb and random controls use separate sampling seed domains.
 - Evaluate downsampling factors 3, 5, and 10.
 - For each factor, evaluate eight square symmetries: identity, quarter-turn rotations, reflections, and axis transpositions.
 - For every orientation, sweep all integer phase offsets `(phaseX, phaseY)` in `[0,factor-1]²`.
