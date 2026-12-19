@@ -43,3 +43,27 @@ This supports a limited version of the user's geometric intuition: **coarse grid
 The operation is ordinary image quantization. It is not a group homomorphism, does not preserve all local relationships, and does not reveal the scalar. Keeping per-cell remainders reconstructs the original grid cells exactly; dropping them causes collisions and information loss.
 
 The next meaningful test is not to claim private-key recovery from this visual stability. It is to compare multiple nested grid resolutions and test whether any residual pattern is specific to the public Comb construction after matching point counts, duplicate handling, and random controls.
+
+## Matched-sample convex-hull follow-up
+
+The earlier hull implementation compared all 2,752 Comb entries against 512 random points. Those hull comparisons were not sample-size matched and must not be used for a group comparison. The implementation was corrected so both datasets use the same deterministic 512-point sample size for pairwise and convex-hull metrics.
+
+Focused validation run: [#6](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50433301119). The grid unit tests, full `npm test` regression suite, all three independent seeds, and artifact upload passed.
+
+Three-seed mean relative errors (same 512-point sample size in both groups):
+
+| Factor | Comb hull area error | Random hull area error | Comb hull perimeter error | Random hull perimeter error |
+|---:|---:|---:|---:|---:|
+| 2 | 0.0647% | 0.0088% | 0.0203% | 0.0174% |
+| 3 | 0.1482% | 0.0474% | 0.0853% | 0.0217% |
+| 5 | 0.0393% | 0.1295% | 0.0529% | 0.0336% |
+| 7 | 0.1134% | 0.2306% | 0.0614% | 0.1148% |
+| 10 | 0.5465% | 0.3233% | 0.0348% | 0.1589% |
+
+Comb hull vertices were 12 before downsampling in each seed; after downsampling they were 11, 12, 11, 12, and 10 for factors 2, 3, 5, 7, and 10 respectively. Random-control hull vertex counts vary by seed, as expected for independently sampled point clouds.
+
+At factor 3 (1000 → 333 remainder 1), the Comb hull retained all 12 vertices, while the random controls changed from 17→16, 12→12, and 20→18 vertices. These small differences are not an ECC-specific signature: the pairwise-distance correlations and nearest-neighbor retention remain very close between Comb and random controls.
+
+## Conclusion after matched hull validation
+
+The matched-sample follow-up confirms that the broad point-cloud shape is fairly stable under moderate grid reduction. It does **not** show a consistent advantage for the Comb table over random public points: the Comb group has lower hull-area error at some factors and higher error at others. The measured stability is therefore best explained as generic quantization of a finite point cloud, not a demonstrated ECC invariant or private-key signal.
