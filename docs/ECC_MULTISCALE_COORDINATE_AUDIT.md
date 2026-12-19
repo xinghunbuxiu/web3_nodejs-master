@@ -35,6 +35,9 @@ Uniform scaling in the Euclidean plane preserves similarity before quantization.
 
 Thus this experiment can establish quantization bounds and characterize point-cloud appearance. It cannot establish that the reduced diagram preserves the elliptic-curve group structure.
 
+
+> **Resolution warning:** scales 2–256 are tiny relative to 256-bit coordinate magnitudes. In the initial three-seed CI output, pairwise relative errors floored to 0 ppm. That is a metric-resolution limitation, not evidence of exact shape invariance. Use `ECC_GRID_PYRAMID_AUDIT.md` for a display-scale experiment such as 1000 → 333 remainder 1.
+
 ## Security boundary
 
 Recovering \((x,y)\) from its quotient alone is underdetermined until the remainders are supplied; recovering it from quotient plus remainder is a tautological reconstruction. Neither operation yields the discrete logarithm \(d\). A private-key recovery claim still requires an algorithm that receives only public parameters and \(Q\), outputs \(d\), and verifies \(dG=Q\) on held-out keys.
