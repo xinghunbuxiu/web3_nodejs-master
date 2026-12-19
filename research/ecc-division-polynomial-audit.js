@@ -128,8 +128,8 @@ function pairDivideBy2Y(value, curvePolynomial, p) {
 function divisionPolynomials({ a, b, p }, maxIndex) {
   if (typeof p !== 'bigint' || p <= 3n ||
       typeof a !== 'bigint' || typeof b !== 'bigint' ||
-      !Number.isInteger(maxIndex) || maxIndex < 1 || maxIndex > 64) {
-    throw new Error('invalid curve or maxIndex (supported range 1..64)');
+      !Number.isInteger(maxIndex) || maxIndex < 1 || maxIndex > 65) {
+    throw new Error('invalid curve or maxIndex (supported range 1..65)');
   }
 
   const curvePolynomial = [mod(b, p), mod(a, p), 0n, 1n];
