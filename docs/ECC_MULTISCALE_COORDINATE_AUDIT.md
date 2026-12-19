@@ -1,0 +1,45 @@
+# ECC multi-scale integer-coordinate geometry audit
+
+## Question
+
+Does a visually irregular point cloud retain a recognizable geometric shape when its integer coordinates are reduced by a common scale, and can the original point be reconstructed by expanding the reduced coordinates?
+
+This experiment isolates ordinary integer quantization from elliptic-curve group operations.
+
+## Definition
+
+For each canonical secp256k1 coordinate, first choose a centered integer representative
+\(z\in[-p/2,p/2]\). For integer scale \(s\ge2\), compute truncating signed division:
+
+\[
+z=sq+r,\qquad |r|<s.
+\]
+
+Both coordinates are decomposed independently. The exact reconstruction \(z=sq+r\) is guaranteed by integer division; it is not evidence of a hidden geometric route or a private-key search.
+
+## What the code measures
+
+- Exact quotient/remainder reconstruction for public affine points.
+- Maximum coordinate remainder and its deterministic bound \(s-1\).
+- Whether quotient coordinates accidentally satisfy the original curve equation. They are not assumed to be curve points.
+- The squared coordinate quantization error, retained as exact integers.
+- Repeated runs under independent deterministic seeds.
+
+The public feature function `describePublicPoint(point, scales)` accepts only a public affine point. The audit harness creates sample points from random scalars, but those scalars are not passed to the feature extractor or used as labels.
+
+## Important geometric qualification
+
+Uniform scaling in the Euclidean plane preserves similarity before quantization. Integer division adds a bounded coordinate error, so sufficiently large geometric features may look approximately similar. However, secp256k1 coordinates are elements of a finite field, not measurements in a privileged Euclidean plane. The centered representative introduces a chart boundary, and field addition wraps modulo \(p\). A quotient map is not an elliptic-curve group homomorphism.
+
+Thus this experiment can establish quantization bounds and characterize point-cloud appearance. It cannot establish that the reduced diagram preserves the elliptic-curve group structure.
+
+## Security boundary
+
+Recovering \((x,y)\) from its quotient alone is underdetermined until the remainders are supplied; recovering it from quotient plus remainder is a tautological reconstruction. Neither operation yields the discrete logarithm \(d\). A private-key recovery claim still requires an algorithm that receives only public parameters and \(Q\), outputs \(d\), and verifies \(dG=Q\) on held-out keys.
+
+## Run
+
+```sh
+node --test test/ecc-multiscale-coordinate-audit.test.js
+printf '{"samples":512,"seed":"20261230"}\n' | node research/ecc-multiscale-coordinate-audit.js
+```
