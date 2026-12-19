@@ -143,7 +143,7 @@ for (let restart = 0; restart < maxRestarts; restart += 1) {
             algorithm: 'pollard-rho',
             restarts: restart + 1,
             iterations: iteration + 1,
-            groupSteps: totalSteps,
+            walkTransitions: totalSteps,
             storedWalkStates: 2,
           }) + '\n');
           process.exit(0);
@@ -160,6 +160,6 @@ process.stdout.write(JSON.stringify({
   scalar: null,
   algorithm: 'pollard-rho',
   restarts: maxRestarts,
-  groupSteps: totalSteps,
+  walkTransitions: totalSteps,
   storedWalkStates: 2,
 }) + '\n');
