@@ -1,6 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
 const {audit,makeRng,bin,fit,predict,balancedAccuracy,permutation}=require('../research/ecc-targeted-feature-confirmation');
 
 test('targeted confirmation is deterministic and reports only public-feature metrics',()=>{
@@ -38,4 +39,13 @@ test('permutation test is deterministic and bounded',()=>{
 test('targeted confirmation rejects invalid workload parameters',()=>{
   assert.throws(()=>audit({trainSamples:99}),/trainSamples/);
   assert.throws(()=>audit({permutations:98}),/permutations/);
+});
+
+test('targeted confirmation CLI emits parseable JSON with a real newline',()=>{
+  const output=execFileSync(process.execPath,[require.resolve('../research/ecc-targeted-feature-confirmation.js')],{
+    input:JSON.stringify({seed:'cli-json',trainSamples:100,testSamples:100,permutations:99}),
+    encoding:'utf8'
+  });
+  assert.doesNotThrow(()=>JSON.parse(output));
+  assert.equal(output.endsWith('\\n'),true);
 });
