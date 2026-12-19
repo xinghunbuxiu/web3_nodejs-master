@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {shapeCompactness,centeredDelta,audit}=require('../research/ecc-similarity-shape-audit');
+const {shapeCompactness,centeredDelta,interval,audit}=require('../research/ecc-similarity-shape-audit');
 const {P}=require('../research/ecc-coordinate-leakage-audit');
 const mod=x=>((x%P)+P)%P;
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-12, a+' != '+b);
@@ -44,4 +44,11 @@ test('audit rejects invalid workload sizes',()=>{
  assert.throws(()=>audit({trainSamples:99}),/trainSamples/);
  assert.throws(()=>audit({testSamples:3000}),/testSamples/);
  assert.throws(()=>audit({permutations:10}),/permutations/);
+});
+
+test('balanced-accuracy interval remains non-degenerate at extreme class recalls',()=>{
+ const result=interval([1,1],[1,0]);
+ assert.equal(result.balancedAccuracy,0.5);
+ assert.ok(result.approximate95PercentInterval[0]<0.5);
+ assert.ok(result.approximate95PercentInterval[1]>0.5);
 });
