@@ -25,7 +25,7 @@ Both coordinates are decomposed independently. The exact reconstruction \(z=sq+r
 - The squared coordinate quantization error, retained as exact integers.
 - Pairwise squared-Euclidean-distance distortion before and after quantization, reported in integer parts per million (ppm) to avoid floating-point loss.
 - Repeated runs under independent deterministic seeds.
-- A bounded quotient-only reconstruction experiment: discard the true remainders, enumerate sign-consistent remainder pairs, and use the secp256k1 curve equation to count surviving public-coordinate candidates (scales up to 64, at most 128 points).
+- A bounded quotient-only reconstruction experiment: discard the true remainders, enumerate sign-consistent remainder pairs, and use the secp256k1 curve equation to count surviving public-coordinate candidates (scales up to 256, at most 128 points).
 
 The public feature function `describePublicPoint(point, scales)` accepts only a public affine point. The audit harness creates sample points from random scalars, but those scalars are not passed to the feature extractor or used as labels.
 
@@ -51,15 +51,17 @@ printf '{"samples":512,"seed":"20261230"}\n' | node research/ecc-multiscale-coor
 
 ## Quotient-only coordinate reconstruction result
 
-The full validation workflow [#187](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50433301107) tested the bounded remainder search using only each point's signed integer quotients and the public curve equation. Across three independent seeds (20261230, 20261231, 20270101), 128 public points per seed were tested at each scale 2, 3, 5, 7, 11, 16, 31, and 64.
+The full validation workflow [#190](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50437016745) tested the bounded remainder search using only each point's signed integer quotients and the public curve equation. Across three independent seeds (20261230, 20261231, 20270101), 128 public points per seed were tested at each of ten scales: 2, 3, 5, 7, 11, 16, 31, 64, 127, and 256.
 
-- Total tested point/scale cases: 3 × 128 × 8 = 3,072.
+- Total tested point/scale cases: 3 × 128 × 10 = 3,840.
 - Curve candidates found: exactly 1 in every case.
-- Unique coordinate reconstructions: 3,072 / 3,072.
+- Unique coordinate reconstructions: 3,840 / 3,840.
 - Cases with zero candidates: 0.
+
+This uniqueness is expected from the experiment's unusually tight quotient: even at scale 256, each centered coordinate is known to within 255 integer units. It does not demonstrate a useful attack against an actual public key, which already publishes the complete coordinates. The 1000×1000 display-grid case remains a fundamentally different, much coarser problem.
 
 This is a valid coordinate-reconstruction observation, but it is not a discrete-log result. At scale 64, the quotient still retains roughly 250 bits of each centered coordinate; the missing remainder is only bounded by 63. The curve equation selects the unique point from a tiny local neighborhood. An actual secp256k1 public key already exposes the full affine coordinates, so recovering those few discarded low-order coordinate units does not recover or constrain the private scalar in a useful way.
 
 Do not confuse this integer-division experiment with the 1000 × 1000 display-grid experiment. A display-grid cell represents a vastly wider interval (roughly one-thousandth of the field range per axis), not a coordinate known to within 63 or 255 integer units. The two quantizers discard radically different amounts of information.
 
-A follow-up implementation replaces the quadratic remainder-pair scan with an equivalent square-index lookup and extends the bounded candidate audit through scale 256. Its larger-scale results are pending CI validation; no claim is made here until that run completes.
+The follow-up implementation replaces the quadratic remainder-pair scan with an equivalent square-index lookup. The scale-256 results are included in Run #190 above.
