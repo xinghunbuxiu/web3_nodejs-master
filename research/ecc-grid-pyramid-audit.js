@@ -53,7 +53,6 @@ function summarize(points,width,factor){
   const coarse=mapped.map(p=>downsampleGridPoint(p,factor));
   const reconstructed=coarse.map(p=>({x:p.x*factor+p.remainderX,y:p.y*factor+p.remainderY}));
   const coarseOnly=coarse.map(p=>({x:p.x*factor,y:p.y*factor}));
-  const hullBefore=polygonMetrics(mapped),hullAfter=polygonMetrics(coarseOnly);
   const key=p=>p.x+','+p.y;
   const uniqueBefore=new Set(mapped.map(key)).size,uniqueCoarse=new Set(coarse.map(key)).size;
   let maxCoordinateError=0,sumCoordinateErrorSquared=0;
@@ -65,6 +64,8 @@ function summarize(points,width,factor){
   // Pairwise-distance comparison on a deterministic, evenly-spaced subset.
   const limit=Math.min(512,mapped.length),sample=[];
   for(let i=0;i<limit;i++)sample.push(Math.floor(i*mapped.length/limit));
+  const sampleMapped=sample.map(i=>mapped[i]),sampleCoarseOnly=sample.map(i=>coarseOnly[i]);
+  const hullBefore=polygonMetrics(sampleMapped),hullAfter=polygonMetrics(sampleCoarseOnly);
   const beforeDistances=[],afterDistances=[],nearestBefore=[],nearestAfter=[];
   for(let i=0;i<limit;i++){
     let bestB=Infinity,bestA=Infinity,indexB=-1,indexA=-1;
