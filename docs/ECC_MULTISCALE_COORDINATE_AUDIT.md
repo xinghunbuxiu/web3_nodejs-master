@@ -25,6 +25,7 @@ Both coordinates are decomposed independently. The exact reconstruction \(z=sq+r
 - The squared coordinate quantization error, retained as exact integers.
 - Pairwise squared-Euclidean-distance distortion before and after quantization, reported in integer parts per million (ppm) to avoid floating-point loss.
 - Repeated runs under independent deterministic seeds.
+- A bounded quotient-only reconstruction experiment: discard the true remainders, enumerate sign-consistent remainder pairs, and use the secp256k1 curve equation to count surviving public-coordinate candidates (scales up to 64, at most 128 points).
 
 The public feature function `describePublicPoint(point, scales)` accepts only a public affine point. The audit harness creates sample points from random scalars, but those scalars are not passed to the feature extractor or used as labels.
 
