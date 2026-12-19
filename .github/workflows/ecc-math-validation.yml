@@ -25,6 +25,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run independent ECC arithmetic tests
         run: npm test
+      - name: Run focused public-only Pollard-rho toy tests
+        run: node --test test/ecc-public-key-pollard-rho.test.js
       - name: Run public-coordinate leakage experiments
         shell: bash
         run: |
