@@ -31,10 +31,12 @@ test('public phase-orientation audit compares Comb and matched random controls',
   assert.deepEqual(a,b);
   const differentSeed=audit({seed:'124',randomSamples:20,sampleSize:10,factors:[3]});
   assert.notDeepEqual(a.datasets[0].cases,differentSeed.datasets[0].cases);
-  assert.deepEqual(a.datasets.map(d=>d.name),['comb-public-table','random-public-points']);
+  assert.deepEqual(a.datasets.map(d=>d.name),['comb-public-table','random-public-points','sequential-public-multiples']);
   assert.equal(a.datasets[0].pointCount,2710);
   assert.equal(a.datasets[0].cases.length,72);
   assert.equal(a.datasets[1].cases.length,72);
+  assert.equal(a.datasets[2].pointCount,2710);
+  assert.equal(a.datasets[2].cases.length,72);
 });
 test('invalid phase audit parameters are rejected',()=>{
   assert.throws(()=>audit({factors:[1]}),/invalid factors/);
