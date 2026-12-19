@@ -81,3 +81,25 @@ The existing order-200003 Map-rho audit reported 700.96 mean calls and up to 1,6
 The Floyd run completed with 129 repository tests and 4 focused checks passing. The full workflow also completed successfully. This remains a small toy-subgroup experiment and says nothing about practical recovery on secp256k1.
 
 Command: `node --test test/ecc-200003-floyd-pollard-rho.test.js`
+
+
+## Matched Map-vs-Floyd comparison (91 identical public points)
+
+The follow-up benchmark in commit `716e483078f8ff06b404bde17a5f2ab089e18d4b` was run by CI workflow 50499100764. Unlike the earlier 32-vs-91 comparison, both implementations received the exact same 91 public Q points: 27 boundary samples and 64 deterministic random samples (seed 20261220), on the same order-200003 subgroup. Both used the same walk partition, restart coefficients, and point-add counter conventions. Every recovered scalar was independently checked by verifying [d]G = Q.
+
+| Metric | Map collision table | Floyd cycle finding |
+|---|---:|---:|
+| Cases / success | 91 / 100% | 91 / 100% |
+| Mean total group operations | 700.96 | 1,744.36 |
+| Median total group operations | 664 | 1,701 |
+| P95 total group operations | 1,380 | 3,687 |
+| Mean setup operations | 4.00 | 4.00 |
+| Mean search operations | 675.30 | 1,718.70 |
+| Mean verification operations | 21.66 | 21.66 |
+| Peak memory metric | 1,639 coefficient records | 3 live point states |
+
+On this matched sample set, Floyd used about 2.49× as many group operations on average. It reduced retained point-state storage to three live states, while Map retained up to 1,639 coefficient records. These memory metrics are structurally different and are not byte-for-byte comparable; the result demonstrates a time/memory tradeoff for these implementations and this walk, not a universal ranking of Pollard-rho variants.
+
+CI run 50499100764 completed successfully. Its complete test suite and all experiment/report artifact-upload steps passed. This benchmark is still on a small toy subgroup; it does not indicate a shortcut for secp256k1.
+
+Command: `node --test test/ecc-200003-floyd-pollard-rho.test.js`
