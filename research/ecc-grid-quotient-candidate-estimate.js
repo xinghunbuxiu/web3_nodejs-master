@@ -28,6 +28,6 @@ function estimateCellCandidates({gridWidth,curvePointCount=N-1n}={}){
 
 if(require.main===module){
   const input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');
-  process.stdout.write(JSON.stringify(estimateCellCandidates(input),null,2)+'\\n');
+  process.stdout.write(JSON.stringify(estimateCellCandidates(input),null,2)+'\n');
 }
 module.exports={estimateCellCandidates};
