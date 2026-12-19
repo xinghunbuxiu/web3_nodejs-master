@@ -108,5 +108,5 @@ function audit({seed='20270102',gridWidth=DEFAULT_GRID_WIDTH,factors=DEFAULT_FAC
     definition:'Map canonical field coordinates to integer display cells floor(coord*gridWidth/p), then downsample each cell by floor(cell/factor). Preserve cell remainders separately.',
     interpretation:'The remainder makes grid reconstruction exact. Coarse-only shape metrics quantify information lost at the chosen display resolution. This is a finite-resolution visualization experiment, not an elliptic-curve group homomorphism and not a discrete-logarithm solver.'};
 }
-if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2)+'\\n');}
+if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2));}
 module.exports={DEFAULT_GRID_WIDTH,DEFAULT_FACTORS,gridCoordinate,mapPointToGrid,downsampleGridPoint,summarize,tablePoints,audit};
