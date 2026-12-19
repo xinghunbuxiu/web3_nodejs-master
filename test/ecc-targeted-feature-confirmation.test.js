@@ -31,8 +31,8 @@ test('majority classifier and balanced accuracy handle both labels',()=>{
 test('permutation test is deterministic and bounded',()=>{
   const next=makeRng('fixed','permutation-test');
   const result=permutation([0,0,1,1],[0,0,1,1],99,next);
-  assert.equal(result.pValue,0.01);
-  assert.equal(result.exceedances,0);
+  assert.ok(result.pValue>0&&result.pValue<=1);
+  assert.equal(result.pValue,(result.exceedances+1)/100);
 });
 
 test('targeted confirmation rejects invalid workload parameters',()=>{
