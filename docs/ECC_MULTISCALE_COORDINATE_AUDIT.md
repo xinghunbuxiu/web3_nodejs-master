@@ -23,6 +23,7 @@ Both coordinates are decomposed independently. The exact reconstruction \(z=sq+r
 - Maximum coordinate remainder and its deterministic bound \(s-1\).
 - Whether quotient coordinates accidentally satisfy the original curve equation. They are not assumed to be curve points.
 - The squared coordinate quantization error, retained as exact integers.
+- Pairwise squared-Euclidean-distance distortion before and after quantization, reported in integer parts per million (ppm) to avoid floating-point loss.
 - Repeated runs under independent deterministic seeds.
 
 The public feature function `describePublicPoint(point, scales)` accepts only a public affine point. The audit harness creates sample points from random scalars, but those scalars are not passed to the feature extractor or used as labels.
