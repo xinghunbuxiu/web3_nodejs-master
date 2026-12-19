@@ -39,9 +39,9 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-grid-phase-orientation
           for seed in 20270105 20270106 20270107; do
-            printf '{\"seed\":\"%s\",\"gridWidth\":1000,\"randomSamples\":512,\"sampleSize\":128}' \"$seed\" \\
-              | node research/ecc-grid-phase-orientation-audit.js \\
-              > \"artifacts/ecc-grid-phase-orientation/seed-${seed}.json\"
+            printf '{"seed":"%s","gridWidth":1000,"randomSamples":512,"sampleSize":128}' "$seed" \
+              | node research/ecc-grid-phase-orientation-audit.js \
+              > "artifacts/ecc-grid-phase-orientation/seed-${seed}.json"
           done
       - name: Upload phase and orientation reports
         if: always()
