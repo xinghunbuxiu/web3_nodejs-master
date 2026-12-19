@@ -30,6 +30,16 @@ For a short Weierstrass curve y^2=x^3+ax+b, the division polynomials ψ_m and th
 
 For secp256k1, a=0 and b=7. This identity is useful for expressing scalar multiplication algebraically and for validating implementations on small curves. It does not invert the map m -> [m]P when m is unknown. Evaluating the identity for a known m is another way to compute [m]P; recovering unknown d from Q=[d]G remains the discrete-log problem. The degree and recurrence cost grow with m, so expanding a polynomial for an unknown 256-bit index is not a practical shortcut.
 
+### 2.1 The x-coordinate is a quotient by point negation
+
+On a short Weierstrass curve, the inverse of P=(x,y) is -P=(x,-y mod p). Both points have the same x-coordinate. Consequently, for a subgroup of odd prime order n,
+
+    x([d]G) = x([-d]G) = x([(n-d)]G).
+
+Thus an x-only observation identifies at best the sign pair {d,n-d}; it cannot distinguish the two scalars. This is a two-element equivalence class, not a meaningful reduction of a 256-bit discrete-log search. A full compressed public key includes a y-parity bit precisely to distinguish the two possible points with that x-coordinate; an uncompressed key includes y itself.
+
+The toy-curve regression enumerates all 18 nonzero multiples of its order-19 generator and verifies that the 18 scalars form exactly 9 x-coordinate classes, each containing {d,19-d}. It also checks the division-polynomial x-coordinate calculation for both representatives. This is a structural sanity check, not evidence of scalar leakage.
+
 ## 3. What the public Comb table does and does not expose
 
 The repository's table entries are fixed public multiples or sums of fixed public multiples of G. They can accelerate forward multiplication by allowing a scalar's bit windows to select precomputed points. The coordinates of the table do not reveal which entries were selected for a particular secret scalar.
