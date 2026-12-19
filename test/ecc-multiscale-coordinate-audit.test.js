@@ -58,6 +58,19 @@ test('quotient-only remainder enumeration uses curve equation without scalar inp
     assert.ok(result.candidates.some(c=>BigInt(c.x)===BigInt(sx.centered)&&BigInt(c.y)===BigInt(sy.centered)));
   }
 });
+test('quotient-only curve filtering remains unique at scales 127 and 256',()=>{
+  const {enumerateCurveRemainders,splitCoordinate}=require('../research/ecc-multiscale-coordinate-audit');
+  for(const scalar of [1234567n,987654321n,0x123456789abcdefn]){
+    const point=mul(scalar);
+    for(const scale of [127,256]){
+      const sx=splitCoordinate(point.x,scale),sy=splitCoordinate(point.y,scale);
+      const result=enumerateCurveRemainders(sx.quotient,sy.quotient,scale);
+      assert.equal(result.candidateCount,1);
+      assert.equal(BigInt(result.candidates[0].x),BigInt(sx.centered));
+      assert.equal(BigInt(result.candidates[0].y),BigInt(sy.centered));
+    }
+  }
+});
 test('quotient-only candidate enumeration rejects malformed inputs',()=>{
   const {enumerateCurveRemainders}=require('../research/ecc-multiscale-coordinate-audit');
   assert.throws(()=>enumerateCurveRemainders('1.2','3',4),/signed integer/);
