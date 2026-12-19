@@ -27,7 +27,7 @@ X=sX'+r_x,\quad Y=sY'+r_y,
 - The 2,752 public Comb lookup points (43 layers × 64 points; p0's extra Offset is excluded).
 - A deterministic sample of random public secp256k1 points as a control.
 
-For each dataset and factor, the audit reports occupied-cell collisions, exact reconstruction when remainders are retained, coordinate loss without remainders, pairwise squared-distance distortion, nearest-neighbor identity preservation, and pairwise-distance correlation. Pairwise metrics use a deterministic subset of at most 512 points.
+For each dataset and factor, the audit reports occupied-cell collisions, exact reconstruction when remainders are retained, coordinate loss without remainders, pairwise squared-distance distortion, nearest-neighbor identity preservation, pairwise-distance correlation, and convex-hull vertex/area/perimeter stability. Pairwise metrics use a deterministic subset of at most 512 points.
 
 ## Interpretation limits
 
