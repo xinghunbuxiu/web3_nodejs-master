@@ -44,12 +44,26 @@ function balancedAccuracy(pred,labels){
   for(let i=0;i<labels.length;i++){if(labels[i]){np++;if(pred[i])tp++;}else{nn++;if(!pred[i])tn++;}}
   return .5*((np?tp/np:0)+(nn?tn/nn:0));
 }
+function wilson(successes,total,z=1.96){
+  if(!total)return[0,1];
+  const p=successes/total,z2=z*z,den=1+z2/total;
+  const center=(p+z2/(2*total))/den;
+  const radius=z*Math.sqrt((p*(1-p)/total)+z2/(4*total*total))/den;
+  return[Math.max(0,center-radius),Math.min(1,center+radius)];
+}
 function interval(pred,labels){
   let tp=0,tn=0,np=0,nn=0;
   for(let i=0;i<labels.length;i++){if(labels[i]){np++;if(pred[i])tp++;}else{nn++;if(!pred[i])tn++;}}
-  const acc=.5*((np?tp/np:0)+(nn?tn/nn:0));
-  const se=.5*Math.sqrt((np?tp/np*(1-tp/np)/np:0)+(nn?tn/nn*(1-tn/nn)/nn:0));
-  return{balancedAccuracy:acc,approximate95PercentInterval:[Math.max(0,acc-1.96*se),Math.min(1,acc+1.96*se)]};
+  const sensitivity=np?tp/np:0,specificity=nn?tn/nn:0;
+  const acc=.5*(sensitivity+specificity);
+  const si=wilson(tp,np),ci=wilson(tn,nn);
+  return{balancedAccuracy:acc,approximate95PercentInterval:[.5*(si[0]+ci[0]),.5*(si[1]+ci[1])]};
+}
+function descriptorSummary(values){
+  const counts=Array.from({length:BINS+1},()=>0);
+  for(const value of values)counts[bin(value)]++;
+  const finite=values.filter(Number.isFinite);
+  return{count:values.length,finiteCount:finite.length,min:finite.length?Math.min(...finite):null,max:finite.length?Math.max(...finite):null,mean:finite.length?finite.reduce((a,b)=>a+b,0)/finite.length:null,occupiedBins:counts.filter(x=>x>0).length,binCounts:counts};
 }
 function permutation(pred,labels,count,next){
   const observed=balancedAccuracy(pred,labels);let exceed=0;
@@ -81,7 +95,7 @@ function audit({seed='20270120',trainSamples=2048,testSamples=2048,permutations=
   return{curve:'secp256k1',seed:String(seed),hypothesis:{descriptor:'sum of 28 toroidal pairwise distances / maximum pairwise distance',sequence:'Q+jG, j=0..7',targetScalarBit:42,bins:BINS},
     training:{samples:trainSamples,domain:'similarity-shape-training-v1'},independentTest:{samples:testSamples,domain:'similarity-shape-independent-test-v1'},
     predictor:'16-bin majority classifier over one dimensionless public shape descriptor; unseen/tied bins use training majority.',
-    observed:{...observed,positiveCount:test.labels.filter(x=>x===1).length,negativeCount:test.labels.filter(x=>x===0).length},
+    observed:{...observed,positiveCount:test.labels.filter(x=>x===1).length,negativeCount:test.labels.filter(x=>x===0).length,trainingDescriptor:descriptorSummary(train.features),testDescriptor:descriptorSummary(test.features)},
     permutation:{...p,method:'shuffle independent-test labels while predictions are fixed'},
     controls:{shuffledTrainingLabelBalancedAccuracy:trainControl,shuffledTestShapeDescriptorBalancedAccuracy:featureControl},
     passesAllControls:observed.balancedAccuracy>Math.max(trainControl,featureControl),passesUnadjustedP05:p.pValue<=.05,
@@ -89,4 +103,4 @@ function audit({seed='20270120',trainSamples=2048,testSamples=2048,permutations=
     interpretation:'This fixed shape descriptor tests one scalar bit only. A positive result would not recover the scalar or establish a practical discrete-log attack.'};
 }
 if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');}
-module.exports={shapeCompactness,centeredDelta,bin,fit,predict,balancedAccuracy,audit};
+module.exports={shapeCompactness,centeredDelta,bin,fit,predict,balancedAccuracy,interval,wilson,audit};
