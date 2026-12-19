@@ -57,7 +57,7 @@ test('public-only Pollard rho recovers every nonzero scalar in the prime-order t
     assert.equal(result.scalar, scalar);
     assert.equal(result.algorithm, 'pollard-rho');
     assert.equal(result.storedWalkStates, 2);
-    assert.ok(result.groupSteps > 0);
+    assert.ok(result.walkTransitions > 0);
   }
 });
 
