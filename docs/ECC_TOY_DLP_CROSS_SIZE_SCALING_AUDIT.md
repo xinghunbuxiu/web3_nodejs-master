@@ -58,3 +58,26 @@ The next useful benchmark is to make the comparison more controlled: use matched
 - `node --test test/ecc-larger-toy-dlp-scaling.test.js`
 - `node --test test/ecc-50147-toy-dlp-scaling.test.js`
 - `node --test test/ecc-200003-toy-dlp-scaling.test.js`
+
+
+## Constant-space Floyd Pollard-rho follow-up
+
+A separate implementation was added in `test/ecc-200003-floyd-pollard-rho.test.js` and validated by CI run 50485177155 (commit `b86db3e5def37039ed81c8d620c1f20fff0dcdc9`). The test used 32 scalars (20 boundary + 12 deterministic seeded samples) in the same order-200003 subgroup. All 32 were recovered and independently verified.
+
+| Metric | Floyd Pollard-rho |
+|---|---:|
+| Cases / success | 32 / 100% |
+| Mean total point-add calls | 1,734.63 |
+| Median total point-add calls | 1,821 |
+| P95 total point-add calls | 4,004 |
+| Mean setup calls | 41.06 |
+| Mean search calls | 1,675.31 |
+| Mean verification calls | 18.25 |
+| Maximum simultaneously retained point states | 3 |
+| Maximum restarts | 0 |
+
+The existing order-200003 Map-rho audit reported 700.96 mean calls and up to 1,639 table entries over 91 different samples. Floyd therefore demonstrates the intended constant-point-storage behavior, but its observed mean call count is higher (about 2.47×) in this preliminary, unmatched-sample comparison. This is a tradeoff, not a universal performance ratio. The Floyd measurement includes point additions in initialization and final verification; the Map result uses its own existing harness accounting, so a strict algorithm ranking requires a shared harness and identical public points.
+
+The Floyd run completed with 129 repository tests and 4 focused checks passing. The full workflow also completed successfully. This remains a small toy-subgroup experiment and says nothing about practical recovery on secp256k1.
+
+Command: `node --test test/ecc-200003-floyd-pollard-rho.test.js`
