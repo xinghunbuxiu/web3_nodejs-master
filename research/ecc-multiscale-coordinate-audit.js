@@ -37,18 +37,32 @@ function describePublicPoint(point,scales=DEFAULT_SCALES){
 function pairGeometry(points,scale){
   let maxCoordinateError=0n,sumSquaredError=0n;
   const coords=points.map(p=>({x:centered(p.x),y:centered(p.y)}));
-  const s=BigInt(scale);
+  const s=BigInt(scale),quantized=[];
   for(let i=0;i<coords.length;i++){
     const qx=truncDiv(coords[i].x,s),qy=truncDiv(coords[i].y,s);
     const ex=coords[i].x-qx*s,ey=coords[i].y-qy*s;
+    quantized.push({x:qx*s,y:qy*s});
     for(const e of [ex,ey]){const a=e<0n?-e:e;if(a>maxCoordinateError)maxCoordinateError=a;sumSquaredError+=e*e;}
   }
+  // Compare every pairwise squared Euclidean distance before and after
+  // quantization. Integer ppm avoids floating-point loss at 256-bit scale.
+  let maxDistanceErrorPpm=0n,sumDistanceErrorPpm=0n,pairCount=0;
+  for(let i=0;i<coords.length;i++)for(let j=i+1;j<coords.length;j++){
+    const dx=coords[i].x-coords[j].x,dy=coords[i].y-coords[j].y;
+    const qdx=quantized[i].x-quantized[j].x,qdy=quantized[i].y-quantized[j].y;
+    const original=dx*dx+dy*dy,after=qdx*qdx+qdy*qdy;
+    if(original===0n)continue;
+    const delta=after>=original?after-original:original-after;
+    const ppm=(delta*1000000n)/original;
+    if(ppm>maxDistanceErrorPpm)maxDistanceErrorPpm=ppm;
+    sumDistanceErrorPpm+=ppm;pairCount++;
+  }
   const count=BigInt(points.length*2);
-  const rmsUpperBoundSquared=sumSquaredError/count;
-  // Exact integer upper bound; no floating-point conversion of 256-bit coordinates.
   return {scale,maxAbsoluteCoordinateRemainder:maxCoordinateError.toString(),
     coordinateRemainderBound:(s-1n).toString(),
     rmsRemainderSquaredNumerator:sumSquaredError.toString(),rmsRemainderSquaredDenominator:count.toString(),
+    pairwiseDistancePairs:pairCount,maxPairwiseSquaredDistanceRelativeErrorPpm:maxDistanceErrorPpm.toString(),
+    meanPairwiseSquaredDistanceRelativeErrorPpm:pairCount? (sumDistanceErrorPpm/BigInt(pairCount)).toString():'0',
     allCoordinatesWithinBound:maxCoordinateError<=s-1n};
 }
 function rng(seed){
