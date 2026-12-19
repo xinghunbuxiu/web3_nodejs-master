@@ -33,5 +33,5 @@ test('candidate estimator CLI emits strict JSON and a real newline',()=>{
   });
   const parsed=JSON.parse(output);
   assert.equal(parsed.gridWidth,334);
-  assert.equal(output.endsWith('\\n'),true);
+  assert.equal(output.endsWith('\n'),true);
 });
