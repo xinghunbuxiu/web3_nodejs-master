@@ -48,3 +48,18 @@ Recovering \((x,y)\) from its quotient alone is underdetermined until the remain
 node --test test/ecc-multiscale-coordinate-audit.test.js
 printf '{"samples":512,"seed":"20261230"}\n' | node research/ecc-multiscale-coordinate-audit.js
 ```
+
+## Quotient-only coordinate reconstruction result
+
+The full validation workflow [#187](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50433301107) tested the bounded remainder search using only each point's signed integer quotients and the public curve equation. Across three independent seeds (20261230, 20261231, 20270101), 128 public points per seed were tested at each scale 2, 3, 5, 7, 11, 16, 31, and 64.
+
+- Total tested point/scale cases: 3 × 128 × 8 = 3,072.
+- Curve candidates found: exactly 1 in every case.
+- Unique coordinate reconstructions: 3,072 / 3,072.
+- Cases with zero candidates: 0.
+
+This is a valid coordinate-reconstruction observation, but it is not a discrete-log result. At scale 64, the quotient still retains roughly 250 bits of each centered coordinate; the missing remainder is only bounded by 63. The curve equation selects the unique point from a tiny local neighborhood. An actual secp256k1 public key already exposes the full affine coordinates, so recovering those few discarded low-order coordinate units does not recover or constrain the private scalar in a useful way.
+
+Do not confuse this integer-division experiment with the 1000 × 1000 display-grid experiment. A display-grid cell represents a vastly wider interval (roughly one-thousandth of the field range per axis), not a coordinate known to within 63 or 255 integer units. The two quantizers discard radically different amounts of information.
+
+A follow-up implementation replaces the quadratic remainder-pair scan with an equivalent square-index lookup and extends the bounded candidate audit through scale 256. Its larger-scale results are pending CI validation; no claim is made here until that run completes.
