@@ -47,3 +47,19 @@ test('invalid coordinates, scales, and sample counts are rejected',()=>{
   assert.throws(()=>describePublicPoint(G,[]),/non-empty/);
   assert.throws(()=>audit({samples:9}),/10\.\.4096/);
 });
+
+test('quotient-only remainder enumeration uses curve equation without scalar input',()=>{
+  const {enumerateCurveRemainders,splitCoordinate}=require('../research/ecc-multiscale-coordinate-audit');
+  const point=mul(1234567n);
+  for(const scale of [2,3,7,16,31,64]){
+    const sx=splitCoordinate(point.x,scale),sy=splitCoordinate(point.y,scale);
+    const result=enumerateCurveRemainders(sx.quotient,sy.quotient,scale);
+    assert.ok(result.candidateCount>=1);
+    assert.ok(result.candidates.some(c=>BigInt(c.x)===BigInt(sx.centered)&&BigInt(c.y)===BigInt(sy.centered)));
+  }
+});
+test('quotient-only candidate enumeration rejects malformed inputs',()=>{
+  const {enumerateCurveRemainders}=require('../research/ecc-multiscale-coordinate-audit');
+  assert.throws(()=>enumerateCurveRemainders('1.2','3',4),/signed integer/);
+  assert.throws(()=>enumerateCurveRemainders('1','3',1),/scale/);
+});
