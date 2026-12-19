@@ -85,7 +85,7 @@ jobs:
           for seed in 20270105 20270106 20270107; do
             printf '{"seed":"%s","trainSamples":2048,"testSamples":2048,"permutations":999}\n' "$seed" \
               | node research/ecc-stride-shape-audit.js \
-              > "artifacts/ecc-stride-shape-audit/seed-\${seed}.json"
+              > "artifacts/ecc-stride-shape-audit/seed-${seed}.json"
           done
       - name: Run normalized grid-pyramid geometry audit
         shell: bash
