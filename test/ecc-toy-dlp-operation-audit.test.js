@@ -64,7 +64,7 @@ function mitm(Q){
 }
 test('uniform add/double operation audit across four public-key-only toy solvers',()=>{
  const reports=[];
- for(let secret=1;secret<order;secret++){const Q=mul(secret);const rows=[exhaustive(Q),bsgs(Q),pollard(Q),mitm(Q)];for(const row of rows)assert.equal(row.scalar,secret);reports.push(...rows);}
+ for(let secret=1;secret<order;secret++){reset();const Q=mul(secret);const rows=[exhaustive(Q),bsgs(Q),pollard(Q),mitm(Q)];for(const row of rows)assert.equal(row.scalar,secret);reports.push(...rows);}
  const summary={};
  for(const name of ['exhaustive','bsgs','pollard-rho-map','six-limb-mitm']){
   const rows=reports.filter(r=>r.algorithm===name),sum={setup:{add:0,double:0},search:{add:0,double:0},verify:{add:0,double:0}};
