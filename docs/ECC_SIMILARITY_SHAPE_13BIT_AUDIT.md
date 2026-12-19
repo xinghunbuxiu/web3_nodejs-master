@@ -36,3 +36,29 @@ Raw artifact: GitHub Actions artifact 17293384481, from run 50449092274.
 ## Follow-up confirmation protocol
 
 Because bit 7 was selected after inspecting the first run, the follow-up is explicitly a post-hoc replication attempt, not a new discovery test. Keep the same descriptor, 16-bin classifier, all-13-bit reporting and controls; increase each seed to 4,096 train + 4,096 test samples and 1,999 permutations. Use three new independent seeds: 20270202, 20270203, 20270204. Report per-seed BH across 13 bits and a global BH across all 39 follow-up tests. A failure to reproduce bit 7 ends this descriptor line of inquiry; do not retune bins or select another bit.
+
+## Larger post-hoc follow-up results (completed 2026-12-19)
+
+The follow-up ran successfully on commit `000d386b6240fc007565fa361b997a4959b240ed` (workflow run `50450867218`). All focused and full regression tests passed, all three 4,096/4,096 experiments completed, and the raw JSON artifact was uploaded (artifact `17294872349`).
+
+| Seed | Nominal p<=0.05 | BH q<=0.05 within seed | Beats both controls |
+|---|---:|---:|---:|
+| 20270202 | 0 | 0 | 1 |
+| 20270203 | 0 | 0 | 3 |
+| 20270204 | 1 | 0 | 5 |
+
+The post-hoc bit-7 results were:
+
+| Seed | Balanced accuracy | p | Within-seed BH q | Beats both controls |
+|---|---:|---:|---:|---|
+| 20270202 | 49.567% | 0.8255 | 0.8943 | No |
+| 20270203 | 49.448% | 0.7775 | 0.9080 | No |
+| 20270204 | 50.218% | 0.1210 | 0.3932 | Yes |
+
+Across all 39 follow-up tests, the smallest global BH-adjusted q-value is 0.689; there are zero globally significant results. Bit 7 did not replicate. This closes the fixed similarity-shape descriptor/classifier line as a negative result. No alternate bit, bin count, or descriptor should be selected from these same datasets.
+
+The full ECC workflow also completed successfully (run `50450867161`); its arithmetic, coordinate, multipoint, targeted-confirmation, multiscale, grid-pyramid, and independent-seed steps all passed. The targeted ddx1 bit-42 follow-up within that run likewise failed to replicate across three seeds: balanced accuracy 51.576%, 50.135%, and 49.708%; permutation p-values 0.012, 0.459, and 0.661. Only the first seed passed both controls and the unadjusted p<0.05 threshold.
+
+## Research disposition
+
+Do not continue tuning geometric descriptors or classifiers. The current evidence does not support public-coordinate scalar-bit leakage. The next line should be mathematical: establish exactly which public transformations preserve or add information, and determine whether any proposed invariant can reduce a discrete-log candidate set with a proven bound. Any such claim must be tested against a generic DLP baseline and must not use secret-dependent Comb indices or reverse traces.
