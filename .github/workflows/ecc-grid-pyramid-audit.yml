@@ -1,4 +1,4 @@
-name: ECC grid-pyramid focused validation
+name: ECC grid geometry focused validation
 
 on:
   push:
@@ -7,8 +7,11 @@ on:
     paths:
       - 'research/ecc-grid-pyramid-audit.js'
       - 'test/ecc-grid-pyramid-audit.test.js'
+      - 'research/ecc-grid-phase-orientation-audit.js'
+      - 'test/ecc-grid-phase-orientation-audit.test.js'
       - 'Ecc/points.js'
       - 'docs/ECC_GRID_PYRAMID_AUDIT.md'
+      - 'docs/ECC_GRID_PHASE_ORIENTATION_AUDIT.md'
       - '.github/workflows/ecc-grid-pyramid-audit.yml'
   workflow_dispatch:
 
@@ -16,9 +19,9 @@ permissions:
   contents: read
 
 jobs:
-  grid-pyramid:
+  grid-geometry:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,25 +29,25 @@ jobs:
           node-version: 22
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: Run grid-pyramid unit tests
-        run: node --test test/ecc-grid-pyramid-audit.test.js
+      - name: Run grid geometry unit tests
+        run: node --test test/ecc-grid-pyramid-audit.test.js test/ecc-grid-phase-orientation-audit.test.js
       - name: Run full regression tests
         run: npm test
-      - name: Run three independent grid-pyramid seeds
+      - name: Run independent grid phase and orientation seeds
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p artifacts/ecc-grid-pyramid-audit
-          for seed in 20270102 20270103 20270104; do
-            printf '{"seed":"%s","gridWidth":1000,"randomSamples":512}\n' "$seed" \
-              | node research/ecc-grid-pyramid-audit.js \
-              > "artifacts/ecc-grid-pyramid-audit/seed-${seed}.json"
+          mkdir -p artifacts/ecc-grid-phase-orientation
+          for seed in 20270105 20270106 20270107; do
+            printf '{\"seed\":\"%s\",\"gridWidth\":1000,\"randomSamples\":512,\"sampleSize\":128}' \"$seed\" \\
+              | node research/ecc-grid-phase-orientation-audit.js \\
+              > \"artifacts/ecc-grid-phase-orientation/seed-${seed}.json\"
           done
-      - name: Upload grid-pyramid reports
+      - name: Upload phase and orientation reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ecc-grid-pyramid-focused-${{ github.run_id }}
-          path: artifacts/ecc-grid-pyramid-audit/
+          name: ecc-grid-phase-orientation-${{ github.run_id }}
+          path: artifacts/ecc-grid-phase-orientation/
           if-no-files-found: warn
           retention-days: 30
