@@ -4,7 +4,6 @@
 // points only; scalar values are used solely by audit() to synthesize fixtures.
 const {mul,G,P,N}=require('./ecc-coordinate-leakage-audit');
 const DEFAULT_SCALES=[2,3,5,7,11,16,31,64,127,256];
-const UNIT=1000000000000n;
 const mod=(a)=>((a%P)+P)%P;
 function centered(v){return v>P/2n?v-P:v;}
 function truncDiv(a,b){return a<0n?-((-a)/b):a/b;}
@@ -14,7 +13,28 @@ function splitCoordinate(value,scale){
   const signed=centered(value),s=BigInt(scale),quotient=truncDiv(signed,s),remainder=signed-quotient*s;
   return {quotient:quotient.toString(),remainder:remainder.toString(),reconstructed:(quotient*s+remainder).toString(),centered:signed.toString()};
 }
-function unit(v){return Number((v*UNIT)/P)/Number(UNIT);}
+function remainderValues(quotient,scale){
+  const q=BigInt(quotient),s=BigInt(scale),values=[];
+  const low=q<0n?-(s-1n):q>0n?0n:-(s-1n);
+  const high=q>0n?s-1n:q<0n?0n:s-1n;
+  for(let r=low;r<=high;r++)values.push(q*s+r);
+  return values;
+}
+function enumerateCurveRemainders(quotientX,quotientY,scale){
+  if(!Number.isSafeInteger(scale)||scale<2||scale>65536)throw Error('scale must be an integer in 2..65536');
+  if(!/^-?\\d+$/.test(String(quotientX))||!/^-?\\d+$/.test(String(quotientY)))throw Error('quotients must be signed integer strings');
+  const xs=remainderValues(quotientX,scale),ys=remainderValues(quotientY,scale);
+  const half=P/2n,candidates=[];
+  for(const x of xs){
+    if(x < -half || x > half)continue;
+    const x3=mod(x*x*x);
+    for(const y of ys){
+      if(y < -half || y > half)continue;
+      if(mod(y*y-x3-7n)===0n)candidates.push({x:x.toString(),y:y.toString()});
+    }
+  }
+  return {scale,candidateCount:candidates.length,candidates};
+}
 function describePublicPoint(point,scales=DEFAULT_SCALES){
   if(!point||typeof point.x!=='bigint'||typeof point.y!=='bigint')throw Error('expected a finite affine public point');
   if(point.x<0n||point.x>=P||point.y<0n||point.y>=P)throw Error('point coordinates must be canonical field elements');
@@ -84,11 +104,29 @@ function audit({samples=512,seed='20261230',scales=DEFAULT_SCALES}={}){
       zeroRemainderCount:zeroRemainder,quotientStillOnCurveCount:quotientCurveCount,
       quotientCurvePointRate:quotientCurveCount/samples,allReconstructedExactly:exact};
   });
+  // A separate public-only reconstruction test: discard the true remainders,
+  // enumerate all sign-consistent remainder pairs, and retain curve solutions.
+  // Bounded to scales <=64 and at most 128 points to keep CI cost predictable.
+  const candidateSampleCount=Math.min(samples,128);
+  const candidateRecovery=scales.filter(s=>s<=64).map(scale=>{
+    let totalCandidates=0,unique=0,missing=0;
+    for(const point of points.slice(0,candidateSampleCount)){
+      const sx=splitCoordinate(point.x,scale),sy=splitCoordinate(point.y,scale);
+      const result=enumerateCurveRemainders(sx.quotient,sy.quotient,scale);
+      totalCandidates+=result.candidateCount;
+      if(result.candidateCount===1)unique++;
+      if(result.candidateCount===0)missing++;
+    }
+    return {scale,sampleCount:candidateSampleCount,totalCurveCandidates:totalCandidates,
+      meanCurveCandidates:totalCandidates/candidateSampleCount,
+      uniquelyReconstructedCount:unique,missingCount:missing};
+  });
   return {curve:'secp256k1',samples,seed:String(seed),scales:scales.slice(),
+    quotientOnlyRemainderRecovery:candidateRecovery,
     coordinateConvention:'Canonical field coordinates are mapped to centered integer representatives in [-p/2,p/2], then divided toward zero: z=s*q+r.',
     results:perScale,
     interpretation:'Exact reconstruction uses both quotient and remainder and is an arithmetic identity, not a search. The remainder magnitude is bounded by scale-1. Quotient coordinates are not generally curve points. This audit tests integer quantization geometry only; it does not infer a scalar or recover a private key.',
     controls:'Independent random scalar-generated public points are sampled with a fixed deterministic PRNG seed. Re-run with independent seeds and compare against shuffled point order before claiming any stable point-cloud pattern.'};
 }
 if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');}
-module.exports={DEFAULT_SCALES,centered,splitCoordinate,describePublicPoint,pairGeometry,audit};
+module.exports={DEFAULT_SCALES,centered,splitCoordinate,enumerateCurveRemainders,describePublicPoint,pairGeometry,audit};
