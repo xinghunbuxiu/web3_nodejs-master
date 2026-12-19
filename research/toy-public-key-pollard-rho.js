@@ -130,8 +130,8 @@ for (let restart = 0; restart < maxRestarts; restart += 1) {
   };
   let tortoise = step(initial);
   let hare = step(step(initial));
+  totalSteps += 3;
   for (let iteration = 0; iteration < maxSteps; iteration += 1) {
-    totalSteps += 3;
     if (same(tortoise.point, hare.point)) {
       const numerator = mod(hare.a - tortoise.a, order);
       const denominator = mod(tortoise.b - hare.b, order);
@@ -151,6 +151,7 @@ for (let restart = 0; restart < maxRestarts; restart += 1) {
       }
       break;
     }
+    totalSteps += 3;
     tortoise = step(tortoise);
     hare = step(step(hare));
   }
