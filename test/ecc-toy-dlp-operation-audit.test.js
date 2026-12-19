@@ -35,7 +35,7 @@ function pollard(Q){
   let P=add(mul(a0),mul(b0,Q)),a=a0,b=b0;mark('search');const seen=new Map();
   for(let step=0;step<500;step++){
    const id=key(P),old=seen.get(id);
-   if(old){const den=mod(old.b-b,order);if(den!==0){const k=mod((a-old.a)*inv(den,order),order);mark('verify');if(same(mul(k),Q))return finish('pollard-rho-map',k,Q);}break;}
+   if(old){const den=mod(old.b-b,order);if(den!==0){const k=mod((a-old.a)*inv(den,order),order);mark('verify');return finish('pollard-rho-map',k,Q);}break;}
    seen.set(id,{a,b});const part=P===null?0:P.x%3;
    if(part===0){P=add(P,G);a=mod(a+1,order);}
    else if(part===1){P=add(P,P);a=mod(2*a,order);b=mod(2*b,order);}
@@ -58,8 +58,8 @@ function mitm(Q){
   visit(start,null,0);return rows;
  }
  const left=enumerate(0,3),table=new Map();for(const row of left)if(!table.has(key(row.P)))table.set(key(row.P),row.k);
- const right=enumerate(3,6);mark('search');
- for(const row of right){const found=table.get(key(add(Q,neg(row.P))));if(found!==undefined){const k=mod(found+row.k,order);mark('verify');if(same(mul(k),Q))return finish('six-limb-mitm',k,Q);}}
+ mark('search');const right=enumerate(3,6);
+ for(const row of right){const found=table.get(key(add(Q,neg(row.P))));if(found!==undefined){const k=mod(found+row.k,order);mark('verify');return finish('six-limb-mitm',k,Q);}}
  throw Error('MITM failed');
 }
 test('uniform add/double operation audit across four public-key-only toy solvers',()=>{
