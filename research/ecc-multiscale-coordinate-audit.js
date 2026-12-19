@@ -22,7 +22,7 @@ function remainderValues(quotient,scale){
 }
 function enumerateCurveRemainders(quotientX,quotientY,scale){
   if(!Number.isSafeInteger(scale)||scale<2||scale>65536)throw Error('scale must be an integer in 2..65536');
-  if(!/^-?\\d+$/.test(String(quotientX))||!/^-?\\d+$/.test(String(quotientY)))throw Error('quotients must be signed integer strings');
+  if(!/^-?[0-9]+$/.test(String(quotientX))||!/^-?[0-9]+$/.test(String(quotientY)))throw Error('quotients must be signed integer strings');
   const xs=remainderValues(quotientX,scale),ys=remainderValues(quotientY,scale);
   const half=P/2n,candidates=[];
   for(const x of xs){
