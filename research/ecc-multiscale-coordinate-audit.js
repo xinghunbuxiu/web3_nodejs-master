@@ -112,9 +112,9 @@ function audit({samples=512,seed='20261230',scales=DEFAULT_SCALES}={}){
   });
   // A separate public-only reconstruction test: discard the true remainders,
   // enumerate all sign-consistent remainder pairs, and retain curve solutions.
-  // Bounded to scales <=64 and at most 128 points to keep CI cost predictable.
+  // Bounded to scales <=256 and at most 128 points to keep CI cost predictable.
   const candidateSampleCount=Math.min(samples,128);
-  const candidateRecovery=scales.filter(s=>s<=64).map(scale=>{
+  const candidateRecovery=scales.filter(s=>s<=256).map(scale=>{
     let totalCandidates=0,unique=0,missing=0;
     for(const point of points.slice(0,candidateSampleCount)){
       const sx=splitCoordinate(point.x,scale),sy=splitCoordinate(point.y,scale);
