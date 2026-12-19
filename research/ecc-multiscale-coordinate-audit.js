@@ -128,5 +128,5 @@ function audit({samples=512,seed='20261230',scales=DEFAULT_SCALES}={}){
     interpretation:'Exact reconstruction uses both quotient and remainder and is an arithmetic identity, not a search. The remainder magnitude is bounded by scale-1. Quotient coordinates are not generally curve points. This audit tests integer quantization geometry only; it does not infer a scalar or recover a private key.',
     controls:'Independent random scalar-generated public points are sampled with a fixed deterministic PRNG seed. Re-run with independent seeds and compare against shuffled point order before claiming any stable point-cloud pattern.'};
 }
-if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');}
+if(require.main===module){let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}process.stdout.write(JSON.stringify(audit(input),null,2));}
 module.exports={DEFAULT_SCALES,centered,splitCoordinate,enumerateCurveRemainders,describePublicPoint,pairGeometry,audit};
