@@ -1,46 +1,55 @@
-# ECC grid phase and orientation audit: first three-seed results
+# ECC grid phase and orientation audit: matched three-control results
 
 ## CI run
 
-Focused workflow run [#15](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50440816899) completed successfully. The grid-specific tests and full `npm test` regression suite passed, and three seed artifacts were uploaded.
+Focused workflow run [#19](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50441002239) completed successfully. The grid-specific tests, full `npm test` regression suite, three independent seeds, and artifact upload all passed.
 
 - Seeds: 20270105, 20270106, 20270107.
-- Grid: 1000×1000.
-- Factors: 3, 5, 10.
-- Orientations: 8 square symmetries.
-- Phases per orientation: factor².
-- Samples: 128 points per dataset, selected without replacement using seed-derived, domain-separated PRNG streams.
-- Comb population: 2,710 unique affine points after removing 42 duplicate table entries.
-- Random control population: 512 independently generated public secp256k1 points.
+- Grid: 1000×1000; downsampling factors: 3, 5, 10.
+- Eight square symmetries and every integer phase offset for each factor.
+- 128-point samples selected without replacement using independent seed domains.
+- Comb table: 2,710 unique affine points after deduplicating 2,752 entries.
+- Random control: 2,710 independently generated public points per seed.
+- Structured control: 2,710 sequential generator multiples `G, 2G, ..., 2710G`.
 
-Each seed evaluates 1,072 phase/orientation cases per dataset and factor set. Phase and orientation cases are correlated transformations of the same sampled point set; they are not 1,072 independent statistical replicates.
+Each dataset/seed evaluates 1,072 phase-orientation cases. These cases are correlated transformations of the same 128-point sample and must not be treated as independent replicates. The independent units here are the three seeds.
 
 ## Aggregate descriptive results
 
-| Factor | Comb nearest-neighbor retention | Random control | Difference | Comb distance correlation | Random control |
-|---:|---:|---:|---:|---:|---:|
-| 3 | 97.86% | 96.38% | +1.48 pp | 0.99998883 | 0.99998845 |
-| 5 | 96.31% | 94.17% | +2.15 pp | 0.99996657 | 0.99996521 |
-| 10 | 93.09% | 90.08% | +3.01 pp | 0.99986243 | 0.99985659 |
-
-Nearest-neighbor retention differences were positive in all three independent random-control seeds at each factor:
-
-| Factor | Seed 20270105 | Seed 20270106 | Seed 20270107 |
+| Factor | Comb NN retention | Random NN retention | Sequential NN retention |
 |---:|---:|---:|---:|
-| 3 | +0.87 pp | +1.65 pp | +1.91 pp |
-| 5 | +2.16 pp | +1.72 pp | +2.56 pp |
-| 10 | +3.59 pp | +4.55 pp | +0.88 pp |
+| 3 | 97.86% | 97.77% | 98.50% |
+| 5 | 96.31% | 96.05% | 96.54% |
+| 10 | 93.09% | 91.60% | 92.57% |
 
-The pairwise-distance correlations are effectively indistinguishable at the shown precision. Both point clouds preserve global distances extremely well under this grid reduction.
+| Factor | Comb pairwise-distance correlation | Random control | Sequential control |
+|---:|---:|---:|---:|
+| 3 | 0.99998883 | 0.99998905 | 0.99998862 |
+| 5 | 0.99996657 | 0.99996695 | 0.99996545 |
+| 10 | 0.99986243 | 0.99986403 | 0.99985787 |
 
-## What this does and does not show
+Per-seed nearest-neighbor retention:
 
-This is the first reproducible descriptive difference in this grid series: after deduplicating the Comb population and randomizing matched samples, the Comb sample retains nearest-neighbor identities modestly more often than the random public-point control across the three seeds and tested factors.
+| Factor | Dataset | Seed 20270105 | Seed 20270106 | Seed 20270107 |
+|---:|---|---:|---:|---:|
+| 3 | Comb | 98.00% | 97.83% | 97.74% |
+| 3 | Random | 97.66% | 98.70% | 96.96% |
+| 3 | Sequential | 98.26% | 98.96% | 98.26% |
+| 5 | Comb | 97.00% | 96.25% | 95.69% |
+| 5 | Random | 95.56% | 96.53% | 96.06% |
+| 5 | Sequential | 96.28% | 96.47% | 96.88% |
+| 10 | Comb | 93.83% | 91.78% | 93.65% |
+| 10 | Random | 91.50% | 92.32% | 90.97% |
+| 10 | Sequential | 92.42% | 91.92% | 93.35% |
 
-It is **not yet a confirmed ECC invariant or a private-key signal**. The phase/orientation sweep cases are highly dependent; only three independent random-control seeds were used; no permutation or family-wise/FDR correction has been applied to the aggregate nearest-neighbor difference; and the comparison does not test whether the difference predicts any scalar bits or narrows a discrete-logarithm search.
+## Interpretation
 
-The next confirmation must use more pre-registered seeds, a wider range of grid widths and factors, and additional matched controls (including independently sampled subsets from the same public Comb population and generic structured point clouds). The primary endpoint should be fixed before running; the phase/orientation cases must be aggregated within each seed rather than counted as independent observations.
+The earlier two-dataset comparison suggested a modest Comb advantage in nearest-neighbor retention. That result did not survive as a consistent distinction after adding a same-size sequential-generator control. Sequential multiples retain nearest neighbors better than Comb at factors 3 and 5 on average; at factor 10, Comb is higher on average but the per-seed differences are small and mixed against the structured control.
 
-## Security conclusion
+Pairwise-distance correlations are nearly identical across all three datasets. This confirms that the global geometric stability is generic to finite point clouds under coarse quantization. The nearest-neighbor metric varies with point-cloud structure and sampling; it does not isolate a unique Comb invariant.
 
-No private scalar has been recovered. The result is a small descriptive difference in quantization robustness of a public point cloud, not evidence that secp256k1's discrete logarithm problem has been weakened.
+No permutation/FDR claim is made. The phase/orientation cases are dependent, there are only three independent seeds, and no scalar-bit prediction was tested. The current evidence does not establish an ECC-specific geometric leak.
+
+## Security conclusion and next test
+
+No private scalar has been recovered and no practical reduction in the secp256k1 discrete-logarithm search space has been demonstrated. The next useful experiment should broaden the independent seed count and grid widths while keeping the primary endpoint fixed; it should not promote the 1,072 phase/orientation cases to independent samples.
