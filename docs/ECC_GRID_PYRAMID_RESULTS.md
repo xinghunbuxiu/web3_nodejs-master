@@ -2,7 +2,7 @@
 
 ## Run
 
-Focused GitHub Actions run: [#1](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50432919729)
+Focused GitHub Actions run: [#2](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50433040647)
 
 - Three independent random-point seeds: 20270102, 20270103, 20270104.
 - Display grid: 1000 × 1000.
