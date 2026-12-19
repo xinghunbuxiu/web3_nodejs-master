@@ -53,6 +53,11 @@ test('division-polynomial identities agree with secp256k1 point multiplication f
   }
 });
 
+test('division-polynomial audit handles the upper supported scalar index', () => {
+  const expected = pointMultiply(64n, TOY_G, TOY);
+  assert.equal(xCoordinateMultiple(TOY_G, 64, TOY), expected === null ? null : expected.x);
+});
+
 test('division-polynomial audit rejects unsupported scalar indices', () => {
   assert.throws(() => xCoordinateMultiple(TOY_G, 0, TOY), /scalar must be/);
   assert.throws(() => xCoordinateMultiple(TOY_G, 65, TOY), /scalar must be/);
