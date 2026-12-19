@@ -146,7 +146,17 @@ function mitm(Q) {
 test('larger toy prime-order subgroup: public-key-only solver scaling audit', () => {
   assert.ok(same(mul(n), null), '[50147]G is the identity');
   assert.ok(!same(G, null), 'G is not the identity');
-  const scalars = [1, 2, 3, 7, 15, 31, 63, 64, 65, 127, 128, 129, 191, 255, 256, 300, 333, 336, 1023, 4095, 8191, 16383, 25000, 32767, 40000, 50000, 50146];
+  const boundaryScalars = [1, 2, 3, 7, 15, 31, 63, 64, 65, 127, 128, 129, 191, 255, 256, 300, 333, 336, 1023, 4095, 8191, 16383, 25000, 32767, 40000, 50000, 50146];
+  let randomState = 20261219;
+  function nextRandom() {
+    randomState ^= randomState << 13;
+    randomState ^= randomState >>> 17;
+    randomState ^= randomState << 5;
+    return randomState >>> 0;
+  }
+  const randomScalars = new Set();
+  while (randomScalars.size < 64) randomScalars.add(1 + (nextRandom() % (n - 1)));
+  const scalars = [...new Set([...boundaryScalars, ...randomScalars])];
   const rows = [];
   for (const secret of scalars) {
     reset();
@@ -165,13 +175,16 @@ test('larger toy prime-order subgroup: public-key-only solver scaling audit', ()
   const summary = {};
   for (const name of ['exhaustive', 'bsgs', 'pollard-rho-map', 'three-limb-mitm']) {
     const group = rows.filter(row => row.name === name);
+    const sortedOps = group.map(row => row.groupOps).sort((a, b) => a - b);
     summary[name] = {
       cases: group.length,
       successRate: group.filter(row => row.scalar !== undefined).length / group.length,
       meanGroupOps: group.reduce((sum, row) => sum + row.groupOps, 0) / group.length,
+      medianGroupOps: sortedOps[Math.floor(sortedOps.length / 2)],
+      p95GroupOps: sortedOps[Math.ceil(sortedOps.length * 0.95) - 1],
       maxMemoryEntries: Math.max(...group.map(row => row.memoryEntries))
     };
   }
-  console.log('LARGER_TOY_DLP_50147_AUDIT=' + JSON.stringify({ curve, subgroupOrder: n, sampleCount: scalars.length, summary }));
+  console.log('LARGER_TOY_DLP_50147_AUDIT=' + JSON.stringify({ curve, subgroupOrder: n, sampleCount: scalars.length, boundarySampleCount: boundaryScalars.length, deterministicRandomSampleCount: randomScalars.size, randomSeed: 20261219, summary }));
   assert.deepEqual(Object.values(summary).map(row => row.successRate), [1, 1, 1, 1]);
 });
