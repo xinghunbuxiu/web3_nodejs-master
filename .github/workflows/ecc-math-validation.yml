@@ -55,6 +55,25 @@ jobs:
               | node research/ecc-independent-seed-audit.js \
               > "artifacts/ecc-independent-seed-audit/seed-${seed}.json"
           done
+      - name: Run preregistered ddx1 bit-42 confirmation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-targeted-confirmation
+          for seed in 20261227 20261228 20261229; do
+            printf '{"seed":"%s","trainSamples":4096,"testSamples":4096,"permutations":999}
+' "$seed" \
+              | node research/ecc-targeted-feature-confirmation.js \
+              > "artifacts/ecc-targeted-confirmation/seed-${seed}.json"
+          done
+      - name: Upload targeted confirmation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-targeted-confirmation-${{ github.run_id }}
+          path: artifacts/ecc-targeted-confirmation/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Aggregate independent-seed replication results
         shell: bash
         run: |
