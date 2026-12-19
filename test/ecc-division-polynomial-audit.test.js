@@ -59,21 +59,13 @@ test('x-coordinate identifies toy scalars only up to the sign pair d and n-d', (
   for (let scalar = 1n; scalar < order; scalar += 1n) {
     const point = pointMultiply(scalar, TOY_G, TOY);
     const x = point.x.toString();
-    const pair = scalar < order - scalar
-      ? [scalar, order - scalar]
-      : [order - scalar, scalar];
     if (!xByScalar.has(x)) xByScalar.set(x, []);
     xByScalar.get(x).push(scalar);
-    assert.equal(
-      xCoordinateMultiple(TOY_G, Number(scalar), TOY),
-      point.x
-    );
+    assert.equal(xCoordinateMultiple(TOY_G, Number(scalar), TOY), point.x);
     assert.equal(
       xCoordinateMultiple(TOY_G, Number(order - scalar), TOY),
       point.x
     );
-    assert.deepEqual(pair, [scalar < order - scalar ? scalar : order - scalar,
-      scalar < order - scalar ? order - scalar : scalar]);
   }
   assert.equal(xByScalar.size, 9);
   for (const scalars of xByScalar.values()) {
