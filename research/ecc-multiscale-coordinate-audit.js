@@ -22,16 +22,22 @@ function remainderValues(quotient,scale){
 }
 function enumerateCurveRemainders(quotientX,quotientY,scale){
   if(!Number.isSafeInteger(scale)||scale<2||scale>65536)throw Error('scale must be an integer in 2..65536');
-  if(!/^-?[0-9]+$/.test(String(quotientX))||!/^-?[0-9]+$/.test(String(quotientY)))throw Error('quotients must be signed integer strings');
+  if(!/^-?[0-9]+$/.test(String(quotientX))||! /^-?[0-9]+$/.test(String(quotientY)))throw Error('quotients must be signed integer strings');
   const xs=remainderValues(quotientX,scale),ys=remainderValues(quotientY,scale);
-  const half=P/2n,candidates=[];
+  const half=P/2n,candidates=[],yBySquare=new Map();
+  // Index y candidates by y² mod p. This is equivalent to testing every
+  // (x,y) pair, but reduces the search from O(scale²) to O(scale).
+  for(const y of ys){
+    if(y < -half || y > half)continue;
+    const key=mod(y*y).toString();
+    const bucket=yBySquare.get(key)||[];
+    bucket.push(y);
+    yBySquare.set(key,bucket);
+  }
   for(const x of xs){
     if(x < -half || x > half)continue;
-    const x3=mod(x*x*x);
-    for(const y of ys){
-      if(y < -half || y > half)continue;
-      if(mod(y*y-x3-7n)===0n)candidates.push({x:x.toString(),y:y.toString()});
-    }
+    const target=mod(x*x*x+7n).toString();
+    for(const y of yBySquare.get(target)||[])candidates.push({x:x.toString(),y:y.toString()});
   }
   return {scale,candidateCount:candidates.length,candidates};
 }
