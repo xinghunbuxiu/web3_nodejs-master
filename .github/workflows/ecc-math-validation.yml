@@ -77,6 +77,16 @@ jobs:
               | node research/ecc-multiscale-coordinate-audit.js \
               > "artifacts/ecc-multiscale-coordinate-audit/seed-${seed}.json"
           done
+      - name: Run fixed-aspect ECC trajectory multi-scale audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-trajectory-scale-audit
+          for seed in 20261220 20261221 20261222; do
+            printf '{"samples":32,"seed":"%s"}\\n' "$seed" \\
+              | node research/ecc-trajectory-scale-audit.js \\
+              > "artifacts/ecc-trajectory-scale-audit/seed-${seed}.json"
+          done
       - name: Run preregistered public-point stride shape sweep
         shell: bash
         run: |
@@ -111,6 +121,14 @@ jobs:
         with:
           name: ecc-multiscale-coordinate-audit-${{ github.run_id }}
           path: artifacts/ecc-multiscale-coordinate-audit/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload trajectory multi-scale reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-trajectory-scale-audit-${{ github.run_id }}
+          path: artifacts/ecc-trajectory-scale-audit/
           if-no-files-found: warn
           retention-days: 30
       - name: Upload stride shape sweep reports
