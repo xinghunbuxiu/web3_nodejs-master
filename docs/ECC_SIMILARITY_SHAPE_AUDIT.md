@@ -160,6 +160,47 @@ points reveals each six-bit round digit by a 64-entry lookup. Reassembling the
 43 digits in their interleaved bit positions reconstructs the scalar, and the
 test independently verifies the corresponding public point.
 
+## Sparse intermediate-checkpoint recovery (2026-12-20)
+
+The full-trace residual can be generalized across a gap of (m) rounds.
+For checkpoints (R_a) and (R_{a+m}), the source recurrence gives
+
+[
+R_{a+m}-2^mR_a
+=sum_{t=1}^{m}2^{m-t}p0[d_t].
+]
+
+Each table point has the audited form
+
+[
+p0[d_t]=left(1+sum_{k=0}^{5}b_{t,k}2^{43k}ight)G,
+quad b_{t,k}in{0,1}.
+]
+
+After subtracting the known bias ((2^m-1)G), the checkpoint difference is
+
+[
+sum_{k=0}^{5}B_k(2^{43k}G),qquad
+B_k=sum_{t=1}^{m}2^{m-t}b_{t,k}.
+]
+
+For a short gap, each (B_k) is an (m)-bit coefficient. The audit splits
+the six coefficients into two groups of three and uses a bounded
+meet-in-the-middle lookup with (2^{3m}) entries per side. It then converts
+the recovered coefficient bits back into the per-round six-bit digits and
+verifies the reconstructed endpoint using the original recurrence.
+
+The implementation in `research/ecc-sparse-checkpoint-audit.js` currently
+limits each gap to at most five rounds (at most 32,768 entries per half-table).
+The focused test covers gap lengths 1–4 directly and complete 43-round traces
+with checkpoint strides 1–5. CI status is tracked in the linked workflow run;
+the result should not be treated as validated until that job passes.
+
+This is still an internal-state exposure result. It assumes exact affine
+intermediate checkpoints and the known Comb table. It does not recover a
+scalar from the final public point alone, and the bounded search cost grows
+exponentially with the number of missing rounds.
+
 This is a deterministic trace-disclosure result, not a geometric-shape
 statistical effect. It requires all 43 exact intermediate points in source
 order and the public lookup table. A final public point alone does not expose
