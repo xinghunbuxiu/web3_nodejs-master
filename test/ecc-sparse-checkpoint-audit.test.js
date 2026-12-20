@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { N, scalarDigits, buildTrajectory } = require('../research/ecc-trajectory-scale-audit');
+const { scalarDigits, buildTrajectory } = require('../research/ecc-trajectory-scale-audit');
 const { decodeGap, audit } = require('../research/ecc-sparse-checkpoint-audit');
 
 test('bounded MITM recovers short exact Comb gaps from endpoint checkpoints', () => {
@@ -28,7 +28,7 @@ test('sparse checkpoint audit reconstructs all digits for several checkpoint str
 });
 
 test('sparse checkpoint audit rejects invalid inputs', () => {
-  assert.throws(() => audit({ seedScalar: '0' }), /\[1,N-1\]/);
-  assert.throws(() => audit({ checkpointStride: 6 }), /1\.\.5/);
-  assert.throws(() => decodeGap(null, null, 6), /1\.\.5/);
+  assert.throws(() => audit({ seedScalar: '0' }), /\\[1,N-1\\]/);
+  assert.throws(() => audit({ checkpointStride: 7 }), /1\\.\\.6/);
+  assert.throws(() => decodeGap(null, null, 7), /1\\.\\.6/);
 });
