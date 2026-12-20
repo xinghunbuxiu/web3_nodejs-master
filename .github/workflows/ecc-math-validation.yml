@@ -190,6 +190,21 @@ jobs:
           path: artifacts/ecc-multipoint-audit/
           if-no-files-found: warn
           retention-days: 30
+      - name: Benchmark sparse checkpoint gap-6 memory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-sparse-checkpoint-memory
+          node research/ecc-sparse-checkpoint-memory-benchmark.js \
+            | tee artifacts/ecc-sparse-checkpoint-memory/gap6-baseline.json
+      - name: Upload sparse checkpoint memory benchmark
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-sparse-checkpoint-gap6-memory-${{ github.run_id }}
+          path: artifacts/ecc-sparse-checkpoint-memory/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload experiment reports
         if: always()
         uses: actions/upload-artifact@v4
