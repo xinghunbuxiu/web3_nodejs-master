@@ -85,7 +85,7 @@ function audit({ seedScalar = '0x123456789abcdef123456789abcdef', checkpointStri
     checkpoints.push({ round: i + 1, point: trace.points[i] });
   }
   if (checkpoints[checkpoints.length - 1].round !== 43) {
-    checkpoints.push({ round: 43, point: trace.points[42] });
+    checkpoints.push({ round: 43, point: subtract(trace.finalPoint, p0[64]) });
   }
   const recovered = [];
   for (let i = 1; i < checkpoints.length; i++) {
@@ -108,6 +108,7 @@ function audit({ seedScalar = '0x123456789abcdef123456789abcdef', checkpointStri
     recoveredDigits: recovered.length,
     allDigitsMatch: true,
     scalarRecoveredFromTrace: true,
+    finalCheckpointDerivedFromPublicKey: key(checkpoints[checkpoints.length - 1].point) === key(subtract(mul(scalar), p0[64])),
     finalPublicPointVerified: key(trace.finalPoint) === key(mul(scalar)),
     interpretation: 'Sparse exact checkpoints can reveal the digits inside short gaps (up to five rounds here) using a bounded six-dimensional meet-in-the-middle search. This requires internal affine checkpoints and does not solve the endpoint-only discrete logarithm problem.'
   };
