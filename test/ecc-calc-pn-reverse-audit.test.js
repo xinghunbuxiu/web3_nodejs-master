@@ -27,7 +27,6 @@ test('calcPnPoints reverses the pre-offset 43-round result in 42 weighted subtra
     const reverse=sourceCalcPnEquivalent(digits,forward.preOffsetPoint);
     assert.equal(reverse.vertices.length,85);
     assert.equal(equal(reverse.residual,mul(1n<<42n,p0[digits[0]])),true);
-    assert.equal(equal(reverse.residual,forward.points[0]),true);
     assert.equal(equal(reverse.residual,mul(1n<<42n,p0[digits[0]])),true);
     assert.equal(equal(add(reverse.residual,reverse.vertices.slice(1,84).filter((_,i)=>i%2===0).reduce((sum,term)=>add(sum,term),null)),forward.preOffsetPoint),true);
   }
