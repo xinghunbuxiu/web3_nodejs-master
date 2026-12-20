@@ -51,37 +51,47 @@ This is a negative result for this fixed stride set, descriptor, classifier, sam
 size and target bit. It does not rule out every possible geometric representation.
 It also does not constitute a private-scalar recovery experiment.
 
-## Fixed-aspect multi-scale trajectory audit (2026-12-20)
+## Source-faithful forward and reverse trajectory audit (2026-12-20)
 
-A separate coordinate-geometry experiment was added in
-`research/ecc-trajectory-scale-audit.js`. It constructs secp256k1 addition paths using the repository's width-6,
-43-column comb layout. Each column digit selects a subset of the six basis
-points `2^(43k)G`; the selected point is then doubled by the column index.
-The 43 interleaved six-bit digits are derived from a uniformly seeded scalar
-in `[1,n-1]` and are checked to reconstruct that scalar exactly.
+The forward trajectory audit in `research/ecc-trajectory-scale-audit.js` now
+replays the repository's `Ecc/eth.js` operation order exactly:
+43 rounds of `R <- 2R + p0[digit]`, retaining each intermediate point, followed
+by the `p0[64]` offset. The 43 interleaved six-bit digits are reconstructed
+from each sampled scalar. The offset-adjusted endpoint is checked against an
+independent scalar multiplication.
 
-This reproduces the scalar-to-comb contribution structure. It still does not
-replay the historical `calcPnPoints()` residual/subtrahend ordering: the original
-`var14` digit sequence was not persisted with the hard-coded endpoint, so the
-exact old trace cannot currently be reconstructed from that endpoint alone.
+The source also stores `lastPoint = R` immediately before adding the offset.
+Therefore `calcPnPoints()` starts from the pre-offset 43-round point, not the
+final offset-adjusted public point. With `var14` containing the 43 round
+digits, its 42 iterations use `var14[42]` down through `var14[1]`.
+For iteration `i=1..42`, the subtrahend is
+`2^(i-1) * p0[var14[43-i]]`. The final residual is exactly
+`2^42 * p0[var14[0]]`. The alternating sequence contains 42 residuals
+before subtraction, 42 subtrahends, and the final residual: 85 vertices.
+This algebraic decomposition is now covered by an independent test against
+the source-faithful forward construction. It describes a known-scalar
+reconstruction of the trace; it is not a method for obtaining the digits from
+an endpoint alone.
 
-The audit compares the original affine coordinates with integer floor-divided
-coordinates at powers-of-two scales from 1 through `2^224`. It uses one shared
-coordinate unit and one shared aspect ratio for both axes; it does not independently
-auto-fit X and Y as the original plotting page does. Quantized coordinates are
-mapped back into the original coordinate unit before measuring normalized point
-error and the fraction of distinct vertices retained.
+The multi-scale audit uses one shared coordinate unit and one shared aspect
+ratio for both axes. It compares each original point with its integer
+floor-quantized representation after translation normalization. Exact
+`BigInt` remainder differences are computed before conversion to floating
+point, avoiding cancellation when the normalized quantization error is much
+smaller than the coordinate values. For divisor `2^b`, each coordinate's
+quantization displacement is bounded by less than `2^b`; the normalized
+Euclidean error is consequently bounded by
+`sqrt(2) * 2^b / coordinateSpan`.
 
-The mathematical baseline is straightforward: exact uniform real scaling
-preserves every point and every segment ratio of a fixed polyline. Integer
-division adds at most one scaled unit of error per coordinate; relative shape
-error therefore grows as the path's span approaches the quantization resolution.
-This is a generic coordinate-geometry property, not an ECC-specific group
-invariant and not evidence of a private-scalar shortcut.
+Earlier reports from the first source-faithful run used floating subtraction
+of nearly equal normalized coordinates. Their zero errors at smaller scales
+were precision artifacts and must not be interpreted as exact zero error.
+The corrected integer-remainder implementation is being rerun in CI; its
+reports supersede those earlier fine-scale error measurements.
 
-The CI sweep uses three deterministic seed domains, 32 paths per seed, and
-records per-scale RMS/max normalized error plus unique-vertex retention. The
-experiment deliberately does not claim to reproduce the original 85-vertex
-alternating residual/subtrahend trace. A subsequent source-faithful replay
-requires the original per-round `var14` values (or the scalar used to generate
-them), which are not currently stored with the endpoint.
+Exact uniform real scaling preserves a fixed polyline. Integer quantization
+introduces bounded coordinate error. Neither fact is an ECC-specific group
+invariant or evidence of a private-scalar shortcut. The separate question of
+whether trajectories from different scalars share a reproducible shape
+requires an independent cross-scalar comparison with a preregistered null
+baseline; the within-trajectory quantization audit does not answer it.
