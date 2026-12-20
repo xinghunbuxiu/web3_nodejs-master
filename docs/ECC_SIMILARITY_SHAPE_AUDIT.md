@@ -95,3 +95,37 @@ invariant or evidence of a private-scalar shortcut. The separate question of
 whether trajectories from different scalars share a reproducible shape
 requires an independent cross-scalar comparison with a preregistered null
 baseline; the within-trajectory quantization audit does not answer it.
+
+## Preregistered cross-scalar trajectory alignment (2026-12-20)
+
+A focused CI job tested whether independent scalar trajectories share an ordered
+43-round shape after translation normalization and one positive uniform scale.
+For each of 32 independently sampled valid secp256k1 scalars, the source-faithful
+43 intermediate points were normalized by subtracting the path's minimum x/y
+and dividing both axes by the same maximum-axis span. Corresponding round
+indices were compared across all 496 path pairs. The null independently shuffled
+the point order within each path, preserving each path's point cloud while
+breaking round alignment. Each seed used 999 permutations.
+
+| Seed | Observed mean pairwise RMS | Shuffled null mean | Null P05–P95 | Lower-tail permutation p |
+|---|---:|---:|---:|---:|
+| 20270111 | 0.591851 | 0.593416 | 0.591034–0.595588 | 0.121 |
+| 20270112 | 0.595021 | 0.594640 | 0.592203–0.596942 | 0.579 |
+| 20270113 | 0.598205 | 0.599627 | 0.596986–0.601912 | 0.186 |
+
+None of the three independent seed domains passed the predeclared 0.05
+lower-tail threshold. The observed statistic is not consistently smaller
+than the shuffled-order null; in the second seed it is slightly larger.
+Therefore this experiment provides no statistically supported evidence that
+independently sampled scalar trajectories share a round-aligned shape under
+translation plus uniform scaling.
+
+The first attempt at this job had a shell JSON-escaping error: all three report
+files silently used the script's default seed. Those reports were discarded.
+The workflow input was corrected, and the table above comes from the corrected
+run (50572350722), whose focused test and three-seed experiment steps passed.
+
+This is a negative result only for the specified 43-point representation,
+normalization, distance statistic, null, sample size and seed domains. It does
+not rule out every possible geometric representation, and it does not test
+private-scalar recovery directly.
