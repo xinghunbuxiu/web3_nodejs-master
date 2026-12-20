@@ -2,7 +2,7 @@
 
 // Experimental gap-6 decoder layout: keep affine coordinates in packed
 // BigUint64Array limbs and store only a numeric row index in the left Map.
-// The right half keeps the existing string-key Map representation.
+// Both halves use a packed BigInt coordinate key; point coordinates remain compact typed arrays on the left.
 const { add, mul, G, P } = require('./ecc-coordinate-leakage-audit');
 const { p0 } = require('../Ecc/points');
 const { scalarDigits, buildTrajectory } = require('./ecc-trajectory-scale-audit');
@@ -14,7 +14,12 @@ function negate(point) {
   return point === null ? null : { x: point.x, y: (P - point.y) % P };
 }
 function subtract(a, b) { return add(a, negate(b)); }
-function key(point) { return point === null ? 'O' : point.x.toString(16) + ':' + point.y.toString(16); }
+// A fixed-width 512-bit BigInt key avoids allocating two hexadecimal strings
+// and a separator for every affine point. Infinity has a dedicated 513th-bit tag.
+const INFINITY_KEY = 1n << 512n;
+function key(point) {
+  return point === null ? INFINITY_KEY : (point.x << 256n) | point.y;
+}
 
 function makeBitSteps(bases, bits) {
   const steps = [];
@@ -173,6 +178,6 @@ process.stdout.write(JSON.stringify({
   memoryAfterBuild: afterBuild,
   rssDeltaMiB: Number((afterBuild.rssMiB - before.rssMiB).toFixed(2)),
   heapDeltaMiB: Number((afterBuild.heapUsedMiB - before.heapUsedMiB).toFixed(2)),
-  leftCoordinateStorage: 'BigUint64Array: 4 little-endian 64-bit limbs per x and y coordinate; Map values are numeric indices',
-  note: 'Experimental alternate storage layout; one CI run is not a statistical comparison. The right table deliberately remains unchanged to isolate left-table value storage. Gap 7 is an isolated capacity experiment and does not change the production decoder limit.'
+  leftCoordinateStorage: 'BigUint64Array: 4 little-endian 64-bit limbs per x and y coordinate; Map values are numeric indices',\n  mapKeyStorage: 'single 512-bit BigInt for affine x||y; infinity uses bit 512; used by both left and right Maps',
+  note: 'Experimental alternate storage layout; one CI run is not a statistical comparison. Both Maps use packed BigInt coordinate keys to avoid hexadecimal string allocation. Gap 7 is an isolated capacity experiment and does not change the production decoder limit.'
 }, null, 2) + '\\n');
