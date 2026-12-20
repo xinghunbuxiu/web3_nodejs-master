@@ -1,0 +1,58 @@
+name: ECC open-addressing replication
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/ecc-open-addressing-replication.yml
+      - research/ecc-sparse-checkpoint-open-addressing-benchmark.js
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  open-addressing-replication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Repeat gap-6 open-addressing benchmark A
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-open-addressing-replication
+          node research/ecc-sparse-checkpoint-open-addressing-benchmark.js \
+            | tee artifacts/ecc-open-addressing-replication/gap6-repeat-a.json
+      - name: Repeat gap-7 open-addressing benchmark A
+        shell: bash
+        run: |
+          set -euo pipefail
+          ECC_GAP_BITS=7 node research/ecc-sparse-checkpoint-open-addressing-benchmark.js \
+            | tee artifacts/ecc-open-addressing-replication/gap7-repeat-a.json
+      - name: Repeat gap-6 open-addressing benchmark B
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/ecc-sparse-checkpoint-open-addressing-benchmark.js \
+            | tee artifacts/ecc-open-addressing-replication/gap6-repeat-b.json
+      - name: Repeat gap-7 open-addressing benchmark B
+        shell: bash
+        run: |
+          set -euo pipefail
+          ECC_GAP_BITS=7 node research/ecc-sparse-checkpoint-open-addressing-benchmark.js \
+            | tee artifacts/ecc-open-addressing-replication/gap7-repeat-b.json
+      - name: Upload replication results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-open-addressing-replication-${{ github.run_id }}
+          path: artifacts/ecc-open-addressing-replication/
+          if-no-files-found: error
+          retention-days: 30
