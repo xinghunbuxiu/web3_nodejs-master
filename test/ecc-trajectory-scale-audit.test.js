@@ -22,6 +22,16 @@ test('multi-scale audit is deterministic and uses source-faithful trajectory',()
   assert.ok(a.construction.includes('Ecc/eth.js order'));
   assert.equal(a.geometry,'one shared coordinate scale and one shared aspect ratio; no per-axis auto-fit');
   assert.ok(a.scaleSummary.every(x=>x.meanRmsNormalizedPointError>=0));
+  assert.ok(a.scaleSummary.find(x=>x.divisorBits===16).meanRmsNormalizedPointError>0,
+    'exact integer remainder analysis must retain sub-Number-precision quantization error');
+  for (const path of a.paths) {
+    const spanLowerBound = 2 ** (path.coordinateSpanBits - 1);
+    for (const scale of path.scales) {
+      const upperBound = Math.SQRT2 * (2 ** scale.divisorBits) / spanLowerBound;
+      assert.ok(scale.maxNormalizedPointError <= upperBound * (1 + 1e-12),
+        'quantization error must obey the shared-coordinate bound');
+    }
+  }
 });
 
 test('multi-scale audit rejects invalid sample counts',()=>{
