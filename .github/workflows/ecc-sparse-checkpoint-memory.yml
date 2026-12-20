@@ -45,6 +45,18 @@ jobs:
         run: |
           set -euo pipefail
           ECC_GAP_BITS=7 node research/ecc-sparse-checkpoint-compact-memory-benchmark.js | tee artifacts/ecc-sparse-checkpoint-memory/gap7-compact-capacity.json
+      - name: Run exact gap-6 open-addressed point-table experiment
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/ecc-sparse-checkpoint-open-addressing-benchmark.js \
+            | tee artifacts/ecc-sparse-checkpoint-memory/gap6-open-addressing.json
+      - name: Run isolated gap-7 open-addressed capacity experiment
+        shell: bash
+        run: |
+          set -euo pipefail
+          ECC_GAP_BITS=7 node research/ecc-sparse-checkpoint-open-addressing-benchmark.js \
+            | tee artifacts/ecc-sparse-checkpoint-memory/gap7-open-addressing.json
       - name: Upload benchmark result
         if: always()
         uses: actions/upload-artifact@v4
