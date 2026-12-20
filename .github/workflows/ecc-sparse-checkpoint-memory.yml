@@ -1,0 +1,42 @@
+name: ECC sparse checkpoint memory benchmark
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - research/ecc-sparse-checkpoint-audit.js
+      - research/ecc-sparse-checkpoint-memory-benchmark.js
+      - research/ecc-trajectory-scale-audit.js
+      - Ecc/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gap6-memory-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run exact gap-6 memory and runtime benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-sparse-checkpoint-memory
+          node research/ecc-sparse-checkpoint-memory-benchmark.js \
+            | tee artifacts/ecc-sparse-checkpoint-memory/gap6-baseline.json
+      - name: Upload benchmark result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-sparse-checkpoint-gap6-memory-${{ github.run_id }}
+          path: artifacts/ecc-sparse-checkpoint-memory/
+          if-no-files-found: error
+          retention-days: 30
