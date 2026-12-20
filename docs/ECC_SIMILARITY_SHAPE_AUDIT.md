@@ -51,3 +51,36 @@ This is a negative result for this fixed stride set, descriptor, classifier, sam
 size and target bit. It does not rule out every possible geometric representation.
 It also does not constitute a private-scalar recovery experiment.
 
+## Fixed-aspect multi-scale trajectory audit (2026-12-20)
+
+A separate coordinate-geometry experiment was added in
+`research/ecc-trajectory-scale-audit.js`. It constructs 43-round secp256k1
+addition paths of the form
+
+`R_i = R_(i-1) + (digit_i * 2^i)G`, with `digit_i` in `[0,63]`.
+
+This is an ECC-generated analogue of the source comb path, not a replay of the
+historical `calcPnPoints()` trace: the original `var14` digit sequence was not
+persisted with the hard-coded endpoint, so the exact old trace cannot currently
+be reconstructed from that endpoint alone.
+
+The audit compares the original affine coordinates with integer floor-divided
+coordinates at powers-of-two scales from 1 through `2^224`. It uses one shared
+coordinate unit and one shared aspect ratio for both axes; it does not independently
+auto-fit X and Y as the original plotting page does. Quantized coordinates are
+mapped back into the original coordinate unit before measuring normalized point
+error and the fraction of distinct vertices retained.
+
+The mathematical baseline is straightforward: exact uniform real scaling
+preserves every point and every segment ratio of a fixed polyline. Integer
+division adds at most one scaled unit of error per coordinate; relative shape
+error therefore grows as the path's span approaches the quantization resolution.
+This is a generic coordinate-geometry property, not an ECC-specific group
+invariant and not evidence of a private-scalar shortcut.
+
+The CI sweep uses three deterministic seed domains, 32 paths per seed, and
+records per-scale RMS/max normalized error plus unique-vertex retention. The
+experiment deliberately does not claim to reproduce the original 85-vertex
+alternating residual/subtrahend trace. A subsequent source-faithful replay
+requires the original per-round `var14` values (or the scalar used to generate
+them), which are not currently stored with the endpoint.
