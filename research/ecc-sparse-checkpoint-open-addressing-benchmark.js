@@ -16,17 +16,19 @@ function negate(point) {
 }
 function subtract(a, b) { return add(a, negate(b)); }
 
+// Reuse one scratch buffer: insert/lookup are synchronous and never retain it.
+const scratchWords = new BigUint64Array(WORDS);
 function toWords(point) {
-  const out = new BigUint64Array(WORDS);
-  if (point === null) return out;
+  scratchWords.fill(0n);
+  if (point === null) return scratchWords;
   let x = point.x, y = point.y;
   for (let i = 0; i < LIMBS; i++) {
-    out[i] = x & MASK64;
-    out[i + LIMBS] = y & MASK64;
+    scratchWords[i] = x & MASK64;
+    scratchWords[i + LIMBS] = y & MASK64;
     x >>= 64n;
     y >>= 64n;
   }
-  return out;
+  return scratchWords;
 }
 
 function hashWords(words) {
@@ -170,6 +172,7 @@ const decodeStarted = process.hrtime.bigint();
 let coeffs = null;
 let lookupCount = 0;
 let totalProbe = 0;
+let successfulLookupCount = 0;
 let maxLookupProbe = 0;
 for (let slot = 0; slot < left.capacity; slot++) {
   if (!left.occupied[slot]) continue;
@@ -178,6 +181,7 @@ for (let slot = 0; slot < left.capacity; slot++) {
   lookupCount++;
   if (hit) {
     totalProbe += hit.probe;
+    successfulLookupCount++;
     maxLookupProbe = Math.max(maxLookupProbe, hit.probe);
     const leftPacked = left.values[slot];
     const mask = (1 << bits) - 1;
@@ -220,8 +224,9 @@ process.stdout.write(JSON.stringify({
   leftMaxInsertProbe: left.maxProbe,
   rightMaxInsertProbe: right.maxProbe,
   lookupCount,
-  meanSuccessfulLookupProbe: lookupCount ? Number((totalProbe / 1).toFixed(2)) : 0,
+  successfulLookupCount,
+  meanSuccessfulLookupProbe: successfulLookupCount ? Number((totalProbe / successfulLookupCount).toFixed(2)) : null,
   maxSuccessfulLookupProbe: maxLookupProbe,
-  storage: 'BigUint64Array exact affine coordinates x||y; Uint32Array packed coefficient value; Uint8Array occupancy; linear probing; exact eight-limb equality on every candidate hit',
+  storage: 'BigUint64Array exact affine coordinates x||y; Uint32Array packed coefficient value; Uint8Array occupancy; linear probing; exact eight-limb equality on every candidate hit; one reused scratch coordinate buffer avoids per-operation typed-array allocation',
   note: 'Experimental open-addressed storage. Hash collisions are resolved by exact coordinate comparison. Infinity is encoded as all-zero coordinates and distinguished by occupancy. This does not change the bounded MITM candidate count or production decoder limit.'
 }, null, 2) + '\n');
