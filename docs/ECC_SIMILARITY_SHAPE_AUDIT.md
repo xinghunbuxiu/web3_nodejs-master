@@ -208,3 +208,18 @@ the transition residuals. The experiment must therefore be interpreted as
 an implementation side-channel / internal-state exposure audit: do not log,
 export, or expose intermediate scalar-multiplication points to untrusted
 callers. It does not provide an endpoint-only discrete-log method.
+
+
+### Sparse exact-checkpoint Comb decoding extended to six rounds (2026-12-20)
+
+The sparse-checkpoint audit now supports a maximum gap of six rounds. For a gap of length m, it solves
+
+\[
+R_{i+m}-2^mR_i-(2^m-1)G
+=\sum_{k=0}^{5} c_k 2^{43k}G,
+\qquad 0\le c_k<2^m.
+\]
+
+The six bounded coefficients are split into two groups of three and matched with a meet-in-the-middle table. Each half contains \(2^{3m}\) entries: 32,768 at m=5 and 262,144 at m=6. The decoded digit sequence is replayed against the exact endpoint before it is accepted.
+
+The terminal pre-offset checkpoint is derived from the public key by subtracting the known Offset point. This does not make the public key alone sufficient: the other checkpoints are exact internal affine points. The experiment tests trace leakage under sparse sampling, not an endpoint-only discrete-log attack.
