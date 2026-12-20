@@ -4,6 +4,7 @@
 // Each gap is solved as a 6-dimensional bounded subset-sum in the curve group.
 const { add, mul, G, P, N } = require('./ecc-coordinate-leakage-audit');
 const { p0 } = require('../Ecc/points');
+const halfTableCache = new Map();
 const { scalarDigits, buildTrajectory } = require('./ecc-trajectory-scale-audit');
 
 function negate(point) {
@@ -24,7 +25,7 @@ function enumerateHalf(bases, bits) {
       value += coefficient * weights[i];
       if (coefficient) point = add(point, mul(coefficient, bases[i]));
     }
-    map.set(key(point), { packed, value });
+    map.set(key(point), { packed, value, point });
   }
   return map;
 }
@@ -36,19 +37,15 @@ function decodeGap(startPoint, endPoint, gapLength) {
   const bases = Array.from({ length: 6 }, (_, k) => mul(1n << BigInt(43 * k), G));
   const bias = (1n << BigInt(gapLength)) - 1n;
   const target = subtract(subtract(endPoint, mul(1n << BigInt(gapLength), startPoint)), mul(bias));
-  const left = enumerateHalf(bases.slice(0, 3), gapLength);
-  const right = enumerateHalf(bases.slice(3), gapLength);
+  let tables = halfTableCache.get(gapLength);
+  if (!tables) {
+    tables = { left: enumerateHalf(bases.slice(0, 3), gapLength), right: enumerateHalf(bases.slice(3), gapLength) };
+    halfTableCache.set(gapLength, tables);
+  }
+  const { left, right } = tables;
   let solution = null;
   for (const [leftKey, leftEntry] of left) {
-    const leftPoint = leftKey === 'O' ? null : (() => {
-      // Reconstructing from the packed coefficients avoids storing point objects in the map.
-      let p = null;
-      for (let i = 0; i < 3; i++) {
-        const c = BigInt((leftEntry.packed >> (i * gapLength)) & ((1 << gapLength) - 1));
-        if (c) p = add(p, mul(c, bases[i]));
-      }
-      return p;
-    })();
+    const leftPoint = leftEntry.point;
     const needed = subtract(target, leftPoint);
     const hit = right.get(key(needed));
     if (hit) {
