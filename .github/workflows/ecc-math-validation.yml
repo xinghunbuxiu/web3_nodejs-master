@@ -95,6 +95,24 @@ jobs:
           path: artifacts/ecc-trajectory-scale-audit/
           if-no-files-found: warn
           retention-days: 30
+      - name: Run preregistered cross-scalar trajectory shape audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-cross-scalar-shape-audit
+          for seed in 20270111 20270112 20270113; do
+            printf '{"seed":"%s","samples":32,"permutations":999}\\n' "$seed" \
+              | node research/ecc-cross-scalar-shape-audit.js \
+              > "artifacts/ecc-cross-scalar-shape-audit/seed-${seed}.json"
+          done
+      - name: Upload cross-scalar trajectory shape reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-cross-scalar-shape-audit-${{ github.run_id }}
+          path: artifacts/ecc-cross-scalar-shape-audit/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Run preregistered public-point stride shape sweep
         shell: bash
         run: |
