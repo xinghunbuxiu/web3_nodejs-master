@@ -32,8 +32,8 @@ function enumerateHalf(bases, bits) {
 }
 
 function decodeGap(startPoint, endPoint, gapLength) {
-  if (!Number.isInteger(gapLength) || gapLength < 1 || gapLength > 5) {
-    throw new Error('gapLength must be 1..5 for this bounded MITM audit');
+  if (!Number.isInteger(gapLength) || gapLength < 1 || gapLength > 6) {
+    throw new Error('gapLength must be 1..6 for this bounded MITM audit');
   }
   const bases = Array.from({ length: 6 }, (_, k) => mul(1n << BigInt(43 * k), G));
   const bias = (1n << BigInt(gapLength)) - 1n;
@@ -74,8 +74,8 @@ function decodeGap(startPoint, endPoint, gapLength) {
 }
 
 function audit({ seedScalar = '0x123456789abcdef123456789abcdef', checkpointStride = 4 } = {}) {
-  if (!Number.isInteger(checkpointStride) || checkpointStride < 1 || checkpointStride > 5) {
-    throw new Error('checkpointStride must be 1..5');
+  if (!Number.isInteger(checkpointStride) || checkpointStride < 1 || checkpointStride > 6) {
+    throw new Error('checkpointStride must be 1..6');
   }
   const scalar = BigInt(seedScalar);
   if (scalar <= 0n || scalar >= N) throw new Error('seedScalar must be in [1,N-1]');
@@ -110,7 +110,7 @@ function audit({ seedScalar = '0x123456789abcdef123456789abcdef', checkpointStri
     scalarRecoveredFromTrace: true,
     finalCheckpointDerivedFromPublicKey: key(checkpoints[checkpoints.length - 1].point) === key(subtract(mul(scalar), p0[64])),
     finalPublicPointVerified: key(trace.finalPoint) === key(mul(scalar)),
-    interpretation: 'Sparse exact checkpoints can reveal the digits inside short gaps (up to five rounds here) using a bounded six-dimensional meet-in-the-middle search. This requires internal affine checkpoints and does not solve the endpoint-only discrete logarithm problem.'
+    interpretation: 'Sparse exact checkpoints can reveal the digits inside short gaps (up to six rounds here) using a bounded six-dimensional meet-in-the-middle search. This requires internal affine checkpoints and does not solve the endpoint-only discrete logarithm problem.'
   };
 }
 
