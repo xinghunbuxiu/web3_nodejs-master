@@ -9,6 +9,9 @@ const { shapeCompactness, fit, predict, balancedAccuracy } = require('./ecc-simi
 const STRIDES = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
 const TARGET_BIT = 42;
 const OFFSETS = 8;
+// Stride points are constant across every sample and both data domains.
+// Precompute once instead of repeating ten scalar multiplications per sample.
+const STEP_POINTS = Object.fromEntries(STRIDES.map(stride => [stride, mul(BigInt(stride))]));
 
 function makeRng(seed, domain) {
   const digest = crypto.createHash('sha256').update(String(seed) + ':' + domain).digest('hex');
@@ -45,7 +48,7 @@ function makeSet(count, seed, domain) {
   for (let i = 0; i < count; i++) {
     const q = mul(BigInt(scalars[i]));
     for (const stride of STRIDES) {
-      const step = mul(BigInt(stride));
+      const step = STEP_POINTS[stride];
       const points = [];
       let point = q;
       for (let j = 0; j < OFFSETS; j++) {
