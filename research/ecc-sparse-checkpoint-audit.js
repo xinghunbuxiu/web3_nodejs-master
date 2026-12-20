@@ -16,16 +16,17 @@ function key(point) { return point === null ? 'O' : point.x.toString(16) + ':' +
 function enumerateHalf(bases, bits) {
   const count = 1 << (bases.length * bits);
   const map = new Map();
-  const weights = Array.from({ length: bases.length }, (_, i) => 1n << BigInt(i * 43));
+  const coefficientCount = 1 << bits;
+  const multiples = bases.map(base =>
+    Array.from({ length: coefficientCount }, (_, coefficient) => mul(BigInt(coefficient), base))
+  );
   for (let packed = 0; packed < count; packed++) {
     let point = null;
-    let value = 0n;
     for (let i = 0; i < bases.length; i++) {
-      const coefficient = BigInt((packed >> (i * bits)) & ((1 << bits) - 1));
-      value += coefficient * weights[i];
-      if (coefficient) point = add(point, mul(coefficient, bases[i]));
+      const coefficient = (packed >> (i * bits)) & (coefficientCount - 1);
+      if (coefficient) point = add(point, multiples[i][coefficient]);
     }
-    map.set(key(point), { packed, value, point });
+    map.set(key(point), { packed, point });
   }
   return map;
 }
