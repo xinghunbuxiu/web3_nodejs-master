@@ -101,7 +101,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-cross-scalar-shape-audit
           for seed in 20270111 20270112 20270113; do
-            printf '{"seed":"%s","samples":32,"permutations":999}\\n' "$seed" \
+            printf '{"seed":"%s","samples":32,"permutations":999}\n' "$seed" \
               | node research/ecc-cross-scalar-shape-audit.js \
               > "artifacts/ecc-cross-scalar-shape-audit/seed-${seed}.json"
           done
@@ -217,7 +217,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-cross-scalar-shape-audit
           for seed in 20270111 20270112 20270113; do
-            printf '{"seed":"%s","samples":32,"permutations":999}\\n' "$seed" \
+            printf '{"seed":"%s","samples":32,"permutations":999}\n' "$seed" \
               | node research/ecc-cross-scalar-shape-audit.js \
               > "artifacts/ecc-cross-scalar-shape-audit/seed-${seed}.json"
           done
