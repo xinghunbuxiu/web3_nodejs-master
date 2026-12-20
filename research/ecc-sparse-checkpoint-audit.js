@@ -13,20 +13,29 @@ function negate(point) {
 function subtract(a, b) { return add(a, negate(b)); }
 function key(point) { return point === null ? 'O' : point.x.toString(16) + ':' + point.y.toString(16); }
 
-function enumerateHalf(bases, bits) {
+function enumerateHalf(bases, bits, retainPoints = false) {
   const count = 1 << (bases.length * bits);
   const map = new Map();
   const coefficientCount = 1 << bits;
-  const multiples = bases.map(base =>
-    Array.from({ length: coefficientCount }, (_, coefficient) => mul(BigInt(coefficient), base))
-  );
-  for (let packed = 0; packed < count; packed++) {
-    let point = null;
-    for (let i = 0; i < bases.length; i++) {
-      const coefficient = (packed >> (i * bits)) & (coefficientCount - 1);
-      if (coefficient) point = add(point, multiples[i][coefficient]);
+  const positive = bases;
+  const negative = bases.map(negate);
+  let point = null;
+  let previousGray = 0;
+  for (let index = 0; index < count; index++) {
+    const gray = index ^ (index >> 1);
+    if (index > 0) {
+      const changed = gray ^ previousGray;
+      const bit = 31 - Math.clz32(changed);
+      const basisIndex = Math.floor(bit / bits);
+      const bitInCoefficient = bit % bits;
+      const direction = (gray & changed) !== 0 ? 1 : -1;
+      point = add(point, direction > 0 ? positive[basisIndex] : negative[basisIndex]);
+      // The Gray walk changes one coefficient by exactly one at each step.
+      // Keep the packed Gray code so decoding retains the original bit layout.
+      void bitInCoefficient;
     }
-    map.set(key(point), { packed, point });
+    previousGray = gray;
+    map.set(key(point), retainPoints ? { packed: gray, point } : gray);
   }
   return map;
 }
@@ -40,7 +49,7 @@ function decodeGap(startPoint, endPoint, gapLength) {
   const target = subtract(subtract(endPoint, mul(1n << BigInt(gapLength), startPoint)), mul(bias));
   let tables = halfTableCache.get(gapLength);
   if (!tables) {
-    tables = { left: enumerateHalf(bases.slice(0, 3), gapLength), right: enumerateHalf(bases.slice(3), gapLength) };
+    tables = { left: enumerateHalf(bases.slice(0, 3), gapLength, true), right: enumerateHalf(bases.slice(3), gapLength, false) };
     halfTableCache.set(gapLength, tables);
   }
   const { left, right } = tables;
@@ -48,11 +57,11 @@ function decodeGap(startPoint, endPoint, gapLength) {
   for (const [leftKey, leftEntry] of left) {
     const leftPoint = leftEntry.point;
     const needed = subtract(target, leftPoint);
-    const hit = right.get(key(needed));
-    if (hit) {
+    const hitPacked = right.get(key(needed));
+    if (hitPacked !== undefined) {
       const coeffs = [];
       for (let i = 0; i < 3; i++) coeffs.push((leftEntry.packed >> (i * gapLength)) & ((1 << gapLength) - 1));
-      for (let i = 0; i < 3; i++) coeffs.push((hit.packed >> (i * gapLength)) & ((1 << gapLength) - 1));
+      for (let i = 0; i < 3; i++) coeffs.push((hitPacked >> (i * gapLength)) & ((1 << gapLength) - 1));
       solution = coeffs;
       break;
     }
