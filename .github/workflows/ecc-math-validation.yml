@@ -210,7 +210,7 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Run focused trajectory and reverse-residual tests
-        run: node --test test/ecc-trajectory-scale-audit.test.js test/ecc-calc-pn-reverse-audit.test.js test/ecc-cross-scalar-shape-audit.test.js test/ecc-round-transition-audit.test.js
+        run: node --test test/ecc-trajectory-scale-audit.test.js test/ecc-calc-pn-reverse-audit.test.js test/ecc-cross-scalar-shape-audit.test.js test/ecc-round-transition-audit.test.js test/ecc-sparse-checkpoint-audit.test.js
       - name: Run three independent cross-scalar shape seeds
         shell: bash
         run: |
