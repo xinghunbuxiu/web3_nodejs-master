@@ -28,7 +28,7 @@ test('sparse checkpoint audit reconstructs all digits for several checkpoint str
 });
 
 test('sparse checkpoint audit rejects invalid inputs', () => {
-  assert.throws(() => audit({ seedScalar: '0' }), /\\[1,N-1\\]/);
-  assert.throws(() => audit({ checkpointStride: 7 }), /1\\.\\.6/);
-  assert.throws(() => decodeGap(null, null, 7), /1\\.\\.6/);
+  assert.throws(() => audit({ seedScalar: '0' }), /\[1,N-1\]/);
+  assert.throws(() => audit({ checkpointStride: 7 }), /1\.\.6/);
+  assert.throws(() => decodeGap(null, null, 7), /1\.\.6/);
 });
