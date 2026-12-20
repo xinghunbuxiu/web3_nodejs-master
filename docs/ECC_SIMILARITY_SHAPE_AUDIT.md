@@ -54,15 +54,16 @@ It also does not constitute a private-scalar recovery experiment.
 ## Fixed-aspect multi-scale trajectory audit (2026-12-20)
 
 A separate coordinate-geometry experiment was added in
-`research/ecc-trajectory-scale-audit.js`. It constructs 43-round secp256k1
-addition paths of the form
+`research/ecc-trajectory-scale-audit.js`. It constructs secp256k1 addition paths using the repository's width-6,
+43-column comb layout. Each column digit selects a subset of the six basis
+points `2^(43k)G`; the selected point is then doubled by the column index.
+The 43 interleaved six-bit digits are derived from a uniformly seeded scalar
+in `[1,n-1]` and are checked to reconstruct that scalar exactly.
 
-`R_i = R_(i-1) + (digit_i * 2^i)G`, with `digit_i` in `[0,63]`.
-
-This is an ECC-generated analogue of the source comb path, not a replay of the
-historical `calcPnPoints()` trace: the original `var14` digit sequence was not
-persisted with the hard-coded endpoint, so the exact old trace cannot currently
-be reconstructed from that endpoint alone.
+This reproduces the scalar-to-comb contribution structure. It still does not
+replay the historical `calcPnPoints()` residual/subtrahend ordering: the original
+`var14` digit sequence was not persisted with the hard-coded endpoint, so the
+exact old trace cannot currently be reconstructed from that endpoint alone.
 
 The audit compares the original affine coordinates with integer floor-divided
 coordinates at powers-of-two scales from 1 through `2^224`. It uses one shared
