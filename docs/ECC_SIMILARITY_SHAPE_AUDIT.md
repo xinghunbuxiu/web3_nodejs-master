@@ -149,3 +149,21 @@ This is a negative result only for the specified 43-point representation,
 normalization, distance statistic, null, sample size and seed domains. It does
 not rule out every possible geometric representation, and it does not test
 private-scalar recovery directly.
+
+## Exact round-transition residual (2026-12-20)
+
+The source recurrence is `R_i = 2*R_(i-1) + p0[d_i]`, with the initial
+previous point equal to the point at infinity. Therefore the exact group-law
+residual `R_i - 2*R_(i-1)` is precisely `p0[d_i]`. Since the ordinary Comb
+lookup table has 64 entries, a complete sequence of exact intermediate affine
+points reveals each six-bit round digit by a 64-entry lookup. Reassembling the
+43 digits in their interleaved bit positions reconstructs the scalar, and the
+test independently verifies the corresponding public point.
+
+This is a deterministic trace-disclosure result, not a geometric-shape
+statistical effect. It requires all 43 exact intermediate points in source
+order and the public lookup table. A final public point alone does not expose
+the transition residuals. The experiment must therefore be interpreted as
+an implementation side-channel / internal-state exposure audit: do not log,
+export, or expose intermediate scalar-multiplication points to untrusted
+callers. It does not provide an endpoint-only discrete-log method.
