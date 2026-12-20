@@ -1,12 +1,15 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {SCALE_BITS,buildTrajectory,audit}=require('../research/ecc-trajectory-scale-audit');
+const {N,SCALE_BITS,scalarDigits,buildTrajectory,audit}=require('../research/ecc-trajectory-scale-audit');
 
-test('43-round ECC trajectory has the expected number of accumulated points',()=>{
-  const {points,scalar}=buildTrajectory(Array.from({length:43},(_,i)=>(i*17+3)%64));
+test('43-column width-6 comb digits reconstruct a 256-bit scalar exactly',()=>{
+  const scalar=(1n<<255n)+123456789n;
+  const digits=scalarDigits(scalar);
+  const {points,scalar:reconstructedScalar}=buildTrajectory(digits);
   assert.equal(points.length,43);
-  assert.ok(scalar>0n);
+  assert.equal(reconstructedScalar,scalar);
+  assert.ok(scalar<N);
 });
 
 test('multi-scale audit is deterministic and keeps one shared geometry scale',()=>{
