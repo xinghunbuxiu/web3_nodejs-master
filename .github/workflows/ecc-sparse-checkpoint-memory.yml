@@ -9,6 +9,7 @@ on:
       - research/ecc-sparse-checkpoint-audit.js
       - research/ecc-sparse-checkpoint-memory-benchmark.js
       - research/ecc-sparse-checkpoint-compact-memory-benchmark.js
+      - research/ecc-sparse-checkpoint-open-addressing-benchmark.js
       - research/ecc-trajectory-scale-audit.js
       - Ecc/**
   workflow_dispatch:
