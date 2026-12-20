@@ -5,6 +5,7 @@ on:
     branches:
       - research/ecc-math-validation
     paths:
+      - .github/workflows/ecc-sparse-checkpoint-memory.yml
       - research/ecc-sparse-checkpoint-audit.js
       - research/ecc-sparse-checkpoint-memory-benchmark.js
       - research/ecc-trajectory-scale-audit.js
