@@ -64,17 +64,40 @@ function buildTrajectory(digits) {
   return { points, scalar, preOffsetPoint: point, finalPoint };
 }
 
-function normalizedCoordinates(points, divisor, referenceSpan) {
+function auditPath(points) {
   const minX = points.reduce((a,p)=>p.x<a?p.x:a, points[0].x);
+  const maxX = points.reduce((a,p)=>p.x>a?p.x:a, points[0].x);
   const minY = points.reduce((a,p)=>p.y<a?p.y:a, points[0].y);
-  const minScaledX = minX / divisor;
-  const minScaledY = minY / divisor;
-  return points.map(p => [
-    Number(((p.x / divisor) - minScaledX) * divisor) / Number(referenceSpan),
-    Number(((p.y / divisor) - minScaledY) * divisor) / Number(referenceSpan)
-  ]);
+  const maxY = points.reduce((a,p)=>p.y>a?p.y:a, points[0].y);
+  const span = [maxX-minX,maxY-minY].reduce((a,b)=>a>b?a:b);
+  if (span === 0n) throw new Error('degenerate trajectory');
+  const scales = SCALE_BITS.map(bits => {
+    const divisor = 1n << BigInt(bits);
+    const minRemainderX = minX % divisor;
+    const minRemainderY = minY % divisor;
+    let sumSq = 0, maxError = 0;
+    for (const point of points) {
+      // Exact difference between original and floor-quantized coordinates.
+      // Compute the small integer remainder difference before converting to Number;
+      // subtracting two nearly equal normalized floats would erase low-scale errors.
+      const dx = (point.x % divisor) - minRemainderX;
+      const dy = (point.y % divisor) - minRemainderY;
+      const e = Math.hypot(Number(dx) / Number(span), Number(dy) / Number(span));
+      sumSq += e*e;
+      if(e>maxError)maxError=e;
+    }
+    const collapsedPoints = new Set(points.map(p => (p.x/divisor).toString()+':'+(p.y/divisor).toString())).size;
+    return {
+      divisorBits: bits,
+      rmsNormalizedPointError: Math.sqrt(sumSq/points.length),
+      maxNormalizedPointError: maxError,
+      uniqueQuantizedPoints: collapsedPoints,
+      pointCount: points.length,
+      quantizationBoundInScaledCoordinateUnits: Math.SQRT2
+    };
+  });
+  return { pointCount: points.length, coordinateSpanBits: span.toString(2).length, scales };
 }
-
 function auditPath(points) {
   const minX = points.reduce((a,p)=>p.x<a?p.x:a, points[0].x);
   const maxX = points.reduce((a,p)=>p.x>a?p.x:a, points[0].x);
