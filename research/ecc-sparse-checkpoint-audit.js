@@ -16,10 +16,16 @@ function key(point) { return point === null ? 'O' : point.x.toString(16) + ':' +
 function enumerateHalf(bases, bits, retainPoints = false) {
   const count = 1 << (bases.length * bits);
   const map = new Map();
-  const coefficientCount = 1 << bits;
-  const bitSteps = bases.flatMap(base =>
-    Array.from({ length: bits }, (_, bit) => mul(1n << BigInt(bit), base))
-  );
+  // Build each weighted basis point by repeated doubling. This avoids
+  // invoking the generic scalar-multiplication routine for every bit weight.
+  const bitSteps = [];
+  for (const base of bases) {
+    let step = base;
+    for (let bit = 0; bit < bits; bit++) {
+      bitSteps.push(step);
+      if (bit + 1 < bits) step = add(step, step);
+    }
+  }
   const negative = bitSteps.map(negate);
   let point = null;
   let previousGray = 0;
