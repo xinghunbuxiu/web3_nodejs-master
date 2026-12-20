@@ -6,12 +6,13 @@ const { decodeGap, audit } = require('../research/ecc-sparse-checkpoint-audit');
 
 test('bounded MITM recovers short exact Comb gaps from endpoint checkpoints', () => {
   const scalar = 0x123456789abcdef123456789abcdefn;
-  const trace = buildTrajectory(scalarDigits(scalar));
+  const digits = scalarDigits(scalar);
+  const trace = buildTrajectory(digits);
   for (const length of [1, 2, 3, 4]) {
-    const result = decodeGap(length === 1 ? null : trace.points[0], trace.points[length - 1], length);
+    const result = decodeGap(null, trace.points[length - 1], length);
     assert.equal(result.digits.length, length);
     assert.equal(result.verified, true);
-    assert.deepEqual(result.digits, Array.from({ length }, (_, i) => scalarDigits(scalar)[42 - (i + (length === 1 ? 0 : 1))]));
+    assert.deepEqual(result.digits, Array.from({ length }, (_, i) => digits[42 - i]));
   }
 });
 
