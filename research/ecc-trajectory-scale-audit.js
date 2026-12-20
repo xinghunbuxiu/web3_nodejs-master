@@ -98,36 +98,6 @@ function auditPath(points) {
   });
   return { pointCount: points.length, coordinateSpanBits: span.toString(2).length, scales };
 }
-function auditPath(points) {
-  const minX = points.reduce((a,p)=>p.x<a?p.x:a, points[0].x);
-  const maxX = points.reduce((a,p)=>p.x>a?p.x:a, points[0].x);
-  const minY = points.reduce((a,p)=>p.y<a?p.y:a, points[0].y);
-  const maxY = points.reduce((a,p)=>p.y>a?p.y:a, points[0].y);
-  const span = [maxX-minX,maxY-minY].reduce((a,b)=>a>b?a:b);
-  if (span === 0n) throw new Error('degenerate trajectory');
-  const base = normalizedCoordinates(points, 1n, span);
-  const scales = SCALE_BITS.map(bits => {
-    const divisor = 1n << BigInt(bits);
-    const quantized = normalizedCoordinates(points, divisor, span);
-    let sumSq = 0, maxError = 0;
-    for (let i=0;i<base.length;i++) {
-      const e = Math.hypot(base[i][0]-quantized[i][0],base[i][1]-quantized[i][1]);
-      sumSq += e*e;
-      if(e>maxError)maxError=e;
-    }
-    const collapsedPoints = new Set(points.map(p => (p.x/divisor).toString()+':'+(p.y/divisor).toString())).size;
-    return {
-      divisorBits: bits,
-      rmsNormalizedPointError: Math.sqrt(sumSq/base.length),
-      maxNormalizedPointError: maxError,
-      uniqueQuantizedPoints: collapsedPoints,
-      pointCount: points.length,
-      quantizationBoundInScaledCoordinateUnits: Math.SQRT2
-    };
-  });
-  return { pointCount: points.length, coordinateSpanBits: span.toString(2).length, scales };
-}
-
 function audit({ seed = '20261220', samples = 32 } = {}) {
   if (!Number.isInteger(samples) || samples < 4 || samples > 256) {
     throw new Error('samples must be 4..256');
