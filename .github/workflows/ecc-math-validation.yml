@@ -198,3 +198,33 @@ jobs:
           path: artifacts/ecc-coordinate-audit/
           if-no-files-found: warn
           retention-days: 30
+
+  trajectory-shape-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run focused trajectory and reverse-residual tests
+        run: node --test test/ecc-trajectory-scale-audit.test.js test/ecc-calc-pn-reverse-audit.test.js test/ecc-cross-scalar-shape-audit.test.js
+      - name: Run three independent cross-scalar shape seeds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-cross-scalar-shape-audit
+          for seed in 20270111 20270112 20270113; do
+            printf '{"seed":"%s","samples":32,"permutations":999}\\n' "$seed" \
+              | node research/ecc-cross-scalar-shape-audit.js \
+              > "artifacts/ecc-cross-scalar-shape-audit/seed-${seed}.json"
+          done
+      - name: Upload focused trajectory shape reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-cross-scalar-shape-focused-${{ github.run_id }}
+          path: artifacts/ecc-cross-scalar-shape-audit/
+          if-no-files-found: error
+          retention-days: 30
