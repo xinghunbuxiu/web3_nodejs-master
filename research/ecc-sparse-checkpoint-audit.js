@@ -17,8 +17,10 @@ function enumerateHalf(bases, bits, retainPoints = false) {
   const count = 1 << (bases.length * bits);
   const map = new Map();
   const coefficientCount = 1 << bits;
-  const positive = bases;
-  const negative = bases.map(negate);
+  const bitSteps = bases.flatMap(base =>
+    Array.from({ length: bits }, (_, bit) => mul(1n << BigInt(bit), base))
+  );
+  const negative = bitSteps.map(negate);
   let point = null;
   let previousGray = 0;
   for (let index = 0; index < count; index++) {
@@ -26,13 +28,9 @@ function enumerateHalf(bases, bits, retainPoints = false) {
     if (index > 0) {
       const changed = gray ^ previousGray;
       const bit = 31 - Math.clz32(changed);
-      const basisIndex = Math.floor(bit / bits);
-      const bitInCoefficient = bit % bits;
       const direction = (gray & changed) !== 0 ? 1 : -1;
-      point = add(point, direction > 0 ? positive[basisIndex] : negative[basisIndex]);
-      // The Gray walk changes one coefficient by exactly one at each step.
-      // Keep the packed Gray code so decoding retains the original bit layout.
-      void bitInCoefficient;
+      point = add(point, direction > 0 ? bitSteps[bit] : negative[bit]);
+      // The Gray walk toggles one binary coefficient bit at each step.
     }
     previousGray = gray;
     map.set(key(point), retainPoints ? { packed: gray, point } : gray);
