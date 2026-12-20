@@ -11,7 +11,7 @@ function sourceCalcPnEquivalent(digits,preOffsetPoint){
   let residual=preOffsetPoint;
   const vertices=[];
   for(let i=1;i<43;i++){
-    const term=mul(1n<<BigInt(i-1),p0[digits[43-i]]);
+    const term=mul(1n<<BigInt(i-1),p0[digits[i-1]]);
     vertices.push(residual,term);
     residual=add(residual,negate(term));
   }
@@ -26,7 +26,7 @@ test('calcPnPoints reverses the pre-offset 43-round result in 42 weighted subtra
     const forward=buildTrajectory(digits);
     const reverse=sourceCalcPnEquivalent(digits,forward.preOffsetPoint);
     assert.equal(reverse.vertices.length,85);
-    assert.equal(equal(reverse.residual,mul(1n<<42n,p0[digits[0]])),true);
+    assert.equal(equal(reverse.residual,mul(1n<<42n,p0[digits[42]])),true);
     assert.equal(equal(add(reverse.residual,reverse.vertices.slice(1,84).filter((_,i)=>i%2===0).reduce((sum,term)=>add(sum,term),null)),forward.preOffsetPoint),true);
   }
 });
