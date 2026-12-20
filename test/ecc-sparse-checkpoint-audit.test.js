@@ -22,6 +22,7 @@ test('sparse checkpoint audit reconstructs all digits for several checkpoint str
     const result = audit({ seedScalar: scalar.toString(), checkpointStride });
     assert.equal(result.allDigitsMatch, true);
     assert.equal(result.scalarRecoveredFromTrace, true);
+    assert.equal(result.finalCheckpointDerivedFromPublicKey, true);
     assert.equal(result.finalPublicPointVerified, true);
   }
 });
