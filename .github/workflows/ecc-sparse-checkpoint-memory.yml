@@ -44,8 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ECC_GAP_BITS=7 node research/ecc-sparse-checkpoint-compact-memory-benchmark.js \\
-            | tee artifacts/ecc-sparse-checkpoint-memory/gap7-compact-capacity.json
+          ECC_GAP_BITS=7 node research/ecc-sparse-checkpoint-compact-memory-benchmark.js | tee artifacts/ecc-sparse-checkpoint-memory/gap7-compact-capacity.json
       - name: Upload benchmark result
         if: always()
         uses: actions/upload-artifact@v4
