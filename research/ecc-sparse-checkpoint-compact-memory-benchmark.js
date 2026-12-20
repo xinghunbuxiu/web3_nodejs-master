@@ -178,6 +178,7 @@ process.stdout.write(JSON.stringify({
   memoryAfterBuild: afterBuild,
   rssDeltaMiB: Number((afterBuild.rssMiB - before.rssMiB).toFixed(2)),
   heapDeltaMiB: Number((afterBuild.heapUsedMiB - before.heapUsedMiB).toFixed(2)),
-  leftCoordinateStorage: 'BigUint64Array: 4 little-endian 64-bit limbs per x and y coordinate; Map values are numeric indices',\n  mapKeyStorage: 'single 512-bit BigInt for affine x||y; infinity uses bit 512; used by both left and right Maps',
+  leftCoordinateStorage: 'BigUint64Array: 4 little-endian 64-bit limbs per x and y coordinate; Map values are numeric indices',
+  mapKeyStorage: 'single 512-bit BigInt for affine x||y; infinity uses bit 512; used by both left and right Maps',
   note: 'Experimental alternate storage layout; one CI run is not a statistical comparison. Both Maps use packed BigInt coordinate keys to avoid hexadecimal string allocation. Gap 7 is an isolated capacity experiment and does not change the production decoder limit.'
 }, null, 2) + '\\n');
