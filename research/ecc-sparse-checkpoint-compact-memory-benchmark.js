@@ -129,7 +129,8 @@ function snapshot() {
 const scalar = 0x123456789abcdef123456789abcdef123456789abcdefn;
 const digits = scalarDigits(scalar);
 const trace = buildTrajectory(digits);
-const bits = 6;
+const bits = Number(process.env.ECC_GAP_BITS || 6);
+if (![6, 7].includes(bits)) throw new Error('ECC_GAP_BITS must be 6 or 7');
 const bases = Array.from({ length: 6 }, (_, k) => mul(1n << BigInt(43 * k), G));
 const bias = (1n << BigInt(bits)) - 1n;
 const target = subtract(trace.points[bits - 1], mul(bias));
@@ -160,7 +161,7 @@ if (digitsOut.some((digit, i) => digit !== expected[i]) || key(replay) !== key(t
 }
 
 process.stdout.write(JSON.stringify({
-  benchmark: 'ecc-sparse-checkpoint-gap6-compact-left-layout',
+  benchmark: `ecc-sparse-checkpoint-gap${bits}-compact-left-layout`,
   gapLength: bits,
   entriesPerHalf: left.size,
   exactEndpointVerification: true,
@@ -173,5 +174,5 @@ process.stdout.write(JSON.stringify({
   rssDeltaMiB: Number((afterBuild.rssMiB - before.rssMiB).toFixed(2)),
   heapDeltaMiB: Number((afterBuild.heapUsedMiB - before.heapUsedMiB).toFixed(2)),
   leftCoordinateStorage: 'BigUint64Array: 4 little-endian 64-bit limbs per x and y coordinate; Map values are numeric indices',
-  note: 'Experimental alternate storage layout; one CI run is not a statistical comparison. The right table deliberately remains unchanged to isolate left-table value storage.'
+  note: 'Experimental alternate storage layout; one CI run is not a statistical comparison. The right table deliberately remains unchanged to isolate left-table value storage. Gap 7 is an isolated capacity experiment and does not change the production decoder limit.'
 }, null, 2) + '\\n');
