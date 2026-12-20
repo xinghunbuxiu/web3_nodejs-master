@@ -65,12 +65,13 @@ function buildTrajectory(digits) {
 }
 
 function normalizedCoordinates(points, divisor, referenceSpan) {
-  const xs = points.map(p => p.x / divisor);
-  const ys = points.map(p => p.y / divisor);
-  const minX = xs.reduce((a,b)=>a<b?a:b), minY = ys.reduce((a,b)=>a<b?a:b);
-  return points.map((_,i) => [
-    Number((xs[i]-minX) * divisor) / Number(referenceSpan),
-    Number((ys[i]-minY) * divisor) / Number(referenceSpan)
+  const minX = points.reduce((a,p)=>p.x<a?p.x:a, points[0].x);
+  const minY = points.reduce((a,p)=>p.y<a?p.y:a, points[0].y);
+  const minScaledX = minX / divisor;
+  const minScaledY = minY / divisor;
+  return points.map(p => [
+    Number(((p.x / divisor) - minScaledX) * divisor) / Number(referenceSpan),
+    Number(((p.y / divisor) - minScaledY) * divisor) / Number(referenceSpan)
   ]);
 }
 
