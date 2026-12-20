@@ -107,7 +107,8 @@ function audit({ seed = '20261220', samples = 32 } = {}) {
   const next = makeRng(seed, 'ecc-trajectory-multiscale-v2');
   const paths = [];
   for (let s=0;s<samples;s++) {
-    const scalar = (next() % (N - 1n)) + 1n;
+    let scalar = 0n;
+    while (scalar === 0n || scalar >= N) scalar = next();
     const trajectory = buildTrajectory(scalarDigits(scalar));
     if (trajectory.scalar !== scalar) throw new Error('comb scalar reconstruction mismatch');
     paths.push(auditPath(trajectory.points));
