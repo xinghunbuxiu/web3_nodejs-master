@@ -51,7 +51,6 @@ function buildTrajectory(digits) {
   for (let round = 0; round < ROUNDS; round++) {
     const row = ROUNDS - 1 - round;
     const digit = digits[row];
-    scalar += BigInt(digit) * 0n; // keep scalar reconstruction explicit below
     for (let column = 0; column < WIDTH; column++) {
       if ((digit >> column) & 1) scalar += 1n << BigInt(row + ROUNDS * column);
     }
