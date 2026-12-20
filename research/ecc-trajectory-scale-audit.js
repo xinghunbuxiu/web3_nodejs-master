@@ -140,4 +140,4 @@ if(require.main===module){
   let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}
   process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');
 }
-module.exports={ROUNDS,WIDTH,SCALE_BITS,LOOKUP,scalarDigits,buildTrajectory,audit};
+module.exports={ROUNDS,WIDTH,SCALE_BITS,LOOKUP,N,scalarDigits,buildTrajectory,audit};
