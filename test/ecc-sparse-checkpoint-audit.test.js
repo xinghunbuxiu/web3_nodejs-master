@@ -8,7 +8,7 @@ test('bounded MITM recovers short exact Comb gaps from endpoint checkpoints', ()
   const scalar = 0x123456789abcdef123456789abcdefn;
   const digits = scalarDigits(scalar);
   const trace = buildTrajectory(digits);
-  for (const length of [1, 2, 3, 4]) {
+  for (const length of [1, 2, 3, 4, 5, 6]) {
     const result = decodeGap(null, trace.points[length - 1], length);
     assert.equal(result.digits.length, length);
     assert.equal(result.verified, true);
@@ -18,7 +18,7 @@ test('bounded MITM recovers short exact Comb gaps from endpoint checkpoints', ()
 
 test('sparse checkpoint audit reconstructs all digits for several checkpoint strides', () => {
   const scalar = (1n << 255n) + 123456789n;
-  for (const checkpointStride of [1, 2, 3, 4, 5]) {
+  for (const checkpointStride of [1, 2, 3, 4, 5, 6]) {
     const result = audit({ seedScalar: scalar.toString(), checkpointStride });
     assert.equal(result.allDigitsMatch, true);
     assert.equal(result.scalarRecoveredFromTrace, true);
