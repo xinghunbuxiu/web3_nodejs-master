@@ -19,7 +19,7 @@ test('multi-scale audit is deterministic and uses source-faithful trajectory',()
   const a=audit(input),b=audit(input);
   assert.deepEqual(a,b);
   assert.deepEqual(a.scaleSummary.map(x=>x.divisorBits),SCALE_BITS);
-  assert.match(a.construction,/Ecc\\/eth.js order/);
+  assert.ok(a.construction.includes('Ecc/eth.js order'));
   assert.equal(a.geometry,'one shared coordinate scale and one shared aspect ratio; no per-axis auto-fit');
   assert.ok(a.scaleSummary.every(x=>x.meanRmsNormalizedPointError>=0));
 });
