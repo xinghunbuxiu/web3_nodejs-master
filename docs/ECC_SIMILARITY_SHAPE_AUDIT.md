@@ -86,8 +86,28 @@ Euclidean error is consequently bounded by
 Earlier reports from the first source-faithful run used floating subtraction
 of nearly equal normalized coordinates. Their zero errors at smaller scales
 were precision artifacts and must not be interpreted as exact zero error.
-The corrected integer-remainder implementation is being rerun in CI; its
-reports supersede those earlier fine-scale error measurements.
+The corrected integer-remainder implementation completed in CI run
+`50571994769` for three independent seeds, each with 32 source-faithful
+scalar trajectories. Mean normalized RMS errors averaged across the three
+seeds were:
+
+| Divisor | Mean normalized RMS error |
+|---:|---:|
+| 2^16 | 3.28e-73 |
+| 2^32 | 2.27e-68 |
+| 2^64 | 9.45e-59 |
+| 2^96 | 4.03e-49 |
+| 2^128 | 1.65e-39 |
+| 2^160 | 7.23e-30 |
+| 2^192 | 3.24e-20 |
+| 2^224 | 1.34e-10 |
+
+All reported 43-point paths retained 43 unique quantized points at these
+scales. The errors are nonzero below the unscaled case and satisfy the
+stated quantization bound. Their small magnitude follows from dividing
+256-bit coordinate values by powers of two while measuring error relative
+to the original coordinate span; it is a quantization-resolution result,
+not evidence of a secret-dependent invariant or scalar recovery.
 
 Exact uniform real scaling preserves a fixed polyline. Integer quantization
 introduces bounded coordinate error. Neither fact is an ECC-specific group
