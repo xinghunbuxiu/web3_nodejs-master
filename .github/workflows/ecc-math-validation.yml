@@ -131,14 +131,6 @@ jobs:
           path: artifacts/ecc-multiscale-coordinate-audit/
           if-no-files-found: warn
           retention-days: 30
-      - name: Upload trajectory multi-scale reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ecc-trajectory-scale-audit-${{ github.run_id }}
-          path: artifacts/ecc-trajectory-scale-audit/
-          if-no-files-found: warn
-          retention-days: 30
       - name: Upload stride shape sweep reports
         if: always()
         uses: actions/upload-artifact@v4
