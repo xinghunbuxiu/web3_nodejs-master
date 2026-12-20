@@ -1,22 +1,16 @@
 'use strict';
 
-// Multi-scale audit of a real secp256k1 width-6, 43-column comb trajectory.
-// A scalar is decomposed into interleaved bits at positions i + 43*k.
-// Each column's 6-bit digit selects the sum of the six comb basis points.
+// Source-faithful multi-scale audit of Ecc/eth.js multiplyPositive:
+// 43 rounds of R <- 2R + p0[secretIndex], followed by p0[64] offset.
+// This preserves the original round order and the lookup table's +G bias.
 
 const crypto = require('node:crypto');
-const { add, mul, G, N } = require('./ecc-coordinate-leakage-audit');
+const { add, mul, N } = require('./ecc-coordinate-leakage-audit');
+const { p0 } = require('../Ecc/points');
 
 const ROUNDS = 43;
 const WIDTH = 6;
 const SCALE_BITS = [0, 16, 32, 48, 64, 80, 96, 112, 128, 160, 192, 224];
-const LOOKUP = Array.from({length: 64}, (_, digit) => {
-  let scalar = 0n;
-  for (let k = 0; k < WIDTH; k++) {
-    if ((digit >> k) & 1) scalar += 1n << BigInt(ROUNDS * k);
-  }
-  return scalar;
-});
 
 function makeRng(seed, domain) {
   const digest = crypto.createHash('sha256').update(String(seed) + ':' + domain).digest('hex');
@@ -32,14 +26,18 @@ function makeRng(seed, domain) {
 
 function scalarDigits(scalar) {
   const digits = [];
-  for (let i = 0; i < ROUNDS; i++) {
+  for (let row = 0; row < ROUNDS; row++) {
     let digit = 0;
-    for (let k = 0; k < WIDTH; k++) {
-      if ((scalar >> BigInt(i + ROUNDS * k)) & 1n) digit |= 1 << k;
+    for (let column = 0; column < WIDTH; column++) {
+      if ((scalar >> BigInt(row + ROUNDS * column)) & 1n) digit |= 1 << column;
     }
     digits.push(digit);
   }
   return digits;
+}
+
+function pointEqual(a, b) {
+  return a === null || b === null ? a === b : a.x === b.x && a.y === b.y;
 }
 
 function buildTrajectory(digits) {
@@ -50,14 +48,21 @@ function buildTrajectory(digits) {
   let point = null;
   const points = [];
   let scalar = 0n;
-  for (let i = 0; i < ROUNDS; i++) {
-    const contribution = LOOKUP[digits[i]] << BigInt(i);
-    scalar += contribution;
-    point = add(point, mul(contribution));
-    if (point) points.push(point);
+  for (let round = 0; round < ROUNDS; round++) {
+    const row = ROUNDS - 1 - round;
+    const digit = digits[row];
+    scalar += BigInt(digit) * 0n; // keep scalar reconstruction explicit below
+    for (let column = 0; column < WIDTH; column++) {
+      if ((digit >> column) & 1) scalar += 1n << BigInt(row + ROUNDS * column);
+    }
+    point = add(point, point);
+    point = add(point, p0[digit]);
+    points.push(point);
   }
   if (scalar <= 0n || scalar >= N) throw new Error('trajectory scalar outside subgroup range');
-  return { points, scalar };
+  const finalPoint = add(point, p0[64]);
+  if (!pointEqual(finalPoint, mul(scalar))) throw new Error('source-faithful comb result mismatch');
+  return { points, scalar, preOffsetPoint: point, finalPoint };
 }
 
 function normalizedCoordinates(points, divisor, referenceSpan) {
@@ -104,7 +109,7 @@ function audit({ seed = '20261220', samples = 32 } = {}) {
   if (!Number.isInteger(samples) || samples < 4 || samples > 256) {
     throw new Error('samples must be 4..256');
   }
-  const next = makeRng(seed, 'ecc-trajectory-multiscale-v2');
+  const next = makeRng(seed, 'ecc-source-trajectory-multiscale-v3');
   const paths = [];
   for (let s=0;s<samples;s++) {
     let scalar = 0n;
@@ -126,8 +131,8 @@ function audit({ seed = '20261220', samples = 32 } = {}) {
     curve:'secp256k1',
     seed:String(seed),
     samples,
-    construction:'43-column width-6 comb; digit_i selects sum of basis points 2^(43k)G, then contribution is doubled i times',
-    scalarValidation:'each generated 256-bit scalar is reconstructed exactly from its 43 interleaved 6-bit digits and checked against n',
+    construction:'exact Ecc/eth.js order: 43 rounds R <- 2R + p0[digit], then add p0[64] offset; each intermediate R is retained',
+    scalarValidation:'all 43 interleaved six-bit digits are reconstructed and the offset-adjusted final point is checked against independent scalar multiplication',
     geometry:'one shared coordinate scale and one shared aspect ratio; no per-axis auto-fit',
     comparison:'normalized original coordinates versus floor-divided integer coordinates mapped back to the original coordinate unit',
     scaleSummary:summary,
@@ -138,6 +143,6 @@ function audit({ seed = '20261220', samples = 32 } = {}) {
 
 if(require.main===module){
   let input={};try{input=JSON.parse(require('node:fs').readFileSync(0,'utf8')||'{}');}catch{}
-  process.stdout.write(JSON.stringify(audit(input),null,2)+'\n');
+  process.stdout.write(JSON.stringify(audit(input),null,2)+'\\n');
 }
-module.exports={ROUNDS,WIDTH,SCALE_BITS,LOOKUP,N,scalarDigits,buildTrajectory,audit};
+module.exports={ROUNDS,WIDTH,SCALE_BITS,N,scalarDigits,buildTrajectory,audit};
