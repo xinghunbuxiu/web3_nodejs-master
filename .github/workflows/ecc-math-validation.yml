@@ -163,6 +163,22 @@ jobs:
               | node research/ecc-seven-piece-boundary-reassembly-audit.js \
               > "artifacts/ecc-seven-piece-boundary-reassembly/seed-${seed}.json"
           done
+      - name: Run seven-piece quantization robustness audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-quantization-robustness
+          for seed in 20270151 20270152 20270153; do
+            printf '{"seed":"%s","samples":32}\n' "$seed" \
+              | node research/ecc-seven-piece-quantization-robustness-audit.js \
+              > "artifacts/ecc-seven-piece-quantization-robustness/seed-${seed}.json"
+          done
+      - name: Upload seven-piece quantization robustness audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-quantization-robustness-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-quantization-robustness/
+          if-no-files-found: error
       - name: Upload seven-piece boundary reassembly audit
         uses: actions/upload-artifact@v4
         with:
