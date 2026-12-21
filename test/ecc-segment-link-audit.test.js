@@ -12,6 +12,10 @@ test('6/7-round segment audit is deterministic and verifies exact affine transit
   assert.equal(a.summaries[0].segments,4*(43-6+1));
   assert.equal(a.summaries[1].segments,4*(43-7+1));
   assert.ok(a.summaries.every(x=>x.crossScalarShapeComparisons>0));
+  assert.ok(a.mixedLengthEndpointLinks.total>0);
+  assert.ok(a.mixedLengthEndpointLinks.sameScalar>0);
+  assert.equal(a.mixedLengthEndpointLinks.crossScalar,0);
+  assert.deepEqual(Object.keys(a.mixedLengthEndpointLinks.byLengthPair).sort(),['6->6','6->7','7->6','7->7']);
   assert.ok(a.topCrossScalarShapeMatches.length>0);
   assert.ok(a.topCrossScalarShapeMatches.every(x=>x.distance>=0));
 });
