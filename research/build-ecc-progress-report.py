@@ -99,8 +99,14 @@ def main():
             g=groups[k]; hit=sum(bool(x.get("top1")) for x in g); ranks=[float(x["trueRank"]) for x in g if x.get("trueRank") is not None]
             out.append(f"| {k} | {len(g)} | {hit/len(g):.1%} | {statistics.median(ranks):.2f} |" if ranks else f"| {k} | {len(g)} | {hit/len(g):.1%} | n/a |")
         hit=sum(bool(x.get("top1")) for x in valid); ranks=[float(x["trueRank"]) for x in valid if x.get("trueRank") is not None]
+        four_plus=[x for x in valid if isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4]
+        four_hits=sum(bool(x.get("top1")) for x in four_plus)
+        wrong=[x for x in valid if not x.get("top1")]
+        zero_margin=sum(x.get("topScoreMargin")==0 for x in wrong)
         out += ["",f"- 总体 Top-1：**{hit/len(valid):.1%}**（{hit}/{len(valid)}）",
           f"- 中位真实排名：**{statistics.median(ranks):.2f}**" if ranks else "- 中位真实排名：n/a",
+          f"- 共享点数不少于 4 的 Top-1：**{four_hits/len(four_plus):.1%}**（{four_hits}/{len(four_plus)}）" if four_plus else "- 共享点数不少于 4：无样本",
+          f"- 错误排名中 score margin 为 0：**{zero_margin}/{len(wrong)}**" if wrong else "- 无错误排名样本",
           "- 同一合成轨迹可能在不同网格、丢失率和连接边界下重复采样；记录数不等于独立轨迹数。"]
     else: out.append("未解析到逐样本指标；本报告不会引用未由本次采集核验的历史百分比。")
     out += ["","## 3. Actions 运行记录","","| Workflow | Run | 结论 | 更新时间 |","|---|---:|---|---|"]
@@ -122,7 +128,7 @@ def main():
       "- 保存原图哈希、预处理参数、阈值、坐标变换与 Artifact，确保复现。",
       "- 几何实验只验证轨迹结构与匹配方法；**不能据此反推出 ECC 私钥**."]
     if warnings: out += ["","## 6. 采集警告",""]+[f"- {x}" for x in warnings[:30]]
-    summary={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(),"branch":a.branch,"run_count":len(runs),"json_files":len(entries),"raw_records":raw_record_count,"valid_records":len(valid),"skipped_records":skipped_count,"top1_hits":sum(bool(x.get("top1")) for x in valid),"top1_rate":sum(bool(x.get("top1")) for x in valid)/len(valid) if valid else None,"runs":runs,"warnings":warnings,"sources":[x["source"] for x in entries]}
+    summary={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(),"branch":a.branch,"run_count":len(runs),"json_files":len(entries),"raw_records":raw_record_count,"valid_records":len(valid),"skipped_records":skipped_count,"top1_hits":sum(bool(x.get("top1")) for x in valid),"top1_rate":sum(bool(x.get("top1")) for x in valid)/len(valid) if valid else None,"four_plus_count":sum(isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4 for x in valid),"four_plus_top1_rate":sum(bool(x.get("top1")) for x in valid if isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4)/sum(1 for x in valid if isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4) if any(isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4 for x in valid) else None,"wrong_zero_margin_count":sum(not x.get("top1") and x.get("topScoreMargin")==0 for x in valid),"runs":runs,"warnings":warnings,"sources":[x["source"] for x in entries]}
     a.output.parent.mkdir(parents=True,exist_ok=True); a.json_output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text("\n".join(out)+"\n",encoding="utf-8"); a.json_output.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Generated {a.output}; runs={len(runs)} records={raw_record_count} valid={len(valid)} skipped={skipped_count}")
