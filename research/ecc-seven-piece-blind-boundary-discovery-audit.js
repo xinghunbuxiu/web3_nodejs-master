@@ -78,4 +78,4 @@ process.stdout.write(JSON.stringify({
  method:'For each adjacent pair, enumerate every contiguous window pair of length 3, 4, 5, or 6. Fit an orientation-preserving 2-D similarity transform and rank candidates by window RMS. No boundary index or correspondence is supplied to candidate generation; true suffix/prefix indices are used only after ranking to score discovery accuracy.',
  caveat:'This first-pass exact-coordinate experiment measures geometric candidate identifiability. It does not yet add coordinate quantization, noise, or an explicit false-accept threshold.',
  summaries,rows
-},null,2)+'\\n');
+},null,2)+'\n');
