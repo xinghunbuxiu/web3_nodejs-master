@@ -20,7 +20,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-full-window
           for seed in 20270241 20270242 20270243; do
-            printf '{"seed":"%s","samples":2}\\n' "$seed" | node research/ecc-seven-piece-full-window-audit.js > "artifacts/ecc-full-window/seed-$seed.json"
+            printf '%s\n' "{\"seed\":\"$seed\",\"samples\":2}" | node research/ecc-seven-piece-full-window-audit.js > "artifacts/ecc-full-window/seed-$seed.json"
           done
       - name: Upload raw sequence-alignment results
         uses: actions/upload-artifact@v4
