@@ -18,8 +18,7 @@ python research/image-to-pointcloud.py input.png \
 - `--representation pixels`: retain every foreground pixel as an individual point.
 - `--representation centroids` (default): aggregate stroke pixels into local centroids using `--cell-size`.
 - `--representation skeleton`: apply Zhang-Suen thinning first, then retain each skeleton pixel as a point. This is a centerline approximation, not a semantic understanding of the drawing.
-- `--min-pixels` filters sparse centroid bins; pixel and skeleton modes use one-pixel bins.
-- `--min-pixels` filters sparse bins.
+- `--min-pixels` filters sparse centroid bins; it must remain `1` for pixel and skeleton modes, which preserve individual pixels.
 
 The JSON records the selected representation, source dimensions and pixel coordinates and also provides normalized
 coordinates `u,v` in [0,1]. The SVG is a point-cloud diagnostic rendering, not a
