@@ -27,7 +27,7 @@ function nextScalar() {
   return k;
 }
 const ranges = [[0, 6], [6, 12], [12, 18], [18, 24], [24, 30], [30, 36], [36, 42]];
-const toXY = p => ({ x: Number(p.x) / 2 ** 200, y: Number(p.y) / 2 ** 200 });
+// Subtract exact integer coordinates before converting to Number. Converting absolute\n// 256-bit coordinates first loses low bits; adding unit-scale offsets to absolute\n// ~2^56 floats also rounds the offsets away. All comparisons below use anchor-relative\n// vectors, so the shared anchor is exactly zero and never enters floating arithmetic.\nconst deltaXY = (p, origin) => ({ x: Number(p.x - origin.x) / 2 ** 200, y: Number(p.y - origin.y) / 2 ** 200 });
 const rotate = (p, a, s) => ({ x: s * (p.x * Math.cos(a) - p.y * Math.sin(a)), y: s * (p.x * Math.sin(a) + p.y * Math.cos(a)) });
 const norm = p => Math.hypot(p.x, p.y);
 const all = [];
@@ -60,7 +60,7 @@ for (let si = 0; si < samples; si++) {
       { angle: 0, scale: 2 }
     ].map(t => {
       const v = rotate(localEnd, t.angle, t.scale);
-      return { ...t, endpoint: { x: priorBoundary.x + v.x, y: priorBoundary.y + v.y } };
+      return { ...t, endpointOffsetFromAnchor: v };
     });
     const baseline = reconstructions[0].endpoint;
     const divergences = reconstructions.slice(1).map(r => Math.hypot(r.endpoint.x - baseline.x, r.endpoint.y - baseline.y));
@@ -85,7 +85,7 @@ const ambiguity = columns.map((values, i) => ({
   meanRelativeEndpointDisplacement: values.reduce((a,b)=>a+b,0)/values.length,
   medianRelativeEndpointDisplacement: quantile(values,0.5),
   p95RelativeEndpointDisplacement: quantile(values,0.95),
-  minRelativeEndpointDisplacement: Math.min(...values)
+  minRelativeEndpointDisplacement: Math.min(...values),\n  zeroDisplacementComparisons: values.filter(v => v === 0).length,\n  nonzeroDisplacementComparisons: values.filter(v => v > 0).length
 }));
 const report = {
   experiment: 'seven-piece boundary reassembly identifiability',
