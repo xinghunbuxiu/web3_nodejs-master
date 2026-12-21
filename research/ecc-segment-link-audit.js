@@ -3,7 +3,7 @@
 // Search 6- and 7-round windows in source-faithful secp256k1 Comb trajectories.
 // Geometry matches are exploratory; exact endpoint/signature matches are reported separately.
 const crypto = require('node:crypto');
-const { add, mul, N } = require('./ecc-coordinate-leakage-audit');
+const { add, mul, N, P } = require('./ecc-coordinate-leakage-audit');
 const { p0 } = require('../Ecc/points');
 const { scalarDigits, buildTrajectory } = require('./ecc-trajectory-scale-audit');
 
@@ -23,13 +23,13 @@ function pointKey(p) {
   return p === null ? 'O' : p.x.toString(16) + ':' + p.y.toString(16);
 }
 function subtract(a, b) {
-  const neg = b === null ? null : { x: b.x, y: (require('./ecc-coordinate-leakage-audit').P - b.y) % require('./ecc-coordinate-leakage-audit').P };
+  const neg = b === null ? null : { x: b.x, y: (P - b.y) % P };
   return add(a, neg);
 }
 function normalized(points) {
   const minX = points.reduce((a,p)=>p.x<a?p.x:a,points[0].x);
   const maxX = points.reduce((a,p)=>p.x>a?p.x: a,points[0].x);
-  const minY = points.reduce((a,p)=>p.y<a?p.y:p.y,points[0].y);
+  const minY = points.reduce((a,p)=>p.y<a?p.y:a,points[0].y);
   const maxY = points.reduce((a,p)=>p.y>a?p.y: a,points[0].y);
   const span = [maxX-minX,maxY-minY].reduce((a,b)=>a>b?a:b);
   if (span === 0n) throw new Error('degenerate segment');
@@ -48,7 +48,7 @@ function makeSegments(trajectory, sample, length) {
   for(let start=0;start+length<=43;start++){
     const startPoint = start===0 ? null : trajectory.points[start-1];
     const endPoint = trajectory.points[start+length-1];
-    const points = [startPoint,...trajectory.points.slice(start,start+length)].map(p=>p===null?{x:0n,y:0n}:p);
+    const points = [startPoint===null?trajectory.points[start]:startPoint,...trajectory.points.slice(start,start+length)];
     let coefficient = null;
     for(let i=0;i<length;i++) coefficient = add(coefficient, mul(1n << BigInt(length-1-i), p0[trajectory.digits[start+i]]));
     const affineEnd = add(mul(1n << BigInt(length), startPoint), coefficient);
