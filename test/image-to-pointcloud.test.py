@@ -1,0 +1,58 @@
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+SCRIPT = Path(__file__).resolve().parents[1] / "research" / "image-to-pointcloud.py"
+SPEC = importlib.util.spec_from_file_location("image_to_pointcloud", SCRIPT)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class PointCloudExtractionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.image_path = self.root / "fixture.png"
+        image = Image.new("L", (6, 4), 255)
+        pixels = image.load()
+        pixels[0, 0] = 0
+        pixels[1, 0] = 32
+        pixels[4, 2] = 100
+        pixels[5, 3] = 127
+        image.save(self.image_path)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_dark_threshold_and_centroid_aggregation(self):
+        result = MODULE.extract_points(self.image_path, threshold=127,
+                                        polarity="dark", cell_size=2)
+        self.assertEqual(result["foregroundPixels"], 4)
+        self.assertEqual(result["pointCount"], 2)
+        self.assertEqual(result["points"][0]["pixels"], 2)
+        self.assertAlmostEqual(result["points"][0]["x"], 0.5)
+        self.assertAlmostEqual(result["points"][0]["y"], 0.0)
+
+    def test_light_polarity_and_min_pixels(self):
+        result = MODULE.extract_points(self.image_path, threshold=200,
+                                        polarity="light", cell_size=2,
+                                        min_pixels=4)
+        self.assertGreater(result["foregroundPixels"], 0)
+        self.assertEqual(result["pointCount"], 1)
+
+    def test_normalized_coordinates_and_svg_output(self):
+        result = MODULE.extract_points(self.image_path, threshold=127,
+                                        polarity="dark", cell_size=1)
+        self.assertTrue(all(0 <= p["u"] <= 1 and 0 <= p["v"] <= 1
+                            for p in result["points"]))
+        svg_path = self.root / "points.svg"
+        MODULE.write_svg(result, svg_path)
+        self.assertIn("<svg", svg_path.read_text(encoding="utf-8"))
+        self.assertEqual(result["pointCount"], 4)
+
+
+if __name__ == "__main__":
+    unittest.main()
