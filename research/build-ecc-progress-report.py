@@ -40,12 +40,18 @@ def rows_of(obj):
     for x in walk(obj):
         if any(k in x for k in ("trueRank","top1","skipped")) and any(k in x for k in ("commonCount","dropRate","join")): found.append(x)
     return list({json.dumps(x,sort_keys=True):x for x in found}.values())
+def parse_json_bytes(raw):
+    text=raw.decode("utf-8")
+    # Tolerate one legacy artifact that accidentally wrote the two characters \\ and n after JSON.
+    if text.endswith("\\\\n"): text=text[:-2]
+    return json.loads(text)
+
 def add_zip(blob,label,entries,warnings):
     try:
         with zipfile.ZipFile(io.BytesIO(blob)) as z:
             for n in z.namelist():
                 if n.endswith(".json"):
-                    try: entries.append({"source":label+":"+n,"data":json.loads(z.read(n))})
+                    try: entries.append({"source":label+":"+n,"data":parse_json_bytes(z.read(n))})
                     except Exception as e: warnings.append(f"JSON parse {label}:{n}: {e}")
     except Exception as e: warnings.append(f"ZIP parse {label}: {e}")
 def main():
@@ -60,7 +66,7 @@ def main():
     a=p.parse_args(); entries=[]; runs=[]; warnings=[]
     if a.artifacts_dir.exists():
         for f in a.artifacts_dir.rglob("*.json"):
-            try: entries.append({"source":str(f),"data":json.loads(f.read_text(encoding="utf-8"))})
+            try: entries.append({"source":str(f),"data":parse_json_bytes(f.read_bytes())})
             except Exception as e: warnings.append(f"JSON parse {f}: {e}")
         for f in a.artifacts_dir.rglob("*.zip"): add_zip(f.read_bytes(),str(f),entries,warnings)
     token=os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
