@@ -23,7 +23,7 @@ function fitAffine(src,dst){const M=[[0,0,0],[0,0,0],[0,0,0]],bx=[0,0,0],by=[0,0
 function fitSimilarity(src,dst){const mean=a=>mul(a.reduce((v,p)=>add(v,p),{x:0,y:0}),1/a.length),ms=mean(src),md=mean(dst);let den=0,re=0,im=0;
  for(let i=0;i<src.length;i++){const p=sub(src[i],ms),d=sub(dst[i],md);den+=p.x*p.x+p.y*p.y;re+=p.x*d.x+p.y*d.y;im+=p.x*d.y-p.y*d.x;}
  if(den<1e-20)return null;const a={x:re/den,y:im/den};return p=>({x:a.x*p.x-a.y*p.y+md.x-a.x*ms.x+a.y*ms.y,y:a.y*p.x+a.x*p.y+md.y-a.y*ms.x-a.x*ms.y});}
-function score(a,b,mode){const fn=mode==='affine'?fitAffine(a,b):fitSimilarity(a,b);if(!fn)return Infinity;let ss=0;for(let i=0;i<a.length;i++){const e=norm(sub(fn(a[i].p),b[i].p));ss+=e*e;}return Math.sqrt(ss/a.length);}
+function score(a,b,mode){const src=a.map(v=>v.p),dst=b.map(v=>v.p),fn=mode==='affine'?fitAffine(src,dst):fitSimilarity(src,dst);if(!fn)return Infinity;let ss=0;for(let i=0;i<a.length;i++){const e=norm(sub(fn(src[i]),dst[i]));ss+=e*e;}return Math.sqrt(ss/a.length);}
 function combos(items,k,start=0,prefix=[],out=[]){if(prefix.length===k){out.push(prefix);return out;}for(let i=start;i<=items.length-(k-prefix.length);i++)combos(items,k,i+1,[...prefix,items[i]],out);return out;}
 function partition(){const total=43,base=Math.floor(total/7),extra=total%7,unique=Array.from({length:7},(_,i)=>base+(i<extra?1:0)),ranges=[];let cursor=0;
  for(let i=0;i<7;i++){const start=i===0?0:cursor-6,end=cursor+unique[i]-1;ranges.push({start,end});cursor+=unique[i];}return ranges;}
