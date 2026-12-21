@@ -123,6 +123,18 @@ jobs:
               | node research/ecc-segment-link-audit.js \
               > "artifacts/ecc-segment-link-audit/seed-${seed}.json"
           done
+      - name: Render complete trajectory and seven-piece comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/ecc-seven-piece-reconstruction-plot.js 20270131
+      - name: Upload seven-piece trajectory visuals
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-visualization-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-visualization/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload 6/7-round segment-link reports
         if: always()
         uses: actions/upload-artifact@v4
