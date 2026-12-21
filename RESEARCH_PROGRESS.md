@@ -1,6 +1,6 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-21 15:34 UTC  
+> 生成时间：2026-12-21 15:35 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
@@ -8,7 +8,7 @@
 
 - 匹配的 Actions 运行：**60**
 - 成功运行：**50**
-- JSON 文件：**130**
+- JSON 文件：**132**
 - 原始记录：**29521**
 - 有效记录：**12552**
 - 跳过记录：**1195**
@@ -123,7 +123,15 @@
 
 ## 7. 采集警告
 
-- JSON parse run=50832450427 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=50832467907 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=50832467907 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=50832467907 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=50832467907 name=ecc-trajectory-scale-audit-50832467907
 - JSON parse run=50832450427 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=50832450427 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=50832450427 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
 - Artifact contained no JSON run=50832450427 name=ecc-trajectory-scale-audit-50832450427
+- JSON parse run=50832432245 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=50832432245 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=50832432245 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=50832432245 name=ecc-trajectory-scale-audit-50832432245
