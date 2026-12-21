@@ -15,11 +15,13 @@ python research/image-to-pointcloud.py input.png \
 
 - `--polarity dark`: treat pixels at or below the threshold as foreground.
 - `--polarity light`: treat pixels at or above the threshold as foreground.
-- `--cell-size 1`: retain every foreground pixel as a point.
-- Larger cells aggregate stroke pixels into local centroids, reducing point density.
+- `--representation pixels`: retain every foreground pixel as an individual point.
+- `--representation centroids` (default): aggregate stroke pixels into local centroids using `--cell-size`.
+- `--representation skeleton`: apply Zhang-Suen thinning first, then retain each skeleton pixel as a point. This is a centerline approximation, not a semantic understanding of the drawing.
+- `--min-pixels` filters sparse centroid bins; pixel and skeleton modes use one-pixel bins.
 - `--min-pixels` filters sparse bins.
 
-The JSON preserves source dimensions and pixel coordinates and also provides normalized
+The JSON records the selected representation, source dimensions and pixel coordinates and also provides normalized
 coordinates `u,v` in [0,1]. The SVG is a point-cloud diagnostic rendering, not a
 reconstruction result.
 
@@ -42,3 +44,4 @@ before reporting real-image extraction or reconstruction accuracy.
 
 This pipeline measures visible image geometry only. It does not infer or recover ECC
 private keys.
+\n## Representation comparison\n\nFor each real source image, run three fixed extractions: `pixels` (baseline), `centroids` (density reduction), and `skeleton` (centerline geometry). Compare foreground retention, point count, nearest-neighbor distances, and downstream segment-link precision/recall. Do not select a representation solely because it produces the cleanest-looking SVG; judge it against known source geometry or manually annotated landmarks.\n
