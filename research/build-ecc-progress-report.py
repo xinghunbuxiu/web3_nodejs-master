@@ -7,10 +7,27 @@ from pathlib import Path
 API="https://api.github.com"
 HINTS=("full-window-consensus","seven-piece","ecc-math-validation","affine-distortion","missing-boundary","spurious-boundary","blind-boundary","outlier-robustness","trajectory")
 
+class StripAuthOnCrossHostRedirect(urllib.request.HTTPRedirectHandler):
+    """Keep GitHub auth on API requests, but never forward it to signed blob hosts."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected:
+            old_host = urllib.parse.urlsplit(req.full_url).netloc
+            new_host = urllib.parse.urlsplit(newurl).netloc
+            if old_host.lower() != new_host.lower():
+                redirected.remove_header("Authorization")
+                redirected.remove_header("authorization")
+                redirected.remove_unredirected_header("Authorization")
+                redirected.remove_unredirected_header("authorization")
+        return redirected
+
+OPENER = urllib.request.build_opener(StripAuthOnCrossHostRedirect())
+
 def get(url, token=None):
     h={"Accept":"application/vnd.github+json","User-Agent":"ecc-progress-report/1.0"}
     if token: h["Authorization"]="Bearer "+token
-    with urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=60) as r: return r.read()
+    request=urllib.request.Request(url,headers=h)
+    with OPENER.open(request,timeout=60) as r: return r.read()
 def api(url,t): return json.loads(get(url,t))
 def walk(x):
     if isinstance(x,dict):
@@ -67,6 +84,8 @@ def main():
                     except Exception as e: warnings.append(f"Download artifact run={r['id']} {art.get('name')}: {e}")
             except Exception as e: warnings.append(f"List artifacts run={r['id']}: {e}")
     elif not a.local_only: warnings.append("GitHub API skipped: repository or GITHUB_TOKEN is unavailable.")
+    if runs and not entries:
+        raise SystemExit("Artifact collection failed: zero JSON files were downloaded; refusing to publish an empty report.")
     records=[]; raw_record_count=0; skipped_count=0
     seen_rows=set(); seen_skips=set()
     for e in entries:
