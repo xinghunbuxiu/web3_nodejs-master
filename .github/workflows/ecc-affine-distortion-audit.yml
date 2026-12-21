@@ -1,0 +1,34 @@
+name: ECC affine segment distortion audit
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+
+permissions:
+  contents: read
+
+jobs:
+  affine-distortion-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run independent affine distortion samples
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-affine-distortion
+          for seed in 20270211 20270212 20270213; do
+            printf '{"seed":"%s","samples":24}\n' "$seed" | node research/ecc-seven-piece-affine-distortion-audit.js > "artifacts/ecc-seven-piece-affine-distortion/seed-\${seed}.json"
+          done
+      - name: Upload affine distortion data
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-affine-distortion-\${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-affine-distortion/
+          if-no-files-found: error
+          retention-days: 30
