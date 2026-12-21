@@ -70,6 +70,8 @@ class PointCloudExtractionTests(unittest.TestCase):
         self.assertGreater(result["pointCount"], 0)
         self.assertLess(result["pointCount"], result["foregroundPixels"])
         self.assertEqual(result["cellSize"], 1)
+        self.assertEqual(result["skeletonTopology"]["components"], 1)
+        self.assertEqual(result["skeletonTopology"]["endpoints"], 2)
 
 
     def test_rejects_centroid_only_filter_for_other_representations(self):
@@ -80,6 +82,27 @@ class PointCloudExtractionTests(unittest.TestCase):
     def test_rejects_unknown_polarity(self):
         with self.assertRaisesRegex(ValueError, "polarity must be dark or light"):
             MODULE.extract_points(self.image_path, polarity="automatic")
+
+
+    def test_skeleton_topology_counts_components_endpoints_and_breaks(self):
+        connected = [
+            [False, False, False, False, False],
+            [True, True, True, True, True],
+            [False, False, False, False, False],
+        ]
+        topology = MODULE.skeleton_topology(connected)
+        self.assertEqual(topology["components"], 1)
+        self.assertEqual(topology["endpoints"], 2)
+        self.assertEqual(topology["junctions"], 0)
+
+        broken = [
+            [False, False, False, False, False],
+            [True, True, False, True, True],
+            [False, False, False, False, False],
+        ]
+        broken_topology = MODULE.skeleton_topology(broken)
+        self.assertEqual(broken_topology["components"], 2)
+        self.assertEqual(broken_topology["endpoints"], 4)
 
     def test_transparent_pixels_are_composited_as_background(self):
         rgba_path = self.root / "transparent.png"
