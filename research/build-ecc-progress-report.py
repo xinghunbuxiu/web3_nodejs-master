@@ -63,12 +63,22 @@ def main():
                     except Exception as e: warnings.append(f"Download artifact run={r['id']} {art.get('name')}: {e}")
             except Exception as e: warnings.append(f"List artifacts run={r['id']}: {e}")
     elif not a.local_only: warnings.append("GitHub API skipped: repository or GITHUB_TOKEN is unavailable.")
-    records=[]
+    records=[]; raw_record_count=0; skipped_count=0
     for e in entries:
-        for r in rows_of(e["data"]):
-            v=dict(r); v["_source"]=e["source"]; records.append(v)
-    valid=[r for r in records if not r.get("skipped")]
-    skipped=[r for r in records if r.get("skipped")]
+        payload=e["data"]
+        if isinstance(payload,dict):
+            if isinstance(payload.get("rows"),list):
+                raw_record_count += len(payload["rows"])
+                skipped_count += int(payload.get("skippedCases",0) or 0)
+            for r in rows_of(payload):
+                v=dict(r); v["_source"]=e["source"]; records.append(v)
+        else:
+            for r in rows_of(payload):
+                v=dict(r); v["_source"]=e["source"]; records.append(v)
+    # The experiment's top-level skippedCases is authoritative; avoid double-counting
+    # any row-level skipped markers when the JSON already supplies that aggregate.
+    valid=[r for r in records if "top1" in r and "trueRank" in r and not r.get("skipped")]
+    if raw_record_count == 0: raw_record_count=len(records)+skipped_count
     groups=defaultdict(list)
     for r in valid: groups[str(r.get("commonCount","unknown"))].append(r)
     out=["# ECC 研究进展（自动汇总）","",
@@ -79,9 +89,9 @@ def main():
       f"- 匹配的 Actions 运行：**{len(runs)}**",
       f"- 成功运行：**{sum(x.get('conclusion')=='success' for x in runs)}**",
       f"- JSON 文件：**{len(entries)}**",
-      f"- 原始记录：**{len(records)}**",
+      f"- 原始记录：**{raw_record_count}**",
       f"- 有效记录：**{len(valid)}**",
-      f"- 跳过记录：**{len(skipped)}**","",
+      f"- 跳过记录：**{skipped_count}**","",
       "## 2. Full-window consensus 实测指标",""]
     if valid:
         out += ["| 真实共享点数 | 有效记录 | Top-1 | 中位真实排名 |","|---:|---:|---:|---:|"]
@@ -112,8 +122,8 @@ def main():
       "- 保存原图哈希、预处理参数、阈值、坐标变换与 Artifact，确保复现。",
       "- 几何实验只验证轨迹结构与匹配方法；**不能据此反推出 ECC 私钥**."]
     if warnings: out += ["","## 6. 采集警告",""]+[f"- {x}" for x in warnings[:30]]
-    summary={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(),"branch":a.branch,"run_count":len(runs),"json_files":len(entries),"raw_records":len(records),"valid_records":len(valid),"skipped_records":len(skipped),"top1_hits":sum(bool(x.get("top1")) for x in valid),"top1_rate":sum(bool(x.get("top1")) for x in valid)/len(valid) if valid else None,"runs":runs,"warnings":warnings,"sources":[x["source"] for x in entries]}
+    summary={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(),"branch":a.branch,"run_count":len(runs),"json_files":len(entries),"raw_records":raw_record_count,"valid_records":len(valid),"skipped_records":skipped_count,"top1_hits":sum(bool(x.get("top1")) for x in valid),"top1_rate":sum(bool(x.get("top1")) for x in valid)/len(valid) if valid else None,"runs":runs,"warnings":warnings,"sources":[x["source"] for x in entries]}
     a.output.parent.mkdir(parents=True,exist_ok=True); a.json_output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text("\n".join(out)+"\n",encoding="utf-8"); a.json_output.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(f"Generated {a.output}; runs={len(runs)} records={len(records)} valid={len(valid)}")
+    print(f"Generated {a.output}; runs={len(runs)} records={raw_record_count} valid={len(valid)} skipped={skipped_count}")
 if __name__=="__main__": main()
