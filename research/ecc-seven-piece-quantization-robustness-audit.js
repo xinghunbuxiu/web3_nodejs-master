@@ -43,23 +43,31 @@ for(let sample=0;sample<samples;sample++){
    const prev=pieces[pi-1],cur=pieces[pi];
    const srcExact=cur.local.slice(0,overlap);
    const dstExact=prev.local.slice(prev.local.length-overlap);
-   const anchorSpan=norm(sub(srcExact[overlap-1],srcExact[0]));
-   for(const grid of grids){
-    const cases=[
-     {mode:'two-endpoints',src:[srcExact[0],srcExact[overlap-1]],dst:[dstExact[0],dstExact[overlap-1]],anchorCount:2},
-     {mode:'all-overlap-points',src:srcExact,dst:dstExact,anchorCount:overlap}
-    ];
-    for(const c of cases){
-     const qs=c.src.map(p=>quant(p,grid)),qd=c.dst.map(p=>quant(p,grid));
-     const apply=fit(qs,qd);
-     if(!apply){records.push({sample,overlap,grid,mode:c.mode,anchorCount:c.anchorCount,anchorSpan,degenerate:true,rms:null,max:null});continue;}
-     const residuals=cur.local.map((p,j)=>{
-      const got=apply(quant(p,grid)),absolute=points[cur.start+j];
-      const expected={x:Number(absolute.x-prev.origin.x)/2**200/prev.scale,y:Number(absolute.y-prev.origin.y)/2**200/prev.scale};
-      return norm(sub(got,expected));
-     });
-     records.push({sample,overlap,grid,mode:c.mode,anchorCount:c.anchorCount,anchorSpan,degenerate:false,rms:Math.sqrt(residuals.reduce((a,v)=>a+v*v,0)/residuals.length),max:Math.max(...residuals)});
-    }
+   const pairs=[];
+   for(let i=0;i<overlap;i++)for(let j=i+1;j<overlap;j++){
+    pairs.push({i,j,span:norm(sub(srcExact[j],srcExact[i]))});
+   }
+   pairs.sort((a,b)=>a.span-b.span);
+   const nearest=pairs[0],farthest=pairs[pairs.length-1],middle=pairs[Math.floor((pairs.length-1)/2)];
+   const cases=[
+    {mode:'two-nearest-span',pair:nearest,anchorCount:2},
+    {mode:'two-median-span',pair:middle,anchorCount:2},
+    {mode:'two-farthest-span',pair:farthest,anchorCount:2},
+    {mode:'all-overlap-points',indices:Array.from({length:overlap},(_,i)=>i),anchorCount:overlap}
+   ];
+   for(const grid of grids)for(const c of cases){
+    const indices=c.indices||[c.pair.i,c.pair.j];
+    const src=indices.map(i=>srcExact[i]),dst=indices.map(i=>dstExact[i]);
+    const anchorSpan=indices.length>1?norm(sub(src[indices.length-1],src[0])):0;
+    const qs=src.map(p=>quant(p,grid)),qd=dst.map(p=>quant(p,grid));
+    const apply=fit(qs,qd);
+    if(!apply){records.push({sample,overlap,grid,mode:c.mode,anchorCount:c.anchorCount,anchorSpan,degenerate:true,rms:null,max:null});continue;}
+    const residuals=cur.local.map((p,j)=>{
+     const got=apply(quant(p,grid)),absolute=points[cur.start+j];
+     const expected={x:Number(absolute.x-prev.origin.x)/2**200/prev.scale,y:Number(absolute.y-prev.origin.y)/2**200/prev.scale};
+     return norm(sub(got,expected));
+    });
+    records.push({sample,overlap,grid,mode:c.mode,anchorCount:c.anchorCount,anchorSpan,degenerate:false,rms:Math.sqrt(residuals.reduce((a,v)=>a+v*v,0)/residuals.length),max:Math.max(...residuals)});
    }
   }
  }
@@ -71,4 +79,4 @@ for(const overlap of overlaps)for(const grid of grids)for(const mode of ['two-en
  const rms=valid.map(r=>r.rms),max=valid.map(r=>r.max),span=v.map(r=>r.anchorSpan);
  summaries.push({overlapPoints:overlap,coordinateGrid:grid,fitMode:mode,pairComparisons:v.length,degenerateFits:v.length-valid.length,medianAnchorSpan:quantile(span,.5),medianRms:rms.length?quantile(rms,.5):null,p95Rms:rms.length?quantile(rms,.95):null,maxRms:rms.length?Math.max(...rms):null,medianMaxError:max.length?quantile(max,.5):null,p95MaxError:max.length?quantile(max,.95):null});
 }
-process.stdout.write(JSON.stringify({experiment:'seven-piece quantization and anchor-spacing robustness v2',curve:'secp256k1',seed,samples,routeStates:43,pieces:7,method:'Each piece independently translated to its first point and normalized by maximum radius. Adjacent pieces share 2, 3, 4, or 6 exact source states. Compare fitting only the first and last shared points against fitting all shared points. Quantize local coordinates at several grid sizes, then evaluate residuals against unquantized source coordinates in the previous piece frame.',gridMeaning:'0 is exact floating-point coordinates with no quantization; positive values are rounding steps in independently normalized piece coordinates.',summaries,records},null,2)+'\\n');
+process.stdout.write(JSON.stringify({experiment:'seven-piece quantization and anchor-spacing robustness v3',curve:'secp256k1',seed,samples,routeStates:43,pieces:7,method:'Each piece independently translated to its first point and normalized by maximum radius. Adjacent pieces share 2, 3, 4, or 6 exact source states. Compare two-point fits using the nearest, median-span, and farthest geometric anchor pairs against fitting all shared points. Quantize local coordinates at several grid sizes, then evaluate residuals against unquantized source coordinates in the previous piece frame.',gridMeaning:'0 is exact floating-point coordinates with no quantization; positive values are rounding steps in independently normalized piece coordinates.',summaries,records},null,2)+'\\n');
