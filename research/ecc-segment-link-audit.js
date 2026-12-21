@@ -107,6 +107,8 @@ function audit({seed='20261221',samples=16,topMatches=20}={}) {
     summary.push({
       segmentRounds:length,
       segments:segments.length,
+      firstSegmentGeometryPoints:segments.find(s=>s.startRound===1).shape.length,
+      subsequentSegmentGeometryPoints:segments.find(s=>s.startRound===2).shape.length,
       crossScalarShapeComparisons:comparisons,
       exactRepeatedTransitionGroups:exactTransitionGroups.length,
       exactRepeatedTransitionExamples:exactTransitionGroups.slice(0,10),
