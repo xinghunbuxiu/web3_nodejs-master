@@ -17,11 +17,11 @@ python research/image-to-pointcloud.py input.png \
 - `--polarity light`: treat pixels at or above the threshold as foreground.
 - `--representation pixels`: retain every foreground pixel as an individual point.
 - `--representation centroids` (default): aggregate stroke pixels into local centroids using `--cell-size`.
-- `--representation skeleton`: apply Zhang-Suen thinning first, then retain each skeleton pixel as a point. This is a centerline approximation, not a semantic understanding of the drawing.
+- `--representation skeleton`: apply Zhang-Suen thinning first, then retain each skeleton pixel as a point. This is a centerline approximation, not a semantic understanding of the drawing. The JSON also reports 8-connected component count, endpoint count, regular-pixel count, isolated pixels, and junction count to help detect breaks and branches.
 - `--min-pixels` filters sparse centroid bins; it must remain `1` for pixel and skeleton modes, which preserve individual pixels.
 
 The JSON records the selected representation, source dimensions and pixel coordinates and also provides normalized
-coordinates `u,v` in [0,1]. The SVG is a point-cloud diagnostic rendering, not a
+coordinates `u,v` in [0,1]. `skeletonTopology` is populated only for skeleton mode; other modes return `null`. The SVG is a point-cloud diagnostic rendering, not a
 reconstruction result.
 
 ## Experimental protocol
@@ -43,4 +43,4 @@ before reporting real-image extraction or reconstruction accuracy.
 
 This pipeline measures visible image geometry only. It does not infer or recover ECC
 private keys.
-\n## Representation comparison\n\nFor each real source image, run three fixed extractions: `pixels` (baseline), `centroids` (density reduction), and `skeleton` (centerline geometry). Compare foreground retention, point count, nearest-neighbor distances, and downstream segment-link precision/recall. Do not select a representation solely because it produces the cleanest-looking SVG; judge it against known source geometry or manually annotated landmarks.\n
+\n## Representation comparison\n\nFor each real source image, run three fixed extractions: `pixels` (baseline), `centroids` (density reduction), and `skeleton` (centerline geometry). Compare foreground retention, point count, connected components, endpoints, junctions, nearest-neighbor distances, and downstream segment-link precision/recall. Do not select a representation solely because it produces the cleanest-looking SVG; judge it against known source geometry or manually annotated landmarks.\n
