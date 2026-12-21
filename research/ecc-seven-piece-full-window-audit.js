@@ -23,7 +23,7 @@ function align(a,b,fn,tol){const n=a.length,m=b.length,dp=Array.from({length:n+1
  }
  return dp[n][m];}
 function q(a,p){if(!a.length)return null;let s=[...a].sort((x,y)=>x-y);return s[Math.floor((s.length-1)*p)];}
-const rows=[],rates=[.1,.3,.5],grids=[0,.001,.005,.01],tols=[.015,.04,.08],modes=['similarity','affine'];
+const rows=[],rates=[.1,.5],grids=[0,.005,.01],tols=[.02,.06],modes=['similarity','affine'];
 for(let sample=0;sample<samples;sample++){let pts=buildTrajectory(scalarDigits(scalar())).points,ranges=partition(),pieces=ranges.map((r,i)=>distort(localize(pts,r),i));
  for(let join=1;join<7;join++){let aBase=pieces[join-1].slice(-8),bBase=pieces[join].slice(0,8),shared=[...new Set(aBase.filter(v=>bBase.some(w=>w.id===v.id)).map(v=>v.id))];
  for(let rate of rates){let da=new Set(shared.filter(()=>rand()<rate)),db=new Set(shared.filter(()=>rand()<rate)),common=shared.filter(id=>!da.has(id)&&!db.has(id)).sort((x,y)=>x-y);if(common.length<3){rows.push({sample,join,dropRate:rate,commonCount:common.length,skipped:true});continue;}
