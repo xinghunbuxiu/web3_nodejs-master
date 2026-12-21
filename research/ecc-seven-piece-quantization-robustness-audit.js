@@ -10,7 +10,7 @@ if(!Number.isInteger(samples)||samples<1||samples>512)throw new Error('samples m
 const mask=(1n<<256n)-1n,digest=crypto.createHash('sha256').update(seed+':ecc-seven-piece-quantization-v1').digest('hex');
 let rng=BigInt('0x'+digest)||1n;
 function next(){rng^=rng<<13n;rng&=mask;rng^=rng>>7n;rng^=rng<<17n;rng&=mask;return rng;}
-function scalar(){let k=0n;while(k===0n||k>=N)k=next();return k;}
+function randomScalar(){let k=0n;while(k===0n||k>=N)k=next();return k;}
 const add=(a,b)=>({x:a.x+b.x,y:a.y+b.y}),sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y});
 const mul=(a,s)=>({x:a.x*s,y:a.y*s}),norm=p=>Math.hypot(p.x,p.y);
 const quant=(p,q)=>({x:Math.round(p.x/q)*q,y:Math.round(p.y/q)*q});
@@ -31,7 +31,7 @@ function partition(){
 const grids=[0.01,0.001,0.0001,0.00001,0];
 const results=[];
 for(let s=0;s<samples;s++){
- const t=buildTrajectory(scalarDigits(scalar())),points=t.points,ranges=partition();
+ const t=buildTrajectory(scalarDigits(randomScalar())),points=t.points,ranges=partition();
  const pieces=ranges.map(({start,end})=>{
   const o=points[start],raw=points.slice(start,end+1).map(p=>({x:Number(p.x-o.x)/2**200,y:Number(p.y-o.y)/2**200}));
   const scale=Math.max(...raw.map(norm));return {start,end,o,scale,local:raw.map(p=>mul(p,1/scale))};
