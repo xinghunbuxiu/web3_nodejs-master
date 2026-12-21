@@ -77,7 +77,7 @@ def main():
                 for art in arts:
                     artifact_name=(art.get("name") or "").lower()
                     relevant=("full-window","seven-piece","blind-boundary","affine-distortion",
-                              "missing-boundary","spurious-boundary","outlier-robustness","trajectory-scale")
+                              "missing-boundary","spurious-boundary","outlier-robustness","trajectory-scale","confidence-gate")
                     if not any(key in artifact_name for key in relevant): continue
                     if art.get("expired"): warnings.append(f"Expired artifact run={r['id']} name={art.get('name')}"); continue
                     try:
@@ -161,25 +161,40 @@ def main():
           f"- 错误排名中 score margin 为 0：**{zero_margin}/{len(wrong)}**" if wrong else "- 无错误排名样本",
           "- 同一合成轨迹可能在不同网格、丢失率和连接边界下重复采样；记录数不等于独立轨迹数。"]
     else: out.append("未解析到逐样本指标；本报告不会引用未由本次采集核验的历史百分比。")
-    out += ["","## 3. Actions 运行记录","","| Workflow | Run | 结论 | 更新时间 |","|---|---:|---|---|"]
+    gate_rows=[r for r in valid if r.get("_experiment")=="fresh-seed confidence gate confirmation" and isinstance(r.get("bestRmse"),(int,float))]
+    if gate_rows:
+        accepted=[r for r in gate_rows if r["bestRmse"]<=0.005]
+        gate_hits=sum(bool(r.get("top1")) for r in accepted)
+        out += ["","## 3. 置信度拒绝机制（冻结阈值 0.005）","",
+          f"- 新种子测试记录：**{len(gate_rows)}**",
+          f"- 接受：**{len(accepted)}**；拒绝：**{len(gate_rows)-len(accepted)}**；覆盖率：**{len(accepted)/len(gate_rows):.1%}**",
+          f"- 接受集 Top-1：**{gate_hits/len(accepted):.1%}**（{gate_hits}/{len(accepted)}）" if accepted else "- 接受集无样本",
+          "| 共享点数 | 测试数 | 接受数 | 接受集 Top-1 |",
+          "|---:|---:|---:|---:|"]
+        for k in [3,4,5,6]:
+            g=[r for r in gate_rows if r.get("commonCount")==k]
+            a2=[r for r in g if r["bestRmse"]<=0.005]
+            h=sum(bool(r.get("top1")) for r in a2)
+            out.append(f"| {k} | {len(g)} | {len(a2)} | {h/len(a2):.1%} |" if a2 else f"| {k} | {len(g)} | 0 | n/a |")
+    out += ["","## 4. Actions 运行记录","","| Workflow | Run | 结论 | 更新时间 |","|---|---:|---|---|"]
     for r in runs:
         title=(r.get("name") or r.get("path") or "workflow").replace("|","\\|")
         link=f"[{r.get('id')}]({r.get('html_url')})" if r.get("html_url") else str(r.get("id"))
         out.append(f"| {title} | {link} | {r.get('conclusion') or r.get('status')} | {r.get('updated_at') or 'n/a'} |")
     if not runs: out.append("| — | — | 未发现匹配运行 | — |")
-    out += ["","## 4. 已确认的研究边界","",
+    out += ["","## 5. 已确认的研究边界","",
       "1. 43 轮 comb multiplication 的中间状态可用于重建该实现的 scalar digit 路径，并与独立标量乘法交叉验证。",
       "2. 完整轨迹统一缩放后再切段保留整体几何关系；各段独立拟合会破坏段间相对位置和尺度。",
       "3. 对应点已知时，两个不同匹配点可确定保方向二维相似变换；一个点不足以确定旋转和尺度。",
       "4. Full-window monotonic consensus 加入全窗口一致性约束；三点重叠仍有歧义，应使用排名置信度与拒绝机制。",
       "5. 当前证据以合成、有序点列为主，尚未证明适用于真实图片点云、无序检测、遮挡或未知边界。","",
-      "## 5. 下一步","",
+      "## 6. 下一步","",
       "- 推进真实图片点云提取、去噪、骨架/轨迹候选生成和局部边缘窗口匹配。",
       "- 加入第一/第二名共识差、同分候选数、跨尺度稳定性等拒绝机制。",
       "- Holdout 按轨迹/seed 分组，避免同一轨迹的不同参数组合泄漏。",
       "- 保存原图哈希、预处理参数、阈值、坐标变换与 Artifact，确保复现。",
       "- 几何实验只验证轨迹结构与匹配方法；**不能据此反推出 ECC 私钥**."]
-    if warnings: out += ["","## 6. 采集警告",""]+[f"- {x}" for x in warnings[:30]]
+    if warnings: out += ["","## 7. 采集警告",""]+[f"- {x}" for x in warnings[:30]]
     summary={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(),"branch":a.branch,"run_count":len(runs),"json_files":len(entries),"raw_records":raw_record_count,"valid_records":len(valid),"skipped_records":skipped_count,"top1_hits":sum(bool(x.get("top1")) for x in valid),"top1_rate":sum(bool(x.get("top1")) for x in valid)/len(valid) if valid else None,"four_plus_count":sum(isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4 for x in valid),"four_plus_top1_rate":sum(bool(x.get("top1")) for x in valid if isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4)/sum(1 for x in valid if isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4) if any(isinstance(x.get("commonCount"),(int,float)) and x["commonCount"]>=4 for x in valid) else None,"wrong_zero_margin_count":sum(not x.get("top1") and x.get("topScoreMargin")==0 for x in valid),"runs":runs,"warnings":warnings,"sources":[x["source"] for x in entries]}
     a.output.parent.mkdir(parents=True,exist_ok=True); a.json_output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text("\n".join(out)+"\n",encoding="utf-8"); a.json_output.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
