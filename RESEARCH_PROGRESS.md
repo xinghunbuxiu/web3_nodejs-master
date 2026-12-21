@@ -1,107 +1,131 @@
-# ECC 轨迹几何与分段重组研究进展
+# ECC 研究进展（自动汇总）
 
-> 更新日期：2026-12-21  
-> 研究分支：`research/ecc-math-validation`  
-> 本报告区分已核验的 Artifact 结果、历史结论和待验证方向。几何实验研究轨迹结构与匹配，不构成 ECC 私钥恢复方法。
+> 生成时间：2026-12-21 14:46 UTC  
+> 分支：research/ecc-math-validation  
+> 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
-## 1. 当前研究目标
+## 1. 自动采集概况
 
-围绕 43-round comb multiplication 的中间状态轨迹，研究完整轨迹被分段、缩放、量化、缺点、插入伪点或施加仿射畸变后，能否仅凭局部窗口的几何一致性重新识别正确连接关系。
+- 匹配的 Actions 运行：**59**
+- 成功运行：**53**
+- JSON 文件：**0**
+- 原始记录：**0**
+- 有效记录：**0**
+- 跳过记录：**0**
 
-当前研究对象是**公开计算轨迹的几何结构和分段匹配问题**，不是从椭圆曲线公钥计算私钥。
+## 2. Full-window consensus 实测指标
 
-## 2. 已核验的核心实验
+未解析到逐样本指标；本报告不会引用未由本次采集核验的历史百分比。
 
-### 2.1 Full-window consensus 首轮实验
+## 3. Actions 运行记录
 
-Artifact 来源：run [50822678207](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678207)，Artifact `ecc-full-window-consensus-50822678207`。
+| Workflow | Run | 结论 | 更新时间 |
+|---|---:|---|---|
+| ECC full-window consensus independent holdout | [50824647469](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824647469) | success | 2026-12-21T14:40:50Z |
+| ECC full-window boundary consensus audit | [50824647288](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824647288) | success | 2026-12-21T14:40:43Z |
+| ECC missing boundary observations audit | [50824647188](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824647188) | success | 2026-12-21T14:40:34Z |
+| ECC affine segment distortion audit | [50824647306](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824647306) | success | 2026-12-21T14:40:29Z |
+| ECC boundary discovery with spurious observations | [50824647272](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824647272) | success | 2026-12-21T14:40:24Z |
+| ECC math validation and experiments | [50824647158](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824647158) | in_progress | 2026-12-21T14:40:15Z |
+| ECC full-window boundary consensus audit | [50824611122](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824611122) | success | 2026-12-21T14:40:15Z |
+| ECC boundary discovery with spurious observations | [50824611256](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824611256) | success | 2026-12-21T14:40:19Z |
+| ECC affine segment distortion audit | [50824611124](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824611124) | success | 2026-12-21T14:40:18Z |
+| ECC full-window consensus independent holdout | [50824611158](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824611158) | success | 2026-12-21T14:40:24Z |
+| ECC missing boundary observations audit | [50824611214](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824611214) | success | 2026-12-21T14:40:13Z |
+| ECC full-window consensus independent holdout | [50824515821](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824515821) | success | 2026-12-21T14:39:56Z |
+| ECC boundary discovery with spurious observations | [50824515829](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824515829) | success | 2026-12-21T14:39:47Z |
+| ECC affine segment distortion audit | [50824515799](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824515799) | success | 2026-12-21T14:39:42Z |
+| ECC full-window boundary consensus audit | [50824515637](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824515637) | success | 2026-12-21T14:39:46Z |
+| ECC missing boundary observations audit | [50824515494](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824515494) | success | 2026-12-21T14:39:43Z |
+| ECC math validation and experiments | [50824398457](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398457) | in_progress | 2026-12-21T14:38:55Z |
+| ECC affine segment distortion audit | [50824398373](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398373) | success | 2026-12-21T14:39:22Z |
+| ECC full-window consensus independent holdout | [50824398474](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398474) | success | 2026-12-21T14:39:18Z |
+| ECC full-window boundary consensus audit | [50824398368](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398368) | success | 2026-12-21T14:39:11Z |
+| ECC boundary discovery with spurious observations | [50824398453](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398453) | success | 2026-12-21T14:39:12Z |
+| ECC missing boundary observations audit | [50824398458](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398458) | success | 2026-12-21T14:39:09Z |
+| ECC missing boundary observations audit | [50824301372](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301372) | success | 2026-12-21T14:38:39Z |
+| ECC math validation and experiments | [50824301433](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301433) | in_progress | 2026-12-21T14:38:35Z |
+| ECC full-window boundary consensus audit | [50824301355](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301355) | success | 2026-12-21T14:38:37Z |
+| ECC boundary discovery with spurious observations | [50824301423](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301423) | success | 2026-12-21T14:38:32Z |
+| ECC affine segment distortion audit | [50824301456](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301456) | success | 2026-12-21T14:38:33Z |
+| ECC full-window consensus independent holdout | [50824301267](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301267) | success | 2026-12-21T14:39:15Z |
+| ECC math validation and experiments | [50824040406](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040406) | in_progress | 2026-12-21T14:37:12Z |
+| ECC affine segment distortion audit | [50824040298](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040298) | success | 2026-12-21T14:38:01Z |
+| ECC missing boundary observations audit | [50824040318](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040318) | success | 2026-12-21T14:37:57Z |
+| ECC boundary discovery with spurious observations | [50824040439](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040439) | success | 2026-12-21T14:38:06Z |
+| ECC full-window consensus independent holdout | [50824040308](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040308) | success | 2026-12-21T14:38:15Z |
+| ECC full-window boundary consensus audit | [50824040320](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040320) | success | 2026-12-21T14:37:44Z |
+| ECC missing boundary observations audit | [50824028156](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028156) | success | 2026-12-21T14:37:47Z |
+| ECC full-window boundary consensus audit | [50824028078](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028078) | success | 2026-12-21T14:37:36Z |
+| ECC affine segment distortion audit | [50824028043](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028043) | success | 2026-12-21T14:37:41Z |
+| ECC full-window consensus independent holdout | [50824028036](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028036) | success | 2026-12-21T14:37:29Z |
+| ECC boundary discovery with spurious observations | [50824028021](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028021) | success | 2026-12-21T14:37:56Z |
+| ECC math validation and experiments | [50824028048](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028048) | in_progress | 2026-12-21T14:45:31Z |
+| ECC affine segment distortion audit | [50823996683](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50823996683) | success | 2026-12-21T14:37:00Z |
+| ECC math validation and experiments | [50823996659](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50823996659) | in_progress | 2026-12-21T14:36:50Z |
+| ECC missing boundary observations audit | [50823996859](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50823996859) | success | 2026-12-21T14:37:03Z |
+| ECC boundary discovery with spurious observations | [50823996658](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50823996658) | success | 2026-12-21T14:37:09Z |
+| ECC full-window boundary consensus audit | [50823996628](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50823996628) | success | 2026-12-21T14:37:06Z |
+| ECC full-window consensus independent holdout | [50823996834](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50823996834) | success | 2026-12-21T14:37:20Z |
+| ECC affine segment distortion audit | [50822678402](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678402) | success | 2026-12-21T14:30:34Z |
+| ECC missing boundary observations audit | [50822678346](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678346) | success | 2026-12-21T14:30:50Z |
+| ECC full-window consensus independent holdout | [50822678327](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678327) | success | 2026-12-21T14:30:44Z |
+| ECC boundary discovery with spurious observations | [50822678123](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678123) | success | 2026-12-21T14:30:39Z |
+| ECC full-window boundary consensus audit | [50822678207](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678207) | success | 2026-12-21T14:30:39Z |
+| ECC math validation and experiments | [50822678415](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678415) | success | 2026-12-21T14:41:13Z |
+| ECC affine segment distortion audit | [50822651264](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822651264) | success | 2026-12-21T14:30:29Z |
+| ECC missing boundary observations audit | [50822651186](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822651186) | success | 2026-12-21T14:30:26Z |
+| ECC boundary discovery with spurious observations | [50822651209](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822651209) | success | 2026-12-21T14:30:19Z |
+| ECC full-window boundary consensus audit | [50822651301](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822651301) | success | 2026-12-21T14:30:14Z |
+| ECC full-window consensus independent holdout | [50822651435](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822651435) | success | 2026-12-21T14:30:48Z |
+| ECC math validation and experiments | [50822651208](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822651208) | success | 2026-12-21T14:40:28Z |
+| ECC missing boundary observations audit | [50822646961](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822646961) | success | 2026-12-21T14:30:11Z |
 
-- 3 个 seed JSON 文件。
-- 591 条候选记录，500 条有效记录，91 条跳过记录。
-- 有效记录 Top-1：**448/500（89.6%）**。
-- 各真实共享点数分组：
+## 4. 已确认的研究边界
 
-| 真实共享点数 | 有效记录 | Top-1 |
-|---:|---:|---:|
-| 3 | 152 | 74.34% |
-| 4 | 140 | 92.14% |
-| 5 | 136 | 98.53% |
-| 6 | 72 | 100.00% |
+1. 43 轮 comb multiplication 的中间状态可用于重建该实现的 scalar digit 路径，并与独立标量乘法交叉验证。
+2. 完整轨迹统一缩放后再切段保留整体几何关系；各段独立拟合会破坏段间相对位置和尺度。
+3. 对应点已知时，两个不同匹配点可确定保方向二维相似变换；一个点不足以确定旋转和尺度。
+4. Full-window monotonic consensus 加入全窗口一致性约束；三点重叠仍有歧义，应使用排名置信度与拒绝机制。
+5. 当前证据以合成、有序点列为主，尚未证明适用于真实图片点云、无序检测、遮挡或未知边界。
 
-这些记录来自合成轨迹在不同连接边界、量化网格和丢失率组合下的重复采样，不能把 500 条记录视为 500 条独立轨迹。
+## 5. 下一步
 
-### 2.2 独立 Full-window holdout
+- 推进真实图片点云提取、去噪、骨架/轨迹候选生成和局部边缘窗口匹配。
+- 加入第一/第二名共识差、同分候选数、跨尺度稳定性等拒绝机制。
+- Holdout 按轨迹/seed 分组，避免同一轨迹的不同参数组合泄漏。
+- 保存原图哈希、预处理参数、阈值、坐标变换与 Artifact，确保复现。
+- 几何实验只验证轨迹结构与匹配方法；**不能据此反推出 ECC 私钥**.
 
-Artifact 来源：run [50822678327](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50822678327)，Artifact `ecc-full-window-consensus-holdout-50822678327`。
+## 6. 采集警告
 
-- 使用 3 个独立 seed：20270251、20270252、20270253。
-- 每个 seed 16 条合成轨迹，共 48 条 holdout 轨迹。
-- 原始候选记录：2,403；有效记录：2,052；跳过记录：351。
-- Top-1：**1,778/2,052（86.65%）**。
-- 中位真实排名：**1**。
-- 共享点数不少于 4 的 Top-1：**1,358/1,424（95.37%）**。
-
-| 真实共享点数 | 有效记录 | Top-1 |
-|---:|---:|---:|
-| 3 | 628 | 66.88% |
-| 4 | 552 | 90.76% |
-| 5 | 516 | 97.67% |
-| 6 | 356 | 99.16% |
-
-错误排名诊断：
-- 错误排名记录：274。
-- 其中 score margin 为 0 的记录：241。
-- 这说明当前主要瓶颈不是拟合残差本身，而是多个候选在共识分数上并列或难以区分；系统应支持低置信度拒绝，而不是强制输出一个连接结果。
-
-> 注意：这里的 margin 为 0 是该 Artifact 定义的 score margin 字段结果，不等同于真实世界概率为 0，也不代表候选在所有几何特征上完全相同。
-
-## 3. 方法层面已经得到的结论
-
-1. 源码忠实的 43-round comb 路径按每轮 `R <- 2R + p0[digit]` 生成中间状态，末尾再加入 offset；轨迹审计可与独立 scalar multiplication 结果交叉验证。
-2. 对完整轨迹统一缩放后再切段，会保留段间整体几何关系；对各段独立拟合会破坏全局相对位置和尺度。
-3. 在对应点已知的前提下，两个不同匹配点足以确定二维保方向相似变换；一个点只能约束平移。
-4. Full-window monotonic consensus 将局部拟合扩展为整段窗口的单调一对一共识匹配，较单纯依赖局部锚点残差更有判别力。
-5. 共享点数增加时，合成 holdout 的 Top-1 表现明显改善；三点重叠仍然存在显著歧义。
-6. 独立仿射畸变、缺失边界、伪边界和离群点实验已建立相应测试脚本，但各实验的合成假设不同，结果不可直接合并成一个统一成功率。
-
-## 4. 已知限制
-
-- 目前大部分证据来自有序、合成的轨迹点列，不等同于从真实图片中提取的无序点云。
-- 当前窗口搜索利用了候选窗口的有序结构；不能据此声称已解决完全未知分段、未知方向和无序点集的全局重组。
-- 相似变换和仿射变换的拟合结果依赖对应点假设；真实图像中的点检测误差、遮挡、漏检和伪点会改变问题难度。
-- 量化、丢点和伪点参数范围有限，不能外推到任意噪声分布。
-- 中位真实排名为 1 并不代表所有样本都可靠；必须同时报告 Top-1、margin、并列数和拒绝率。
-
-## 5. 下一阶段
-
-### A. 置信度与拒绝机制
-- 统计第一名与第二名的共识差、score margin 和并列候选数量。
-- 按共享点数、丢失率、量化网格分别校准置信度。
-- 引入 abstain / reject：证据不足时输出“无法确定”，而不是强行拼接。
-
-### B. 真实图片点云验证
-- 将真实测试图片发布到 Cloudflare 测试展示页，保留可直接访问的结果链接。
-- 从图像提取点云，记录原图哈希、预处理、阈值、坐标系和检测结果。
-- 先验证点云提取与轨迹候选，再验证局部窗口匹配；不把合成数据的成功率当作图像实验结果。
-
-### C. 实验数据治理
-- Python 汇总器自动读取 Actions runs 与 Artifacts。
-- 通过 experiment、seed 和逐条记录内容去重，避免重复触发的工作流把同一批样本重复计数。
-- 自动输出 Markdown 报告与 JSON 汇总。
-- 报告应保留 Artifact 来源、运行链接、有效数、跳过数、样本独立性说明和采集警告。
-
-## 6. 自动化实现状态
-
-- [x] 新增 `research/build-ecc-progress-report.py`。
-- [x] 汇总 Actions runs 和 JSON Artifact。
-- [x] 统计 Top-1、共享点数分组、中位真实排名。
-- [x] 统计顶层 `skippedCases`。
-- [x] 对相同 experiment / seed / row 内容去重，避免重复工作流污染样本量。
-- [x] 报告 score margin 为 0 的错误排名数量。
-- [x] 将报告任务接入现有 `ecc-math-validation.yml`，避免新工作流尚未进入默认分支而无法触发。
-- [ ] 等待当前主工作流完成，并确认报告 job 成功提交 `RESEARCH_PROGRESS.md` 和 `research/progress-summary.json`。
-- [ ] 对汇总器执行端到端验证，检查自动报告数字与 Artifact 手工复算一致。
-
-## 7. 重要边界
-
-本研究仅分析 ECC 公开计算路径的轨迹几何、点云分段和匹配方法。椭圆曲线离散对数问题在正确参数下仍然具有计算困难性；上述几何实验没有证明可以从公钥反推出私钥，也不应被描述为私钥恢复进展。
+- Download artifact run=50824647469 ecc-full-window-consensus-holdout-50824647469: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824647288 ecc-full-window-consensus-50824647288: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824647188 ecc-seven-piece-missing-boundary-50824647188: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824647306 ecc-seven-piece-affine-distortion-50824647306: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824611122 ecc-full-window-consensus-50824611122: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824611124 ecc-seven-piece-affine-distortion-50824611124: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824611158 ecc-full-window-consensus-holdout-50824611158: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824611214 ecc-seven-piece-missing-boundary-50824611214: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824515821 ecc-full-window-consensus-holdout-50824515821: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824515799 ecc-seven-piece-affine-distortion-50824515799: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824515637 ecc-full-window-consensus-50824515637: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824515494 ecc-seven-piece-missing-boundary-50824515494: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824398457 ecc-seven-piece-visualization-50824398457: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824398457 ecc-trajectory-scale-audit-50824398457: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824398373 ecc-seven-piece-affine-distortion-50824398373: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824398474 ecc-full-window-consensus-holdout-50824398474: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824398368 ecc-full-window-consensus-50824398368: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824398458 ecc-seven-piece-missing-boundary-50824398458: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301372 ecc-seven-piece-missing-boundary-50824301372: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301433 ecc-seven-piece-visualization-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301433 ecc-trajectory-scale-audit-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301355 ecc-full-window-consensus-50824301355: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301456 ecc-seven-piece-affine-distortion-50824301456: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301267 ecc-full-window-consensus-holdout-50824301267: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824040406 ecc-seven-piece-visualization-50824040406: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824040406 ecc-trajectory-scale-audit-50824040406: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824040298 ecc-seven-piece-affine-distortion-50824040298: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824040318 ecc-seven-piece-missing-boundary-50824040318: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824040308 ecc-full-window-consensus-holdout-50824040308: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824040320 ecc-full-window-consensus-50824040320: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
