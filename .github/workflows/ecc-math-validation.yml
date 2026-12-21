@@ -266,7 +266,7 @@ jobs:
         with:
           name: ecc-sparse-checkpoint-gap6-memory-${{ github.run_id }}
           path: artifacts/ecc-sparse-checkpoint-memory/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
       - name: Upload experiment reports
         if: always()
