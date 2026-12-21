@@ -63,8 +63,12 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         raise ValueError("threshold must be in [0, 255]")
     if cell_size < 1 or min_pixels < 1:
         raise ValueError("cell_size and min_pixels must be positive")
+    if polarity not in ("dark", "light"):
+        raise ValueError("polarity must be dark or light")
     if representation not in ("pixels", "centroids", "skeleton"):
         raise ValueError("representation must be pixels, centroids, or skeleton")
+    if representation != "centroids" and min_pixels != 1:
+        raise ValueError("min_pixels is only applicable to centroids representation")
 
     with Image.open(image_path) as source:
         source = ImageOps.exif_transpose(source)
