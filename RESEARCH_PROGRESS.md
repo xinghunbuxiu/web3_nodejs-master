@@ -1,13 +1,13 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-21 14:48 UTC  
+> 生成时间：2026-12-21 14:49 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
 ## 1. 自动采集概况
 
 - 匹配的 Actions 运行：**59**
-- 成功运行：**55**
+- 成功运行：**56**
 - JSON 文件：**0**
 - 原始记录：**0**
 - 有效记录：**0**
@@ -42,19 +42,19 @@
 | ECC full-window boundary consensus audit | [50824398368](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398368) | success | 2026-12-21T14:39:11Z |
 | ECC boundary discovery with spurious observations | [50824398453](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398453) | success | 2026-12-21T14:39:12Z |
 | ECC missing boundary observations audit | [50824398458](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398458) | success | 2026-12-21T14:39:09Z |
-| ECC math validation and experiments | [50824398457](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398457) | in_progress | 2026-12-21T14:47:26Z |
+| ECC math validation and experiments | [50824398457](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824398457) | success | 2026-12-21T14:48:40Z |
 | ECC missing boundary observations audit | [50824301372](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301372) | success | 2026-12-21T14:38:39Z |
-| ECC math validation and experiments | [50824301433](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301433) | in_progress | 2026-12-21T14:38:35Z |
 | ECC full-window boundary consensus audit | [50824301355](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301355) | success | 2026-12-21T14:38:37Z |
 | ECC boundary discovery with spurious observations | [50824301423](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301423) | success | 2026-12-21T14:38:32Z |
 | ECC affine segment distortion audit | [50824301456](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301456) | success | 2026-12-21T14:38:33Z |
 | ECC full-window consensus independent holdout | [50824301267](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301267) | success | 2026-12-21T14:39:15Z |
-| ECC math validation and experiments | [50824040406](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040406) | in_progress | 2026-12-21T14:37:12Z |
+| ECC math validation and experiments | [50824301433](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824301433) | in_progress | 2026-12-21T14:48:47Z |
 | ECC affine segment distortion audit | [50824040298](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040298) | success | 2026-12-21T14:38:01Z |
 | ECC missing boundary observations audit | [50824040318](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040318) | success | 2026-12-21T14:37:57Z |
 | ECC boundary discovery with spurious observations | [50824040439](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040439) | success | 2026-12-21T14:38:06Z |
 | ECC full-window consensus independent holdout | [50824040308](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040308) | success | 2026-12-21T14:38:15Z |
 | ECC full-window boundary consensus audit | [50824040320](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040320) | success | 2026-12-21T14:37:44Z |
+| ECC math validation and experiments | [50824040406](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824040406) | in_progress | 2026-12-21T14:47:57Z |
 | ECC missing boundary observations audit | [50824028156](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028156) | success | 2026-12-21T14:37:47Z |
 | ECC full-window boundary consensus audit | [50824028078](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028078) | success | 2026-12-21T14:37:36Z |
 | ECC affine segment distortion audit | [50824028043](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50824028043) | success | 2026-12-21T14:37:41Z |
@@ -123,9 +123,9 @@
 - Download artifact run=50824398457 ecc-seven-piece-blind-boundary-noise-50824398457: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
 - Download artifact run=50824398457 ecc-trajectory-scale-audit-50824398457: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
 - Download artifact run=50824301372 ecc-seven-piece-missing-boundary-50824301372: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301355 ecc-full-window-consensus-50824301355: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301456 ecc-seven-piece-affine-distortion-50824301456: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301267 ecc-full-window-consensus-holdout-50824301267: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
 - Download artifact run=50824301433 ecc-seven-piece-blind-boundary-discovery-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
 - Download artifact run=50824301433 ecc-seven-piece-quantization-robustness-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
-- Download artifact run=50824301433 ecc-seven-piece-blind-boundary-noise-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
-- Download artifact run=50824301433 ecc-seven-piece-visualization-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
-- Download artifact run=50824301433 ecc-seven-piece-outlier-robustness-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
-- Download artifact run=50824301433 ecc-trajectory-scale-audit-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
+- Download artifact run=50824301433 ecc-seven-piece-boundary-reassembly-50824301433: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.
