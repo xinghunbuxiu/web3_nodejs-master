@@ -84,13 +84,14 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
     foreground_count = sum(sum(row) for row in mask)
     if representation == "skeleton":
         mask = zhang_suen_thinning(mask)
+    bin_size = 1 if representation in ("pixels", "skeleton") else cell_size
     bins: dict[tuple[int, int], list[int]] = {}
 
     for y in range(height):
         for x in range(width):
             if not mask[y][x]:
                 continue
-            key = (x // cell_size, y // cell_size)
+            key = (x // bin_size, y // bin_size)
             acc = bins.setdefault(key, [0, 0, 0])
             acc[0] += x
             acc[1] += y
@@ -121,7 +122,7 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         "height": height,
         "threshold": threshold,
         "polarity": polarity,
-        "cellSize": cell_size,
+        "cellSize": bin_size,
         "minPixels": min_pixels,
         "foregroundPixels": foreground_count,
         "pointCount": len(points),
