@@ -292,3 +292,5 @@ jobs:
           retention-days: 30
 
 # Segment-link audit includes a regression check for first-window geometry point counts.
+
+# Re-run boundary reassembly audit after adding its artifact step.
