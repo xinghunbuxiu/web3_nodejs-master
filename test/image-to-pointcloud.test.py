@@ -72,6 +72,7 @@ class PointCloudExtractionTests(unittest.TestCase):
         self.assertEqual(result["cellSize"], 1)
         self.assertEqual(result["skeletonTopology"]["components"], 1)
         self.assertEqual(result["skeletonTopology"]["endpoints"], 2)
+        self.assertEqual(result["endpointConnectionCandidates"]["candidateCount"], 0)
 
 
     def test_rejects_centroid_only_filter_for_other_representations(self):
@@ -103,6 +104,23 @@ class PointCloudExtractionTests(unittest.TestCase):
         broken_topology = MODULE.skeleton_topology(broken)
         self.assertEqual(broken_topology["components"], 2)
         self.assertEqual(broken_topology["endpoints"], 4)
+
+
+    def test_endpoint_link_candidates_rank_facing_broken_strokes(self):
+        broken = [[False] * 20 for _ in range(7)]
+        for x in range(1, 6):
+            broken[3][x] = True
+        for x in range(8, 13):
+            broken[3][x] = True
+        result = MODULE.endpoint_connection_candidates(
+            broken, max_gap_ratio=0.2, min_alignment=0.5)
+        self.assertEqual(result["endpointCount"], 4)
+        self.assertEqual(result["candidateCount"], 1)
+        candidate = result["candidates"][0]
+        self.assertEqual(candidate["a"], [5, 3])
+        self.assertEqual(candidate["b"], [8, 3])
+        self.assertAlmostEqual(candidate["alignment"], 1.0)
+        self.assertAlmostEqual(candidate["distancePixels"], 3.0)
 
     def test_transparent_pixels_are_composited_as_background(self):
         rgba_path = self.root / "transparent.png"
