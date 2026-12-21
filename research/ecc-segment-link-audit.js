@@ -114,6 +114,29 @@ function audit({seed='20261221',samples=16,topMatches=20}={}) {
       bestCrossScalarShapeDistance:best.length?best[0].distance:null
     });
   }
+  // Build a mixed 6/7-round endpoint graph. This catches links missed by
+  // comparing each window length in isolation.
+  const mixed = [6,7].flatMap(length => paths.flatMap((p,i) =>
+    makeSegments({...p.trajectory,digits:p.digits},i,length).map(s=>({...s,length}))
+  ));
+  const mixedStarts = new Map();
+  for (const s of mixed) {
+    if (!mixedStarts.has(s.startKey)) mixedStarts.set(s.startKey,[]);
+    mixedStarts.get(s.startKey).push(s);
+  }
+  const mixedLinks = { total:0, sameScalar:0, crossScalar:0, byLengthPair:{} };
+  for (const a of mixed) {
+    for (const b of (mixedStarts.get(a.endKey)||[])) {
+      if (a.id===b.id) continue;
+      mixedLinks.total++;
+      const same = a.sample===b.sample;
+      if (same) mixedLinks.sameScalar++; else mixedLinks.crossScalar++;
+      const key = a.length+'->'+b.length;
+      if (!mixedLinks.byLengthPair[key]) mixedLinks.byLengthPair[key]={total:0,sameScalar:0,crossScalar:0};
+      mixedLinks.byLengthPair[key].total++;
+      if (same) mixedLinks.byLengthPair[key].sameScalar++; else mixedLinks.byLengthPair[key].crossScalar++;
+    }
+  }
   candidates.sort((a,b)=>a.distance-b.distance);
   return {
     curve:'secp256k1',
@@ -123,6 +146,7 @@ function audit({seed='20261221',samples=16,topMatches=20}={}) {
     segmentDefinition:'Each length-L segment contains its incoming state plus L successive states. Its exact affine transition is R_end = 2^L * R_start + C.',
     geometryMethod:'Independent translation and one shared positive uniform scale per segment; no rotation, reflection, axis swap, or nonlinear warp. Lower distance means more similar sampled polylines.',
     summaries:summary,
+    mixedLengthEndpointLinks:mixedLinks,
     topCrossScalarShapeMatches:candidates.slice(0,topMatches),
     interpretation:'Exact repeated transition signatures mean the same group contribution C, not a recovered scalar. Exact cross-scalar endpoint links are stronger than visual matches. Geometric nearest neighbours are exploratory and require a permutation/null comparison before being treated as non-random structure.'
   };
