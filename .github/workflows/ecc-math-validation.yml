@@ -28,7 +28,7 @@ jobs:
       - name: Install image extraction dependency
         run: python -m pip install -r requirements-image-pointcloud.txt
       - name: Test raster point-cloud extraction on deterministic fixtures
-        run: python -m unittest test/image-to-pointcloud.test.py -v
+        run: python test/image-to-pointcloud.test.py -v
 
   ecc-math-validation:
     runs-on: ubuntu-latest
