@@ -113,6 +113,24 @@ jobs:
           path: artifacts/ecc-cross-scalar-shape-audit/
           if-no-files-found: warn
           retention-days: 30
+      - name: Run 6/7-round segment-link audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-segment-link-audit
+          for seed in 20270121 20270122 20270123; do
+            printf '{"seed":"%s","samples":16,"topMatches":20}\n' "$seed" \
+              | node research/ecc-segment-link-audit.js \
+              > "artifacts/ecc-segment-link-audit/seed-${seed}.json"
+          done
+      - name: Upload 6/7-round segment-link reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-segment-link-audit-${{ github.run_id }}
+          path: artifacts/ecc-segment-link-audit/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Run preregistered public-point stride shape sweep
         shell: bash
         run: |
