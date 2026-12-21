@@ -94,6 +94,10 @@ function audit({seed='20261221',samples=16,topMatches=20}={}) {
     for(let i=0;i<segments.length;i++){
       for(let j=i+1;j<segments.length;j++){
         if(segments[i].sample===segments[j].sample) continue;
+        // The first window starts at the point at infinity, which has no affine
+        // coordinates. Exclude it from shape comparisons rather than comparing
+        // L points against L+1 points; exact endpoint/transition audits keep it.
+        if(segments[i].shape.length!==segments[j].shape.length) continue;
         const distance=shapeDistance(segments[i].shape,segments[j].shape);
         comparisons++;
         if(best.length<topMatches||distance<best[best.length-1].distance){
@@ -146,7 +150,7 @@ function audit({seed='20261221',samples=16,topMatches=20}={}) {
     samples,
     source:'Ecc/eth.js source-faithful 43-round recurrence R <- 2R + p0[digit]; no final p0[64] offset is included in the 43 intermediate states',
     segmentDefinition:'Each length-L segment contains its incoming state plus L successive states. Its exact affine transition is R_end = 2^L * R_start + C.',
-    geometryMethod:'Independent translation and one shared positive uniform scale per segment; no rotation, reflection, axis swap, or nonlinear warp. Lower distance means more similar sampled polylines.',
+    geometryMethod:'Independent translation and one shared positive uniform scale per segment; no rotation, reflection, axis swap, or nonlinear warp. The first window begins at infinity and is excluded from shape-distance comparisons because it has L affine points rather than L+1; it remains included in exact transition and endpoint audits. Lower distance means more similar sampled polylines.',
     summaries:summary,
     mixedLengthEndpointLinks:mixedLinks,
     topCrossScalarShapeMatches:candidates.slice(0,topMatches),
