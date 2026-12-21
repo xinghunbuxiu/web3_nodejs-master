@@ -14,12 +14,57 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 
+def zhang_suen_thinning(mask):
+    """Return a one-pixel-wide approximation using Zhang-Suen thinning."""
+    height = len(mask)
+    width = len(mask[0]) if height else 0
+    pixels = [row[:] for row in mask]
+    while True:
+        changed = False
+        for phase in (0, 1):
+            remove = []
+            for y in range(1, height - 1):
+                for x in range(1, width - 1):
+                    if not pixels[y][x]:
+                        continue
+                    p2 = pixels[y - 1][x]
+                    p3 = pixels[y - 1][x + 1]
+                    p4 = pixels[y][x + 1]
+                    p5 = pixels[y + 1][x + 1]
+                    p6 = pixels[y + 1][x]
+                    p7 = pixels[y + 1][x - 1]
+                    p8 = pixels[y][x - 1]
+                    p9 = pixels[y - 1][x - 1]
+                    neighbors = (p2, p3, p4, p5, p6, p7, p8, p9)
+                    count = sum(neighbors)
+                    transitions = sum(
+                        1 for i in range(8)
+                        if not neighbors[i] and neighbors[(i + 1) % 8]
+                    )
+                    if not (2 <= count <= 6 and transitions == 1):
+                        continue
+                    if phase == 0:
+                        condition = not (p2 and p4 and p6) and not (p4 and p6 and p8)
+                    else:
+                        condition = not (p2 and p4 and p8) and not (p2 and p6 and p8)
+                    if condition:
+                        remove.append((x, y))
+            if remove:
+                changed = True
+                for x, y in remove:
+                    pixels[y][x] = False
+        if not changed:
+            return pixels
+
+
 def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark",
-                   cell_size: int = 3, min_pixels: int = 1):
+                   cell_size: int = 3, min_pixels: int = 1, representation: str = "centroids"):
     if not 0 <= threshold <= 255:
         raise ValueError("threshold must be in [0, 255]")
     if cell_size < 1 or min_pixels < 1:
         raise ValueError("cell_size and min_pixels must be positive")
+    if representation not in ("pixels", "centroids", "skeleton"):
+        raise ValueError("representation must be pixels, centroids, or skeleton")
 
     with Image.open(image_path) as source:
         source = ImageOps.exif_transpose(source)
@@ -29,16 +74,22 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
     source_sha256 = hashlib.sha256(image_path.read_bytes()).hexdigest()
     width, height = image.size
     pixels = image.load()
+    mask = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            value = pixels[x, y]
+            row.append(value <= threshold if polarity == "dark" else value >= threshold)
+        mask.append(row)
+    foreground_count = sum(sum(row) for row in mask)
+    if representation == "skeleton":
+        mask = zhang_suen_thinning(mask)
     bins: dict[tuple[int, int], list[int]] = {}
-    foreground_count = 0
 
     for y in range(height):
         for x in range(width):
-            value = pixels[x, y]
-            selected = value <= threshold if polarity == "dark" else value >= threshold
-            if not selected:
+            if not mask[y][x]:
                 continue
-            foreground_count += 1
             key = (x // cell_size, y // cell_size)
             acc = bins.setdefault(key, [0, 0, 0])
             acc[0] += x
@@ -65,6 +116,7 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         "source": image_path.name,
         "sourceSha256": source_sha256,
         "alphaComposite": "white",
+        "representation": representation,
         "width": width,
         "height": height,
         "threshold": threshold,
@@ -106,10 +158,12 @@ def main():
                         help="pixel bin width; 1 keeps every foreground pixel")
     parser.add_argument("--min-pixels", type=int, default=1,
                         help="discard bins containing fewer foreground pixels")
+    parser.add_argument("--representation", choices=("pixels", "centroids", "skeleton"),
+                        default="centroids", help="point representation before spatial binning")
     args = parser.parse_args()
 
     result = extract_points(args.image, args.threshold, args.polarity,
-                            args.cell_size, args.min_pixels)
+                            args.cell_size, args.min_pixels, args.representation)
     args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                          encoding="utf-8")
     write_svg(result, args.svg)
