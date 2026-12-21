@@ -44,5 +44,5 @@ const result={
 };
 const out=process.argv[2]||'artifacts/ecc-confidence-gate';
 fs.mkdirSync(out,{recursive:true});
-fs.writeFileSync(path.join(out,'confidence-gate-summary.json'),JSON.stringify(result,null,2)+'\\n');
-process.stdout.write(JSON.stringify({overall:result.overall,byCommon:result.byCommon},null,2)+'\\n');
+fs.writeFileSync(path.join(out,'confidence-gate-summary.json'),JSON.stringify(result,null,2)+'\n');
+process.stdout.write(JSON.stringify({overall:result.overall,byCommon:result.byCommon},null,2)+'\n');
