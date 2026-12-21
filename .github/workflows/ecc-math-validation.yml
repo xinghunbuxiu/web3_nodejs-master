@@ -215,7 +215,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-seven-piece-blind-boundary-noise
           for seed in 20270191 20270192 20270193; do
-            printf '%s\\n' "{\\"seed\\":\\"$seed\\",\\"samples\\":32}" | node research/ecc-seven-piece-blind-boundary-noise-audit.js > "artifacts/ecc-seven-piece-blind-boundary-noise/seed-${seed}.json"
+            printf '{"seed":"%s","samples":32}\n' "$seed" | node research/ecc-seven-piece-blind-boundary-noise-audit.js > "artifacts/ecc-seven-piece-blind-boundary-noise/seed-${seed}.json"
           done
       - name: Upload blind boundary quantization sweep
         uses: actions/upload-artifact@v4
