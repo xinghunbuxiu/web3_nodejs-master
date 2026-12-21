@@ -209,6 +209,21 @@ jobs:
           path: artifacts/ecc-seven-piece-blind-boundary-discovery/
           if-no-files-found: error
           retention-days: 30
+      - name: Run blind boundary discovery quantization sweep
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-blind-boundary-noise
+          for seed in 20270191 20270192 20270193; do
+            printf '%s\\n' "{\\"seed\\":\\"$seed\\",\\"samples\\":32}" | node research/ecc-seven-piece-blind-boundary-noise-audit.js > "artifacts/ecc-seven-piece-blind-boundary-noise/seed-${seed}.json"
+          done
+      - name: Upload blind boundary quantization sweep
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-blind-boundary-noise-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-blind-boundary-noise/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload seven-piece boundary reassembly audit
         uses: actions/upload-artifact@v4
         with:
