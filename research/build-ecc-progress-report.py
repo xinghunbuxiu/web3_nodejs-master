@@ -64,19 +64,31 @@ def main():
             except Exception as e: warnings.append(f"List artifacts run={r['id']}: {e}")
     elif not a.local_only: warnings.append("GitHub API skipped: repository or GITHUB_TOKEN is unavailable.")
     records=[]; raw_record_count=0; skipped_count=0
+    seen_rows=set(); seen_skips=set()
     for e in entries:
         payload=e["data"]
         if isinstance(payload,dict):
+            experiment=str(payload.get("experiment","unknown"))
+            seed=str(payload.get("seed",e["source"]))
             if isinstance(payload.get("rows"),list):
-                raw_record_count += len(payload["rows"])
-                skipped_count += int(payload.get("skippedCases",0) or 0)
-            for r in rows_of(payload):
-                v=dict(r); v["_source"]=e["source"]; records.append(v)
+                for row in payload["rows"]:
+                    row_key=(experiment,seed,json.dumps(row,sort_keys=True,ensure_ascii=False))
+                    if row_key in seen_rows: continue
+                    seen_rows.add(row_key); raw_record_count += 1
+                    if "top1" in row and "trueRank" in row and not row.get("skipped"):
+                        v=dict(row); v["_source"]=e["source"]; v["_experiment"]=experiment; v["_seed"]=seed
+                        records.append(v)
+                skip_n=int(payload.get("skippedCases",0) or 0)
+                skip_key=(experiment,seed,skip_n)
+                if skip_n and skip_key not in seen_skips:
+                    seen_skips.add(skip_key); skipped_count += skip_n
+            else:
+                for r in rows_of(payload):
+                    v=dict(r); v["_source"]=e["source"]; v["_experiment"]=experiment; v["_seed"]=seed
+                    records.append(v)
         else:
             for r in rows_of(payload):
                 v=dict(r); v["_source"]=e["source"]; records.append(v)
-    # The experiment's top-level skippedCases is authoritative; avoid double-counting
-    # any row-level skipped markers when the JSON already supplies that aggregate.
     valid=[r for r in records if "top1" in r and "trueRank" in r and not r.get("skipped")]
     if raw_record_count == 0: raw_record_count=len(records)+skipped_count
     groups=defaultdict(list)
