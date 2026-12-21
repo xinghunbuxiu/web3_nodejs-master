@@ -196,6 +196,23 @@ jobs:
           path: artifacts/ecc-seven-piece-outlier-robustness/
           if-no-files-found: error
           retention-days: 30
+      - name: Run blind seven-piece boundary discovery audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-blind-boundary-discovery
+          for seed in 20270181 20270182 20270183; do
+            printf '{"seed":"%s","samples":32}\\n' "$seed" \\
+              | node research/ecc-seven-piece-blind-boundary-discovery-audit.js \\
+              > "artifacts/ecc-seven-piece-blind-boundary-discovery/seed-${seed}.json"
+          done
+      - name: Upload blind seven-piece boundary discovery audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-blind-boundary-discovery-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-blind-boundary-discovery/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload seven-piece boundary reassembly audit
         uses: actions/upload-artifact@v4
         with:
