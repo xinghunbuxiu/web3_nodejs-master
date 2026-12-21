@@ -1,11 +1,9 @@
 'use strict';
-// Tests whether seven independently normalized route pieces can be reassembled from
-// one shared boundary point alone. The route is the source-faithful 43-round
-// secp256k1 trajectory; no private-key recovery is attempted.
+// Seven-piece reassembly identifiability audit. Uses only public synthetic scalars
+// to generate source-faithful secp256k1 trajectories; no key recovery is attempted.
 const crypto = require('node:crypto');
 const fs = require('node:fs');
-const { scalarDigits, buildTrajectory } = require('./ecc-trajectory-scale-audit');
-const { N } = require('./ecc-coordinate-leakage-audit');
+const { scalarDigits, buildTrajectory, N } = require('./ecc-trajectory-scale-audit');
 
 const input = JSON.parse(fs.readFileSync(0, 'utf8') || '{}');
 const samples = Number(input.samples || 32);
@@ -13,7 +11,7 @@ const seed = String(input.seed || '20270141');
 if (!Number.isInteger(samples) || samples < 1 || samples > 512) throw new Error('samples must be 1..512');
 
 const mask = (1n << 256n) - 1n;
-const digest = crypto.createHash('sha256').update(seed + ':ecc-seven-piece-boundary-reassembly-v1').digest('hex');
+const digest = crypto.createHash('sha256').update(seed + ':ecc-seven-piece-boundary-reassembly-v2').digest('hex');
 let rng = BigInt('0x' + digest) || 1n;
 function next() {
   rng ^= rng << 13n; rng &= mask;
@@ -26,85 +24,140 @@ function nextScalar() {
   while (k === 0n || k >= N) k = next();
   return k;
 }
-const ranges = [[0, 6], [6, 12], [12, 18], [18, 24], [24, 30], [30, 36], [36, 42]];
-// Subtract exact integer coordinates before converting to Number. Converting absolute\n// 256-bit coordinates first loses low bits; adding unit-scale offsets to absolute\n// ~2^56 floats also rounds the offsets away. All comparisons below use anchor-relative\n// vectors, so the shared anchor is exactly zero and never enters floating arithmetic.\nconst deltaXY = (p, origin) => ({ x: Number(p.x - origin.x) / 2 ** 200, y: Number(p.y - origin.y) / 2 ** 200 });
-const rotate = (p, a, s) => ({ x: s * (p.x * Math.cos(a) - p.y * Math.sin(a)), y: s * (p.x * Math.sin(a) + p.y * Math.cos(a)) });
 const norm = p => Math.hypot(p.x, p.y);
-const all = [];
-const sampleRows = [];
+const rotateScale = (p, angle, scale) => ({
+  x: scale * (p.x * Math.cos(angle) - p.y * Math.sin(angle)),
+  y: scale * (p.x * Math.sin(angle) + p.y * Math.cos(angle))
+});
+const sub = (a,b) => ({x:a.x-b.x,y:a.y-b.y});
+const add = (a,b) => ({x:a.x+b.x,y:a.y+b.y});
+const mul = (a,s) => ({x:a.x*s,y:a.y*s});
 
-for (let si = 0; si < samples; si++) {
-  const scalar = nextScalar();
-  const trajectory = buildTrajectory(scalarDigits(scalar));
-  if (!Array.isArray(trajectory.points) || trajectory.points.length !== 43) throw new Error('expected 43 retained round states');
-  const points = trajectory.points.map(toXY);
-  const pieces = ranges.map(([start, end], index) => {
-    const origin = points[start];
-    const raw = points.slice(start, end + 1).map(p => ({ x: p.x - origin.x, y: p.y - origin.y }));
-    const scale = Math.max(...raw.map(norm));
-    const local = raw.map(p => ({ x: p.x / scale, y: p.y / scale }));
-    return { index: index + 1, start, end, local, sourceScale: scale };
-  });
-
-  // For every downstream piece, its first point is the shared boundary.
-  // Anchoring that one point fixes translation only. Rotation and scale remain free.
-  for (let pi = 1; pi < pieces.length; pi++) {
-    const piece = pieces[pi];
-    const priorBoundary = points[piece.start];
-    const localEnd = piece.local[piece.local.length - 1];
-    const reconstructions = [
-      { angle: 0, scale: 1 },
-      { angle: Math.PI / 2, scale: 1 },
-      { angle: Math.PI, scale: 1 },
-      { angle: 0, scale: 0.5 },
-      { angle: 0, scale: 2 }
-    ].map(t => {
-      const v = rotate(localEnd, t.angle, t.scale);
-      return { ...t, endpointOffsetFromAnchor: v };
-    });
-    const baseline = reconstructions[0].endpoint;
-    const divergences = reconstructions.slice(1).map(r => Math.hypot(r.endpoint.x - baseline.x, r.endpoint.y - baseline.y));
-    const baselineLength = norm(localEnd);
-    const normalizedDivergences = divergences.map(d => d / Math.max(baselineLength, Number.EPSILON));
-    all.push({ sample: si, piece: pi + 1, normalizedEndpointDivergences: normalizedDivergences });
+// Fit q = a*p + b, where a is a 2-D rotation plus uniform scale.
+// Complex arithmetic gives the least-squares similarity transform.
+function fitSimilarity(source, target) {
+  const n = source.length;
+  const mean = points => points.reduce((v,p)=>add(v,p),{x:0,y:0});
+  const ms = mul(mean(source),1/n), mt = mul(mean(target),1/n);
+  let den=0, ar=0, ai=0;
+  for(let i=0;i<n;i++){
+    const p=sub(source[i],ms), q=sub(target[i],mt);
+    den += p.x*p.x+p.y*p.y;
+    ar += p.x*q.x+p.y*q.y;
+    ai += p.x*q.y-p.y*q.x;
   }
-  sampleRows.push({
-    sample: si,
-    pieces: pieces.length,
-    statesPerPiece: pieces.map(p => p.local.length),
-    sharedBoundaryStates: 6,
-    sourceScaleRange: [Math.min(...pieces.map(p => p.sourceScale)), Math.max(...pieces.map(p => p.sourceScale))]
-  });
+  if(den < 1e-24) throw new Error('degenerate matched anchors');
+  const a={x:ar/den,y:ai/den};
+  const apply=p=>({x:a.x*p.x-a.y*p.y+mt.x-a.x*ms.x+a.y*ms.y,
+                   y:a.y*p.x+a.x*p.y+mt.y-a.y*ms.x-a.x*ms.y});
+  return {apply, scale:Math.hypot(a.x,a.y), rotationRadians:Math.atan2(a.y,a.x)};
+}
+function quantile(values,q){
+  const s=[...values].sort((a,b)=>a-b);
+  return s[Math.floor((s.length-1)*q)];
+}
+function makePieces(points, overlap) {
+  // Seven pieces; each downstream piece repeats exactly 'overlap' boundary states.
+  const uniqueTotal=points.length-overlap;
+  const base=Math.floor(uniqueTotal/7), extra=uniqueTotal%7;
+  const unique=Array.from({length:7},(_,i)=>base+(i<extra?1:0));
+  const pieces=[];
+  let cursor=0;
+  for(let i=0;i<7;i++){
+    const start=i===0?0:cursor-overlap;
+    const end=cursor+unique[i]-1;
+    pieces.push({index:i+1,start,end});
+    cursor=end+1;
+  }
+  if(cursor!==points.length) throw new Error('partition does not cover all route states');
+  return pieces;
+}
+function localize(points, start, end) {
+  const origin=points[start];
+  const raw=points.slice(start,end+1).map(p=>({
+    x:Number(p.x-origin.x)/2**200,
+    y:Number(p.y-origin.y)/2**200
+  }));
+  const scale=Math.max(...raw.map(norm));
+  if(!(scale>0)) throw new Error('degenerate piece');
+  return {origin,scale,local:raw.map(p=>mul(p,1/scale))};
 }
 
-const columns = [0, 1, 2, 3].map(i => all.map(r => r.normalizedEndpointDivergences[i]));
-function quantile(a, q) { const s = [...a].sort((x,y)=>x-y); return s[Math.floor((s.length-1)*q)]; }
-const ambiguity = columns.map((values, i) => ({
-  transform: ['90-degree rotation','180-degree rotation','half scale','double scale'][i],
-  comparisons: values.length,
-  meanRelativeEndpointDisplacement: values.reduce((a,b)=>a+b,0)/values.length,
-  medianRelativeEndpointDisplacement: quantile(values,0.5),
-  p95RelativeEndpointDisplacement: quantile(values,0.95),
-  minRelativeEndpointDisplacement: Math.min(...values),
-  zeroDisplacementComparisons: values.filter(v => v === 0).length,\n  nonzeroDisplacementComparisons: values.filter(v => v > 0).length
-}));
-const report = {
-  experiment: 'seven-piece boundary reassembly identifiability',
-  curve: 'secp256k1',
-  seed, samples,
-  route: '43 post-round states from the source-faithful 43-round comb trajectory',
-  partitionStateRanges1Based: ranges.map(([a,b])=>[a+1,b+1]),
-  pieceStateCounts: [7,7,7,7,7,7,7],
-  sharedBoundaryStates: 6,
-  question: 'Can one shared boundary point recover the placement of an independently normalized next piece?',
-  method: 'Each piece is translated to its own first point and normalized by its own maximum radius. The next piece is then anchored at the exact shared boundary and transformed by alternative rotations/scales.',
-  invariants: {
-    onePointAnchorFixes: ['translation'],
-    onePointAnchorDoesNotFix: ['rotation','scale'],
-    twoDistinctMatchedPointsFixSimilarityTransformIn2D: true
+const rows=[];
+for(let si=0;si<samples;si++){
+  const scalar=nextScalar();
+  const trajectory=buildTrajectory(scalarDigits(scalar));
+  const points=trajectory.points;
+  if(points.length!==43) throw new Error('expected 43 retained round states');
+  for(const overlap of [1,2,3]){
+    const ranges=makePieces(points,overlap);
+    const pieces=ranges.map(r=>({...r,...localize(points,r.start,r.end)}));
+    const pairResults=[];
+    for(let pi=1;pi<pieces.length;pi++){
+      const prev=pieces[pi-1], curr=pieces[pi];
+      const shared=overlap;
+      const sourceAnchors=curr.local.slice(0,shared);
+      const targetAnchors=Array.from({length:shared},(_,j)=>{
+        const p=points[curr.start+j];
+        return {x:Number(p.x-prev.origin.x)/2**200/prev.scale,
+                y:Number(p.y-prev.origin.y)/2**200/prev.scale};
+      });
+      let fit;
+      if(overlap===1){
+        // One point determines translation only. Preserve arbitrary unit scale/orientation.
+        const shift=sub(targetAnchors[0],sourceAnchors[0]);
+        fit={apply:p=>add(p,shift),scale:1,rotationRadians:0};
+      } else {
+        fit=fitSimilarity(sourceAnchors,targetAnchors);
+      }
+      const residuals=curr.local.map((p,j)=>{
+        const globalPoint=points[curr.start+j];
+        const expected={x:Number(globalPoint.x-prev.origin.x)/2**200/prev.scale,
+                        y:Number(globalPoint.y-prev.origin.y)/2**200/prev.scale};
+        const got=fit.apply(p);
+        return norm(sub(got,expected));
+      });
+      pairResults.push({
+        downstreamPiece:curr.index,
+        matchedPoints:shared,
+        fittedScale:fit.scale,
+        fittedRotationRadians:fit.rotationRadians,
+        anchorRms:Math.sqrt(residuals.slice(0,shared).reduce((s,v)=>s+v*v,0)/shared),
+        allPieceRms:Math.sqrt(residuals.reduce((s,v)=>s+v*v,0)/residuals.length),
+        allPieceMax:Math.max(...residuals)
+      });
+    }
+    rows.push({sample:si,overlap,rangeCount:ranges.length,
+      ranges1Based:ranges.map(r=>[r.start+1,r.end+1]),pairResults});
+  }
+}
+const summaries=[1,2,3].map(overlap=>{
+  const pairs=rows.filter(r=>r.overlap===overlap).flatMap(r=>r.pairResults);
+  const rms=pairs.map(p=>p.allPieceRms), max=pairs.map(p=>p.allPieceMax);
+  return {
+    sharedMatchedPoints:overlap,
+    pairComparisons:pairs.length,
+    medianAllPieceRms:quantile(rms,0.5),
+    p95AllPieceRms:quantile(rms,0.95),
+    medianAllPieceMax:quantile(max,0.5),
+    p95AllPieceMax:quantile(max,0.95),
+    maxObservedAllPieceError:Math.max(...max)
+  };
+});
+const report={
+  experiment:'seven-piece boundary reassembly identifiability v2',
+  curve:'secp256k1',seed,samples,
+  route:'43 intermediate states from source-faithful 43-round comb trajectory',
+  partition:'seven pieces; each downstream piece repeats 1, 2, or 3 exact source boundary states',
+  method:'Each piece is independently translated to its first state and normalized by its own maximum radius. Adjacent pieces are aligned using the stated number of shared states. One-point alignment fits translation only; two/three-point alignment fits a 2-D rotation, translation, and uniform scale. Residuals are checked across every point in the downstream piece against exact source coordinates expressed in the previous piece frame.',
+  numericalMethod:'Subtract BigInt coordinates before Number conversion; normalize relative vectors by 2^200 and each piece scale.',
+  mathematicalExpectation:{
+    oneMatchedPoint:'translation only; rotation and scale remain underdetermined',
+    twoDistinctMatchedPoints:'uniquely determine an orientation-preserving 2-D similarity transform, assuming exact correspondences and noncoincident points',
+    threeOrMoreMatchedPoints:'overdetermine the similarity transform and provide a consistency/residual check'
   },
-  ambiguity,
-  conclusion: 'A single shared boundary point is insufficient to uniquely reassemble independently normalized pieces. The original global transform (or at least two distinct matched points plus a similarity-transform assumption) must be retained. This is a geometric identifiability result, not evidence of ECC scalar recovery.',
-  sampleRows
+  summaries,
+  rows,
+  interpretation:'This is a geometric identifiability and numerical reconstruction test only. It does not infer or recover an ECC private scalar.'
 };
-process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+process.stdout.write(JSON.stringify(report,null,2)+'\n');
