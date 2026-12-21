@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Generate an evidence-based ECC research progress report from GitHub Actions artifacts."""
+import argparse, datetime as dt, io, json, os, statistics, urllib.parse, urllib.request, zipfile
+from collections import defaultdict
+from pathlib import Path
+
+API="https://api.github.com"
+HINTS=("full-window-consensus","seven-piece","ecc-math-validation","affine-distortion","missing-boundary","spurious-boundary","blind-boundary","outlier-robustness","trajectory")
+
+def get(url, token=None):
+    h={"Accept":"application/vnd.github+json","User-Agent":"ecc-progress-report/1.0"}
+    if token: h["Authorization"]="Bearer "+token
+    with urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=60) as r: return r.read()
+def api(url,t): return json.loads(get(url,t))
+def walk(x):
+    if isinstance(x,dict):
+        yield x
+        for v in x.values(): yield from walk(v)
+    elif isinstance(x,list):
+        for v in x: yield from walk(v)
+def rows_of(obj):
+    found=[]
+    for x in walk(obj):
+        if any(k in x for k in ("trueRank","top1","skipped")) and any(k in x for k in ("commonCount","dropRate","join")): found.append(x)
+    return list({json.dumps(x,sort_keys=True):x for x in found}.values())
+def add_zip(blob,label,entries,warnings):
+    try:
+        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+            for n in z.namelist():
+                if n.endswith(".json"):
+                    try: entries.append({"source":label+":"+n,"data":json.loads(z.read(n))})
+                    except Exception as e: warnings.append(f"JSON parse {label}:{n}: {e}")
+    except Exception as e: warnings.append(f"ZIP parse {label}: {e}")
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--repo",default=os.getenv("GITHUB_REPOSITORY",""))
+    p.add_argument("--branch",default="research/ecc-math-validation")
+    p.add_argument("--limit",type=int,default=80)
+    p.add_argument("--artifacts-dir",type=Path,default=Path("artifacts/ecc-progress-input"))
+    p.add_argument("--output",type=Path,default=Path("RESEARCH_PROGRESS.md"))
+    p.add_argument("--json-output",type=Path,default=Path("research/progress-summary.json"))
+    p.add_argument("--local-only",action="store_true")
+    a=p.parse_args(); entries=[]; runs=[]; warnings=[]
+    if a.artifacts_dir.exists():
+        for f in a.artifacts_dir.rglob("*.json"):
+            try: entries.append({"source":str(f),"data":json.loads(f.read_text(encoding="utf-8"))})
+            except Exception as e: warnings.append(f"JSON parse {f}: {e}")
+        for f in a.artifacts_dir.rglob("*.zip"): add_zip(f.read_bytes(),str(f),entries,warnings)
+    token=os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
+    if not a.local_only and a.repo and token:
+        owner,name=a.repo.split("/",1); q=urllib.parse.urlencode({"branch":a.branch,"per_page":min(100,max(1,a.limit))})
+        try: workflow_runs=api(f"{API}/repos/{owner}/{name}/actions/runs?{q}",token).get("workflow_runs",[])
+        except Exception as e: workflow_runs=[]; warnings.append(f"List workflow runs failed: {e}")
+        for r in workflow_runs:
+            label=((r.get("name") or "")+" "+(r.get("path") or "")).lower()
+            if not any(h in label for h in HINTS): continue
+            runs.append({k:r.get(k) for k in ("id","name","path","status","conclusion","created_at","updated_at","html_url","head_sha")})
+            try:
+                arts=api(f"{API}/repos/{owner}/{name}/actions/runs/{r['id']}/artifacts",token).get("artifacts",[])
+                for art in arts:
+                    if art.get("expired"): warnings.append(f"Expired artifact run={r['id']} name={art.get('name')}"); continue
+                    try: add_zip(get(art["archive_download_url"],token),f"run-{r['id']}/{art.get('name')}",entries,warnings)
+                    except Exception as e: warnings.append(f"Download artifact run={r['id']} {art.get('name')}: {e}")
+            except Exception as e: warnings.append(f"List artifacts run={r['id']}: {e}")
+    elif not a.local_only: warnings.append("GitHub API skipped: repository or GITHUB_TOKEN is unavailable.")
+    records=[]
+    for e in entries:
+        for r in rows_of(e["data"]):
+            v=dict(r); v["_source"]=e["source"]; records.append(v)
+    valid=[r for r in records if not r.get("skipped")]
+    skipped=[r for r in records if r.get("skipped")]
+    groups=defaultdict(list)
+    for r in valid: groups[str(r.get("commonCount","unknown"))].append(r)
+    out=["# ECC 研究进展（自动汇总）","",
+      f"> 生成时间：{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}  ",
+      f"> 分支：{a.branch}  ",
+      "> 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。","",
+      "## 1. 自动采集概况","",
+      f"- 匹配的 Actions 运行：**{len(runs)}**",
+      f"- 成功运行：**{sum(x.get('conclusion')=='success' for x in runs)}**",
+      f"- JSON 文件：**{len(entries)}**",
+      f"- 原始记录：**{len(records)}**",
+      f"- 有效记录：**{len(valid)}**",
+      f"- 跳过记录：**{len(skipped)}**","",
+      "## 2. Full-window consensus 实测指标",""]
+    if valid:
+        out += ["| 真实共享点数 | 有效记录 | Top-1 | 中位真实排名 |","|---:|---:|---:|---:|"]
+        for k in sorted(groups,key=lambda z:(not z.isdigit(),int(z) if z.isdigit() else z)):
+            g=groups[k]; hit=sum(bool(x.get("top1")) for x in g); ranks=[float(x["trueRank"]) for x in g if x.get("trueRank") is not None]
+            out.append(f"| {k} | {len(g)} | {hit/len(g):.1%} | {statistics.median(ranks):.2f} |" if ranks else f"| {k} | {len(g)} | {hit/len(g):.1%} | n/a |")
+        hit=sum(bool(x.get("top1")) for x in valid); ranks=[float(x["trueRank"]) for x in valid if x.get("trueRank") is not None]
+        out += ["",f"- 总体 Top-1：**{hit/len(valid):.1%}**（{hit}/{len(valid)}）",
+          f"- 中位真实排名：**{statistics.median(ranks):.2f}**" if ranks else "- 中位真实排名：n/a",
+          "- 同一合成轨迹可能在不同网格、丢失率和连接边界下重复采样；记录数不等于独立轨迹数。"]
+    else: out.append("未解析到逐样本指标；本报告不会引用未由本次采集核验的历史百分比。")
+    out += ["","## 3. Actions 运行记录","","| Workflow | Run | 结论 | 更新时间 |","|---|---:|---|---|"]
+    for r in runs:
+        title=(r.get("name") or r.get("path") or "workflow").replace("|","\\|")
+        link=f"[{r.get('id')}]({r.get('html_url')})" if r.get("html_url") else str(r.get("id"))
+        out.append(f"| {title} | {link} | {r.get('conclusion') or r.get('status')} | {r.get('updated_at') or 'n/a'} |")
+    if not runs: out.append("| — | — | 未发现匹配运行 | — |")
+    out += ["","## 4. 已确认的研究边界","",
+      "1. 43 轮 comb multiplication 的中间状态可用于重建该实现的 scalar digit 路径，并与独立标量乘法交叉验证。",
+      "2. 完整轨迹统一缩放后再切段保留整体几何关系；各段独立拟合会破坏段间相对位置和尺度。",
+      "3. 对应点已知时，两个不同匹配点可确定保方向二维相似变换；一个点不足以确定旋转和尺度。",
+      "4. Full-window monotonic consensus 加入全窗口一致性约束；三点重叠仍有歧义，应使用排名置信度与拒绝机制。",
+      "5. 当前证据以合成、有序点列为主，尚未证明适用于真实图片点云、无序检测、遮挡或未知边界。","",
+      "## 5. 下一步","",
+      "- 推进真实图片点云提取、去噪、骨架/轨迹候选生成和局部边缘窗口匹配。",
+      "- 加入第一/第二名共识差、同分候选数、跨尺度稳定性等拒绝机制。",
+      "- Holdout 按轨迹/seed 分组，避免同一轨迹的不同参数组合泄漏。",
+      "- 保存原图哈希、预处理参数、阈值、坐标变换与 Artifact，确保复现。",
+      "- 几何实验只验证轨迹结构与匹配方法；**不能据此反推出 ECC 私钥**."]
+    if warnings: out += ["","## 6. 采集警告",""]+[f"- {x}" for x in warnings[:30]]
+    summary={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(),"branch":a.branch,"run_count":len(runs),"json_files":len(entries),"raw_records":len(records),"valid_records":len(valid),"skipped_records":len(skipped),"top1_hits":sum(bool(x.get("top1")) for x in valid),"top1_rate":sum(bool(x.get("top1")) for x in valid)/len(valid) if valid else None,"runs":runs,"warnings":warnings,"sources":[x["source"] for x in entries]}
+    a.output.parent.mkdir(parents=True,exist_ok=True); a.json_output.parent.mkdir(parents=True,exist_ok=True)
+    a.output.write_text("\n".join(out)+"\n",encoding="utf-8"); a.json_output.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(f"Generated {a.output}; runs={len(runs)} records={len(records)} valid={len(valid)}")
+if __name__=="__main__": main()
