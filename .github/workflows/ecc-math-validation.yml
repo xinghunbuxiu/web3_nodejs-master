@@ -4,13 +4,17 @@ on:
   push:
     branches:
       - research/ecc-math-validation
+    paths-ignore:
+      - "RESEARCH_PROGRESS.md"
+      - "research/progress-summary.json"
   pull_request:
     branches:
       - main
   workflow_dispatch:
 
 permissions:
-  contents: read
+  actions: read
+  contents: write
 
 jobs:
   ecc-math-validation:
@@ -356,3 +360,29 @@ jobs:
 # Seven-piece quantization audit partitions 43 unique states plus six explicit overlaps.
 
 # Re-run boundary reassembly audit after adding its artifact step.
+
+  ecc-research-progress-report:
+    if: always()
+    needs:
+      - ecc-math-validation
+      - trajectory-shape-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect Actions artifacts and generate report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python research/build-ecc-progress-report.py --branch research/ecc-math-validation --limit 80
+      - name: Commit generated report
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          branch: research/ecc-math-validation
+          commit_message: "docs(research): refresh ECC progress report"
+          file_pattern: "RESEARCH_PROGRESS.md research/progress-summary.json"
