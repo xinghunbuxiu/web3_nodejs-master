@@ -179,6 +179,23 @@ jobs:
           name: ecc-seven-piece-quantization-robustness-${{ github.run_id }}
           path: artifacts/ecc-seven-piece-quantization-robustness/
           if-no-files-found: error
+      - name: Run seven-piece single-correspondence outlier robustness audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-outlier-robustness
+          for seed in 20270171 20270172 20270173; do
+            printf '{"seed":"%s","samples":32,"grid":0.001}\\n' "$seed" \\
+              | node research/ecc-seven-piece-outlier-robustness-audit.js \\
+              > "artifacts/ecc-seven-piece-outlier-robustness/seed-${seed}.json"
+          done
+      - name: Upload seven-piece outlier robustness audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-outlier-robustness-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-outlier-robustness/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload seven-piece boundary reassembly audit
         uses: actions/upload-artifact@v4
         with:
