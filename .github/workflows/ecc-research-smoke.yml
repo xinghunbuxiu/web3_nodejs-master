@@ -1,4 +1,4 @@
-name: ECC research workflow smoke test
+name: ECC independent margin holdout
 
 on:
   push:
@@ -9,11 +9,26 @@ permissions:
   contents: read
 
 jobs:
-  workflow-smoke:
+  blind-boundary-margin-holdout:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Confirm workflow job scheduling
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run independent holdout seeds (fixed margin threshold 0.01)
+        shell: bash
         run: |
-          echo "workflow parsed and job scheduled"
-          node --version
-          node -e 'process.stdout.write(JSON.stringify({seed:"20270201",samples:32}) + String.fromCharCode(10))'
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-blind-boundary-margin-holdout
+          for seed in 20270201 20270202 20270203; do
+            printf '{"seed":"%s","samples":32}\\n' "$seed" | node research/ecc-seven-piece-blind-boundary-noise-audit.js > "artifacts/ecc-seven-piece-blind-boundary-margin-holdout/seed-${seed}.json"
+          done
+      - name: Upload independent margin holdout data
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-blind-boundary-margin-holdout-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-blind-boundary-margin-holdout/
+          if-no-files-found: error
+          retention-days: 30
