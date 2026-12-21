@@ -111,9 +111,21 @@ def endpoint_connection_candidates(mask, max_gap_ratio=0.12, min_alignment=0.5):
     """
     import math
 
+    if not 0 < max_gap_ratio <= 1:
+        raise ValueError("max_gap_ratio must be in (0, 1]")
+    if not -1 <= min_alignment <= 1:
+        raise ValueError("min_alignment must be in [-1, 1]")
+
     height = len(mask)
     width = len(mask[0]) if height else 0
+    if any(len(row) != width for row in mask):
+        raise ValueError("mask rows must have equal width")
     diagonal = math.hypot(max(1, width - 1), max(1, height - 1))
+    max_gap_pixels = max_gap_ratio * diagonal
+    # Spatial hashing avoids comparing every endpoint against every other
+    # endpoint on large, fragmented images. Each endpoint only inspects the
+    # 3x3 neighborhood of buckets that can contain a valid partner.
+    bucket_size = max(1.0, max_gap_pixels)
     foreground = {(x, y) for y, row in enumerate(mask)
                   for x, value in enumerate(row) if value}
     component_of = {}
@@ -153,15 +165,31 @@ def endpoint_connection_candidates(mask, max_gap_ratio=0.12, min_alignment=0.5):
                 "outward": (vx / norm, vy / norm),
             })
 
+    buckets = {}
+    for index, endpoint in enumerate(endpoints):
+        key = (int(endpoint["x"] // bucket_size),
+               int(endpoint["y"] // bucket_size))
+        buckets.setdefault(key, []).append(index)
+
     candidates = []
     for i, a in enumerate(endpoints):
-        for b in endpoints[i + 1:]:
+        bx = int(a["x"] // bucket_size)
+        by = int(a["y"] // bucket_size)
+        nearby = (
+            j
+            for cy in range(by - 1, by + 2)
+            for cx in range(bx - 1, bx + 2)
+            for j in buckets.get((cx, cy), ())
+            if j > i
+        )
+        for j in nearby:
+            b = endpoints[j]
             if a["component"] == b["component"]:
                 continue
             dx, dy = b["x"] - a["x"], b["y"] - a["y"]
             distance = math.hypot(dx, dy)
             distance_ratio = distance / diagonal
-            if distance == 0 or distance_ratio > max_gap_ratio:
+            if distance == 0 or distance > max_gap_pixels:
                 continue
             ux, uy = dx / distance, dy / distance
             align_a = a["outward"][0] * ux + a["outward"][1] * uy

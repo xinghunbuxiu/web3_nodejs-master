@@ -122,6 +122,15 @@ class PointCloudExtractionTests(unittest.TestCase):
         self.assertAlmostEqual(candidate["alignment"], 1.0)
         self.assertAlmostEqual(candidate["distancePixels"], 3.0)
 
+    def test_endpoint_link_candidates_validate_parameters(self):
+        mask = [[False, True, False]]
+        with self.assertRaisesRegex(ValueError, "max_gap_ratio"):
+            MODULE.endpoint_connection_candidates(mask, max_gap_ratio=0)
+        with self.assertRaisesRegex(ValueError, "min_alignment"):
+            MODULE.endpoint_connection_candidates(mask, min_alignment=1.1)
+        with self.assertRaisesRegex(ValueError, "equal width"):
+            MODULE.endpoint_connection_candidates([[True], [True, False]])
+
     def test_transparent_pixels_are_composited_as_background(self):
         rgba_path = self.root / "transparent.png"
         image = Image.new("RGBA", (3, 2), (0, 0, 0, 0))
