@@ -103,6 +103,95 @@ def skeleton_topology(mask):
     }
 
 
+
+def endpoint_connection_candidates(mask, max_gap_ratio=0.12, min_alignment=0.5):
+    """Rank possible links between endpoints of distinct 8-connected components.
+
+    Scores are geometric diagnostics only; candidates are not automatically joined.
+    """
+    import math
+
+    height = len(mask)
+    width = len(mask[0]) if height else 0
+    diagonal = math.hypot(max(1, width - 1), max(1, height - 1))
+    foreground = {(x, y) for y, row in enumerate(mask)
+                  for x, value in enumerate(row) if value}
+    component_of = {}
+    components = []
+    unseen = set(foreground)
+    while unseen:
+        seed = unseen.pop()
+        component_id = len(components)
+        stack = [seed]
+        members = [seed]
+        component_of[seed] = component_id
+        while stack:
+            x, y = stack.pop()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if dx == 0 and dy == 0:
+                        continue
+                    neighbor = (x + dx, y + dy)
+                    if neighbor in unseen:
+                        unseen.remove(neighbor)
+                        component_of[neighbor] = component_id
+                        members.append(neighbor)
+                        stack.append(neighbor)
+        components.append(members)
+
+    endpoints = []
+    for x, y in foreground:
+        neighbors = [(x + dx, y + dy)
+                     for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                     if (dx != 0 or dy != 0) and (x + dx, y + dy) in foreground]
+        if len(neighbors) == 1:
+            nx, ny = neighbors[0]
+            vx, vy = x - nx, y - ny
+            norm = math.hypot(vx, vy)
+            endpoints.append({
+                "x": x, "y": y, "component": component_of[(x, y)],
+                "outward": (vx / norm, vy / norm),
+            })
+
+    candidates = []
+    for i, a in enumerate(endpoints):
+        for b in endpoints[i + 1:]:
+            if a["component"] == b["component"]:
+                continue
+            dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+            distance = math.hypot(dx, dy)
+            distance_ratio = distance / diagonal
+            if distance == 0 or distance_ratio > max_gap_ratio:
+                continue
+            ux, uy = dx / distance, dy / distance
+            align_a = a["outward"][0] * ux + a["outward"][1] * uy
+            align_b = -(b["outward"][0] * ux + b["outward"][1] * uy)
+            alignment = min(align_a, align_b)
+            if alignment < min_alignment:
+                continue
+            candidates.append({
+                "a": [a["x"], a["y"]],
+                "b": [b["x"], b["y"]],
+                "componentA": a["component"],
+                "componentB": b["component"],
+                "distancePixels": round(distance, 4),
+                "distanceRatio": round(distance_ratio, 8),
+                "alignment": round(alignment, 6),
+                "angleDegrees": round(math.degrees(math.acos(
+                    max(-1.0, min(1.0, alignment)))), 3),
+            })
+    candidates.sort(key=lambda item: (
+        item["distanceRatio"], -item["alignment"]
+    ))
+    return {
+        "maxGapRatio": max_gap_ratio,
+        "minAlignment": min_alignment,
+        "endpointCount": len(endpoints),
+        "candidateCount": len(candidates),
+        "candidates": candidates[:100],
+    }
+
+
 def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark",
                    cell_size: int = 3, min_pixels: int = 1, representation: str = "centroids"):
     if not 0 <= threshold <= 255:
@@ -133,9 +222,11 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         mask.append(row)
     foreground_count = sum(sum(row) for row in mask)
     topology = None
+    endpoint_links = None
     if representation == "skeleton":
         mask = zhang_suen_thinning(mask)
         topology = skeleton_topology(mask)
+        endpoint_links = endpoint_connection_candidates(mask)
     bin_size = 1 if representation in ("pixels", "skeleton") else cell_size
     bins: dict[tuple[int, int], list[int]] = {}
 
@@ -178,6 +269,7 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         "minPixels": min_pixels,
         "foregroundPixels": foreground_count,
         "skeletonTopology": topology,
+        "endpointConnectionCandidates": endpoint_links,
         "pointCount": len(points),
         "points": points,
     }
