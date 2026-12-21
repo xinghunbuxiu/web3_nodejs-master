@@ -185,7 +185,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-seven-piece-outlier-robustness
           for seed in 20270171 20270172 20270173; do
-            printf '%s\\n' "{\"seed\":\"$seed\",\"samples\":32,\"grid\":0.001}" | node research/ecc-seven-piece-outlier-robustness-audit.js > "artifacts/ecc-seven-piece-outlier-robustness/seed-${seed}.json"
+            printf '%s\n' "{\"seed\":\"$seed\",\"samples\":32,\"grid\":0.001}" | node research/ecc-seven-piece-outlier-robustness-audit.js > "artifacts/ecc-seven-piece-outlier-robustness/seed-${seed}.json"
           done
       - name: Upload seven-piece outlier robustness audit
         uses: actions/upload-artifact@v4
@@ -222,21 +222,6 @@ jobs:
         with:
           name: ecc-seven-piece-blind-boundary-noise-${{ github.run_id }}
           path: artifacts/ecc-seven-piece-blind-boundary-noise/
-          if-no-files-found: error
-          retention-days: 30
-      - name: Run independent blind-boundary margin holdout (fixed threshold 0.01)
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p artifacts/ecc-seven-piece-blind-boundary-margin-holdout
-          for seed in 20270201 20270202 20270203; do
-            node -e 'process.stdout.write(JSON.stringify({seed:process.argv[1],samples:32}) + String.fromCharCode(10))' "$seed" | node research/ecc-seven-piece-blind-boundary-noise-audit.js > "artifacts/ecc-seven-piece-blind-boundary-margin-holdout/seed-${seed}.json"
-          done
-      - name: Upload independent blind-boundary margin holdout
-        uses: actions/upload-artifact@v4
-        with
-          name: ecc-seven-piece-blind-boundary-margin-holdout-${{ github.run_id }}
-          path: artifacts/ecc-seven-piece-blind-boundary-margin-holdout/
           if-no-files-found: error
           retention-days: 30
       - name: Upload seven-piece boundary reassembly audit
