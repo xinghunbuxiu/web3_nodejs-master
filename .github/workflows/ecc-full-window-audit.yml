@@ -1,0 +1,31 @@
+name: ECC full-window sequence consistency audit
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+permissions:
+  contents: read
+jobs:
+  full-window-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run full-window boundary scoring on independent seeds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-full-window
+          for seed in 20270241 20270242 20270243; do
+            printf '{"seed":"%s","samples":8}\\n' "$seed" | node research/ecc-seven-piece-full-window-audit.js > "artifacts/ecc-full-window/seed-$seed.json"
+          done
+      - name: Upload raw sequence-alignment results
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-full-window-${{ github.run_id }}
+          path: artifacts/ecc-full-window/
+          if-no-files-found: error
+          retention-days: 30
