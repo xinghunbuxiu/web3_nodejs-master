@@ -118,8 +118,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/ecc-segment-link-audit
-          for seed in 20270121 20270122 20270123; do
-            printf '{"seed":"%s","samples":16,"topMatches":20}\n' "$seed" \
+          for seed in 20270131 20270132 20270133; do
+            printf '{"seed":"%s","samples":64,"topMatches":20}\n' "$seed" \
               | node research/ecc-segment-link-audit.js \
               > "artifacts/ecc-segment-link-audit/seed-${seed}.json"
           done
