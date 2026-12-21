@@ -361,11 +361,33 @@ jobs:
 
 # Re-run boundary reassembly audit after adding its artifact step.
 
+  ecc-confidence-gate-audit:
+    needs:
+      - ecc-math-validation
+      - trajectory-shape-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run frozen confidence-gate holdout on fresh seeds
+        run: node research/ecc-seven-piece-confidence-gate-audit.js
+      - name: Upload confidence-gate confirmation
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-confidence-gate-confirmation-${{ github.run_id }}
+          path: artifacts/ecc-confidence-gate/
+          if-no-files-found: error
+          retention-days: 30
+
   ecc-research-progress-report:
     if: always()
     needs:
       - ecc-math-validation
       - trajectory-shape-validation
+      - ecc-confidence-gate-audit
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
