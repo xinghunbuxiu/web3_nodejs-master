@@ -71,6 +71,16 @@ class PointCloudExtractionTests(unittest.TestCase):
         self.assertLess(result["pointCount"], result["foregroundPixels"])
         self.assertEqual(result["cellSize"], 1)
 
+
+    def test_rejects_centroid_only_filter_for_other_representations(self):
+        with self.assertRaisesRegex(ValueError, "only applicable to centroids"):
+            MODULE.extract_points(self.image_path, representation="skeleton",
+                                  min_pixels=2)
+
+    def test_rejects_unknown_polarity(self):
+        with self.assertRaisesRegex(ValueError, "polarity must be dark or light"):
+            MODULE.extract_points(self.image_path, polarity="automatic")
+
     def test_transparent_pixels_are_composited_as_background(self):
         rgba_path = self.root / "transparent.png"
         image = Image.new("RGBA", (3, 2), (0, 0, 0, 0))
