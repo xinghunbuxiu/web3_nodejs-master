@@ -1,0 +1,19 @@
+name: ECC research workflow smoke test
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm workflow job scheduling
+        run: |
+          echo "workflow parsed and job scheduled"
+          node --version
+          node -e 'process.stdout.write(JSON.stringify({seed:"20270201",samples:32}) + String.fromCharCode(10))'
