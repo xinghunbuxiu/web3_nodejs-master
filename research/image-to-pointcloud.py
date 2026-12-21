@@ -8,9 +8,10 @@ the point cloud merely because they contain more pixels.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 
 def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark",
@@ -20,7 +21,12 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
     if cell_size < 1 or min_pixels < 1:
         raise ValueError("cell_size and min_pixels must be positive")
 
-    image = Image.open(image_path).convert("L")
+    with Image.open(image_path) as source:
+        source = ImageOps.exif_transpose(source)
+        rgba = source.convert("RGBA")
+        white = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+        image = Image.alpha_composite(white, rgba).convert("L")
+    source_sha256 = hashlib.sha256(image_path.read_bytes()).hexdigest()
     width, height = image.size
     pixels = image.load()
     bins: dict[tuple[int, int], list[int]] = {}
@@ -57,6 +63,8 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
     return {
         "schema": "ecc-image-pointcloud/v1",
         "source": image_path.name,
+        "sourceSha256": source_sha256,
+        "alphaComposite": "white",
         "width": width,
         "height": height,
         "threshold": threshold,
