@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate an evidence-based ECC research progress report from GitHub Actions artifacts."""
-import argparse, datetime as dt, io, json, os, statistics, urllib.parse, urllib.request, zipfile
+import argparse, datetime as dt, io, json, os, shutil, statistics, subprocess, tempfile, urllib.parse, urllib.request, zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -80,12 +80,29 @@ def main():
                               "missing-boundary","spurious-boundary","outlier-robustness","trajectory-scale")
                     if not any(key in artifact_name for key in relevant): continue
                     if art.get("expired"): warnings.append(f"Expired artifact run={r['id']} name={art.get('name')}"); continue
-                    try: add_zip(get(art["archive_download_url"],token),f"run-{r['id']}/{art.get('name')}",entries,warnings)
+                    try:
+                        # gh CLI handles GitHub's temporary artifact-download redirects and auth.
+                        if not shutil.which("gh"):
+                            raise RuntimeError("GitHub CLI (gh) is unavailable")
+                        with tempfile.TemporaryDirectory(prefix="ecc-artifact-") as tmp:
+                            cmd=["gh","run","download",str(r["id"]),"--repo",a.repo,"--name",art.get("name",""),"--dir",tmp]
+                            proc=subprocess.run(cmd,env={**os.environ,"GH_TOKEN":token},capture_output=True,text=True,timeout=180)
+                            if proc.returncode:
+                                raise RuntimeError((proc.stderr or proc.stdout or "gh run download failed").strip())
+                            found=0
+                            for jf in Path(tmp).rglob("*.json"):
+                                try:
+                                    entries.append({"source":f"run-{r['id']}/{art.get('name')}/{jf.relative_to(tmp)}","data":json.loads(jf.read_text(encoding="utf-8"))})
+                                    found+=1
+                                except Exception as e:
+                                    warnings.append(f"JSON parse run={r['id']} {jf.name}: {e}")
+                            if not found: warnings.append(f"Artifact contained no JSON run={r['id']} name={art.get('name')}")
                     except Exception as e: warnings.append(f"Download artifact run={r['id']} {art.get('name')}: {e}")
             except Exception as e: warnings.append(f"List artifacts run={r['id']}: {e}")
     elif not a.local_only: warnings.append("GitHub API skipped: repository or GITHUB_TOKEN is unavailable.")
     if runs and not entries:
-        raise SystemExit("Artifact collection failed: zero JSON files were downloaded; refusing to publish an empty report.")
+        detail="; ".join(warnings[:8]) or "no matching artifacts found"
+        raise SystemExit(f"Artifact collection failed: zero JSON files were downloaded; refusing to publish an empty report. Details: {detail}")
     records=[]; raw_record_count=0; skipped_count=0
     seen_rows=set(); seen_skips=set()
     for e in entries:
