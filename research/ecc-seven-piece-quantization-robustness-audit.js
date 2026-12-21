@@ -22,9 +22,9 @@ function fit(src,dst){
  return p=>({x:a.x*p.x-a.y*p.y+md.x-a.x*ms.x+a.y*ms.y,y:a.y*p.x+a.x*p.y+md.y-a.y*ms.x-a.x*ms.y});
 }
 function partition(overlap){
- const totalUnique=43-overlap*6,base=Math.floor(totalUnique/7),extra=totalUnique%7;
+ const totalUnique=43,base=Math.floor(totalUnique/7),extra=totalUnique%7;
  const unique=Array.from({length:7},(_,i)=>base+(i<extra?1:0)),ranges=[];let cursor=0;
- for(let i=0;i<7;i++){const start=cursor,end=cursor+unique[i]+(i<6?overlap:0)-1;ranges.push({start,end});cursor+=unique[i];}
+ for(let i=0;i<7;i++){const start=i===0?0:cursor-overlap,end=cursor+unique[i]-1;ranges.push({start,end});cursor+=unique[i];}
  if(cursor!==43)throw new Error('partition must cover 43 unique states');
  return ranges;
 }
