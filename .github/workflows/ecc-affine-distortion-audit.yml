@@ -23,12 +23,12 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/ecc-seven-piece-affine-distortion
           for seed in 20270211 20270212 20270213; do
-            printf '{"seed":"%s","samples":24}\n' "$seed" | node research/ecc-seven-piece-affine-distortion-audit.js > "artifacts/ecc-seven-piece-affine-distortion/seed-\${seed}.json"
+            printf '{"seed":"%s","samples":24}\n' "$seed" | node research/ecc-seven-piece-affine-distortion-audit.js > "artifacts/ecc-seven-piece-affine-distortion/seed-${seed}.json"
           done
       - name: Upload affine distortion data
         uses: actions/upload-artifact@v4
         with:
-          name: ecc-seven-piece-affine-distortion-\${{ github.run_id }}
+          name: ecc-seven-piece-affine-distortion-${{ github.run_id }}
           path: artifacts/ecc-seven-piece-affine-distortion/
           if-no-files-found: error
           retention-days: 30
