@@ -57,6 +57,52 @@ def zhang_suen_thinning(mask):
             return pixels
 
 
+
+def skeleton_topology(mask):
+    """Summarize 8-connected components and local pixel degrees in a skeleton."""
+    height = len(mask)
+    width = len(mask[0]) if height else 0
+    foreground = {(x, y) for y, row in enumerate(mask)
+                  for x, value in enumerate(row) if value}
+    unseen = set(foreground)
+    components = 0
+    while unseen:
+        components += 1
+        stack = [unseen.pop()]
+        while stack:
+            x, y = stack.pop()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if dx == 0 and dy == 0:
+                        continue
+                    neighbor = (x + dx, y + dy)
+                    if neighbor in unseen:
+                        unseen.remove(neighbor)
+                        stack.append(neighbor)
+
+    degree_counts = {"isolated": 0, "endpoints": 0, "regular": 0, "junctions": 0}
+    for x, y in foreground:
+        degree = sum(
+            (x + dx, y + dy) in foreground
+            for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+            if dx != 0 or dy != 0
+        )
+        if degree == 0:
+            degree_counts["isolated"] += 1
+        elif degree == 1:
+            degree_counts["endpoints"] += 1
+        elif degree == 2:
+            degree_counts["regular"] += 1
+        else:
+            degree_counts["junctions"] += 1
+    return {
+        "connectivity": 8,
+        "components": components,
+        "skeletonPixels": len(foreground),
+        **degree_counts,
+    }
+
+
 def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark",
                    cell_size: int = 3, min_pixels: int = 1, representation: str = "centroids"):
     if not 0 <= threshold <= 255:
@@ -86,8 +132,10 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
             row.append(value <= threshold if polarity == "dark" else value >= threshold)
         mask.append(row)
     foreground_count = sum(sum(row) for row in mask)
+    topology = None
     if representation == "skeleton":
         mask = zhang_suen_thinning(mask)
+        topology = skeleton_topology(mask)
     bin_size = 1 if representation in ("pixels", "skeleton") else cell_size
     bins: dict[tuple[int, int], list[int]] = {}
 
@@ -129,6 +177,7 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         "cellSize": bin_size,
         "minPixels": min_pixels,
         "foregroundPixels": foreground_count,
+        "skeletonTopology": topology,
         "pointCount": len(points),
         "points": points,
     }
