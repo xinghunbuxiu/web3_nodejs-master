@@ -58,16 +58,16 @@ function quantile(values,q){
 }
 function makePieces(points, overlap) {
   // Seven pieces; each downstream piece repeats exactly 'overlap' boundary states.
-  const uniqueTotal=points.length-overlap;
+  const uniqueTotal=points.length;
   const base=Math.floor(uniqueTotal/7), extra=uniqueTotal%7;
   const unique=Array.from({length:7},(_,i)=>base+(i<extra?1:0));
   const pieces=[];
   let cursor=0;
   for(let i=0;i<7;i++){
     const start=i===0?0:cursor-overlap;
-    const end=cursor+unique[i]-1;
+    const end=i===0?unique[i]-1:cursor+unique[i]-1;
     pieces.push({index:i+1,start,end});
-    cursor=end+1;
+    cursor=i===0?end+1:cursor+unique[i];
   }
   if(cursor!==points.length) throw new Error('partition does not cover all route states');
   return pieces;
