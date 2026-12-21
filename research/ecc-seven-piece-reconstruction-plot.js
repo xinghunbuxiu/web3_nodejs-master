@@ -18,8 +18,8 @@ const scaledBounds={minX:Math.min(...scaledPts.map(p=>p.x)),maxX:Math.max(...sca
 const bounds={minX:Math.min(...pts.map(p=>p.x)),maxX:Math.max(...pts.map(p=>p.x)),minY:Math.min(...pts.map(p=>p.y)),maxY:Math.max(...pts.map(p=>p.y))};
 const span=Math.max(bounds.maxX-bounds.minX,bounds.maxY-bounds.minY);
 const colors=['#e4572e','#17a398','#ffc914','#5b5f97','#7a9e7e','#d7263d','#2e86ab'];
-const chunks=[];const scaledChunks=[];let at=0;for(let k=0;k<7;k++){const len=k===0?7:6;chunks.push({piece:k+1,start:at,end:at+len-1,points:pts.slice(at,at+len)});scaledChunks.push({piece:k+1,start:at,end:at+len-1,points:scaledPts.slice(at,at+len)});at+=len;}
-if(at!==43)throw Error('seven-piece partition does not cover 43 rounds');
+const chunks=[];const scaledChunks=[];let at=0;for(let k=0;k<7;k++){const len=k===0?7:6;const start=k===0?0:at-1;const end=at+len-1;chunks.push({piece:k+1,start,end,points:pts.slice(start,end+1)});scaledChunks.push({piece:k+1,start,end,points:scaledPts.slice(start,end+1)});at+=len;}
+if(at!==43||chunks.some((c,i)=>i>0&&chunks[i-1].end!==c.start)||chunks.reduce((n,c)=>n+c.points.length,0)!==49)throw Error('seven-piece partition must cover 43 rounds with six shared boundary states');
 function xy(p,w,h,pad,box=bounds){const s=Math.max(box.maxX-box.minX,box.maxY-box.minY);return [pad+(p.x-box.minX)/s*(w-2*pad),h-pad-(p.y-box.minY)/s*(h-2*pad)];}
 function svg(title,mode){const w=1400,h=900,pad=80;let body='';const activeChunks=mode==='scaled'?scaledChunks:chunks;const activeBounds=mode==='scaled'?scaledBounds:bounds;
  if(mode==='whole'||mode==='scaled'){
@@ -36,5 +36,5 @@ fs.writeFileSync('artifacts/ecc-seven-piece-visualization/01-full-route-split-7.
 fs.writeFileSync('artifacts/ecc-seven-piece-visualization/02-whole-route-scaled-then-split.svg',svg('Whole-route uniform scaling, then seven-piece split','scaled'));
 fs.writeFileSync('artifacts/ecc-seven-piece-visualization/03-seven-pieces-individually-fitted.svg',svg('Pieces independently fitted (visual comparison only)','pieces'));
 const lengths=chunks.map(c=>c.end-c.start+1);const maxRemainder=t.points.reduce((m,p)=>{const r=[p.x%scaleDivisor,p.y%scaleDivisor].reduce((a,v)=>v>a?v:a,0n);return r>m?r:m;},0n);
-const continuity=chunks.slice(0,-1).every((c,i)=>c.end+1===chunks[i+1].start);
-fs.writeFileSync('artifacts/ecc-seven-piece-visualization/summary.json',JSON.stringify({curve:'secp256k1',seed,samples:1,rounds:43,pieces:7,pieceLengths:lengths,continuousPartition:continuity,scaleTransform:'integer floor division of every x/y coordinate by 2^32, applied once to the complete route before partitioning',maxCoordinateRemainder:maxRemainder.toString(),warning:'The whole-route scaling is a visualization transform, not ECC scalar multiplication. Independent piece fitting intentionally destroys relative placement and is shown only as a contrast.'},null,2));
+const continuity=chunks.slice(0,-1).every((c,i)=>c.end===chunks[i+1].start);
+fs.writeFileSync('artifacts/ecc-seven-piece-visualization/summary.json',JSON.stringify({curve:'secp256k1',seed,samples:1,rounds:43,pieces:7,pieceLengths:lengths,piecePointCounts:chunks.map(c=>c.points.length),sharedBoundaryStates:chunks.length-1,uniqueRoundCoverage:chunks.reduce((n,c)=>n+c.points.length,0)-(chunks.length-1),continuousPartition:continuity,scaleTransform:'integer floor division of every x/y coordinate by 2^32, applied once to the complete route before partitioning',maxCoordinateRemainder:maxRemainder.toString(),warning:'The whole-route scaling is a visualization transform, not ECC scalar multiplication. Independent piece fitting intentionally destroys relative placement and is shown only as a contrast.'},null,2));
