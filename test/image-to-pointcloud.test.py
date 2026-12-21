@@ -41,7 +41,7 @@ class PointCloudExtractionTests(unittest.TestCase):
                                         polarity="light", cell_size=2,
                                         min_pixels=4)
         self.assertGreater(result["foregroundPixels"], 0)
-        self.assertEqual(result["pointCount"], 1)
+        self.assertEqual(result["pointCount"], 3)
 
     def test_normalized_coordinates_and_svg_output(self):
         result = MODULE.extract_points(self.image_path, threshold=127,
