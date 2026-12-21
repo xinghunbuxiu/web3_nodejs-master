@@ -362,9 +362,7 @@ jobs:
 # Re-run boundary reassembly audit after adding its artifact step.
 
   ecc-confidence-gate-audit:
-    needs:
-      - ecc-math-validation
-      - trajectory-shape-validation
+    # Independent synthetic holdout; run alongside the longer arithmetic audits.
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
