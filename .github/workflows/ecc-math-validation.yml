@@ -308,5 +308,6 @@ jobs:
           retention-days: 30
 
 # Segment-link audit includes a regression check for first-window geometry point counts.
+# Seven-piece quantization audit partitions 43 unique states plus six explicit overlaps.
 
 # Re-run boundary reassembly audit after adding its artifact step.
