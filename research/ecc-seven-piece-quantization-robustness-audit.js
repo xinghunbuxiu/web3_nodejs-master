@@ -72,11 +72,11 @@ for(let sample=0;sample<samples;sample++){
   }
  }
 }
-function quantile(a,p){const s=[...a].sort((x,y)=>x-y);return s[Math.floor((s.length-1)*p)];}
+function quantile(a,p){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);return s[Math.floor((s.length-1)*p)];}
 const summaries=[];
-for(const overlap of overlaps)for(const grid of grids)for(const mode of ['two-endpoints','all-overlap-points']){
+for(const overlap of overlaps)for(const grid of grids)for(const mode of ['two-nearest-span','two-median-span','two-farthest-span','all-overlap-points']){
  const v=records.filter(r=>r.overlap===overlap&&r.grid===grid&&r.mode===mode),valid=v.filter(r=>!r.degenerate);
  const rms=valid.map(r=>r.rms),max=valid.map(r=>r.max),span=v.map(r=>r.anchorSpan);
- summaries.push({overlapPoints:overlap,coordinateGrid:grid,fitMode:mode,pairComparisons:v.length,degenerateFits:v.length-valid.length,medianAnchorSpan:quantile(span,.5),medianRms:rms.length?quantile(rms,.5):null,p95Rms:rms.length?quantile(rms,.95):null,maxRms:rms.length?Math.max(...rms):null,medianMaxError:max.length?quantile(max,.5):null,p95MaxError:max.length?quantile(max,.95):null});
+ summaries.push({overlapPoints:overlap,coordinateGrid:grid,fitMode:mode,pairComparisons:v.length,degenerateFits:v.length-valid.length,medianAnchorSpan:quantile(span,.5),medianRms:quantile(rms,.5),p95Rms:quantile(rms,.95),maxRms:rms.length?Math.max(...rms):null,medianMaxError:quantile(max,.5),p95MaxError:quantile(max,.95)});
 }
 process.stdout.write(JSON.stringify({experiment:'seven-piece quantization and anchor-spacing robustness v3',curve:'secp256k1',seed,samples,routeStates:43,pieces:7,method:'Each piece independently translated to its first point and normalized by maximum radius. Adjacent pieces share 2, 3, 4, or 6 exact source states. Compare two-point fits using the nearest, median-span, and farthest geometric anchor pairs against fitting all shared points. Quantize local coordinates at several grid sizes, then evaluate residuals against unquantized source coordinates in the previous piece frame.',gridMeaning:'0 is exact floating-point coordinates with no quantization; positive values are rounding steps in independently normalized piece coordinates.',summaries,records},null,2)+'\\n');
