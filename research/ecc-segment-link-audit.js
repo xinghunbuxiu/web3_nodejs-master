@@ -48,7 +48,7 @@ function makeSegments(trajectory, sample, length) {
   for(let start=0;start+length<=43;start++){
     const startPoint = start===0 ? null : trajectory.points[start-1];
     const endPoint = trajectory.points[start+length-1];
-    const points = [startPoint===null?trajectory.points[start]:startPoint,...trajectory.points.slice(start,start+length)];
+    const points = startPoint===null ? trajectory.points.slice(start,start+length) : [startPoint,...trajectory.points.slice(start,start+length)];
     let coefficient = null;
     for(let i=0;i<length;i++) coefficient = add(coefficient, mul(1n << BigInt(length-1-i), p0[trajectory.digits[42-(start+i)]]));
     const affineEnd = add(mul(1n << BigInt(length), startPoint), coefficient);
