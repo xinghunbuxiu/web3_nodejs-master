@@ -54,5 +54,18 @@ class PointCloudExtractionTests(unittest.TestCase):
         self.assertEqual(result["pointCount"], 4)
 
 
+    def test_transparent_pixels_are_composited_as_background(self):
+        rgba_path = self.root / "transparent.png"
+        image = Image.new("RGBA", (3, 2), (0, 0, 0, 0))
+        image.putpixel((2, 1), (0, 0, 0, 255))
+        image.save(rgba_path)
+        result = MODULE.extract_points(rgba_path, threshold=127,
+                                        polarity="dark", cell_size=1)
+        self.assertEqual(result["foregroundPixels"], 1)
+        self.assertEqual(result["pointCount"], 1)
+        self.assertEqual(result["alphaComposite"], "white")
+        self.assertEqual(len(result["sourceSha256"]), 64)
+
+
 if __name__ == "__main__":
     unittest.main()
