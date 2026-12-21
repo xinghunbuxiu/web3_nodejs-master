@@ -43,7 +43,7 @@ def rows_of(obj):
 def parse_json_bytes(raw):
     text=raw.decode("utf-8")
     # Tolerate one legacy artifact that accidentally wrote the two characters \\ and n after JSON.
-    if text.endswith("\\\\n"): text=text[:-2]
+    if text.endswith("\\n"): text=text[:-2]
     return json.loads(text)
 
 def add_zip(blob,label,entries,warnings):
