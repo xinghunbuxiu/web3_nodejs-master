@@ -1,5 +1,6 @@
 'use strict';
 // Quantization robustness of independently normalized seven-piece route reassembly.
+// This audit measures finite-resolution sensitivity after ideal anchor correspondence.
 const crypto=require('node:crypto');
 const fs=require('node:fs');
 const {scalarDigits,buildTrajectory,N}=require('./ecc-trajectory-scale-audit');
