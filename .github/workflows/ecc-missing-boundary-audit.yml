@@ -28,7 +28,7 @@ jobs:
       - name: Upload missing-observation data
         uses: actions/upload-artifact@v4
         with:
-          name: ecc-seven-piece-missing-boundary-${ github.run_id }
+          name: ecc-seven-piece-missing-boundary-${{ github.run_id }}
           path: artifacts/ecc-seven-piece-missing-boundary/
           if-no-files-found: error
           retention-days: 30
