@@ -261,3 +261,5 @@ jobs:
           path: artifacts/ecc-cross-scalar-shape-audit/
           if-no-files-found: error
           retention-days: 30
+
+# Segment-link audit includes a regression check for first-window geometry point counts.
