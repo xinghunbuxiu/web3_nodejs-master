@@ -1,0 +1,31 @@
+name: ECC boundary discovery with spurious observations
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+permissions:
+  contents: read
+jobs:
+  spurious-boundary-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run independent synthetic samples
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-boundary-spurious
+          for seed in 20270231 20270232 20270233; do
+            printf '{"seed":"%s","samples":8}\n' "$seed" | node research/ecc-seven-piece-spurious-boundary-audit.js > "artifacts/ecc-boundary-spurious/seed-$seed.json"
+          done
+      - name: Upload raw results
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-boundary-spurious-${{ github.run_id }}
+          path: artifacts/ecc-boundary-spurious/
+          if-no-files-found: error
+          retention-days: 30
