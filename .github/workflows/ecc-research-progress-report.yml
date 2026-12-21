@@ -1,0 +1,39 @@
+name: ECC research progress report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * *"
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - "research/**"
+      - ".github/workflows/ecc-*-audit.yml"
+      - ".github/workflows/ecc-full-window-consensus-holdout.yml"
+      - "!RESEARCH_PROGRESS.md"
+      - "!research/progress-summary.json"
+permissions:
+  actions: read
+  contents: write
+jobs:
+  build-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect Actions artifacts and build report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python research/build-ecc-progress-report.py --branch research/ecc-math-validation --limit 80
+      - name: Commit generated report
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          branch: research/ecc-math-validation
+          commit_message: "docs(research): refresh ECC progress report"
+          file_pattern: "RESEARCH_PROGRESS.md research/progress-summary.json"
