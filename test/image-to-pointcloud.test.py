@@ -54,6 +54,23 @@ class PointCloudExtractionTests(unittest.TestCase):
         self.assertEqual(result["pointCount"], 4)
 
 
+
+    def test_skeleton_representation_thins_a_thick_stroke(self):
+        thick_path = self.root / "thick-stroke.png"
+        image = Image.new("L", (11, 9), 255)
+        for y in (3, 4, 5):
+            for x in range(2, 9):
+                image.putpixel((x, y), 0)
+        image.save(thick_path)
+        result = MODULE.extract_points(thick_path, threshold=127,
+                                        polarity="dark", cell_size=3,
+                                        representation="skeleton")
+        self.assertEqual(result["representation"], "skeleton")
+        self.assertEqual(result["foregroundPixels"], 21)
+        self.assertGreater(result["pointCount"], 0)
+        self.assertLess(result["pointCount"], result["foregroundPixels"])
+        self.assertEqual(result["cellSize"], 1)
+
     def test_transparent_pixels_are_composited_as_background(self):
         rgba_path = self.root / "transparent.png"
         image = Image.new("RGBA", (3, 2), (0, 0, 0, 0))
