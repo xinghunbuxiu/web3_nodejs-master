@@ -85,7 +85,8 @@ const ambiguity = columns.map((values, i) => ({
   meanRelativeEndpointDisplacement: values.reduce((a,b)=>a+b,0)/values.length,
   medianRelativeEndpointDisplacement: quantile(values,0.5),
   p95RelativeEndpointDisplacement: quantile(values,0.95),
-  minRelativeEndpointDisplacement: Math.min(...values),\n  zeroDisplacementComparisons: values.filter(v => v === 0).length,\n  nonzeroDisplacementComparisons: values.filter(v => v > 0).length
+  minRelativeEndpointDisplacement: Math.min(...values),
+  zeroDisplacementComparisons: values.filter(v => v === 0).length,\n  nonzeroDisplacementComparisons: values.filter(v => v > 0).length
 }));
 const report = {
   experiment: 'seven-piece boundary reassembly identifiability',
