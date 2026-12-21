@@ -153,6 +153,23 @@ jobs:
               | node research/ecc-stride-shape-audit.js \
               > "artifacts/ecc-stride-shape-audit/seed-${seed}.json"
           done
+      - name: Run seven-piece boundary reassembly identifiability audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-boundary-reassembly
+          for seed in 20270141 20270142 20270143; do
+            printf '{"seed":"%s","samples":32}\n' "$seed" \
+              | node research/ecc-seven-piece-boundary-reassembly-audit.js \
+              > "artifacts/ecc-seven-piece-boundary-reassembly/seed-${seed}.json"
+          done
+      - name: Upload seven-piece boundary reassembly audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-boundary-reassembly-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-boundary-reassembly/
+          if-no-files-found: error
+          retention-days: 30
       - name: Run normalized grid-pyramid geometry audit
         shell: bash
         run: |
