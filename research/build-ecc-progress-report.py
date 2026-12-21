@@ -58,6 +58,10 @@ def main():
             try:
                 arts=api(f"{API}/repos/{owner}/{name}/actions/runs/{r['id']}/artifacts",token).get("artifacts",[])
                 for art in arts:
+                    artifact_name=(art.get("name") or "").lower()
+                    relevant=("full-window","seven-piece","blind-boundary","affine-distortion",
+                              "missing-boundary","spurious-boundary","outlier-robustness","trajectory-scale")
+                    if not any(key in artifact_name for key in relevant): continue
                     if art.get("expired"): warnings.append(f"Expired artifact run={r['id']} name={art.get('name')}"); continue
                     try: add_zip(get(art["archive_download_url"],token),f"run-{r['id']}/{art.get('name')}",entries,warnings)
                     except Exception as e: warnings.append(f"Download artifact run={r['id']} {art.get('name')}: {e}")
