@@ -17,6 +17,24 @@ permissions:
   contents: write
 
 jobs:
+  ecc-source-trajectory-provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Reproduce source comb digits and PnPoints decomposition
+        run: node research/ecc-source-trajectory-provenance.js
+      - name: Upload source-faithful trajectory provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-source-trajectory-provenance-${{ github.run_id }}
+          path: artifacts/ecc-source-trajectory-provenance/
+          if-no-files-found: error
+          retention-days: 30
+
   ecc-source-lookup-visualization:
     runs-on: ubuntu-latest
     timeout-minutes: 5
