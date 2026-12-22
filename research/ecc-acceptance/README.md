@@ -135,3 +135,12 @@
 - 每轴 k=500 时，删减 902 条背景记录，动态最大/平均漂移 666.861327 / 367.933516 px；固定策略仍为 0。
 - 结论：本实验的漂移完全来自动态 Domain 重算，不是轨迹坐标变化。建议将 Domain 元数据作为 renderer 版本化配置保存。
 - 数值对照与 Gallery 逻辑完成；浏览器截图仍 NOT RUN。详见 `reports/exp-012-dynamic-vs-fixed-domain.md`。
+
+
+## EXP-013 Renderer Profile 版本化（2026-12-22）
+
+- 新增 `research/ecc-gallery/data/renderer-profile-v1.json`，统一记录 sketch2 语义版本、59 个十六进制 f 的量化除数、2,753 条背景记录、43 个公开合成轨迹点、固定 X/Y Domain、参考视口、SVG 尺寸和像素范围。
+- Profile ID：`sketch2-source-semantics-1440x900-v1`；Schema：`ecc-renderer-profile/v1`；文件 SHA-256：`2ed9e5bfa853ae305de9108ce1f29fea9be4d0750019e144f2cc44a9b4bf9fea`。
+- EXP-013 页面从 profile 与两份既有 fixture 读取数据，校验背景极值、轨迹数量/顺序、逐点独立公式映射，并执行 maxX + 1 的内存变异检测。
+- 设计验收预期：profile 与参考公式最大坐标误差 0 px；参数变异必须产生非零坐标变化。浏览器实际执行仍需打开部署页面核验，未将静态检查冒充浏览器 PASS。
+- 详见 `reports/exp-013-renderer-profile-versioning.md`。
