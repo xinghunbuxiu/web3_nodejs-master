@@ -113,6 +113,17 @@ function audit({ seed = '20261222' } = {}) {
   const legacy = buildTrajectory(scalarDigits(scalar));
   const legacyStateMatches = trajectory.points.reduce((n,p,i)=>n+(eq(p,legacy.points[i])?1:0),0);
   const legacyFinalMatches = eq(trajectory.finalPoint,legacy.finalPoint);
+  let crosscheckMatches=0, crosscheckStates=0, fullyMatchingFixtures=0;
+  const crosscheckSamples=32;
+  for(let i=0;i<crosscheckSamples;i++){
+    const fixtureScalar=makeScalar(String(seed)+':legacy-crosscheck:'+i);
+    const sourceFixture=sourceCombTrajectory(sourceDigits(fixtureScalar),p0);
+    const legacyFixture=buildTrajectory(scalarDigits(fixtureScalar));
+    if(!eq(sourceFixture.finalPoint,mul(fixtureScalar))||!eq(legacyFixture.finalPoint,mul(fixtureScalar))) throw new Error('crosscheck fixture final-point validation failed at sample '+i);
+    const matches=sourceFixture.points.reduce((n,p,j)=>n+(eq(p,legacyFixture.points[j])?1:0),0);
+    crosscheckMatches+=matches;crosscheckStates+=ROUNDS;
+    if(matches===ROUNDS)fullyMatchingFixtures++;
+  }
   const decomposition = buildPnDecomposition(trajectory.preOffsetPoint, digits, p0);
   if (decomposition.displaySequence.length !== 85 || decomposition.residualStates.length !== 43 || decomposition.summands.length !== 42) {
     throw new Error('unexpected PnPoints decomposition cardinality');
@@ -124,7 +135,7 @@ function audit({ seed = '20261222' } = {}) {
     scalarPolicy: 'deterministic synthetic fixture; scalar is intentionally omitted from the report',
     sourceTable: { ethLookTablesEntries: ethTable.length, pointsP0Entries: p0.length, exactEntrywiseMatch: true },
     comb: { rounds: ROUNDS, width: WIDTH, sourceDigitExtraction: 'literal eth.js high-to-low bit assembly', intermediateRStates: trajectory.points.length, offsetPointMatchesIndependentScalarMultiplication: true },
-    legacyTrajectoryComparison: { matchingIntermediateStates: legacyStateMatches, totalIntermediateStates: ROUNDS, sameFinalPoint: legacyFinalMatches, interpretation: legacyStateMatches===ROUNDS ? 'Prior research helper reproduces every original intermediate state.' : 'Prior research helper reaches the same final public point but does not reproduce every original intermediate state; prior geometric results must be treated as synthetic/alternate-state evidence until rerun on source-faithful states.' },
+    legacyTrajectoryComparison: { singleFixtureMatchingIntermediateStates: legacyStateMatches, singleFixtureTotalIntermediateStates: ROUNDS, sameFinalPoint: legacyFinalMatches, independentFixtures: crosscheckSamples, crosscheckMatchingIntermediateStates: crosscheckMatches, crosscheckTotalIntermediateStates: crosscheckStates, fullyMatchingFixtures, interpretation: legacyStateMatches===ROUNDS ? 'Prior research helper reproduces every original intermediate state.' : 'Prior research helper reaches the same final public point but does not reproduce every original intermediate state; prior geometric results must be treated as synthetic/alternate-state evidence until rerun on source-faithful states.' },
     decomposition: {
       sourcePnPointsEntries: decomposition.displaySequence.length,
       residualStateCount: decomposition.residualStates.length,
