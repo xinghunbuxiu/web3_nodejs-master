@@ -325,5 +325,53 @@ class PointCloudFilterStressTests(unittest.TestCase):
         self.assertIn("nearby_component_bbox", main["reviewReasons"])
 
 
+
+    def test_local_tangent_field_detects_horizontal_vertical_and_diagonal_axes(self):
+        cases = [
+            ("horizontal", 25, 13, [(x, 6) for x in range(4, 21)], 0.0),
+            ("vertical", 13, 25, [(6, y) for y in range(4, 21)], 90.0),
+            ("diagonal", 25, 25, [(x, x) for x in range(4, 21)], 45.0),
+        ]
+        for name, width, height, points, expected in cases:
+            with self.subTest(name=name):
+                mask = [[False] * width for _ in range(height)]
+                for x, y in points:
+                    mask[y][x] = True
+                field = MODULE.local_tangent_field(mask, radius=4.5, min_samples=3)
+                center = min(field["points"], key=lambda p:
+                             (p["x"]-12)**2 + (p["y"]-12)**2)
+                self.assertEqual(center["status"], "oriented")
+                delta = abs((center["angleDegrees"]-expected+90) % 180-90)
+                self.assertLessEqual(delta, 5.0)
+                self.assertGreater(center["anisotropy"], 0.8)
+
+    def test_local_tangent_field_marks_crossing_center_ambiguous(self):
+        mask = [[False] * 21 for _ in range(21)]
+        for value in range(4, 17):
+            mask[10][value] = True
+            mask[value][10] = True
+        field = MODULE.local_tangent_field(mask, radius=4.5, min_samples=3)
+        center = next(p for p in field["points"] if (p["x"], p["y"]) == (10, 10))
+        self.assertEqual(center["status"], "isotropic")
+        self.assertLess(center["anisotropy"], 0.15)
+        self.assertFalse(field["sourceMaskModified"])
+
+    def test_local_tangent_field_short_support_is_not_overconfident(self):
+        mask = [[False] * 9 for _ in range(9)]
+        for x in range(3, 6):
+            mask[4][x] = True
+        field = MODULE.local_tangent_field(mask, radius=1.1, min_samples=4)
+        self.assertEqual(field["orientedCount"], 0)
+        self.assertTrue(all(p["status"] == "insufficient_support" for p in field["points"]))
+
+    def test_local_tangent_field_rejects_invalid_parameters_and_ragged_masks(self):
+        with self.assertRaises(ValueError):
+            MODULE.local_tangent_field([[True]], radius=0)
+        with self.assertRaises(ValueError):
+            MODULE.local_tangent_field([[True]], min_samples=1)
+        with self.assertRaises(ValueError):
+            MODULE.local_tangent_field([[True], [True, False]])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
