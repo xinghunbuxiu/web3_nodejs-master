@@ -9,6 +9,7 @@ on:
       - "research/test_image_to_pointcloud.py"
       - "research/image-pointcloud-benchmark.py"
       - "research/image-pointcloud-filter-benchmark.py"
+      - "research/image-pointcloud-filter-stress-benchmark.py"
       - ".github/workflows/image-pointcloud-tests.yml"
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - "research/test_image_to_pointcloud.py"
       - "research/image-pointcloud-benchmark.py"
       - "research/image-pointcloud-filter-benchmark.py"
+      - "research/image-pointcloud-filter-stress-benchmark.py"
       - ".github/workflows/image-pointcloud-tests.yml"
 
 permissions:
@@ -38,6 +40,14 @@ jobs:
         run: python research/image-pointcloud-benchmark.py --output image-pointcloud-benchmark.json
       - name: Run point-cloud cleanup comparison
         run: python research/image-pointcloud-filter-benchmark.py --output image-pointcloud-filter-benchmark.json
+      - name: Run tiny-feature cleanup stress benchmark
+        run: python research/image-pointcloud-filter-stress-benchmark.py --output image-pointcloud-filter-stress-benchmark.json
+      - name: Upload tiny-feature stress report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-pointcloud-filter-stress-benchmark
+          path: image-pointcloud-filter-stress-benchmark.json
+          if-no-files-found: error
       - name: Upload cleanup comparison report
         uses: actions/upload-artifact@v4
         with:
