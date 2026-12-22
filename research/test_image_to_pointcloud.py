@@ -236,3 +236,28 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+FILTER_BENCHMARK_PATH = Path(__file__).with_name("image-pointcloud-filter-benchmark.py")
+FILTER_SPEC = importlib.util.spec_from_file_location("image_pointcloud_filter_benchmark", FILTER_BENCHMARK_PATH)
+FILTER_BENCHMARK = importlib.util.module_from_spec(FILTER_SPEC)
+assert FILTER_SPEC and FILTER_SPEC.loader
+FILTER_SPEC.loader.exec_module(FILTER_BENCHMARK)
+
+
+class PointCloudFilterBenchmarkTests(unittest.TestCase):
+    def test_filters_remove_isolated_noise_without_erasing_short_feature(self):
+        report = FILTER_BENCHMARK.run_benchmark()
+        self.assertEqual(report["fixtureCount"], 2)
+        self.assertEqual(report["strategyCount"], 9)
+        rows = {(row["fixture"], row["strategy"]): row for row in report["rows"]}
+        raw = rows[("short_feature_and_specks", "none")]
+        component = rows[("short_feature_and_specks", "component_min_2")]
+        density = rows[("short_feature_and_specks", "density_r1.5_n1")]
+        self.assertEqual(raw["noisePixelsRetained"], 8)
+        self.assertEqual(component["noisePixelsRetained"], 0)
+        self.assertEqual(component["shortFeaturePreservationRate"], 1.0)
+        self.assertEqual(density["noisePixelsRetained"], 0)
+        self.assertEqual(density["shortFeaturePreservationRate"], 1.0)
+        self.assertGreater(component["recall"], 0.99)
+        self.assertGreater(density["recall"], 0.99)
