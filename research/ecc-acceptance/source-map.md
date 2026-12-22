@@ -166,3 +166,47 @@ Do not substitute sketch2.js into an HTML page and call the resulting image an o
 - The renderer's click handler sends a point representation to /find and displays the point in an alert. Treat this as a data disclosure surface; do not connect it to real wallet secrets or publish a database of secret-dependent trace associations.
 
 Acceptance rule: use only explicitly public synthetic inputs. Validate the visual renderer with non-sensitive fixture points; do not derive, enumerate, or infer scalar bits, internal indices, or secret ordering from points or trajectories.
+
+## 12. Background lookup-table identity and display quantization (newly compared)
+
+### 12.1 Exact identity: `lookTables` and `p0`
+
+A source-level coordinate comparison was performed on the two declarations in this branch:
+
+- `Ecc/eth.js` declares `lookTables` inline.
+- `Ecc/points.js` declares `p0` as a separate array.
+- Both declarations contain 65 explicit (x, y) coordinate pairs.
+- All 65 pairs compare exactly and in the same order; there are **zero coordinate mismatches**.
+- The first entry is the secp256k1 generator point. The final entry is also identical in both arrays.
+
+This establishes data identity, not independent provenance: in this snapshot the same 65-point dataset is duplicated in two source files. It does not establish which copy was authored first or how the full dataset was originally generated.
+
+The repository also contains Node-side variants (`eth1copy.js`, `eth1.js`, and `eth3.js`) that assign their lookup table from `points[0]`. This is evidence that other experiments reuse the first point array as their lookup-table source. It does not establish that those Node files are part of the browser page's runtime chain.
+
+### 12.2 Consequence for the sketch2 background
+
+The `sketch2.js` `allPoints` declaration contains `lookTables` followed by `p0` through `p41`; it does not include `p42`.
+
+Because `lookTables` and `p0` are coordinate-identical, the background flattening step inserts that same 65-point set twice. This is a real duplication in the background dataset, not two independently sourced clouds. Any visual density/count analysis must account for this duplicate layer.
+
+### 12.3 Coordinate quantization
+
+In `sketch2.js`:
+
+- `maxXY` is a 64-hex-digit all-`f` integer (`2^256 - 1`).
+- `xyScale` is a 63-hex-digit all-`f` integer (`2^252 - 1`).
+- The renderer uses integer division: `Number(BigInt(coord) / xyScale)`.
+
+For a coordinate in the 256-bit unsigned range, this maps the integer coordinate to a very small coarse range (quotient 0 through 16). The renderer is therefore not showing the original 256-bit coordinate geometry at native precision. It is showing a heavily quantized projection. The actual pixel positions are then produced by D3's chart scales and viewport dimensions.
+
+This has two implications for reproduction:
+
+1. Preserve the original integer coordinates in fixtures; do not use plotted pixel positions as substitutes for ECC coordinates.
+2. A screenshot comparison must reproduce both integer-division quantization and the D3 viewport/domain/range settings. A visually similar point cloud alone is not a mathematical reproduction.
+
+### 12.4 What remains unknown
+
+- No source comment or verified generation script in this pass establishes the original authoring procedure for all 65 table points.
+- Exact identity between the duplicated arrays does not prove the H5 deployment used this branch snapshot.
+- The 63-hex-digit divisor is a renderer-specific coarse scaling choice; it is not a curve parameter and must not be interpreted as changing secp256k1 arithmetic.
+- Browser rendering and screenshot reproduction remain **NOT RUN**.
