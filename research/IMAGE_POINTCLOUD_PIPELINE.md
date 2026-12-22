@@ -99,3 +99,21 @@ Verified CI results (run [50999232524](https://github.com/xinghunbuxiu/web3_node
 The salt-noise case is the clearest false-positive failure: eight isolated pixels are retained, reducing skeleton precision to 88.57% and increasing the symmetric distance. Pepper interruptions produce five components and ten endpoints, so the topology diagnostics expose the breaks rather than concealing them. The gap fixture likewise remains two components with four endpoints. Blur and this particular JPEG fixture preserve one component and two endpoints, but this single setting does not establish general compression robustness.
 
 Do not automatically remove small components or connect nearby endpoints based on these results. A minimum-component-size filter can erase legitimate short marks, while automatic gap repair can invent geometry. Any cleanup should be evaluated as a separately configurable stage against both noise rejection and preservation of small true features.
+
+
+### Tiny-feature cleanup stress test
+
+The CI stress benchmark adds separate true features of 1, 2, 3, and 4 pixels to a 71-pixel main stroke, plus eight distant isolated specks and one noise pixel placed near the true feature. It compares the unfiltered skeleton, component minimum sizes 2–5, and four local-density settings. These are deterministic synthetic fixtures, not real-image validation.
+
+Verified CI run [51003709848](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51003709848):
+
+| True feature length | Component min 2 | Component min 3 | Component min 4 |
+|---:|---:|---:|---:|
+| 1 px | removed | removed | removed |
+| 2 px | preserved | removed | removed |
+| 3 px | preserved | preserved | removed |
+| 4 px | preserved | preserved | preserved |
+
+For the 1-pixel feature, every tested filter that removes isolated specks also removes that feature. This demonstrates an information limitation of size-only filtering: without additional image context or semantics, a one-pixel mark and a one-pixel isolated noise sample have the same local evidence. The density radius-2 settings also retain the deliberately nearby noise pixel because it lies within the neighborhood of the true feature. A radius-1.5 setting removes it in this fixture, but that result is not a general guarantee.
+
+No cleanup strategy is promoted to production default. Preserve the raw mask and expose cleanup as an optional, auditable derived layer. For ambiguous components, retain provenance and allow review rather than silently deleting them. Real-image validation with annotated small marks and noise remains outstanding.
