@@ -145,3 +145,16 @@ Skeleton mode also emits `localOrientationDistribution`. It builds undirected 8-
 The output includes the local edge sample count, normalized histogram entropy, peak angles and strengths, and a coarse single/multi-direction status. Straight lines should produce one dominant axis; crossing and T-shaped neighborhoods can expose two axes. This is a local distribution summary, not a stroke decomposition: curved strokes can broaden or split a peak, nearby parallel strokes can merge, and rasterization can alter bins. Thresholds are explicit diagnostics, not learned universal constants.
 
 The orientation distribution does not alter the mask, point set, or tangent field and does not join components or infer missing geometry. Synthetic tests cover a straight line, a cross, a T-junction, nearby parallel but disconnected strokes, two collinear fragments separated by a gap, remote isolated noise, and invalid inputs. The gap fixture verifies that a local neighborhood does not infer a missing bridge; remote noise outside the radius does not contaminate the local histogram; and increasing the radius increases available edge support while preserving the dominant axis in this straight-line fixture. These are locality checks on constructed masks, not general noise-robustness guarantees. The source mask remains unchanged. A short attached spur fixture additionally compares permissive and conservative peak ratios: the lower threshold is expected to expose a secondary direction, while the higher threshold suppresses it in this constructed case. This demonstrates a precision/recall trade-off, not a universal rule for classifying spurs; a real branch and a raster artifact can be geometrically indistinguishable without external context. Real annotated raster validation remains outstanding.
+
+
+### Local orientation peak sensitivity sweep
+
+Run the synthetic parameter sweep with:
+
+```bash
+python research/image-pointcloud-orientation-stress-benchmark.py --output output/orientation-sensitivity.json
+```
+
+The sweep varies neighborhood radius (3.0, 4.5, 6.0 px), relative peak threshold (0.20, 0.30, 0.45, 0.60), attached-branch length (2, 3, 4, 6, 8 px), and branch angle (30°, 45°, 60°, 90°). It reports second-direction detection recall on known attached branches and false multi-direction detections on straight controls. CI stores the full parameter-level report as `image-pointcloud-orientation-stress-benchmark`.
+
+Interpretation is deliberately narrow: this measures whether the histogram exposes a second geometric axis near a known junction. A short real branch and a short attached raster artifact can have identical pixels; no threshold can determine their semantic origin without additional evidence. The benchmark therefore does not recommend a universal threshold, perform branch cleanup, join components, or modify the source mask. Real annotated images are still required before making production accuracy claims.
