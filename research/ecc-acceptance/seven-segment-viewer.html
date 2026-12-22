@@ -15,7 +15,7 @@ label{display:flex;gap:8px;align-items:center;color:#cbd5e8}input{accent-color:#
 .panel{background:#111a2b;border:1px solid #293550;border-radius:12px;padding:12px;min-width:0}
 .panel h2{font-size:15px;margin:0 0 4px}.meta{font-size:12px;color:#9eabc4;min-height:36px}
 svg{width:100%;height:auto;display:block;background:#0b1324;border-radius:8px;margin-top:8px}
-.stats{font-size:12px;color:#cbd5e8;margin-top:8px}
+.stats{font-size:12px;color:#cbd5e8;margin-top:8px}.checks{margin-top:16px;padding:14px;border:1px solid #293550;border-radius:12px;background:#10182a}.checks h2{font-size:15px;margin:0 0 8px}.checks ul{margin:0;padding-left:20px;color:#cbd5e8}.pass{color:#86efac}.fail{color:#fca5a5}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;color:#cbd5e8;font-size:12px}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
 footer{color:#8290aa;font-size:12px;margin-top:18px}
@@ -32,7 +32,7 @@ footer{color:#8290aa;font-size:12px;margin-top:18px}
 <label><input id="segments" type="checkbox" checked> color seven segments</label>
 </div>
 <div class="legend" id="legend"></div>
-<div class="panels" id="panels"></div>
+<div class="panels" id="panels"></div>\n<section class="checks" aria-live="polite"><h2>Fixture integrity checks</h2><ul id="checks"></ul></section>
 <footer>Projection: affine x/y share one scale (aspect-preserving), are centered in the unit square, then quantized to the selected grid. Pixel collisions are display collisions only; original affine points remain distinct.</footer>
 <script>
 const P=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn;
@@ -47,7 +47,7 @@ const seg=i=>Math.min(6,Math.floor((i-1)/6));
 const minX=pts.reduce((a,p)=>p.x<a?p.x:a,pts[0].x),maxX=pts.reduce((a,p)=>p.x>a?p.x:a,pts[0].x);
 const minY=pts.reduce((a,p)=>p.y<a?p.y:a,pts[0].y),maxY=pts.reduce((a,p)=>p.y>a?p.y:a,pts[0].y);
 const span=(maxX-minX)>(maxY-minY)?(maxX-minX):(maxY-minY);const centerX=minX+(maxX-minX)/2n,centerY=minY+(maxY-minY)/2n;const norm=(v,c)=>Number((v-c)*1000000n/span)/1000000+0.5;
-const legend=document.getElementById('legend');
+const segments=Array.from({length:7},(_,s)=>pts.filter(p=>seg(p.i)===s));\nconst flattened=segments.flat();\nconst checks=[['Source point count is 43',pts.length===43],['Seven segments cover every source index exactly once',flattened.length===43&&new Set(flattened.map(p=>p.i)).size===43&&flattened.every((p,i)=>p.i===i+1)],['Final segment contains terminal point 43',segments[6].some(p=>p.i===43)],['Segment sizes are 6,6,6,6,6,6,7',segments.map(a=>a.length).join(',')==='6,6,6,6,6,6,7'],['Reassembly in declared segment order preserves source order',flattened.every((p,i)=>p.x===pts[i].x&&p.y===pts[i].y)]];\nconst checkHost=document.getElementById('checks');checkHost.innerHTML=checks.map(([label,ok])=>`<li class="${ok?'pass':'fail'}">${ok?'PASS':'FAIL'} · ${label}</li>`).join('');\nconst legend=document.getElementById('legend');
 for(let s=0;s<7;s++){let a=s*6+1,b=s===6?43:s*6+6;legend.innerHTML+=`<span><i class="dot" style="background:${colors[s]}"></i>S${s+1}: ${a}–${b}</span>`}
 function render(){const N=+document.getElementById('grid').value,showLabels=document.getElementById('labels').checked,useSeg=document.getElementById('segments').checked;document.getElementById('gridValue').textContent=N+' × '+N;const sizes=[{name:'Coarse',n:N},{name:'Medium',n:Math.min(256,N*4)},{name:'Fine',n:256}];const host=document.getElementById('panels');host.innerHTML='';
 for(const z of sizes){const cells=pts.map(p=>{const x=norm(p.x,centerX),y=norm(p.y,centerY);return{...p,x,y,cx:Math.min(z.n-1,Math.floor(x*z.n)),cy:Math.min(z.n-1,Math.floor(y*z.n))}});const keys=cells.map(p=>p.cx+','+p.cy);const unique=new Set(keys).size,collisions=43-unique;const W=420,pad=24,scale=(W-2*pad)/z.n;let svg='<svg viewBox="0 0 420 420" role="img" aria-label="'+z.name+' quantized plot">';for(let k=0;k<=z.n;k+=Math.max(1,Math.floor(z.n/8))){let t=pad+k*scale;svg+=`<path d="M${t} ${pad}V${W-pad} M${pad} ${t}H${W-pad}" stroke="#26344e" stroke-width=".7"/>`}
