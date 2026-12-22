@@ -65,7 +65,7 @@ def crossing_number(mask, x, y):
         1 for index in range(8)
         if not neighbors[index] and neighbors[(index + 1) % 8]
     )
-    return transitions / 2
+    return transitions
 
 
 def crossing_number_junction_count(mask):
