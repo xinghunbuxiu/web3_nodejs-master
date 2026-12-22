@@ -39,16 +39,30 @@ jobs:
 
   image-pointcloud-validation:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install image extraction dependency
+      - name: Install raster extraction and SVG rendering dependencies
         run: python -m pip install -r requirements-image-pointcloud.txt
+      - name: Render public ECC lookup-table coordinates
+        run: node research/ecc-lookup-table-visualization.js Ecc/points.js
       - name: Test raster point-cloud extraction on deterministic fixtures
         run: python test/image-to-pointcloud.test.py -v
+      - name: Rasterize lookup scatter and compare point representations
+        run: python research/ecc-lookup-table-pointcloud-audit.py
+      - name: Upload lookup-table point-cloud audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-lookup-table-pointcloud-${{ github.run_id }}
+          path: artifacts/ecc-lookup-table-pointcloud/
+          if-no-files-found: error
+          retention-days: 30
 
   ecc-math-validation:
     runs-on: ubuntu-latest
@@ -433,9 +447,25 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python research/build-ecc-progress-report.py --branch research/ecc-math-validation --limit 80
-      - name: Commit generated report
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          branch: research/ecc-math-validation
-          commit_message: "docs(research): refresh ECC progress report"
-          file_pattern: "RESEARCH_PROGRESS.md research/progress-summary.json"
+      - name: Commit generated report with rebase retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RESEARCH_PROGRESS.md research/progress-summary.json
+          if git diff --cached --quiet; then
+            echo "Progress report unchanged"
+            exit 0
+          fi
+          git commit -m "docs(research): refresh ECC progress report"
+          for attempt in 1 2 3; do
+            git fetch origin research/ecc-math-validation
+            git rebase origin/research/ecc-math-validation
+            if git push origin HEAD:research/ecc-math-validation; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} raced with another update; retrying"
+          done
+          echo "Unable to push progress report after three rebased attempts"
+          exit 1
