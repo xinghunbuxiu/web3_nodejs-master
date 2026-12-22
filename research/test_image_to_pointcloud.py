@@ -557,7 +557,7 @@ class PointCloudFilterStressTests(unittest.TestCase):
         spec.loader.exec_module(benchmark)
         report = benchmark.evaluate()
         self.assertEqual(len(report["summary"]), 12)
-        self.assertEqual(len(report["rows"]), 252)
+        self.assertEqual(len(report["rows"]), 300)
         self.assertTrue(all(
             0.0 <= row["straightFalseMultiDirectionRate"] <= 1.0 and
             0.0 <= row["branchSecondDirectionRecall"] <= 1.0
