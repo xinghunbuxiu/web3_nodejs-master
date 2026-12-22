@@ -147,8 +147,34 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
                       report["fixtures"][0])
         self.assertIn("meanEndpointErrorDiagonal",
                       report["fixtures"][0])
+        self.assertIn("symmetricMeanDistanceDiagonal",
+                      report["fixtures"][0])
+        self.assertIn("truthCoverageRateAt1_5px",
+                      report["fixtures"][0])
+        self.assertIn("crossingNumberJunctionPixels",
+                      report["fixtures"][0])
         self.assertEqual(report["purpose"],
                          "known synthetic line geometry; not real-image validation")
+
+    def test_symmetric_metric_detects_missing_half_of_segment(self):
+        start, end = (0.0, 0.0), (20.0, 0.0)
+        partial_skeleton = [(float(x), 0.0) for x in range(0, 11)]
+        metrics = BENCHMARK.symmetric_geometry_metrics(
+            partial_skeleton, start, end, diagonal=30.0,
+        )
+        self.assertEqual(metrics["meanSkeletonToTruthDiagonal"], 0.0)
+        self.assertLess(metrics["truthCoverageRateAt1_5px"], 0.7)
+        self.assertGreater(metrics["meanTruthToSkeletonDiagonal"], 0.1)
+
+    def test_crossing_number_distinguishes_line_from_crossing(self):
+        line = [[False] * 9 for _ in range(9)]
+        for x in range(1, 8):
+            line[4][x] = True
+        cross = [row[:] for row in line]
+        for y in range(1, 8):
+            cross[y][4] = True
+        self.assertEqual(BENCHMARK.crossing_number_junction_count(line), 0)
+        self.assertGreater(BENCHMARK.crossing_number_junction_count(cross), 0)
 
 
 if __name__ == "__main__":
