@@ -128,5 +128,28 @@ class ImagePointCloudTests(unittest.TestCase):
         self.assertNotIn("joinedMask", result)
 
 
+BENCHMARK_PATH = Path(__file__).with_name("image-pointcloud-benchmark.py")
+BENCHMARK_SPEC = importlib.util.spec_from_file_location("image_pointcloud_benchmark", BENCHMARK_PATH)
+BENCHMARK = importlib.util.module_from_spec(BENCHMARK_SPEC)
+assert BENCHMARK_SPEC and BENCHMARK_SPEC.loader
+BENCHMARK_SPEC.loader.exec_module(BENCHMARK)
+
+
+class GeometricTruthBenchmarkTests(unittest.TestCase):
+    def test_small_benchmark_reports_known_geometry_metrics(self):
+        report = BENCHMARK.run_benchmark(
+            sizes=(64,), widths=(1, 3), angles=(0, 45, 90),
+        )
+        self.assertEqual(report["summary"]["fixtureCount"], 6)
+        self.assertEqual(len(report["fixtures"]), 6)
+        self.assertEqual(report["summary"]["componentCountExactRate"], 1.0)
+        self.assertIn("meanCenterlineErrorDiagonal",
+                      report["fixtures"][0])
+        self.assertIn("meanEndpointErrorDiagonal",
+                      report["fixtures"][0])
+        self.assertEqual(report["purpose"],
+                         "known synthetic line geometry; not real-image validation")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
