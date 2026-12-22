@@ -114,6 +114,92 @@ def skeleton_topology(mask):
 
 
 
+def component_audit(mask, near_distance=3.0):
+    """Describe small/nearby components without modifying the source mask.
+
+    Proximity uses component bounding boxes as a conservative diagnostic.
+    Labels are review hints, never deletion or automatic-join instructions.
+    """
+    import math
+
+    if near_distance < 0:
+        raise ValueError("near_distance must be non-negative")
+    width = len(mask[0]) if mask else 0
+    if any(len(row) != width for row in mask):
+        raise ValueError("mask rows must have equal width")
+
+    foreground = {(x, y) for y, row in enumerate(mask)
+                  for x, value in enumerate(row) if value}
+    unseen = set(foreground)
+    groups = []
+    while unseen:
+        seed = unseen.pop()
+        stack = [seed]
+        members = [seed]
+        while stack:
+            x, y = stack.pop()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if dx == 0 and dy == 0:
+                        continue
+                    point = (x + dx, y + dy)
+                    if point in unseen:
+                        unseen.remove(point)
+                        members.append(point)
+                        stack.append(point)
+        xs = [point[0] for point in members]
+        ys = [point[1] for point in members]
+        groups.append({
+            "pixels": len(members),
+            "bounds": [min(xs), min(ys), max(xs), max(ys)],
+            "centroid": [round(sum(xs) / len(xs), 4),
+                         round(sum(ys) / len(ys), 4)],
+        })
+
+    def bbox_gap(a, b):
+        ax1, ay1, ax2, ay2 = a["bounds"]
+        bx1, by1, bx2, by2 = b["bounds"]
+        dx = max(0, ax1 - bx2, bx1 - ax2)
+        dy = max(0, ay1 - by2, by1 - ay2)
+        return math.hypot(dx, dy)
+
+    audit = []
+    for index, group in enumerate(groups):
+        distances = [
+            (bbox_gap(group, other), other_index)
+            for other_index, other in enumerate(groups)
+            if other_index != index
+        ]
+        nearest = min(distances, default=(None, None))
+        size = group["pixels"]
+        reasons = []
+        if size == 1:
+            reasons.append("single_pixel_component")
+        elif size <= 3:
+            reasons.append("short_component")
+        if nearest[0] is not None and nearest[0] <= near_distance:
+            reasons.append("nearby_component_bbox")
+        audit.append({
+            "componentId": index,
+            **group,
+            "nearestOtherComponentId": nearest[1],
+            "nearestOtherBoundsGap": (
+                round(nearest[0], 4) if nearest[0] is not None else None
+            ),
+            "reviewReasons": reasons,
+            "status": "review_candidate" if reasons else "unflagged",
+        })
+
+    return {
+        "connectivity": 8,
+        "nearDistancePixels": near_distance,
+        "componentCount": len(audit),
+        "foregroundPixels": len(foreground),
+        "components": audit,
+        "sourceMaskModified": False,
+    }
+
+
 def endpoint_connection_candidates(mask, max_gap_ratio=0.12, min_alignment=0.5):
     """Rank possible links between endpoints of distinct 8-connected components.
 
