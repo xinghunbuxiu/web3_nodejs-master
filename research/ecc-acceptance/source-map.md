@@ -256,7 +256,11 @@ The root `points.js` and `Ecc/points.js` are not byte-identical and do not conta
 
 The first 64 coordinate pairs of both `p0` arrays are identical and in the same order. Browser `Ecc/points.js` has one additional trailing coordinate pair; root `points.js` does not.
 
-The browser's inline `lookTables` is identical to all 65 entries of browser `Ecc/points.js` `p0`. This means the browser H5 background includes 65 lookup-table entries plus the 65-entry `p0` array, before adding `p1` through `p42`: **2,818 point records** from `allPoints` in total. Since the two 65-entry arrays are coordinate-identical, those 65 points are duplicated in that flattened background.
+The browser's inline `lookTables` is identical to all 65 entries of browser `Ecc/points.js` `p0`. In `sketch2.js`, however, `allPoints` is exactly `[lookTables, p0, p1, ..., p41]`: it contains 43 arrays and **does not include p42**. With 65 entries each in `lookTables` and `p0`, and 64 entries in each of `p1` through `p41`, the flattened `allPoints` background contains **2,754 point records**. The two 65-entry arrays are coordinate-identical, so 65 records duplicate the same coordinates.
+
+The separate `otherPoints` array currently contributes one additional record to `dataset`. Therefore the initial `sketch2.js` dataset contains **2,755 records** in total: 2,754 from `allPoints` plus one from `otherPoints`. This is a record count; it does not imply 2,755 unique coordinates.
+
+Do not confuse this with `sketch.js`: its separate `allPoints` declaration is `p0` through `p42`, and its line-fan code specifically iterates `allPoints[42]` (the `p42` array). That renderer does not flatten all 43 arrays into its initial background dataset.
 
 By contrast, the Node-side variants that import root `points.js` and set `lookTables = points[0]` receive a 64-entry `p0`. Do not assume Node and browser table cardinalities are interchangeable.
 
