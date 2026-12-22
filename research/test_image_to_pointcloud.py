@@ -198,5 +198,24 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
             )
 
 
+    def test_topology_benchmark_covers_crossing_breaks_and_noise(self):
+        report = BENCHMARK.run_benchmark(
+            sizes=(64,), widths=(1,), angles=(0,),
+        )
+        fixtures = {row["kind"]: row for row in report["topologyFixtures"]}
+        self.assertEqual(set(fixtures), {
+            "cross", "tee", "broken", "isolated_noise",
+        })
+        self.assertTrue(fixtures["cross"]["componentCountExact"])
+        self.assertTrue(fixtures["tee"]["componentCountExact"])
+        self.assertTrue(fixtures["broken"]["componentCountExact"])
+        self.assertTrue(fixtures["isolated_noise"]["componentCountExact"])
+        self.assertTrue(fixtures["cross"]["junctionPresenceExact"])
+        self.assertTrue(fixtures["tee"]["junctionPresenceExact"])
+        self.assertTrue(fixtures["broken"]["junctionPresenceExact"])
+        self.assertTrue(fixtures["isolated_noise"]["junctionPresenceExact"])
+        self.assertEqual(report["topologySummary"]["fixtureCount"], 4)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
