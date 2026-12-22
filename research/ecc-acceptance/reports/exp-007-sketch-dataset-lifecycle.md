@@ -53,3 +53,28 @@ addPointBtn() 向 otherPoints push 新坐标后调用 updateChart()。但 update
 
 ## 结论
 问题不是 SVG 没有清理，而是**SVG 清理与数据缓存清理脱节**。重复更新会让 dataset 逐次膨胀；新增 otherPoints 也没有完整进入渲染数据。正确结构应为：数据源独立 → 每次更新重建派生 dataset → 重建 SVG 图层。
+
+## 追加核验：重绘触发源与独立线束层
+
+### 1. 计数公式的适用条件
+
+简化公式 `4 + 85 × n` 只适用于每次重绘时 `PnPoints` 都恰好有 85 项的情况。更一般的静态计数关系是：
+
+```
+dataset_after = 4 + Σ length(PnPoints_at_each_updateChart_call)
+```
+
+原因是 `updateChart()` 不只由计算按钮触发：页面初始化会调用一次（此时 PnPoints 为空）；计算按钮会在 `calcPnPoints()` 后调用；新增点按钮也会调用 `updateChart()`，但它不会重建 PnPoints。因此，在轨迹已经填充后点击新增点按钮，也会再次把同一批当前 PnPoints 追加进 dataset。
+
+### 2. 三条互相独立的数据/绘制路径
+
+- **圆点与标签层：** 绑定累计的 `dataset`。
+- **线束层：** 每次重绘单独遍历 `allPoints[42]`，以 `otherPoints[0]` 为固定锚点；核对 `Ecc/points.js` 的 `p42` 数组，含 64 个坐标项，因此源码结构对应 64 条二点线段。
+- **坐标轴 domain：** 从累计 dataset 的最大 X/Y 值计算。历史记录不清除时，domain 也可能被此前绘图数据持续影响；它并不是仅根据当前 PnPoints 重新计算。
+
+这三条路径并非同一个数据集合。尤其线束的 64 个终点不来自 PnPoints，也不因为 addPointBtn 新增了 otherPoints 就自动改为多个锚点。
+
+### 3. 可运行性边界
+
+以上是对函数体和调用关系的静态结构分析。当前 `sketch.js` 的顶层 `xyScale` BigInt 初始化仍然会先失败，故这些后续函数在当前文件快照中不会正常注册/执行。生命周期计数是对修复该初始化阻断后源码逻辑的结构推演，不是当前页面运行日志。
+
