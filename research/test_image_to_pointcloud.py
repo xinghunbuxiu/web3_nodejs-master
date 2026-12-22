@@ -314,12 +314,15 @@ class PointCloudFilterStressTests(unittest.TestCase):
         self.assertEqual(audit["foregroundPixels"], 12)
         flagged = [item for item in audit["components"]
                    if item["status"] == "review_candidate"]
-        self.assertEqual(len(flagged), 2)
+        # Proximity is symmetric: both sides of a nearby pair are flagged.
+        self.assertEqual(len(flagged), 3)
         single = next(item for item in flagged if item["pixels"] == 1)
         self.assertIn("single_pixel_component", single["reviewReasons"])
         short = next(item for item in flagged if item["pixels"] == 2)
         self.assertIn("short_component", short["reviewReasons"])
         self.assertIn("nearby_component_bbox", short["reviewReasons"])
+        main = next(item for item in flagged if item["pixels"] == 9)
+        self.assertIn("nearby_component_bbox", main["reviewReasons"])
 
 
 if __name__ == "__main__":
