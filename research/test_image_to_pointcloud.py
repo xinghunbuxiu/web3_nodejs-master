@@ -496,6 +496,42 @@ class PointCloudFilterStressTests(unittest.TestCase):
         self.assertFalse(noisy_result["sourceMaskModified"])
 
 
+
+    def test_local_orientation_distribution_reports_close_spur_threshold_sensitivity(self):
+        clean = [[False] * 41 for _ in range(31)]
+        spurred = [[False] * 41 for _ in range(31)]
+        for x in range(5, 36):
+            clean[15][x] = True
+            spurred[15][x] = True
+        # A short, attached vertical spur is intentionally ambiguous: it may
+        # be a real branch or a raster artifact. The histogram must expose
+        # threshold sensitivity rather than silently deleting it.
+        for y in range(12, 15):
+            spurred[y][20] = True
+
+        clean_result = MODULE.local_orientation_distribution(
+            clean, radius=4.5, min_peak_ratio=0.25,
+        )
+        permissive = MODULE.local_orientation_distribution(
+            spurred, radius=4.5, min_peak_ratio=0.25,
+        )
+        conservative = MODULE.local_orientation_distribution(
+            spurred, radius=4.5, min_peak_ratio=0.5,
+        )
+        clean_center = next(p for p in clean_result["points"]
+                            if (p["x"], p["y"]) == (20, 15))
+        permissive_center = next(p for p in permissive["points"]
+                                 if (p["x"], p["y"]) == (20, 15))
+        conservative_center = next(p for p in conservative["points"]
+                                   if (p["x"], p["y"]) == (20, 15))
+        self.assertEqual(clean_center["peakCount"], 1)
+        self.assertGreaterEqual(permissive_center["peakCount"], 2)
+        self.assertEqual(conservative_center["peakCount"], 1)
+        self.assertEqual(MODULE.skeleton_topology(spurred)["components"], 1)
+        self.assertFalse(permissive["sourceMaskModified"])
+        self.assertFalse(conservative["sourceMaskModified"])
+
+
     def test_local_orientation_distribution_validates_parameters_and_mask(self):
         with self.assertRaises(ValueError):
             MODULE.local_orientation_distribution([[True]], radius=0)
