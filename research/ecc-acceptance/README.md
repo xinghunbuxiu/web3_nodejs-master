@@ -34,6 +34,7 @@
 | 原始图复现 | NOT RUN | 尚未取得历史 H5 页面/构建版本，未建立端到端图像基准 |
 | EXP-001 合成 43 状态 fixture | ACCEPTED（数学/数据） | `reports/exp-001-source-fixture.md`；65 项表逐项一致，43 状态顺序完整，最终 offset 点通过独立点乘核验；浏览器渲染仍 NOT RUN |
 | EXP-002 七段共享边界重建 | ACCEPTED（数学/数据） | `reports/exp-002-seven-segment-reconstruction.md`；7 段各 7 点、6 个共享边界坐标一致，去重后 43 点坐标与顺序逐项完全一致；浏览器截图仍 NOT RUN |
+| EXP-003 全局/局部尺度对照 | ACCEPTED（数值变换） | `reports/exp-003-global-local-scale.md`；统一全局比例尺与七段独立等比例视窗已量化，局部倍率 1.019×–1.260×；浏览器截图仍 NOT RUN |
 | 历史合成输入验证 | HISTORICAL | 历史记录中有 32 组独立合成输入验证通过的记录；此处仅登记为历史证据，后续需定位脚本、workflow、artifact 并复核可复现性 |
 
 ## 当前阶段结论（2026-12-22）
