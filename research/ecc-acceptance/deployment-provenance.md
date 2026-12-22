@@ -72,3 +72,18 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - Cloudflare API 返回最新阶段 `deploy / success`；部署文件清单：`/index.html` → `9a8d1ea63436361032c6183575fba90d`；`/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`；`/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`。
 - BLAKE3 实现通过 empty 与 abc 标准向量；check-missing 返回无缺失资源。本次部署 API 侧验收通过。
 - Web 抓取工具无法访问 pages.dev 域名，因此本次部署的浏览器端真实响应仍需以用户浏览器检查为准；不能把 API deploy success 等同于浏览器截图验收。
+
+
+## Gallery EXP-011 部署记录（2026-12-22）
+
+- 固定 Pages 项目：`ecc-research-gallery`；复用原项目，没有创建新站点。
+- 分支：`research/ecc-math-validation`；关联提交：`09e713bc4ad777e6686569564425228e48fc0b7f`。
+- Deployment ID：`44771833-a8d2-4fb0-89b1-380b7c7981d3`。
+- Preview URL：`https://44771833.ecc-research-gallery.pages.dev`。
+- Direct Upload 的 BLAKE3 资源键（按 base64(file bytes) + extension 计算）：
+  - `/index.html` → `102ff79f4502c98cb131c3d776094752`
+  - `/data/exp-001-source-fixture.json` → `4c5b4f0c786e8969d2cde2c618973151`
+  - `/data/exp-005-public-background-cloud.json` → `8b431325ae41fe74ada0b494426b6f5c`
+- BLAKE3 empty 与 abc 标准向量自检通过；check-missing 返回 3 项缺失，上传结果 `successful_key_count=3`、`unsuccessful_keys=[]`。
+- Cloudflare deployment API 返回最新阶段 `deploy / success`，触发元数据中的分支、提交 SHA 与本次研究提交一致。
+- 浏览器抓取工具无法访问 pages.dev 公网主机，因此 API 部署通过，但浏览器端页面加载、交互与截图验收仍 NOT RUN。
