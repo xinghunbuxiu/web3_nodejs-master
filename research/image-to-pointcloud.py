@@ -200,6 +200,62 @@ def component_audit(mask, near_distance=3.0):
     }
 
 
+
+def local_tangent_field(mask, radius=4.0, min_samples=3, isotropy_threshold=0.15):
+    """Estimate an unoriented local tangent axis at each foreground pixel."""
+    import math
+    if radius <= 0:
+        raise ValueError("radius must be positive")
+    if min_samples < 2:
+        raise ValueError("min_samples must be at least 2")
+    if not 0 <= isotropy_threshold < 1:
+        raise ValueError("isotropy_threshold must be in [0, 1)")
+    width = len(mask[0]) if mask else 0
+    if any(len(row) != width for row in mask):
+        raise ValueError("mask rows must have equal width")
+    foreground = [(x, y) for y, row in enumerate(mask)
+                  for x, value in enumerate(row) if value]
+    radius_sq = radius * radius
+    results = []
+    for x, y in foreground:
+        neighbors = [(nx, ny) for nx, ny in foreground
+                     if (nx-x)**2 + (ny-y)**2 <= radius_sq]
+        count = len(neighbors)
+        if count < min_samples:
+            results.append({"x": x, "y": y, "angleDegrees": None,
+                            "neighborCount": count, "anisotropy": 0.0,
+                            "status": "insufficient_support"})
+            continue
+        mx = sum(px for px, _ in neighbors) / count
+        my = sum(py for _, py in neighbors) / count
+        xx = sum((px-mx)**2 for px, _ in neighbors) / count
+        yy = sum((py-my)**2 for _, py in neighbors) / count
+        xy = sum((px-mx)*(py-my) for px, py in neighbors) / count
+        trace = xx + yy
+        if trace <= 1e-12:
+            results.append({"x": x, "y": y, "angleDegrees": None,
+                            "neighborCount": count, "anisotropy": 0.0,
+                            "status": "isotropic"})
+            continue
+        disc = math.sqrt(max(0.0, (xx-yy)**2 + 4*xy**2))
+        anisotropy = min(1.0, disc / trace)
+        angle = (0.5 * math.degrees(math.atan2(2*xy, xx-yy))) % 180.0
+        status = "isotropic" if anisotropy < isotropy_threshold else "oriented"
+        results.append({"x": x, "y": y, "angleDegrees": round(angle, 4),
+                        "neighborCount": count, "anisotropy": round(anisotropy, 6),
+                        "status": status})
+    return {
+        "method": "local_pca_2d", "radiusPixels": radius,
+        "minSamples": min_samples, "isotropyThreshold": isotropy_threshold,
+        "coordinateConvention": "x-right_y-down",
+        "angleConvention": "unoriented_axis_degrees_mod_180",
+        "pointCount": len(results),
+        "orientedCount": sum(p["status"] == "oriented" for p in results),
+        "ambiguousCount": sum(p["status"] != "oriented" for p in results),
+        "points": results, "sourceMaskModified": False,
+    }
+
+
 def endpoint_connection_candidates(mask, max_gap_ratio=0.12, min_alignment=0.5):
     """Rank possible links between endpoints of distinct 8-connected components.
 
@@ -351,10 +407,12 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
     foreground_count = sum(sum(row) for row in mask)
     topology = None
     endpoint_links = None
+    tangent_field = None
     if representation == "skeleton":
         mask = zhang_suen_thinning(mask)
         topology = skeleton_topology(mask)
         endpoint_links = endpoint_connection_candidates(mask)
+        tangent_field = local_tangent_field(mask)
     bin_size = 1 if representation in ("pixels", "skeleton") else cell_size
     bins: dict[tuple[int, int], list[int]] = {}
 
@@ -398,6 +456,7 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         "foregroundPixels": foreground_count,
         "skeletonTopology": topology,
         "endpointConnectionCandidates": endpoint_links,
+        "localTangentField": tangent_field,
         "pointCount": len(points),
         "points": points,
     }
