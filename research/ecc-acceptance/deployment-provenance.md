@@ -62,3 +62,13 @@ lowercase_hex(BLAKE3(base64(file_bytes) + extension))[0:32]
 ### 验收边界
 
 Cloudflare 控制面确认资源上传成功、manifest 对应正确、deployment 成功；当前工具环境无法直接访问 `pages.dev` 公网主机，因此仍需在普通浏览器打开页面并检查各实验数据加载状态，才能将端到端 HTTP 访问标记为 PASS。部署成功不等同于浏览器访问验收。
+## Gallery EXP-010 部署记录（2026-12-22）
+
+- Gallery 固定项目：`ecc-research-gallery`（复用既有 Pages 项目）。
+- 分支：`research/ecc-math-validation`；关联提交：`1bf3850f0acce968c092781ccf00096751e0ec4e`。
+- Deployment ID：`7488d20c-c899-48bd-97c4-5cf77298b081`。
+- Preview URL：`https://7488d20c.ecc-research-gallery.pages.dev`。
+- Alias：`https://research-ecc-math-validation.ecc-research-gallery.pages.dev`。
+- Cloudflare API 返回最新阶段 `deploy / success`；部署文件清单：`/index.html` → `9a8d1ea63436361032c6183575fba90d`；`/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`；`/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`。
+- BLAKE3 实现通过 empty 与 abc 标准向量；check-missing 返回无缺失资源。本次部署 API 侧验收通过。
+- Web 抓取工具无法访问 pages.dev 域名，因此本次部署的浏览器端真实响应仍需以用户浏览器检查为准；不能把 API deploy success 等同于浏览器截图验收。
