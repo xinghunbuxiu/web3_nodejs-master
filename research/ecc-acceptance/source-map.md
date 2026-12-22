@@ -249,7 +249,7 @@ The repository's `precomb.js` was inspected because it contains a table-construc
 The current provenance chain is consequently:
 
 1. The browser files contain a static 65-point `p0` dataset.
-2. `Ecc/eth.js` duplicates those exact 65 coordinates as `lookTables`.
+2. `Ecc/eth.js` contains the first 64 coordinates as active `lookTables` entries and retains the 65th matching coordinate only as a commented-out source line.
 3. `sketch2.js` includes both arrays in its background flattening; the active overlap is 64 exact coordinate pairs, while the additional 65th `p0` point corresponds to the commented-out `lookTables` entry.
 4. Other Node experiments often select the first exported point array as their lookup-table input.
 5. The original script or authoring process that produced the committed 65-point dataset remains unidentified.
