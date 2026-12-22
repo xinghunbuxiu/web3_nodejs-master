@@ -11015,5 +11015,11 @@
       "x": "0x18e0f4c5881625cb32a00c26dc1e9ed3f2acb0e7529556bafc305fe26292b9b0",
       "y": "0x303949f4373b7fa84860953241f39818ee65d44803d50124287f9e723f22ba82"
     }
-  ]
+  ],
+  "otherPoint": {
+    "x": "0xff2c57ad85f84f7e865f495f925acaf1071b8810cee59d6bbbc8fcc20cbeb7ae",
+    "y": "0x5fdd5d64d8ff96f573f4a30da8ee2e1ad02930b29fd20729b83c245bbc3467ec",
+    "color": "red",
+    "radius": 10
+  }
 }
