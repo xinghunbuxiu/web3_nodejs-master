@@ -334,3 +334,14 @@ Static source inspection establishes the renderer contract above. It does **not*
 - 当前 `sketch.js` 的 `xyScale` 字符串末尾包含空格与 `d`，BigInt 初始化会抛错，阻断后续顶层执行和 setup 绑定。入口 `Ecc/index.html` 确实引用 sketch.js，但这不等于当前版本成功运行。
 - 工作台 EXP-006 使用 EXP-001 的公开合成 fixture 展示两种拓扑；锚点为示意选择，明确不是原始 otherPoints[0]。该示意不是历史 H5 截图复刻。详见 `reports/exp-006-sketch-renderer-comparison.md`。
 
+
+
+## 17. EXP-007：sketch.js 数据集生命周期
+
+- dataset 初始化由 otherPoints[0] 的 1 条记录和 p0[0] 的 3 个倍点组成，共 4 条。
+- Ecc/eth.js 中 PnPoints 初始为空；calcPnPoints() 每次先重置该数组，再按 42 轮、每轮 2 条并在末尾追加 1 条，静态记录数为 85。
+- sketch.js:updateChart() 删除 SVG circles 与 axes，但不清空 dataset；随后把当前 PnPoints 逐条 push 到 dataset。因此轨迹计算后的每次 updateChart 会令 dataset 额外增加 85 条记录。聚合计数模型为 4 + 85 × completed redraws。
+- addPointBtn() 只向 otherPoints 添加记录并调用 updateChart；updateChart 不重新遍历 otherPoints，因此新增项没有同步加入 dataset 的圆点/标签数据绑定。线束锚点仍读取 otherPoints[0]。
+- 点点击会调用 findPoint 并发起 /find 请求，同时弹出对象 JSON。该行为并非绘图必需；工作台不复制网络回传或对象弹窗。
+- EXP-007 工作台只展示聚合计数，不展示任何轨迹坐标或用户输入。详见 reports/exp-007-sketch-dataset-lifecycle.md。
+

@@ -79,3 +79,5 @@
 - `sketch.js` 是锚点线束绘制；`sketch2.js` 是 PnPoints 顺序折线，不能混称为同一条轨迹。
 - 当前 sketch.js 的 BigInt 除数字符串格式错误，源码执行在顶层初始化阶段即会中断。
 - 工作台双图只用 EXP-001 的公开合成坐标展示拓扑差异；不代表历史 H5 已运行或原图已复刻。
+
+| EXP-007 sketch.js 数据集生命周期 | INSPECTED（静态源码 + 聚合计数模型） | `reports/exp-007-sketch-dataset-lifecycle.md`；dataset 不清空导致追加累积；新增 otherPoints 未同步到 dataset；浏览器截图 NOT RUN。 |
