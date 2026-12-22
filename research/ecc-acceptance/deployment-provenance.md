@@ -138,3 +138,22 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
   - `/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`
 - 静态源码审计：EXP-009、010、012 均 fetch 同一 Profile，均使用 profile.quantization.divisorHex；三个函数区间内未发现各自硬编码除数或 maxX/maxY。背景极值独立复算与 Profile 一致；五组视口复算与原基准一致。
 - Gallery 浏览器运行时的 EXP-014 自动检查已加入，但当前未取得真实浏览器执行结果；页面交互状态仍需浏览器打开后确认，不能仅凭 API 部署成功判为浏览器 PASS。
+
+
+## Gallery EXP-014 加强验收部署（2026-12-23）
+
+- Pages 项目：`ecc-research-gallery`，复用既有项目。
+- 分支：`research/ecc-math-validation`；部署提交：`b49fedf723e9fb53848abac22c05cceaab43d9d6`。
+- Gallery 运行时检查更新提交：`13d49b281cef86ef63e7a1928ed70029dfb2534b`；EXP-014 报告更新提交：`9527e8f76b8d041cb924032173d804975a2977f0`。
+- README 验收索引更新提交：`b49fedf723e9fb53848abac22c05cceaab43d9d6`。
+- Deployment ID：`6807e9e5-22b2-4573-ae0b-8e04913cab79`。
+- Preview URL：`https://6807e9e5.ecc-research-gallery.pages.dev`。
+- Cloudflare deployment detail 核验：`deploy / success`；trigger branch/commit 与部署提交一致，`commit_dirty=false`。
+- BLAKE3 empty/abc 标准向量自检通过；更新后的 `/index.html` 资源键：`2d6c605c3c3f86bfef4322cc9a7cf652`；上传成功 1 项，失败 0 项；Profile 与两份 fixture 资源复用。
+- 最终 manifest：
+  - `/index.html` → `2d6c605c3c3f86bfef4322cc9a7cf652`
+  - `/data/renderer-profile-v1.json` → `c31cc1295a1bee3b2725ab32576fba5e`
+  - `/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`
+  - `/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`
+- 新增/强化断言：三项实验的除数与 Domain 依赖、EXP-009/010 像素范围与视口依赖、EXP-012 像素跨度依赖、43 点映射交叉比较、maxX+1 变异检测、Profile SHA-256 指纹。
+- 浏览器页面实际加载、运行时 PASS 和截图仍 NOT RUN；API deploy success 不等同于浏览器验收。
