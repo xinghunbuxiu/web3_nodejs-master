@@ -32,6 +32,7 @@
 | 残余点/倍点展开 | INSPECTED | 已核对 `calcPnPoints()` 的共享状态依赖、85项结构计数及与返回点的状态差异；不解释秘密索引 |
 | H5 页面绘图数据流 | INSPECTED | 已核对三个 HTML 的 script 入口、两个 renderer 的差异、量化与绘制顺序；尚未确认历史部署页面版本 |
 | 原始图复现 | NOT RUN | 尚未取得历史 H5 页面/构建版本，未建立端到端图像基准 |
+| EXP-001 合成 43 状态 fixture | ACCEPTED（数学/数据） | `reports/exp-001-source-fixture.md`；65 项表逐项一致，43 状态顺序完整，最终 offset 点通过独立点乘核验；浏览器渲染仍 NOT RUN |
 | 历史合成输入验证 | HISTORICAL | 历史记录中有 32 组独立合成输入验证通过的记录；此处仅登记为历史证据，后续需定位脚本、workflow、artifact 并复核可复现性 |
 
 ## 当前阶段结论（2026-12-22）
