@@ -270,8 +270,10 @@ async function drawExp013(){
   if(maxX!==BigInt(profile.domain.xMax)||maxY!==BigInt(profile.domain.yMax))throw Error("profile domain does not match background extrema");
   const points=traj.points.map(p=>({x:BigInt("0x"+p.x)/divisor,y:BigInt("0x"+p.y)/divisor}));
   const [x0,x1]=profile.plot.xRangePx,[y0,y1]=profile.plot.yRangePx;
+  if(x1-x0!==profile.plot.xSpanPx||y0-y1!==profile.plot.ySpanPx)throw Error("pixel range/span mismatch");
+  if(profile.viewport.svgWidth!==2*profile.viewport.referenceWidth-100||profile.viewport.svgHeight!==2*profile.viewport.referenceHeight-100)throw Error("viewport/SVG dimensions mismatch");
   const mapProfile=p=>({x:x0+Number(p.x)*profile.plot.xSpanPx/profile.domain.xMax,y:y0+(Number(p.y)/profile.domain.yMax)*(y1-y0)});
-  const mapReference=p=>({x:30+Number(p.x)*2690/1047478,y:1670-Number(p.y)*1640/1047930});
+  const mapReference=p=>({x:30+Number(p.x)*2690/1047478,y:1670+(Number(p.y)/1047930)*(30-1670)});
   const a=points.map(mapProfile),b=points.map(mapReference);
   const errors=a.map((p,i)=>Math.max(Math.abs(p.x-b[i].x),Math.abs(p.y-b[i].y)));
   const maxError=Math.max(...errors);
