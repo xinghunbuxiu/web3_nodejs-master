@@ -8,6 +8,7 @@ on:
       - "research/image-to-pointcloud.py"
       - "research/test_image_to_pointcloud.py"
       - "research/image-pointcloud-benchmark.py"
+      - "research/image-pointcloud-filter-benchmark.py"
       - ".github/workflows/image-pointcloud-tests.yml"
   pull_request:
     paths:
@@ -34,6 +35,14 @@ jobs:
         run: python -m unittest research/test_image_to_pointcloud.py -v
       - name: Run full geometric-truth benchmark
         run: python research/image-pointcloud-benchmark.py --output image-pointcloud-benchmark.json
+      - name: Run point-cloud cleanup comparison
+        run: python research/image-pointcloud-filter-benchmark.py --output image-pointcloud-filter-benchmark.json
+      - name: Upload cleanup comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-pointcloud-filter-benchmark
+          path: image-pointcloud-filter-benchmark.json
+          if-no-files-found: error
       - name: Upload benchmark report
         uses: actions/upload-artifact@v4
         with:
