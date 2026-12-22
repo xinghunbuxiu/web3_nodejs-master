@@ -266,6 +266,110 @@ def local_tangent_field(mask, radius=4.0, min_samples=3, isotropy_threshold=0.15
     }
 
 
+
+def local_orientation_distribution(mask, radius=4.0, bin_count=18,
+                                   min_peak_ratio=0.25, min_peak_separation=30.0):
+    """Measure local unoriented skeleton-edge directions without altering the mask.
+
+    Diagonal 8-neighbor edges are suppressed when an orthogonal bridge pixel
+    exists, preventing a cross center from manufacturing diagonal directions.
+    Peak detection is a diagnostic histogram summary, not stroke tracing.
+    """
+    import math
+    if radius <= 0:
+        raise ValueError("radius must be positive")
+    if bin_count < 4:
+        raise ValueError("bin_count must be at least 4")
+    if not 0 < min_peak_ratio <= 1:
+        raise ValueError("min_peak_ratio must be in (0, 1]")
+    if not 0 < min_peak_separation <= 90:
+        raise ValueError("min_peak_separation must be in (0, 90]")
+    width = len(mask[0]) if mask else 0
+    if any(len(row) != width for row in mask):
+        raise ValueError("mask rows must have equal width")
+    foreground = {(x, y) for y, row in enumerate(mask)
+                  for x, value in enumerate(row) if value}
+    radius_sq = radius * radius
+    bucket_size = radius
+    edge_buckets = {}
+    # Build each undirected local skeleton edge once.
+    offsets = ((1, 0), (0, 1), (1, 1), (-1, 1))
+    for x, y in foreground:
+        for dx, dy in offsets:
+            other = (x + dx, y + dy)
+            if other not in foreground:
+                continue
+            if dx and dy and ((x + dx, y) in foreground or
+                              (x, y + dy) in foreground):
+                continue
+            mx, my = x + dx / 2.0, y + dy / 2.0
+            key = (int(mx // bucket_size), int(my // bucket_size))
+            angle = math.degrees(math.atan2(dy, dx)) % 180.0
+            edge_buckets.setdefault(key, []).append((mx, my, angle))
+
+    bin_width = 180.0 / bin_count
+    results = []
+    for x, y in sorted(foreground, key=lambda p: (p[1], p[0])):
+        bx, by = int(x // bucket_size), int(y // bucket_size)
+        histogram = [0.0] * bin_count
+        sample_count = 0
+        for cy in range(by - 1, by + 2):
+            for cx in range(bx - 1, bx + 2):
+                for mx, my, angle in edge_buckets.get((cx, cy), ()):
+                    if (mx-x)**2 + (my-y)**2 <= radius_sq:
+                        histogram[min(bin_count - 1, int(angle / bin_width))] += 1.0
+                        sample_count += 1
+        total = sum(histogram)
+        if total == 0:
+            results.append({"x": x, "y": y, "sampleCount": 0,
+                            "entropy": 0.0, "peakCount": 0,
+                            "orientationPeaks": [], "status": "insufficient_edges"})
+            continue
+        smooth = [
+            (histogram[(i-1) % bin_count] + 2*histogram[i] +
+             histogram[(i+1) % bin_count]) / 4.0
+            for i in range(bin_count)
+        ]
+        maximum = max(smooth)
+        candidates = [
+            i for i, value in enumerate(smooth)
+            if value >= maximum * min_peak_ratio and
+            value >= smooth[(i-1) % bin_count] and
+            value >= smooth[(i+1) % bin_count]
+        ]
+        candidates.sort(key=lambda i: (-smooth[i], i))
+        selected = []
+        for index in candidates:
+            angle = (index + 0.5) * bin_width
+            if all(min(abs(angle - (other + 0.5) * bin_width),
+                       180.0 - abs(angle - (other + 0.5) * bin_width))
+                   >= min_peak_separation for other in selected):
+                selected.append(index)
+        peaks = [{
+            "angleDegrees": round((i + 0.5) * bin_width, 3),
+            "strength": round(smooth[i], 4),
+            "relativeStrength": round(smooth[i] / maximum, 4),
+        } for i in selected]
+        probabilities = [value / total for value in histogram if value > 0]
+        entropy = (-sum(p * math.log(p) for p in probabilities) /
+                   math.log(bin_count)) if len(probabilities) > 1 else 0.0
+        results.append({
+            "x": x, "y": y, "sampleCount": sample_count,
+            "entropy": round(entropy, 6), "peakCount": len(peaks),
+            "orientationPeaks": peaks,
+            "status": "multi_direction" if len(peaks) > 1 else "single_or_diffuse",
+        })
+    return {
+        "method": "local_skeleton_edge_orientation_histogram",
+        "radiusPixels": radius, "binCount": bin_count,
+        "minPeakRatio": min_peak_ratio,
+        "minPeakSeparationDegrees": min_peak_separation,
+        "angleConvention": "unoriented_axis_degrees_mod_180",
+        "pointCount": len(results), "points": results,
+        "sourceMaskModified": False,
+    }
+
+
 def endpoint_connection_candidates(mask, max_gap_ratio=0.12, min_alignment=0.5):
     """Rank possible links between endpoints of distinct 8-connected components.
 
@@ -418,11 +522,13 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
     topology = None
     endpoint_links = None
     tangent_field = None
+    orientation_distribution = None
     if representation == "skeleton":
         mask = zhang_suen_thinning(mask)
         topology = skeleton_topology(mask)
         endpoint_links = endpoint_connection_candidates(mask)
         tangent_field = local_tangent_field(mask)
+        orientation_distribution = local_orientation_distribution(mask)
     bin_size = 1 if representation in ("pixels", "skeleton") else cell_size
     bins: dict[tuple[int, int], list[int]] = {}
 
@@ -467,6 +573,7 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         "skeletonTopology": topology,
         "endpointConnectionCandidates": endpoint_links,
         "localTangentField": tangent_field,
+        "localOrientationDistribution": orientation_distribution,
         "pointCount": len(points),
         "points": points,
     }
