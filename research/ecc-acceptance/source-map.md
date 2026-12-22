@@ -322,3 +322,15 @@ Background-point click handling invokes the `/find` request and displays the sel
 ### 15.4 Reproduction status
 
 Static source inspection establishes the renderer contract above. It does **not** establish that `sketch2.js` was loaded by the historical deployed page: the checked-in HTML entry points do not reference it. No browser execution, historical screenshot match, or deployment provenance has been established. A future renderer test must use a separately named synthetic fixture and must not export scalar-dependent indices or internal trace points.
+
+
+## 16. EXP-006：sketch.js 与 sketch2.js renderer 语义对照
+
+- `sketch.js` 的连线遍历 `allPoints[42]`，每个点与 `otherPoints[0]` 组成一条独立二点线段；这是锚点线束，不是 `PnPoints` 的连续折线。
+- `sketch2.js` 将 `PnPoints` 保持数组顺序映射为轨迹 tuples，再由一个 D3 line generator 生成连续折线；轨迹 marker 与背景云分层处理。
+- `sketch.js` 在每次 `updateChart()` 中把 PnPoints 追加到共享 `dataset`，但未清空 dataset；重复重绘会积累记录。其圆半径固定 20、标签 50px。
+- `sketch2.js` 清除旧轨迹层，背景 dataset 与 trajectory 独立；背景点默认半径 3、otherPoints 半径 10，轨迹首尾半径 9/10、中间 5，标签 12px。
+- 两者画布尺寸不同：sketch.js 为 `2×innerWidth−300` / `2×innerHeight−300`；sketch2.js 为 `2×innerWidth−100` / `2×innerHeight−100`。两者 x/y scale 均独立映射，源码未保持几何等比例。
+- 当前 `sketch.js` 的 `xyScale` 字符串末尾包含空格与 `d`，BigInt 初始化会抛错，阻断后续顶层执行和 setup 绑定。入口 `Ecc/index.html` 确实引用 sketch.js，但这不等于当前版本成功运行。
+- 工作台 EXP-006 使用 EXP-001 的公开合成 fixture 展示两种拓扑；锚点为示意选择，明确不是原始 otherPoints[0]。该示意不是历史 H5 截图复刻。详见 `reports/exp-006-sketch-renderer-comparison.md`。
+

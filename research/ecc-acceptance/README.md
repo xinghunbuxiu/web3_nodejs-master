@@ -37,6 +37,7 @@
 | EXP-003 全局/局部尺度对照 | ACCEPTED（数值变换） | `reports/exp-003-global-local-scale.md`；统一全局比例尺与七段独立等比例视窗已量化，局部倍率 1.019×–1.260×；浏览器截图仍 NOT RUN |
 | EXP-004 多尺度栅格量化 | ACCEPTED（数值/页面逻辑） | `reports/exp-004-multiscale-grid-quantization.md`；基于同一 43 点 fixture 的通用 N 分辨率 BigInt 分箱规则，16²/32²/64²/128² 四种尺度统计占用、碰撞与量化误差；不复刻 sketch2 固定除数；浏览器截图仍 NOT RUN |
 | EXP-005 renderer 图层语义 | ACCEPTED（静态源码/合成渲染逻辑） | `reports/exp-005-renderer-layer-audit.md`；提取 2,753 条公开背景点记录，按 sketch2 量化并对照轨迹/背景 SVG 叠放顺序；历史 H5 像素复刻仍 NOT VERIFIED |
+| EXP-006 双 Renderer 拓扑对照 | INSPECTED（静态源码 + 合成拓扑示意） | `reports/exp-006-sketch-renderer-comparison.md`；确认 sketch.js 锚点线束与 sketch2.js 有序折线不同；sketch.js 当前 BigInt 初始化错误；浏览器截图仍 NOT RUN。 |
 | 历史合成输入验证 | HISTORICAL | 历史记录中有 32 组独立合成输入验证通过的记录；此处仅登记为历史证据，后续需定位脚本、workflow、artifact 并复核可复现性 |
 
 ## EXP-004 补充结论（2026-12-22）
@@ -72,3 +73,9 @@
 3. 每次结果记录代码 commit、输入 fixture 哈希、运行环境、命令、退出码和产物位置。
 4. 不能确认来源的数据必须标记为未知，不得补造来源。
 5. 原始实验代码保持不动；验收实现应独立、可重复，并明确引用原文件。
+
+## EXP-006 补充结论（2026-12-22）
+
+- `sketch.js` 是锚点线束绘制；`sketch2.js` 是 PnPoints 顺序折线，不能混称为同一条轨迹。
+- 当前 sketch.js 的 BigInt 除数字符串格式错误，源码执行在顶层初始化阶段即会中断。
+- 工作台双图只用 EXP-001 的公开合成坐标展示拓扑差异；不代表历史 H5 已运行或原图已复刻。
