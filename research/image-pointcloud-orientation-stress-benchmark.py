@@ -45,7 +45,13 @@ def line_points(x0: int, y0: int, x1: int, y1: int):
 def make_fixture(branch_length: int | None, angle: int | None):
     width = height = 65
     center = (32, 32)
-    points = set(line_points(8, 32, 56, 32))
+    if branch_length is None and angle is not None:
+        radians = math.radians(angle)
+        dx = round(24 * math.cos(radians))
+        dy = round(-24 * math.sin(radians))
+        points = set(line_points(center[0] - dx, center[1] - dy, center[0] + dx, center[1] + dy))
+    else:
+        points = set(line_points(8, 32, 56, 32))
     if branch_length is not None and angle is not None:
         radians = math.radians(angle)
         endpoint = (
@@ -74,19 +80,21 @@ def evaluate():
     ratios = (0.20, 0.30, 0.45, 0.60)
     lengths = (2, 3, 4, 6, 8)
     angles = (30, 45, 60, 90)
+    control_angles = (0, 30, 45, 60, 90)
     rows = []
     for radius in radii:
         for ratio in ratios:
-            # Straight controls quantify false multi-direction detections.
-            straight, center = make_fixture(None, None)
-            control = measure(straight, center, radius, ratio)
-            rows.append({
-                "fixture": "straight_control", "branchLength": 0,
-                "branchAngleDegrees": None, "radius": radius,
-                "minPeakRatio": ratio, "peakCount": control["peakCount"],
-                "detectedSecondDirection": control["peakCount"] >= 2,
-                "sampleCount": control["sampleCount"],
-            })
+            # Oblique controls test staircase rasterization as well.
+            for control_angle in control_angles:
+                straight, center = make_fixture(None, control_angle)
+                control = measure(straight, center, radius, ratio)
+                rows.append({
+                    "fixture": "straight_control", "branchLength": 0,
+                    "branchAngleDegrees": control_angle, "radius": radius,
+                    "minPeakRatio": ratio, "peakCount": control["peakCount"],
+                    "detectedSecondDirection": control["peakCount"] >= 2,
+                    "sampleCount": control["sampleCount"],
+                })
             for length in lengths:
                 for angle in angles:
                     mask, center = make_fixture(length, angle)
@@ -111,6 +119,7 @@ def evaluate():
                 "straightFalseMultiDirectionRate": sum(
                     r["detectedSecondDirection"] for r in controls
                 ) / len(controls),
+                "straightControlCases": len(controls),
                 "branchSecondDirectionRecall": sum(
                     r["detectedSecondDirection"] for r in branches
                 ) / len(branches),
@@ -123,7 +132,8 @@ def evaluate():
             "detection only, not semantic branch-vs-artifact classification"
         ),
         "fixtureDesign": {
-            "straightControlsPerParameter": 1,
+            "straightControlsPerParameter": len(control_angles),
+            "straightControlAnglesDegrees": list(control_angles),
             "branchLengthsPixels": list(lengths),
             "branchAnglesDegrees": list(angles),
             "radiiPixels": list(radii),
