@@ -192,40 +192,39 @@ The active `lookTables` array has 64 entries and matches the first 64 entries of
 
 ### 12.3 Coordinate quantization
 
-In `sketch2.js`:
+In the checked-in `Ecc/sketch2.js`, the exact literal is:
 
-- `maxXY` is a 64-hex-digit all-`f` integer (`2^256 - 1`).
-- `xyScale` is a 63-hex-digit all-`f` integer (`2^252 - 1`).
-- The renderer uses integer division: `Number(BigInt(coord) / xyScale)`.
+```js
+const xyScale = BigInt('0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff');
+```
 
-For a coordinate in the 256-bit unsigned range, this maps the integer coordinate to a very small coarse range (quotient 0 through 16). The renderer is therefore not showing the original 256-bit coordinate geometry at native precision. It is showing a heavily quantized projection. The actual pixel positions are then produced by D3's chart scales and viewport dimensions.
+The literal contains **59 hexadecimal `f` digits**, so its value is **2^236 − 1** (236 bits), not 2^252 − 1. The renderer uses integer division: `Number(BigInt(coord) / xyScale)`.
 
-This has two implications for reproduction:
-
-1. Preserve the original integer coordinates in fixtures; do not use plotted pixel positions as substitutes for ECC coordinates.
-2. A screenshot comparison must reproduce both integer-division quantization and the D3 viewport/domain/range settings. A visually similar point cloud alone is not a mathematical reproduction.
+This produces a coarse integer projection with values around one million for the current point table, rather than a 16 × 16 grid. The plotted pixel positions are then produced by D3's chart scales and viewport dimensions. Preserve original integer coordinates in fixtures; do not use plotted pixel positions as substitutes for ECC coordinates.
 
 ### 12.4 Actual quantized background occupancy (static source calculation)
 
-A static calculation over the active `lookTables` entries and `p0` through `p41` in this branch, using the exact `sketch2.js` divisor and integer-division rule, produced:
+A fresh calculation over the active `lookTables` entries and `p0` through `p41`, using the exact 59-digit divisor above, produced:
 
 - 2,753 background records.
 - 2,648 distinct full-precision coordinate pairs.
-- 256 occupied quantized coordinate cells, covering every pair in the 16 × 16 grid (x and y each range from 0 through 15).
-- Up to 24 records map to one quantized cell.
+- 2,648 occupied quantized coordinate pairs.
+- 105 duplicate records beyond the distinct source coordinate pairs.
+- At most 3 records per quantized coordinate pair.
+- Quantized X range: 97…1,047,478; Y range: 507…1,047,930.
 
-This confirms that many distinct source coordinates collapse onto the same coarse display coordinate. It is a static calculation from committed source data, not a browser screenshot or visual acceptance run.
+Thus, for this committed background dataset, distinct source coordinate pairs remain distinct after this integer-division projection; the repeated records arise from duplicate source coordinates across arrays. This is a static calculation from committed source data, not a browser screenshot or visual acceptance run.
 
 ### 12.5 Pixel mapping and SVG draw order
 
-For the current background data, both quantized axes span 0 through 15. The D3 scales therefore map the 16 × 16 integer grid through these source-defined ranges:
+The source renderer derives its D3 domains from the maximum quantized values in the initial dataset. Its scale ranges are:
 
-- X: domain [0, 15] → pixel range [30, w − 60].
-- Y: domain [0, 15] → pixel range [h − 30, 30] (vertical inversion).
+- X: `[0, maxX]` → pixel range `[30, w − 60]`.
+- Y: `[0, maxY]` → pixel range `[h − 30, 30]` (vertical inversion).
 - SVG dimensions: `w = 2 × window.innerWidth − 100`, `h = 2 × window.innerHeight − 100`.
-- The configured `otherPoints[0]` maps to quantized cell (15, 5).
+- The configured `otherPoints[0]` maps to quantized coordinate **(1,045,189, 392,661)** under the exact source divisor.
 
-Thus the renderer expands a 16 × 16 quantized grid across a viewport-sized SVG; it does not plot native 256-bit coordinate geometry.
+The renderer therefore projects 256-bit coordinates into an approximately million-unit integer coordinate plane; it does not render native 256-bit coordinate geometry.
 
 The SVG append order is also significant: `updateChart()` appends trajectory circles and the orange trajectory path first, then appends the background dataset circles, and finally the text labels. The background circles are therefore later SVG elements and can visually cover portions of the trajectory markers or path where they overlap. Background points use radius 3 by default (the `otherPoints` record has radius 10); trajectory markers use radii 9, 5, and 10 for first, interior, and last entries respectively.
 
@@ -233,9 +232,8 @@ The SVG append order is also significant: `updateChart()` appends trajectory cir
 
 - No source comment or verified generation script in this pass establishes the original authoring procedure for all 65 table points.
 - Exact identity between the duplicated arrays does not prove the H5 deployment used this branch snapshot.
-- The 63-hex-digit divisor is a renderer-specific coarse scaling choice; it is not a curve parameter and must not be interpreted as changing secp256k1 arithmetic.
+- The 59-hex-digit divisor is a renderer-specific display scaling choice; it is not a curve parameter and does not change secp256k1 arithmetic.
 - Browser rendering and screenshot reproduction remain **NOT RUN**.
-
 
 ## 13. Lookup-table generator provenance check
 
