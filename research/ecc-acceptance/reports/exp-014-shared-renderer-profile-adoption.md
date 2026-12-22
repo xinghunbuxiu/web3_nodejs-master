@@ -1,37 +1,41 @@
-# EXP-014 · Shared Renderer Profile Adoption
+# EXP-014：共享 Renderer Profile 接入验收
 
-日期：2026-12-22  
-状态：代码接入完成；静态依赖审计与输入复算通过；浏览器端交互验收待部署后执行。
+日期：2026-12-23  
+状态：源码依赖审计与确定性复算逻辑完成；浏览器实际执行/截图 NOT RUN  
+分支：`research/ecc-math-validation`
 
-## 目的
+## 1. 验收目标
 
-EXP-013 建立了版本化 renderer profile，但 EXP-009、EXP-010、EXP-012 仍存在重复的除数、Domain 和像素范围常量。本实验将三项实验改为读取同一个 `renderer-profile-v1.json`，并验证旧实验的数值基准没有发生变化。
+验证 EXP-009、EXP-010、EXP-012 是否真正共享 EXP-013 建立的 `renderer-profile-v1.json`，而不是仅增加一个配置文件、旧实验仍独立保留坐标常量。本实验只检查公开合成轨迹的坐标量化与绘图映射。
 
-## 统一配置源
+## 2. 唯一配置源
 
-- Profile：`research/ecc-gallery/data/renderer-profile-v1.json`
 - Schema：`ecc-renderer-profile/v1`
 - Profile ID：`sketch2-source-semantics-1440x900-v1`
-- 除数：59 个十六进制 `f`，即 (2^{236}-1)
-- 背景 fixture：2,753 条记录
-- 轨迹 fixture：43 个连续 position
-- 固定 Domain：X 0…1,047,478；Y 0…1,047,930
-- 参考 SVG：2,780×1,700
-- 参考绘图区：2,690×1,640 px
+- 文件：`research/ecc-gallery/data/renderer-profile-v1.json`
+- SHA-256：`2ed9e5bfa853ae305de9108ce1f29fea9be4d0750019e144f2cc44a9b4bf9fea`
+- 量化除数：59 个十六进制 `f`，即 (2^{236}-1)
+- 背景记录：2,753；公开合成轨迹：43 点
+- 固定 Domain：X max=1,047,478；Y max=1,047,930
+- 参考视口：1440×900；SVG：2780×1700
+- 像素范围：X [30,2720]；Y [1670,30]
+- 绘图区跨度：2690×1640 px；X/Y 独立线性映射
 
-## 代码改造
+## 3. 三项实验接入审计
 
-| 实验 | 原先分散的参数 | 现在读取 Profile |
-|---|---|---|
-| EXP-009 | 除数、maxX/maxY、参考视口和边距 | 除数、Domain、参考视口、SVG 尺寸、X/Y 像素范围 |
-| EXP-010 | 除数、maxX/maxY、视口总边距、绘图区跨度 | 除数、Domain、参考视口与 Profile 派生的边距/跨度 |
-| EXP-012 | 除数、固定 Domain、2690×1640 绘图区 | 除数、固定 Domain、绘图区跨度；并重算背景极值与 Profile 对照 |
+| 实验 | 除数 | Domain | 像素范围/跨度 | 视口 |
+|---|---|---|---|---|
+| EXP-009 | Profile | Profile | xRangePx / yRangePx | referenceWidth / referenceHeight / SVG |
+| EXP-010 | Profile | Profile | xRangePx / yRangePx | referenceWidth / referenceHeight / SVG |
+| EXP-012 | Profile | Profile | xSpanPx / ySpanPx | 固定基准来自 Profile |
 
-EXP-009 的 16:9 / 4:3 切换、EXP-010 的五种视口预设、EXP-012 的动态/固定 Domain 对照与 k 值选择均保留。
+EXP-014 的页面脚本会下载当前 Gallery HTML，按函数边界抽取三个实验脚本，逐项检查上述依赖，并拒绝旧的 59-f 除数字面量及背景 maxX/maxY 常量重新进入实验函数。
 
-## 复算结果
+## 4. 确定性复算
 
-背景 fixture 重新量化得到 maxX=1,047,478、maxY=1,047,930，与 Profile 完全一致。43 个轨迹状态顺序保持不变。
+- 背景 fixture 重新量化得到 maxX=1,047,478、maxY=1,047,930，要求与 Profile 完全一致。
+- 轨迹 fixture 必须为 43 点且 position 连续递增。
+- 视口复算基准：
 
 | 视口 | SVG | X 跨度 | Y 跨度 | X/Y 倍率比 |
 |---|---:|---:|---:|---:|
@@ -41,23 +45,29 @@ EXP-009 的 16:9 / 4:3 切换、EXP-010 的五种视口预设、EXP-012 的动�
 | 1024×768 | 1948×1436 | 1858 | 1376 | 1.35087 |
 | 1920×1080 | 3740×2060 | 3650 | 2000 | 1.82579 |
 
-以上数值与 EXP-010 原有基准一致。EXP-012 固定映射仍以 Profile 中的 Domain 与像素跨度为基准；背景删减不改变固定映射，理论逐点漂移为 0 px。
+本轮加强的运行时验收还会：
+1. 检查 EXP-009/010 使用 Profile 像素范围及参考视口参数；
+2. 检查 EXP-012 使用 Profile 绘图区跨度；
+3. 对 43 点分别使用 Profile span 公式和由像素端点推导的独立公式映射，最大差值要求不超过 (10^{-10}) px；
+4. 将 maxX 临时变异为 maxX+1，要求出现非零坐标变化；
+5. 对 Profile JSON 重新计算 SHA-256，要求匹配上方固定指纹。
 
-## EXP-014 页面自动验收
+## 5. 本轮代码修正
 
-Gallery 新增固定实验 14，浏览器端会：
+此前检查仅对 EXP-012 明确断言绘图区跨度，EXP-009/010 的 Domain、像素范围和视口依赖检查不完整；固定映射零漂移对照也重复使用同一表达式，独立性不足。
 
-1. 读取 Profile、两份公开 fixture 和当前 Gallery HTML。
-2. 检查 EXP-009/010/012 各自 fetch 同一 Profile，并使用其中的除数。
-3. 检查三个实验不再包含独立硬编码的除数或背景 maxX/maxY。
-4. 检查 EXP-012 从 Profile 读取 Domain 与绘图区跨度。
-5. 重新计算背景极值，验证 fixture 数量与轨迹顺序。
-6. 从 Profile 重新计算五组视口参数，并显示复算表格。
+本轮已加强 Gallery 的 EXP-014 函数：三个实验都必须引用 Profile 的除数与 Domain；EXP-009/010 还必须引用 Profile 的像素范围和视口参数；EXP-012 必须引用 Profile 的绘图区跨度。映射交叉校验使用两种不同代数表达，并加入配置指纹与 maxX+1 变异断言。
 
-源码结构检查已确认三项实验均有 Profile 依赖，五组视口数值在独立复算中与原基准一致。浏览器脚本中的动态检查需在部署页面实际打开后才能记为浏览器 PASS。
+## 6. 验收边界
 
-## 结论
+- [x] 三项实验的 Profile 引用已静态检查。
+- [x] 五组视口数值基准已记录。
+- [x] 更完整的依赖断言、映射交叉比较、变异检测及指纹校验已写入页面。
+- [ ] 浏览器实际执行 EXP-014、交互与截图。
+- [ ] 历史 H5 页面像素级复现。
 
-EXP-013 的 Profile 不再只是一个孤立配置文件：EXP-009、EXP-010、EXP-012 已经以它作为共同坐标变换参数来源。后续若调整除数、Domain、参考视口或绘图区范围，应发布新 Profile 版本并让相关实验显式引用，避免旧实验无声漂移。
+Cloudflare API 部署成功只证明资源上传并进入 deploy success 阶段，不等于浏览器脚本已运行。取得浏览器执行证据前，运行时结果保持 NOT RUN。
 
-本实验只涉及公开合成轨迹的正向坐标映射、绘图参数和配置一致性；不涉及从公钥或图形恢复任何私密标量、秘密索引或顺序。
+## 7. 结论
+
+EXP-009、EXP-010、EXP-012 已在源码层统一引用同一份 Renderer Profile。EXP-014 将这一事实转化为可执行的依赖、数据、映射与配置指纹断言。今后若除数、Domain、视口基准或像素范围变化，应创建新的 Profile 版本，而不是静默修改 v1。
