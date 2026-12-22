@@ -17,7 +17,7 @@ python research/image-to-pointcloud.py input.png \
 - `--polarity light`: treat pixels at or above the threshold as foreground.
 - `--representation pixels`: retain every foreground pixel as an individual point.
 - `--representation centroids` (default): aggregate stroke pixels into local centroids using `--cell-size`.
-- `--representation skeleton`: apply Zhang-Suen thinning first, then retain each skeleton pixel as a point. This is a centerline approximation, not a semantic understanding of the drawing. The JSON also reports 8-connected component count, endpoint count, regular-pixel count, isolated pixels, and junction count to help detect breaks and branches. It ranks up to 100 possible links between endpoints from different components using normalized gap distance and opposing outward-tangent alignment. A spatial hash prunes endpoint pairs beyond the configured maximum gap, avoiding a full all-pairs scan for typical sparse endpoint layouts. The helper validates its parameters and rejects ragged masks. These are review candidates only; the tool never joins strokes automatically.
+- `--representation skeleton`: pad the binary mask with one background pixel on every side, apply Zhang-Suen thinning, then crop the padding and retain each skeleton pixel as a point. Padding lets strokes touching the original image boundary participate in thinning. The result is a centerline approximation, not semantic understanding of the drawing. This is a centerline approximation, not a semantic understanding of the drawing. The JSON also reports 8-connected component count, endpoint count, regular-pixel count, isolated pixels, and junction count to help detect breaks and branches. It ranks up to 100 possible links between endpoints from different components using normalized gap distance and opposing outward-tangent alignment. A spatial hash prunes endpoint pairs beyond the configured maximum gap, avoiding a full all-pairs scan for typical sparse endpoint layouts. The helper validates its parameters and rejects ragged masks. These are review candidates only; the tool never joins strokes automatically.
 - `--min-pixels` filters sparse centroid bins; it must remain `1` for pixel and skeleton modes, which preserve individual pixels.
 
 The JSON records the selected representation, source dimensions and pixel coordinates and also provides normalized
@@ -43,8 +43,25 @@ before reporting real-image extraction or reconstruction accuracy.
 
 This pipeline measures visible image geometry only. It does not infer or recover ECC
 private keys.
-\n## Representation comparison\n\nFor each real source image, run three fixed extractions: `pixels` (baseline), `centroids` (density reduction), and `skeleton` (centerline geometry). Compare foreground retention, point count, connected components, endpoints, junctions, endpoint-link candidate precision/recall, nearest-neighbor distances, and downstream segment-link precision/recall. Do not select a representation solely because it produces the cleanest-looking SVG; judge it against known source geometry or manually annotated landmarks.\n
+
+## Representation comparison
+
+For each real source image, run three fixed extractions: `pixels` (baseline), `centroids` (density reduction), and `skeleton` (centerline geometry). Compare foreground retention, point count, connected components, endpoints, junctions, endpoint-link candidate precision/recall, nearest-neighbor distances, and downstream segment-link precision/recall. Do not select a representation solely because it produces the cleanest-looking SVG; judge it against known source geometry or manually annotated landmarks.
+
 
 ### Deterministic endpoint diagnostics
 
 Endpoint enumeration uses row-major coordinate order. This prevents Python set/hash iteration order from changing the orientation/order of equally ranked candidate pairs between runs; geometric scores are unchanged and candidates are never automatically joined.
+
+## Image and coordinate conventions
+
+- EXIF orientation is applied before measurement.
+- Input is converted to RGBA, composited over white for luminance evaluation, and converted to grayscale.
+- Pixels with alpha equal to zero are excluded from the foreground mask for both polarity modes. Partially transparent pixels are evaluated after white compositing.
+- Pixel coordinates use the image origin at the top-left: x increases rightward and y increases downward. Normalized coordinates are `u=x/(width-1)` and `v=y/(height-1)` (with a denominator floor of 1 for one-pixel dimensions).
+- The source SHA-256 is computed from the original file bytes, not the normalized or composited image.
+- Skeleton topology uses 8-neighbor connectivity. This is a pixel-neighborhood summary; diagonal adjacency can affect local degree counts, so junction counts are diagnostics rather than a graph-theoretic proof of branch structure.
+
+## Regression coverage
+
+The GitHub Actions workflow `.github/workflows/image-pointcloud-tests.yml` runs deterministic Pillow fixtures for pixel preservation and hashing, centroid binning, a straight-line skeleton, edge-touching strokes, transparent dark/light polarity, and non-automatic endpoint-link diagnostics. These tests verify implementation invariants only; they are not a substitute for annotated real-image validation.
