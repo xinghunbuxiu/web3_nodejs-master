@@ -19,7 +19,7 @@ svg{width:100%;height:auto;display:block;background:#0b1324;border-radius:8px;ma
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;color:#cbd5e8;font-size:12px}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
 footer{color:#8290aa;font-size:12px;margin-top:18px}
-@media(max-width:850px){.panels{grid-template-columns:1fr}}
+@media(max-width:850px){.panels{grid-template-columns:1fr}}@media(max-width:560px){.segment-grid{grid-template-columns:1fr}.segment-views{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -51,7 +51,7 @@ const minY=pts.reduce((a,p)=>p.y<a?p.y:a,pts[0].y),maxY=pts.reduce((a,p)=>p.y>a?
 const span=(maxX-minX)>(maxY-minY)?(maxX-minX):(maxY-minY);const centerX=minX+(maxX-minX)/2n,centerY=minY+(maxY-minY)/2n;const norm=(v,c)=>Number((v-c)*1000000n/span)/1000000+0.5;
 const segments=Array.from({length:7},(_,s)=>pts.filter(p=>seg(p.i)===s));
 const flattened=segments.flat();
-const checks=[['Source point count is 43',pts.length===43],['Seven segments cover every source index exactly once',flattened.length===43&&new Set(flattened.map(p=>p.i)).size===43&&flattened.every((p,i)=>p.i===i+1)],['Final segment contains terminal point 43',segments[6].some(p=>p.i===43)],['Segment sizes are 6,6,6,6,6,6,7',segments.map(a=>a.length).join(',')==='6,6,6,6,6,6,7'],['Reassembly in declared segment order preserves source order',flattened.every((p,i)=>p.x===pts[i].x&&p.y===pts[i].y)]];
+const checks=[['Source point count is 43',pts.length===43],['Seven segments cover every source index exactly once',flattened.length===43&&new Set(flattened.map(p=>p.i)).size===43&&flattened.every((p,i)=>p.i===i+1)],['Final segment contains terminal point 43',segments[6].some(p=>p.i===43)],['Segment sizes are 6,6,6,6,6,6,7',segments.map(a=>a.length).join(',')==='6,6,6,6,6,6,7'],['Reassembly in declared segment order preserves source order',flattened.every((p,i)=>p.x===pts[i].x&&p.y===pts[i].y)],['Every segment has a non-degenerate local bounding box',segments.every(group=>group.length>1&&group.some(p=>p.x!==group[0].x)&&group.some(p=>p.y!==group[0].y))]];
 const checkHost=document.getElementById('checks');checkHost.innerHTML=checks.map(([label,ok])=>`<li class="${ok?'pass':'fail'}">${ok?'PASS':'FAIL'} · ${label}</li>`).join('');
 const legend=document.getElementById('legend');
 for(let s=0;s<7;s++){let a=s*6+1,b=s===6?43:s*6+6;legend.innerHTML+=`<span><i class="dot" style="background:${colors[s]}"></i>S${s+1}: ${a}–${b}</span>`}
