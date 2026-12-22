@@ -209,6 +209,8 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
         self.assertGreater(fixtures["gap"]["components"], 1)
         self.assertGreater(fixtures["salt_noise"]["isolatedPixels"], 0)
         self.assertEqual(report["degradationSummary"]["fixtureCount"], 5)
+        self.assertIn("JPEG quality 35", fixtures["jpeg"]["degradation"])
+        self.assertGreater(fixtures["gap"]["symmetricMeanDistanceDiagonal"], 0)
         for row in fixtures.values():
             self.assertIn("truthCoverageRateAt1_5px", row)
             self.assertIn("symmetricMeanDistanceDiagonal", row)
