@@ -192,6 +192,71 @@ def evaluate_fixture(size, stroke_width, angle_degrees):
     }
 
 
+
+def make_topology_fixture(kind, size=96, stroke_width=3):
+    """Render deterministic shapes with known component/endpoint topology."""
+    image = Image.new("RGB", (size, size), "white")
+    draw = ImageDraw.Draw(image)
+    center = (size - 1) // 2
+    extent = size // 3
+    if kind == "cross":
+        draw.line((center - extent, center, center + extent, center),
+                  fill="black", width=stroke_width)
+        draw.line((center, center - extent, center, center + extent),
+                  fill="black", width=stroke_width)
+        expected = {"components": 1, "endpoints": 4, "hasJunction": True}
+    elif kind == "tee":
+        draw.line((center - extent, center, center + extent, center),
+                  fill="black", width=stroke_width)
+        draw.line((center, center - extent, center, center),
+                  fill="black", width=stroke_width)
+        expected = {"components": 1, "endpoints": 3, "hasJunction": True}
+    elif kind == "broken":
+        gap = 8
+        draw.line((center - extent, center, center - gap // 2, center),
+                  fill="black", width=stroke_width)
+        draw.line((center + gap // 2, center, center + extent, center),
+                  fill="black", width=stroke_width)
+        expected = {"components": 2, "endpoints": 4, "hasJunction": False}
+    elif kind == "isolated_noise":
+        draw.line((center - extent, center, center + extent, center),
+                  fill="black", width=stroke_width)
+        # Three isolated foreground pixels, deliberately far from the line.
+        for point in ((5, 5), (size - 6, 7), (7, size - 7)):
+            draw.point(point, fill="black")
+        expected = {"components": 4, "endpoints": 2, "hasJunction": False}
+    else:
+        raise ValueError(f"unknown topology fixture: {kind}")
+    return image, expected
+
+
+def evaluate_topology_fixture(kind, size=96, stroke_width=3):
+    image, expected = make_topology_fixture(kind, size, stroke_width)
+    gray = image.convert("L")
+    mask = [[gray.getpixel((x, y)) <= 128 for x in range(size)]
+            for y in range(size)]
+    skeleton = MODULE.zhang_suen_thinning(mask)
+    topology = MODULE.skeleton_topology(skeleton)
+    endpoints = skeleton_endpoints(skeleton)
+    crossing_junctions = crossing_number_junction_count(skeleton)
+    return {
+        "kind": kind,
+        "size": size,
+        "strokeWidth": stroke_width,
+        "expected": expected,
+        "observed": {
+            "components": topology["components"],
+            "endpoints": len(endpoints),
+            "degreeJunctionPixels": topology["junctions"],
+            "crossingNumberJunctionPixels": crossing_junctions,
+            "isolatedPixels": topology["isolated"],
+        },
+        "componentCountExact": topology["components"] == expected["components"],
+        "endpointCountExact": len(endpoints) == expected["endpoints"],
+        "junctionPresenceExact": (crossing_junctions > 0) == expected["hasJunction"],
+    }
+
+
 def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)):
     rows = [
         evaluate_fixture(size, stroke_width, angle)
@@ -232,6 +297,34 @@ def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)
         "dimensions": {"sizes": list(sizes), "strokeWidths": list(widths), "anglesDegrees": list(angles)},
         "summary": summary,
         "fixtures": rows,
+        "topologyFixtures": [
+            evaluate_topology_fixture(kind)
+            for kind in ("cross", "tee", "broken", "isolated_noise")
+        ],
+        "topologySummary": {
+            "fixtureCount": 4,
+            "componentCountExactRate": sum(
+                row["componentCountExact"]
+                for row in [
+                    evaluate_topology_fixture(kind)
+                    for kind in ("cross", "tee", "broken", "isolated_noise")
+                ]
+            ) / 4,
+            "endpointCountExactRate": sum(
+                row["endpointCountExact"]
+                for row in [
+                    evaluate_topology_fixture(kind)
+                    for kind in ("cross", "tee", "broken", "isolated_noise")
+                ]
+            ) / 4,
+            "junctionPresenceExactRate": sum(
+                row["junctionPresenceExact"]
+                for row in [
+                    evaluate_topology_fixture(kind)
+                    for kind in ("cross", "tee", "broken", "isolated_noise")
+                ]
+            ) / 4,
+        },
     }
 
 
