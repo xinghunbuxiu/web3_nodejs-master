@@ -377,11 +377,10 @@ class PointCloudFilterStressTests(unittest.TestCase):
         mask = [[False] * 81 for _ in range(81)]
         for x in range(10, 71):
             dx = x - 40
-            y = round(40 + 0.012 * dx * dx + 0.0004 * dx * dx * dx)
+            y = round(40 + 0.012 * dx * dx + 0.0008 * dx * dx * dx)
             if 0 <= y < 81:
                 mask[y][x] = True
         field = MODULE.local_tangent_field(mask, radius=3.2, min_samples=3)
-        by_coord = {(p["x"], p["y"]): p for p in field["points"]}
         left = min((p for p in field["points"] if p["x"] in range(22, 27)),
                    key=lambda p: abs(p["x"] - 24))
         right = min((p for p in field["points"] if p["x"] in range(54, 59)),
