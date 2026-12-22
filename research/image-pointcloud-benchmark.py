@@ -15,7 +15,7 @@ import statistics
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 MODULE_PATH = Path(__file__).with_name("image-to-pointcloud.py")
 SPEC = importlib.util.spec_from_file_location("image_to_pointcloud", MODULE_PATH)
@@ -278,7 +278,7 @@ def evaluate_degradation_fixture(kind, size=96, stroke_width=3):
             draw.rectangle((x, size // 2 - 2, x + 1, size // 2 + 2),
                            fill="white")
     elif kind == "blur":
-        image = image.filter(__import__("PIL").ImageFilter.GaussianBlur(radius=1.0))
+        image = image.filter(ImageFilter.GaussianBlur(radius=1.0))
     elif kind == "jpeg":
         pass
     else:
