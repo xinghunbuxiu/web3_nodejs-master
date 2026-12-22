@@ -175,11 +175,12 @@ A source-level coordinate comparison was performed on the two declarations in th
 
 - `Ecc/eth.js` declares `lookTables` inline.
 - `Ecc/points.js` declares `p0` as a separate array.
-- Both declarations contain 65 explicit (x, y) coordinate pairs.
-- All 65 pairs compare exactly and in the same order; there are **zero coordinate mismatches**.
-- The first entry is the secp256k1 generator point. The final entry is also identical in both arrays.
+- Browser `Ecc/points.js` declares 65 active (x, y) pairs in `p0`.
+- Browser `Ecc/eth.js` has **64 active** `lookTables` entries plus one matching entry left commented out.
+- The 64 active `lookTables` pairs compare exactly with the first 64 `p0` pairs, in the same order; there are **zero mismatches** across those 64 entries.
+- The 65th `p0` pair is the same coordinate pair as the commented-out entry in the `lookTables` source.
 
-This establishes data identity, not independent provenance: in this snapshot the same 65-point dataset is duplicated in two source files. It does not establish which copy was authored first or how the full dataset was originally generated.
+This is a 64-entry active-table identity plus a commented source record, not a 65-entry active-table identity. It establishes source-level correspondence, not independent provenance: the committed files do not show which copy was authored first or how the original point dataset was generated.
 
 The repository also contains Node-side variants (`eth1copy.js`, `eth1.js`, and `eth3.js`) that assign their lookup table from `points[0]`. This is evidence that other experiments reuse the first point array as their lookup-table source. It does not establish that those Node files are part of the browser page's runtime chain.
 
@@ -187,7 +188,7 @@ The repository also contains Node-side variants (`eth1copy.js`, `eth1.js`, and `
 
 The `sketch2.js` `allPoints` declaration contains `lookTables` followed by `p0` through `p41`; it does not include `p42`.
 
-Because `lookTables` and `p0` are coordinate-identical, the background flattening step inserts that same 65-point set twice. This is a real duplication in the background dataset, not two independently sourced clouds. Any visual density/count analysis must account for this duplicate layer.
+The active `lookTables` array has 64 entries and matches the first 64 entries of the 65-entry `p0` array. The flattening step therefore inserts 64 exactly duplicated coordinate records across those two arrays, while retaining the additional 65th `p0` record. The background count is 64 + 65 + (41 × 64) = **2,753 records**. The separate one-entry `otherPoints` list makes the initial `dataset` count **2,754 records**. This is a record count, not a count of unique coordinates.
 
 ### 12.3 Coordinate quantization
 
@@ -203,6 +204,17 @@ This has two implications for reproduction:
 
 1. Preserve the original integer coordinates in fixtures; do not use plotted pixel positions as substitutes for ECC coordinates.
 2. A screenshot comparison must reproduce both integer-division quantization and the D3 viewport/domain/range settings. A visually similar point cloud alone is not a mathematical reproduction.
+
+### 12.5 Actual quantized background occupancy (static source calculation)
+
+A static calculation over the active `lookTables` entries and `p0` through `p41` in this branch, using the exact `sketch2.js` divisor and integer-division rule, produced:
+
+- 2,753 background records.
+- 2,648 distinct full-precision coordinate pairs.
+- 256 occupied quantized coordinate cells, covering every pair in the 16 × 16 grid (x and y each range from 0 through 15).
+- Up to 24 records map to one quantized cell.
+
+This confirms that many distinct source coordinates collapse onto the same coarse display coordinate. It is a static calculation from committed source data, not a browser screenshot or visual acceptance run.
 
 ### 12.4 What remains unknown
 
@@ -256,9 +268,9 @@ The root `points.js` and `Ecc/points.js` are not byte-identical and do not conta
 
 The first 64 coordinate pairs of both `p0` arrays are identical and in the same order. Browser `Ecc/points.js` has one additional trailing coordinate pair; root `points.js` does not.
 
-The browser's inline `lookTables` is identical to all 65 entries of browser `Ecc/points.js` `p0`. In `sketch2.js`, however, `allPoints` is exactly `[lookTables, p0, p1, ..., p41]`: it contains 43 arrays and **does not include p42**. With 65 entries each in `lookTables` and `p0`, and 64 entries in each of `p1` through `p41`, the flattened `allPoints` background contains **2,754 point records**. The two 65-entry arrays are coordinate-identical, so 65 records duplicate the same coordinates.
+The browser's inline `lookTables` has 64 active entries; one additional matching source entry is commented out. The browser `Ecc/points.js` `p0` has 65 active entries: its first 64 pairs match active `lookTables` exactly, and its final pair matches the commented-out `lookTables` entry. In `sketch2.js`, `allPoints` is exactly `[lookTables, p0, p1, ..., p41]`: it contains 43 arrays and **does not include p42**. With 64 active entries in `lookTables`, 65 in `p0`, and 64 in each of `p1` through `p41`, the flattened `allPoints` background contains **2,753 point records**. The first 64 entries of `lookTables` and `p0` duplicate the same coordinates.
 
-The separate `otherPoints` array currently contributes one additional record to `dataset`. Therefore the initial `sketch2.js` dataset contains **2,755 records** in total: 2,754 from `allPoints` plus one from `otherPoints`. This is a record count; it does not imply 2,755 unique coordinates.
+The separate `otherPoints` array currently contributes one additional record to `dataset`. Therefore the initial `sketch2.js` dataset contains **2,754 records** in total: 2,753 from `allPoints` plus one from `otherPoints`. This is a record count; it does not imply 2,754 unique coordinates.
 
 Do not confuse this with `sketch.js`: its separate `allPoints` declaration is `p0` through `p42`, and its line-fan code specifically iterates `allPoints[42]` (the `p42` array). That renderer does not flatten all 43 arrays into its initial background dataset.
 
