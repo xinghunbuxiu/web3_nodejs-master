@@ -144,3 +144,12 @@
 - EXP-013 页面从 profile 与两份既有 fixture 读取数据，校验背景极值、轨迹数量/顺序、逐点独立公式映射，并执行 maxX + 1 的内存变异检测。
 - 设计验收预期：profile 与参考公式最大坐标误差 0 px；参数变异必须产生非零坐标变化。浏览器实际执行仍需打开部署页面核验，未将静态检查冒充浏览器 PASS。
 - 详见 `reports/exp-013-renderer-profile-versioning.md`。
+
+
+## EXP-014 Shared Renderer Profile 接入（2026-12-22）
+
+- EXP-009、EXP-010、EXP-012 已统一读取 EXP-013 的 `renderer-profile-v1.json`，不再分别硬编码量化除数和背景 maxX/maxY。
+- EXP-009 保留 16:9 / 4:3 视口切换；EXP-010 保留五种视口预设，并由 Profile 推导画布边距与绘图区跨度；EXP-012 使用 Profile 固定 Domain 和绘图区跨度，并重新校验背景极值。
+- 独立复算的五组视口结果与原基准一致：倍率比分别为 1.64095、1.34814、1.83616、1.35087、1.82579。
+- Gallery 新增固定实验 14，运行时检查三个实验是否读取同一 Profile、是否仍有重复硬编码、背景极值是否一致，并复算五种视口参数。
+- 详见 `reports/exp-014-shared-renderer-profile-adoption.md`。浏览器实际运行状态以部署后打开页面为准。
