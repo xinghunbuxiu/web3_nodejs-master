@@ -16,9 +16,19 @@ from PIL import Image, ImageOps
 
 def zhang_suen_thinning(mask):
     """Return a one-pixel-wide approximation using Zhang-Suen thinning."""
-    height = len(mask)
-    width = len(mask[0]) if height else 0
-    pixels = [row[:] for row in mask]
+    original_height = len(mask)
+    original_width = len(mask[0]) if original_height else 0
+    if original_height == 0 or original_width == 0:
+        return []
+    if any(len(row) != original_width for row in mask):
+        raise ValueError("mask rows must have equal width")
+
+    # Pad with background so strokes touching image edges can thin normally.
+    pixels = [[False] * (original_width + 2)]
+    pixels.extend([[False, *row, False] for row in mask])
+    pixels.append([False] * (original_width + 2))
+    height = original_height + 2
+    width = original_width + 2
     while True:
         changed = False
         for phase in (0, 1):
@@ -54,7 +64,7 @@ def zhang_suen_thinning(mask):
                 for x, y in remove:
                     pixels[y][x] = False
         if not changed:
-            return pixels
+            return [row[1:-1] for row in pixels[1:-1]]
 
 
 
