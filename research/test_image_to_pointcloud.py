@@ -298,5 +298,29 @@ class PointCloudFilterStressTests(unittest.TestCase):
         self.assertEqual(nearby_noise["nearFeatureNoiseRetained"], 1)
 
 
+    def test_component_audit_flags_without_mutating_source_mask(self):
+        mask = [[False] * 14 for _ in range(8)]
+        # Main stroke.
+        for x in range(2, 11):
+            mask[3][x] = True
+        # A single isolated mark and a nearby two-pixel feature.
+        mask[1][2] = True
+        mask[3][12] = True
+        mask[4][12] = True
+        original = [row[:] for row in mask]
+        audit = MODULE.component_audit(mask, near_distance=2.0)
+        self.assertEqual(mask, original)
+        self.assertFalse(audit["sourceMaskModified"])
+        self.assertEqual(audit["foregroundPixels"], 12)
+        flagged = [item for item in audit["components"]
+                   if item["status"] == "review_candidate"]
+        self.assertEqual(len(flagged), 2)
+        single = next(item for item in flagged if item["pixels"] == 1)
+        self.assertIn("single_pixel_component", single["reviewReasons"])
+        short = next(item for item in flagged if item["pixels"] == 2)
+        self.assertIn("short_component", short["reviewReasons"])
+        self.assertIn("nearby_component_bbox", short["reviewReasons"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
