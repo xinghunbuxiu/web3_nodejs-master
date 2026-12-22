@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const { add, mul, N, P } = require('./ecc-coordinate-leakage-audit');
+const { scalarDigits, buildTrajectory } = require('./ecc-trajectory-scale-audit');
 const WIDTH = 6, ROUNDS = 43;
 
 function extractArray(source, declaration) {
@@ -109,6 +110,9 @@ function audit({ seed = '20261222' } = {}) {
   if (digits.length !== 43 || digits.some(d => !Number.isInteger(d) || d < 0 || d >= 64)) throw new Error('source produced invalid 6-bit lookup indices');
   const trajectory = sourceCombTrajectory(digits, p0);
   if (!eq(trajectory.finalPoint, mul(scalar))) throw new Error('literal eth.js comb plus offset does not equal independent scalar multiplication');
+  const legacy = buildTrajectory(scalarDigits(scalar));
+  const legacyStateMatches = trajectory.points.reduce((n,p,i)=>n+(eq(p,legacy.points[i])?1:0),0);
+  const legacyFinalMatches = eq(trajectory.finalPoint,legacy.finalPoint);
   const decomposition = buildPnDecomposition(trajectory.preOffsetPoint, digits, p0);
   if (decomposition.displaySequence.length !== 85 || decomposition.residualStates.length !== 43 || decomposition.summands.length !== 42) {
     throw new Error('unexpected PnPoints decomposition cardinality');
@@ -120,6 +124,7 @@ function audit({ seed = '20261222' } = {}) {
     scalarPolicy: 'deterministic synthetic fixture; scalar is intentionally omitted from the report',
     sourceTable: { ethLookTablesEntries: ethTable.length, pointsP0Entries: p0.length, exactEntrywiseMatch: true },
     comb: { rounds: ROUNDS, width: WIDTH, sourceDigitExtraction: 'literal eth.js high-to-low bit assembly', intermediateRStates: trajectory.points.length, offsetPointMatchesIndependentScalarMultiplication: true },
+    legacyTrajectoryComparison: { matchingIntermediateStates: legacyStateMatches, totalIntermediateStates: ROUNDS, sameFinalPoint: legacyFinalMatches, interpretation: legacyStateMatches===ROUNDS ? 'Prior research helper reproduces every original intermediate state.' : 'Prior research helper reaches the same final public point but does not reproduce every original intermediate state; prior geometric results must be treated as synthetic/alternate-state evidence until rerun on source-faithful states.' },
     decomposition: {
       sourcePnPointsEntries: decomposition.displaySequence.length,
       residualStateCount: decomposition.residualStates.length,
