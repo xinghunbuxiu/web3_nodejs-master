@@ -76,14 +76,14 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 
 ## Gallery EXP-011 部署记录（2026-12-22）
 
-- 固定 Pages 项目：`ecc-research-gallery`；复用原项目，没有创建新站点。
+- 固定 Pages 项目：`ecc-research-gallery`；复用既有 Pages 项目，没有创建新站点。
 - 分支：`research/ecc-math-validation`；关联提交：`09e713bc4ad777e6686569564425228e48fc0b7f`。
-- Deployment ID：`44771833-a8d2-4fb0-89b1-380b7c7981d3`。
-- Preview URL：`https://44771833.ecc-research-gallery.pages.dev`。
-- Direct Upload 的 BLAKE3 资源键（按 base64(file bytes) + extension 计算）：
-  - `/index.html` → `102ff79f4502c98cb131c3d776094752`
-  - `/data/exp-001-source-fixture.json` → `4c5b4f0c786e8969d2cde2c618973151`
-  - `/data/exp-005-public-background-cloud.json` → `8b431325ae41fe74ada0b494426b6f5c`
-- BLAKE3 empty 与 abc 标准向量自检通过；check-missing 返回 3 项缺失，上传结果 `successful_key_count=3`、`unsuccessful_keys=[]`。
-- Cloudflare deployment API 返回最新阶段 `deploy / success`，触发元数据中的分支、提交 SHA 与本次研究提交一致。
+- Deployment ID：`7244f5f2-039d-4b60-a6c4-ac7222a57262`。
+- Preview URL：`https://7244f5f2.ecc-research-gallery.pages.dev`。
+- Direct Upload 资源键按 Cloudflare 规则 `BLAKE3(UTF-8(base64(file_bytes) + extension))[0:32]` 计算：
+  - `/index.html` → `76d47999cc4499f2516d2f13b7b47bdb`
+  - `/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`
+  - `/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`
+- BLAKE3 empty 与 abc 标准向量自检通过；check-missing 返回 index.html 1 项缺失，上传结果 `successful_key_count=1`、`unsuccessful_keys=[]`；两个 JSON fixture 已存在并复用。
+- Cloudflare deployment API 返回最新阶段 `deploy / success`，触发元数据中的分支和提交 SHA 与本次 Gallery 更新一致。
 - 浏览器抓取工具无法访问 pages.dev 公网主机，因此 API 部署通过，但浏览器端页面加载、交互与截图验收仍 NOT RUN。
