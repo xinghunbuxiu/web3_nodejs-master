@@ -296,3 +296,31 @@ No generator for either committed `points.js` variant was found in the repositor
 Thus the 64-versus-65 discrepancy is established from source, but its historical cause is unknown. It must not be silently normalized during reproduction.
 
 Browser runtime and screenshot reproduction remain **NOT RUN**.
+
+
+## 15. Historical renderer contract: background cloud versus ordered overlay
+
+This section records only the renderer's data-flow and visual semantics. It deliberately excludes scalar-dependent selection details and intermediate secret traces.
+
+### 15.1 Two independent visual layers
+
+- **Background cloud:** `sketch2.js` constructs `dataset` during script initialization. It contains the single configured `otherPoints` record and the flattened records from `allPoints`. Each source coordinate is converted to coarse display coordinates by integer division with the renderer's configured divisor; the original point object is retained as record metadata.
+- **Ordered overlay:** `updateChart()` clears prior trajectory elements, copies the current `PnPoints` records into a separate local array, and converts that array to display-coordinate tuples. The background cloud is not the source of this overlay.
+- **Connection rule:** the D3 line generator consumes the overlay tuples in their existing array order and emits one path. Therefore the orange line represents the ordering supplied by `PnPoints`; it is not a geometric curve independently inferred from the background cloud.
+- **Markers:** the first and final overlay records receive larger marker radii than interior records. This is a visual emphasis convention only; it does not establish that either marker is the page's returned public point.
+
+### 15.2 Count and interpretation
+
+The current fixed expansion loop has a static output count of 85 `PnPoints` records. This is a source-structure count, not browser evidence. The renderer maps every available record into the overlay; it does not independently validate that the records form a mathematically meaningful public-key path.
+
+In particular, the expansion reads shared internal state distinct from the offset-adjusted point returned by the forward multiplication function. The orange path's final marker must therefore not be labelled as the returned public key without a separate, explicit equality check. This audit does not expose or reconstruct the internal state, selected indices, or the scalar-dependent ordering.
+
+### 15.3 SVG stacking and interaction side effects
+
+`updateChart()` appends the overlay circles and orange path before it appends the background circles. The background circles are later SVG siblings and may visually cover portions of the overlay. Text labels are appended after the circles.
+
+Background-point click handling invokes the `/find` request and displays the selected point representation in an alert. This is an information-disclosure surface, not a required part of rendering. Any safe reproduction should disable this network lookup and use public synthetic fixture data only.
+
+### 15.4 Reproduction status
+
+Static source inspection establishes the renderer contract above. It does **not** establish that `sketch2.js` was loaded by the historical deployed page: the checked-in HTML entry points do not reference it. No browser execution, historical screenshot match, or deployment provenance has been established. A future renderer test must use a separately named synthetic fixture and must not export scalar-dependent indices or internal trace points.
