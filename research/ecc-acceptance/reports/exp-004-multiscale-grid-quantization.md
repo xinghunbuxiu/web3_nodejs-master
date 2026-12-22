@@ -12,9 +12,9 @@
 本实验使用独立的 N 分辨率分箱规则；它不是对 `Ecc/sketch2.js` 固定除数的复刻。
 
 ```js
-const xyScale = BigInt('0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff');
-const x = BigInt(point.x) / xyScale;
-const y = BigInt(point.y) / xyScale;
+const unit = ((1n << 256n) - 1n) / BigInt(N);
+const cellX = BigInt(point.x) / unit;
+const cellY = BigInt(point.y) / unit;
 ```
 
 本实验定义每个分辨率 N 的统一分箱宽度：
