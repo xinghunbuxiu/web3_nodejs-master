@@ -84,6 +84,18 @@ class ImagePointCloudTests(unittest.TestCase):
         self.assertEqual(result["points"][0]["x"], 1.0)
         self.assertEqual(result["points"][0]["y"], 1.0)
 
+    def test_skeleton_thinning_handles_strokes_touching_image_border(self):
+        path = self.root / "border-stroke.png"
+        image = Image.new("RGB", (9, 9), "white")
+        ImageDraw.Draw(image).rectangle((0, 1, 2, 7), fill="black")
+        image.save(path)
+        result = MODULE.extract_points(
+            path, threshold=128, representation="skeleton",
+        )
+        self.assertEqual(result["skeletonTopology"]["components"], 1)
+        self.assertLessEqual(result["skeletonTopology"]["skeletonPixels"], 9)
+        self.assertGreater(result["skeletonTopology"]["endpoints"], 0)
+
     def test_endpoint_candidates_are_diagnostics_not_automatic_joins(self):
         mask = [[False] * 10 for _ in range(7)]
         for x in (1, 2, 3, 6, 7, 8):
