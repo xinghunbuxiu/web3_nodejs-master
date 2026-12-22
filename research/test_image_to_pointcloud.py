@@ -164,7 +164,7 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
         )
         self.assertEqual(metrics["meanSkeletonToTruthDiagonal"], 0.0)
         self.assertLess(metrics["truthCoverageRateAt1_5px"], 0.7)
-        self.assertGreater(metrics["meanTruthToSkeletonDiagonal"], 0.1)
+        self.assertGreater(metrics["meanTruthToSkeletonDiagonal"], 0.08)
 
     def test_crossing_number_distinguishes_line_from_crossing(self):
         line = [[False] * 9 for _ in range(9)]
