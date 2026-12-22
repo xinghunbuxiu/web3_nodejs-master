@@ -205,7 +205,7 @@ This has two implications for reproduction:
 1. Preserve the original integer coordinates in fixtures; do not use plotted pixel positions as substitutes for ECC coordinates.
 2. A screenshot comparison must reproduce both integer-division quantization and the D3 viewport/domain/range settings. A visually similar point cloud alone is not a mathematical reproduction.
 
-### 12.5 Actual quantized background occupancy (static source calculation)
+### 12.4 Actual quantized background occupancy (static source calculation)
 
 A static calculation over the active `lookTables` entries and `p0` through `p41` in this branch, using the exact `sketch2.js` divisor and integer-division rule, produced:
 
@@ -216,7 +216,7 @@ A static calculation over the active `lookTables` entries and `p0` through `p41`
 
 This confirms that many distinct source coordinates collapse onto the same coarse display coordinate. It is a static calculation from committed source data, not a browser screenshot or visual acceptance run.
 
-### 12.6 Pixel mapping and SVG draw order
+### 12.5 Pixel mapping and SVG draw order
 
 For the current background data, both quantized axes span 0 through 15. The D3 scales therefore map the 16 × 16 integer grid through these source-defined ranges:
 
@@ -229,7 +229,7 @@ Thus the renderer expands a 16 × 16 quantized grid across a viewport-sized SVG;
 
 The SVG append order is also significant: `updateChart()` appends trajectory circles and the orange trajectory path first, then appends the background dataset circles, and finally the text labels. The background circles are therefore later SVG elements and can visually cover portions of the trajectory markers or path where they overlap. Background points use radius 3 by default (the `otherPoints` record has radius 10); trajectory markers use radii 9, 5, and 10 for first, interior, and last entries respectively.
 
-### 12.4 What remains unknown
+### 12.6 What remains unknown
 
 - No source comment or verified generation script in this pass establishes the original authoring procedure for all 65 table points.
 - Exact identity between the duplicated arrays does not prove the H5 deployment used this branch snapshot.
@@ -250,7 +250,7 @@ The current provenance chain is consequently:
 
 1. The browser files contain a static 65-point `p0` dataset.
 2. `Ecc/eth.js` duplicates those exact 65 coordinates as `lookTables`.
-3. `sketch2.js` includes both arrays in its background flattening.
+3. `sketch2.js` includes both arrays in its background flattening; the active overlap is 64 exact coordinate pairs, while the additional 65th `p0` point corresponds to the commented-out `lookTables` entry.
 4. Other Node experiments often select the first exported point array as their lookup-table input.
 5. The original script or authoring process that produced the committed 65-point dataset remains unidentified.
 
