@@ -250,6 +250,23 @@ jobs:
               | node research/ecc-seven-piece-boundary-reassembly-audit.js \
               > "artifacts/ecc-seven-piece-boundary-reassembly/seed-${seed}.json"
           done
+      - name: Run one-point seven-piece order identifiability audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-one-point-identifiability
+          for seed in 20270161 20270162 20270163; do
+            printf '{"seed":"%s","samples":32}\n' "$seed" \
+              | node research/ecc-seven-piece-one-point-identifiability-audit.js \
+              > "artifacts/ecc-seven-piece-one-point-identifiability/seed-${seed}.json"
+          done
+      - name: Upload one-point order identifiability audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-one-point-identifiability-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-one-point-identifiability/
+          if-no-files-found: error
+          retention-days: 30
       - name: Run seven-piece quantization robustness audit
         shell: bash
         run: |
