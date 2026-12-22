@@ -65,3 +65,16 @@ Endpoint enumeration uses row-major coordinate order. This prevents Python set/h
 ## Regression coverage
 
 The GitHub Actions workflow `.github/workflows/image-pointcloud-tests.yml` runs deterministic Pillow fixtures for pixel preservation and hashing, centroid binning, a straight-line skeleton, edge-touching strokes, transparent dark/light polarity, and non-automatic endpoint-link diagnostics. These tests verify implementation invariants only; they are not a substitute for annotated real-image validation.
+
+
+## Known-geometry benchmark
+
+Run the deterministic synthetic-line benchmark with:
+
+```bash
+python research/image-pointcloud-benchmark.py --output output/geometric-benchmark.json
+```
+
+The benchmark currently evaluates 30 fixtures: two square resolutions (128 and 256 pixels), three stroke widths (1, 3, 5 pixels), and five orientations (0°, 30°, 45°, 60°, 90°). Each fixture has an analytically defined line segment. It reports skeleton-to-ideal-segment mean/median/p95 distance normalized by image diagonal, endpoint error when exactly two endpoints are detected, connected-component correctness, and junction-pixel presence.
+
+This is a controlled rasterization benchmark, not an annotated real-world image benchmark. The ideal segment is the geometric reference; rasterization and thinning can legitimately introduce pixel-scale endpoint and centerline deviations. Results must be interpreted per fixture as well as in aggregate. The CI smoke test runs a smaller six-fixture subset to keep regression feedback fast.
