@@ -28,11 +28,22 @@
 |---|---|---|
 | 基础曲线与点运算入口 | INSPECTED | `Ecc/eth.js`、根目录 `eth.js` 均存在相关实现；需统一核对边界情况和模运算规范 |
 | 正向 comb 计算与 43 轮结构 | INSPECTED | `Ecc/eth.js` 中 width=6、size=256，按 ceil(256/6)=43 轮组织；43 轮是该参数组合的结果，不是 ECC 通用常数 |
-| 预计算表数据 | INSPECTED | `Ecc/points.js` 与 `lookTables` 的关系需要在本验收区独立复核 |
-| 残余点/倍点展开 | INSPECTED | `calcPnPoints()`、`calculate8A()` 是不同层级的实验表达；需确认各自输入状态、输出结构和副作用 |
-| H5 页面绘图数据流 | NOT RUN | 尚未完成 HTML script 入口、sketch 版本和 H5 实际数据结构的逐项对应 |
-| 原始图复现 | NOT RUN | 尚未建立端到端固定 fixture 与图像验收基准 |
+| 预计算表数据 | INSPECTED | 已确认浏览器 `p0` 为65点、活跃 `lookTables` 为64点；前64点一致，第65点在 `lookTables` 中被注释 |
+| 残余点/倍点展开 | INSPECTED | 已核对 `calcPnPoints()` 的共享状态依赖、85项结构计数及与返回点的状态差异；不解释秘密索引 |
+| H5 页面绘图数据流 | INSPECTED | 已核对三个 HTML 的 script 入口、两个 renderer 的差异、量化与绘制顺序；尚未确认历史部署页面版本 |
+| 原始图复现 | NOT RUN | 尚未取得历史 H5 页面/构建版本，未建立端到端图像基准 |
 | 历史合成输入验证 | HISTORICAL | 历史记录中有 32 组独立合成输入验证通过的记录；此处仅登记为历史证据，后续需定位脚本、workflow、artifact 并复核可复现性 |
+
+## 当前阶段结论（2026-12-22）
+
+- 当前仓库的 `Ecc/index.html` 加载 `sketch.js`，`Ecc/index1.html` 加载 `sketch1.js`；两个页面都没有加载 `sketch2.js`。
+- `sketch.js` 存在顶层 BigInt 字符串语法错误；`sketch1.js` 存在轨迹数据结构与索引使用问题。当前仓库快照不能直接作为已复现原始图的证据。
+- `sketch2.js` 有独立的背景点云 + 轨迹折线 renderer，但尚无证据证明它曾是历史 H5 部署入口。
+- `sketch2.js` 当前静态背景数据为 2,753 条点记录，另有 1 条 `otherPoints`；按源码量化规则，背景记录映射到 256 个网格位置。
+- 所有点数、表项及量化统计均来自静态源码核对；未声称浏览器执行、原始图复现或 CI 通过。
+- 页面会显示并记录输入相关的内部计算痕迹，且点击点会向 `/find` 发送点数据。真实私钥不得输入该页面；验收仅使用公开合成 fixture。
+
+下一步优先级：定位历史 H5 的真实 URL/构建产物与脚本版本；在此之前，不把 `sketch2.js` 人工接入 HTML 后生成的图片称为原图复现。
 
 ## 验收原则
 
