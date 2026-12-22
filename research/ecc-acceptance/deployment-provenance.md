@@ -32,3 +32,33 @@
 - 将 `sketch.js`、`sketch1.js`、`sketch2.js` 保留为不同实验分支，不混接；
 - 原始 H5 图像复现保持 `NOT RUN`；
 - 不输入真实私钥，不提取或利用页面暴露的输入相关内部索引。
+
+
+## 研究展示页部署与静态资源完整性（2026-12-22）
+
+上述“无法确认历史 H5 部署平台”的结论仅针对原始 `Ecc/` H5，不代表研究展示页没有部署。研究验收 Gallery 使用既有 Cloudflare Pages 项目 `ecc-research-gallery`，通过 Pages Direct Upload API 发布，固定实验目录位于 `research/ecc-gallery/index.html`。
+
+### HTTP 500 根因
+
+实验页面的数据加载统一依赖相对路径下的 JSON fixture。此前 Direct Upload 脚本使用截断 SHA-256 生成 manifest 资源键；Pages API 仍可能接受 deployment 创建请求，但如果 manifest 引用的 hash 没有对应的已上传资源，实际访问该路径会返回 HTTP 500。
+
+Cloudflare Pages 当前 Direct Upload 文档规定的 Wrangler 兼容资源键为：
+
+```
+lowercase_hex(BLAKE3(base64(file_bytes) + extension))[0:32]
+```
+
+其中 extension 不带点号，例如 `html`、`json`。文件路径必须以 `/` 开头；manifest 的每个资源键都必须在创建 deployment 前通过 `POST /pages/assets/upload` 注册。
+
+### 修复记录
+
+- 使用 BLAKE3 标准测试向量验证本次实现：空输入和 `abc` 均与标准摘要一致。
+- 对 Gallery 的 `index.html`、`exp-001-source-fixture.json`、`exp-005-public-background-cloud.json` 重新计算正确键。
+- `check-missing` 返回三个资源全部缺失；上传结果 `successful_key_count=3`、`unsuccessful_keys=[]`。
+- 完成 `upsert-hashes` 并重新创建 Pages deployment。
+- Deployment：`c422e5e9-ae2c-43e6-a5b5-6effae7ff205`；URL：`https://c422e5e9.ecc-research-gallery.pages.dev`；Cloudflare API 的最终阶段为 `deploy / success`。
+- API 返回的部署 manifest 包含三个新 BLAKE3 资源键，与本次上传清单一致。
+
+### 验收边界
+
+Cloudflare 控制面确认资源上传成功、manifest 对应正确、deployment 成功；当前工具环境无法直接访问 `pages.dev` 公网主机，因此仍需在普通浏览器打开页面并检查各实验数据加载状态，才能将端到端 HTTP 访问标记为 PASS。部署成功不等同于浏览器访问验收。
