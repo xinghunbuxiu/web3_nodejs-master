@@ -71,6 +71,19 @@ class ImagePointCloudTests(unittest.TestCase):
         self.assertEqual(result["points"][0]["x"], 1.0)
         self.assertEqual(result["points"][0]["y"], 1.0)
 
+    def test_transparent_pixels_are_excluded_for_light_polarity(self):
+        path = self.root / "transparent-light.png"
+        image = Image.new("RGBA", (3, 3), (0, 0, 0, 0))
+        image.putpixel((1, 1), (255, 255, 255, 255))
+        image.save(path)
+        result = MODULE.extract_points(
+            path, threshold=250, polarity="light", representation="pixels",
+        )
+        self.assertEqual(result["foregroundPixels"], 1)
+        self.assertEqual(result["pointCount"], 1)
+        self.assertEqual(result["points"][0]["x"], 1.0)
+        self.assertEqual(result["points"][0]["y"], 1.0)
+
     def test_endpoint_candidates_are_diagnostics_not_automatic_joins(self):
         mask = [[False] * 10 for _ in range(7)]
         for x in (1, 2, 3, 6, 7, 8):
