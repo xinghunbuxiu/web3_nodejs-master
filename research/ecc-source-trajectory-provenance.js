@@ -21,7 +21,7 @@ function extractArray(source, declaration) {
   throw new Error('unterminated array: ' + declaration);
 }
 function parsePoints(arrayText) {
-  return [...arrayText.matchAll(/x:\\s*BigInt\\(["'](0x[0-9a-f]+)["']\\)\\s*,\\s*y:\\s*BigInt\\(["'](0x[0-9a-f]+)["']\\)/gi)]
+  return [...arrayText.matchAll(/x:\s*BigInt\(["'](0x[0-9a-f]+)["']\)\s*,\s*y:\s*BigInt\(["'](0x[0-9a-f]+)["']\)/gi)]
     .map(m => ({ x: BigInt(m[1]), y: BigInt(m[2]) }));
 }
 function makeScalar(seed) {
