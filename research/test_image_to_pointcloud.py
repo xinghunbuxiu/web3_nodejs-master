@@ -177,5 +177,26 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
         self.assertGreater(BENCHMARK.crossing_number_junction_count(cross), 0)
 
 
+    def test_eight_neighbor_degree_does_not_mislabel_60_degree_raster_lines(self):
+        # A staircase-like 8-connected skeleton can contain many degree>=3
+        # pixels without representing a real branch. Crossing number should
+        # remain branch-free for these analytically single-segment fixtures.
+        for stroke_width in (3, 5):
+            image, _, _ = BENCHMARK.make_fixture(
+                128, 128, stroke_width, 60,
+            )
+            grayscale = image.convert("L")
+            mask = [
+                [grayscale.getpixel((x, y)) <= 128 for x in range(128)]
+                for y in range(128)
+            ]
+            thinned = MODULE.zhang_suen_thinning(mask)
+            topology = MODULE.skeleton_topology(thinned)
+            self.assertGreater(topology["junctions"], 0)
+            self.assertEqual(
+                BENCHMARK.crossing_number_junction_count(thinned), 0,
+            )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
