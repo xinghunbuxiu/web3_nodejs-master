@@ -131,3 +131,29 @@ This is independent of the `index.html` scale typo. Therefore the two HTML entry
 5. Keep numeric ECC validation separate from pixel/image comparison.
 
 No browser execution, H5 screenshot reproduction, or current-branch test pass is claimed by this source map.
+
+## 10. sketch2.js provenance and exact renderer path (newly checked)
+
+### 10.1 Current repository references and history
+
+- A repository-wide code search finds trajectoryPoints1 and the .trajectory-line renderer in Ecc/sketch2.js (and a separate .trajectory-line implementation in Ecc/sketch1.js).
+- The only checked HTML files in Ecc/ are index.html, index1.html, and test.html. Their script tags select sketch.js, sketch1.js, and the separate ec.js demo respectively; none selects sketch2.js.
+- GitHub's path-specific commit history for both Ecc/sketch2.js and Ecc/index.html returns only the repository's initial import commit (6737746baf5a2a43d88eca5691bc621cd6aac3f6, 2026-12-18). There is no earlier tracked revision in this repository history from which to recover a former HTML/script pairing.
+- Therefore, the repository proves that sketch2.js exists and is internally wired to matching control IDs, but does not prove that it was the deployed H5 renderer. The historical page may have existed outside this repository snapshot or in an untracked deployment artifact; that remains unverified.
+
+### 10.2 sketch2.js rendering contract
+
+- Its background dataset is built at script initialization from the single otherPoints entry and the arrays in allPoints (lookTables plus p0–p41). Each background entry is converted to coarse display coordinates by integer division with xyScale; the original point object is retained in the dataset for inspection/click handling.
+- updateChart() removes existing circles, axes, and trajectory elements, then copies the current PnPoints entries into trajectoryPoints1.
+- It maps each trajectory point to [scaledX, scaledY, radius], with a larger marker at the first and last positions and a smaller marker for interior positions.
+- It draws the trajectory as a D3 path using those ordered scaled coordinate pairs. This is the renderer in this directory that explicitly connects the PnPoints sequence as one polyline.
+- It then redraws the background dataset as circles and labels. The chart is a layered rendering: precomputed background point cloud plus a separately styled ordered trajectory.
+- The calcPoint control handler in this script calls the forward calculation, then the expansion routine, then updateChart(). setup() binds #calcPoint, #addPoint, and #calc1Point; the IDs exist in the checked index.html, but the script reference itself is absent there.
+
+### 10.3 What can and cannot be concluded
+
+Established by static source: sketch2.js has a coherent data-to-polyline renderer for PnPoints; its background and trajectory are distinct datasets; and the checked HTML files do not load it.
+
+Not established: that this exact file produced the user's historical H5 image; that the deployed page used the same script versions as this branch; or that the page ran successfully in a browser. Those require the actual historical URL/build or browser capture.
+
+Do not substitute sketch2.js into an HTML page and call the resulting image an original reproduction. First identify the historical page/build; a separate disposable fixture may then test the renderer using an explicitly public synthetic forward input.
