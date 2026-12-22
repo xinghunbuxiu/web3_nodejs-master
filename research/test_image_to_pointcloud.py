@@ -234,10 +234,6 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["topologySummary"]["fixtureCount"], 4)
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
-
-
 FILTER_BENCHMARK_PATH = Path(__file__).with_name("image-pointcloud-filter-benchmark.py")
 FILTER_SPEC = importlib.util.spec_from_file_location("image_pointcloud_filter_benchmark", FILTER_BENCHMARK_PATH)
 FILTER_BENCHMARK = importlib.util.module_from_spec(FILTER_SPEC)
@@ -261,3 +257,46 @@ class PointCloudFilterBenchmarkTests(unittest.TestCase):
         self.assertEqual(density["shortFeaturePreservationRate"], 1.0)
         self.assertGreater(component["recall"], 0.99)
         self.assertGreater(density["recall"], 0.99)
+
+
+
+STRESS_PATH = Path(__file__).with_name("image-pointcloud-filter-stress-benchmark.py")
+STRESS_SPEC = importlib.util.spec_from_file_location("image_pointcloud_filter_stress", STRESS_PATH)
+STRESS = importlib.util.module_from_spec(STRESS_SPEC)
+assert STRESS_SPEC and STRESS_SPEC.loader
+STRESS_SPEC.loader.exec_module(STRESS)
+
+
+class PointCloudFilterStressTests(unittest.TestCase):
+    def test_filter_boundary_is_explicit_for_one_to_four_pixel_features(self):
+        report = STRESS.evaluate()
+        self.assertEqual(report["fixtureCount"], 4)
+        self.assertEqual(report["strategyCount"], 9)
+        rows = {(row["featureLength"], row["strategy"]): row
+                for row in report["rows"]}
+
+        # A one-pixel true feature is indistinguishable from isolated specks
+        # under component-size filtering; preserving it also preserves noise.
+        one_pixel = rows[(1, "component_min_2")]
+        self.assertEqual(one_pixel["featurePixelsRetained"], 0)
+        self.assertEqual(one_pixel["noisePixelsRetained"], 0)
+
+        two_pixel = rows[(2, "component_min_2")]
+        self.assertEqual(two_pixel["featurePixelsRetained"], 2)
+        self.assertEqual(two_pixel["noisePixelsRetained"], 0)
+
+        three_pixel = rows[(3, "component_min_3")]
+        self.assertEqual(three_pixel["featurePixelsRetained"], 3)
+        self.assertEqual(three_pixel["noisePixelsRetained"], 0)
+
+        four_pixel = rows[(4, "component_min_4")]
+        self.assertEqual(four_pixel["featurePixelsRetained"], 4)
+        self.assertEqual(four_pixel["noisePixelsRetained"], 0)
+
+        # A wider local radius can retain a noise pixel adjacent to a feature.
+        nearby_noise = rows[(3, "density_r2_n1")]
+        self.assertEqual(nearby_noise["nearFeatureNoiseRetained"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
