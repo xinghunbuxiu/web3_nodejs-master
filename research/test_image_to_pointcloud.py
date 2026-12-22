@@ -373,5 +373,38 @@ class PointCloudFilterStressTests(unittest.TestCase):
             MODULE.local_tangent_field([[True], [True, False]])
 
 
+    def test_local_tangent_field_tracks_curvature_without_flattening(self):
+        mask = [[False] * 81 for _ in range(81)]
+        for x in range(10, 71):
+            dx = x - 40
+            y = round(40 + 0.012 * dx * dx + 0.0004 * dx * dx * dx)
+            if 0 <= y < 81:
+                mask[y][x] = True
+        field = MODULE.local_tangent_field(mask, radius=3.2, min_samples=3)
+        by_coord = {(p["x"], p["y"]): p for p in field["points"]}
+        left = min((p for p in field["points"] if p["x"] in range(22, 27)),
+                   key=lambda p: abs(p["x"] - 24))
+        right = min((p for p in field["points"] if p["x"] in range(54, 59)),
+                    key=lambda p: abs(p["x"] - 56))
+        self.assertEqual(left["status"], "oriented")
+        self.assertEqual(right["status"], "oriented")
+        self.assertGreater(right["angleDegrees"], left["angleDegrees"] + 10.0)
+        self.assertTrue(all(p["status"] != "insufficient_support"
+                            for p in (left, right)))
+
+    def test_local_tangent_field_is_non_destructive_and_radius_is_explicit(self):
+        mask = [[False] * 31 for _ in range(31)]
+        for x in range(4, 27):
+            mask[round(15 + 0.025 * (x - 15) ** 2)][x] = True
+        original = [row[:] for row in mask]
+        narrow = MODULE.local_tangent_field(mask, radius=2.5, min_samples=3)
+        broad = MODULE.local_tangent_field(mask, radius=6.0, min_samples=3)
+        self.assertEqual(mask, original)
+        self.assertFalse(narrow["sourceMaskModified"])
+        self.assertFalse(broad["sourceMaskModified"])
+        self.assertEqual(narrow["radiusPixels"], 2.5)
+        self.assertEqual(broad["radiusPixels"], 6.0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
