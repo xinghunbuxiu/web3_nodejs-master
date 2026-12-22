@@ -54,6 +54,82 @@ def skeleton_endpoints(mask):
     return points
 
 
+def crossing_number(mask, x, y):
+    """Return the 8-neighbour crossing number at one skeleton pixel."""
+    neighbors = (
+        mask[y - 1][x], mask[y - 1][x + 1], mask[y][x + 1],
+        mask[y + 1][x + 1], mask[y + 1][x], mask[y + 1][x - 1],
+        mask[y][x - 1], mask[y - 1][x - 1],
+    )
+    transitions = sum(
+        1 for index in range(8)
+        if not neighbors[index] and neighbors[(index + 1) % 8]
+    )
+    return transitions / 2
+
+
+def crossing_number_junction_count(mask):
+    """Count pixels whose ordered 8-neighbour ring has >=3 transitions."""
+    height = len(mask)
+    width = len(mask[0]) if height else 0
+    count = 0
+    for y in range(1, height - 1):
+        for x in range(1, width - 1):
+            if mask[y][x] and crossing_number(mask, x, y) >= 3:
+                count += 1
+    return count
+
+
+def sample_segment(start, end):
+    """Sample a known line segment at no more than one-pixel intervals."""
+    length = math.hypot(end[0] - start[0], end[1] - start[1])
+    steps = max(1, math.ceil(length))
+    return [
+        (start[0] + (end[0] - start[0]) * index / steps,
+         start[1] + (end[1] - start[1]) * index / steps)
+        for index in range(steps + 1)
+    ]
+
+
+def point_cloud_distance(point, cloud):
+    return min(math.hypot(point[0] - other[0], point[1] - other[1])
+               for other in cloud)
+
+
+def symmetric_geometry_metrics(skeleton_points, start, end, diagonal,
+                               coverage_tolerance_pixels=1.5):
+    """Measure extracted-to-truth precision and truth-to-extracted coverage."""
+    truth_samples = sample_segment(start, end)
+    if not skeleton_points or not truth_samples:
+        return {
+            "meanSkeletonToTruthDiagonal": None,
+            "meanTruthToSkeletonDiagonal": None,
+            "symmetricMeanDistanceDiagonal": None,
+            "skeletonPrecisionRateAt1_5px": 0.0 if skeleton_points else None,
+            "truthCoverageRateAt1_5px": 0.0,
+        }
+    skeleton_distances = [
+        point_segment_distance(point, start, end) for point in skeleton_points
+    ]
+    truth_distances = [
+        point_cloud_distance(point, skeleton_points) for point in truth_samples
+    ]
+    skeleton_mean = statistics.mean(skeleton_distances)
+    truth_mean = statistics.mean(truth_distances)
+    return {
+        "meanSkeletonToTruthDiagonal": skeleton_mean / diagonal,
+        "meanTruthToSkeletonDiagonal": truth_mean / diagonal,
+        "symmetricMeanDistanceDiagonal": (skeleton_mean + truth_mean) / (2 * diagonal),
+        "skeletonPrecisionRateAt1_5px": sum(
+            distance <= coverage_tolerance_pixels for distance in skeleton_distances
+        ) / len(skeleton_distances),
+        "truthCoverageRateAt1_5px": sum(
+            distance <= coverage_tolerance_pixels for distance in truth_distances
+        ) / len(truth_distances),
+    }
+
+
+
 def make_fixture(width, height, stroke_width, angle_degrees):
     image = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(image)
@@ -80,10 +156,13 @@ def evaluate_fixture(size, stroke_width, angle_degrees):
     points = [(p["x"], p["y"]) for p in result["points"]]
     diagonal = math.hypot(width - 1, height - 1)
     distances = [point_segment_distance(p, start, end) / diagonal for p in points]
-    endpoints = skeleton_endpoints(MODULE.zhang_suen_thinning([
+    thinned = MODULE.zhang_suen_thinning([
         [image.convert("L").getpixel((x, y)) <= 128 for x in range(width)]
         for y in range(height)
-    ]))
+    ])
+    endpoints = skeleton_endpoints(thinned)
+    symmetric_metrics = symmetric_geometry_metrics(points, start, end, diagonal)
+    crossing_junctions = crossing_number_junction_count(thinned)
     endpoint_error = None
     if len(endpoints) == 2:
         direct = math.hypot(endpoints[0][0] - start[0], endpoints[0][1] - start[1]) + math.hypot(
@@ -103,10 +182,12 @@ def evaluate_fixture(size, stroke_width, angle_degrees):
         "meanCenterlineErrorDiagonal": statistics.mean(distances) if distances else None,
         "medianCenterlineErrorDiagonal": statistics.median(distances) if distances else None,
         "p95CenterlineErrorDiagonal": sorted(distances)[min(len(distances) - 1, math.ceil(0.95 * len(distances)) - 1)] if distances else None,
+        **symmetric_metrics,
         "endpointCount": len(endpoints),
         "meanEndpointErrorDiagonal": endpoint_error,
         "components": topology["components"],
         "junctionPixels": topology["junctions"],
+        "crossingNumberJunctionPixels": crossing_junctions,
         "expectedComponents": 1,
     }
 
@@ -133,6 +214,16 @@ def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)
         ),
         "meanEndpointErrorDiagonal": statistics.mean(valid_endpoint) if valid_endpoint else None,
         "fixturesWithJunctionPixels": sum(row["junctionPixels"] > 0 for row in rows),
+        "fixturesWithCrossingNumberJunctionPixels": sum(
+            row["crossingNumberJunctionPixels"] > 0 for row in rows
+        ),
+        "meanSymmetricDistanceDiagonal": statistics.mean(
+            row["symmetricMeanDistanceDiagonal"] for row in rows
+            if row["symmetricMeanDistanceDiagonal"] is not None
+        ),
+        "meanTruthCoverageRateAt1_5px": statistics.mean(
+            row["truthCoverageRateAt1_5px"] for row in rows
+        ),
     }
     return {
         "schema": "raster-line-geometric-benchmark/v1",
