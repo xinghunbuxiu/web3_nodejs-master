@@ -257,6 +257,71 @@ def evaluate_topology_fixture(kind, size=96, stroke_width=3):
     }
 
 
+
+def evaluate_degradation_fixture(kind, size=96, stroke_width=3):
+    """Evaluate deterministic image degradations against the original line."""
+    image = Image.new("RGB", (size, size), "white")
+    draw = ImageDraw.Draw(image)
+    start, end = (16.0, size / 2), (size - 16.0, size / 2)
+    draw.line((start, end), fill="black", width=stroke_width)
+
+    if kind == "gap":
+        draw.rectangle((size // 2 - 3, size // 2 - 3,
+                        size // 2 + 3, size // 2 + 3), fill="white")
+    elif kind == "salt_noise":
+        for point in ((8, 8), (18, 14), (size - 9, 9), (size - 15, 20),
+                      (9, size - 10), (20, size - 18), (size - 10, size - 12),
+                      (size - 20, size - 8)):
+            image.putpixel(point, (0, 0, 0))
+    elif kind == "pepper_noise":
+        for x in (28, 42, 56, 70):
+            draw.rectangle((x, size // 2 - 2, x + 1, size // 2 + 2),
+                           fill="white")
+    elif kind == "blur":
+        image = image.filter(__import__("PIL").ImageFilter.GaussianBlur(radius=1.0))
+    elif kind == "jpeg":
+        pass
+    else:
+        raise ValueError(f"unknown degradation fixture: {kind}")
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        path = Path(temp_dir) / ("degraded.jpg" if kind == "jpeg" else "degraded.png")
+        if kind == "jpeg":
+            image.save(path, quality=35, subsampling=2)
+        else:
+            image.save(path)
+        result = MODULE.extract_points(
+            path, threshold=128, polarity="dark", representation="skeleton"
+        )
+
+    gray = Image.open(path).convert("L") if False else image.convert("L")
+    mask = [[gray.getpixel((x, y)) <= 128 for x in range(size)]
+            for y in range(size)]
+    skeleton = MODULE.zhang_suen_thinning(mask)
+    endpoints = skeleton_endpoints(skeleton)
+    points = [(point["x"], point["y"]) for point in result["points"]]
+    diagonal = math.hypot(size - 1, size - 1)
+    metrics = symmetric_geometry_metrics(points, start, end, diagonal)
+    topology = result["skeletonTopology"]
+    return {
+        "kind": kind,
+        "size": size,
+        "strokeWidth": stroke_width,
+        "degradation": {
+            "gap": "7x7 white interruption",
+            "salt_noise": "8 isolated black pixels",
+            "pepper_noise": "four short white interruptions",
+            "blur": "Gaussian blur radius 1.0",
+            "jpeg": "JPEG quality 35, 4:2:0 subsampling",
+        }[kind],
+        "skeletonPointCount": len(points),
+        "components": topology["components"],
+        "endpoints": len(endpoints),
+        "isolatedPixels": topology["isolated"],
+        **metrics,
+    }
+
+
 def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)):
     rows = [
         evaluate_fixture(size, stroke_width, angle)
@@ -294,6 +359,10 @@ def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)
         evaluate_topology_fixture(kind)
         for kind in ("cross", "tee", "broken", "isolated_noise")
     ]
+    degradation_rows = [
+        evaluate_degradation_fixture(kind)
+        for kind in ("gap", "salt_noise", "pepper_noise", "blur", "jpeg")
+    ]
     return {
         "schema": "raster-line-geometric-benchmark/v1",
         "purpose": "known synthetic line geometry; not real-image validation",
@@ -302,6 +371,18 @@ def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)
         "summary": summary,
         "fixtures": rows,
         "topologyFixtures": topology_rows,
+        "degradationFixtures": degradation_rows,
+        "degradationSummary": {
+            "fixtureCount": len(degradation_rows),
+            "meanTruthCoverageRateAt1_5px": statistics.mean(
+                row["truthCoverageRateAt1_5px"] for row in degradation_rows
+            ),
+            "meanSymmetricDistanceDiagonal": statistics.mean(
+                row["symmetricMeanDistanceDiagonal"]
+                for row in degradation_rows
+                if row["symmetricMeanDistanceDiagonal"] is not None
+            ),
+        },
         "topologySummary": {
             "fixtureCount": len(topology_rows),
             "componentCountExactRate": sum(
