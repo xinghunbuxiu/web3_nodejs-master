@@ -9,9 +9,6 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-import math
-import statistics
-import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -48,10 +45,8 @@ def components(mask):
 def filter_components(mask, min_size):
     if min_size < 1:
         raise ValueError("min_size must be >= 1")
-    kept = set().union(*(group for group in components(mask)
-                         if len(group) >= min_size)) if any(
-        len(group) >= min_size for group in components(mask)
-    ) else set()
+    groups = components(mask)
+    kept = set().union(*(group for group in groups if len(group) >= min_size)) if groups else set()
     return [[(x, y) in kept for x in range(len(mask[0]))]
             for y in range(len(mask))]
 
