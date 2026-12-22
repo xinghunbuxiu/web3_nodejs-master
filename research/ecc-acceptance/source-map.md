@@ -73,7 +73,45 @@ Thus the visible line fan in this renderer is not the same thing as the `PnPoint
 
 The two sketch files use different `xyScale` constants and different canvas dimensions/label sizes. Their screenshots are therefore not directly comparable until the coordinate scaling and viewport are normalized. The point coordinates themselves should remain full-precision integers in the fixture; pixel coordinates are a separate rendering output.
 
-## 7. Acceptance work still required
+## 7. Static execution blockers and renderer semantics (newly verified)
+
+### 7.1 `index.html` currently fails before setup
+
+The first two lines of `Ecc/sketch.js` contain:
+
+```js
+const xyScale = BigInt('0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff d');
+```
+
+The embedded whitespace before the final `d` makes this string invalid for `BigInt()`. A direct JavaScript runtime check throws:
+
+```
+SyntaxError: Cannot convert ... to a BigInt
+```
+
+Because this is a top-level initializer, execution of `sketch.js` stops immediately. The later `setup()` call is never reached, so the `calcPoint` and `addPoint` handlers are not registered by this file. This is a confirmed static/runtime-expression blocker, not a guess about the CommonJS export.
+
+By contrast, `sketch1.js` and `sketch2.js` have a syntactically valid `xyScale` literal (without the embedded space). The issue is specific to the checked `sketch.js` snapshot.
+
+### 7.2 The CommonJS export is a separate, later issue
+
+`Ecc/points.js` ends with `module.exports = { ... }`, while the HTML loads it as a classic browser script. In a browser without a `module` global, that final statement throws a `ReferenceError`. Since the point-array declarations occur before the export statement, the declarations may already have executed, but the script still reports an uncaught error. This is distinct from the earlier `sketch.js` BigInt initializer failure.
+
+### 7.3 What `sketch.js` actually plots
+
+- Its initial `dataset` is seeded with `otherPoints[0]` (red), plus three successive multiples generated from `p0[0]` (labels `1p`, `2p`, `3p`).
+- The loop that would flatten and plot all `p0`–`p42` arrays is commented out.
+- On every `updateChart()`, it appends every entry in `PnPoints` to the existing `dataset`; it does not clear `dataset`. Repeated redraws therefore accumulate duplicate trajectory points.
+- Separately, it draws a line from `otherPoints[0]` to every point in `allPoints[42]`. It does not connect `PnPoints` into a continuous polyline.
+- Consequently, the main renderer's image is a composite of a small initial dataset, accumulated `PnPoints` markers, and a fan of lines to the final precomputed group. It is not a simple rendering of all 43 point arrays.
+
+This also means the prior phrase “the chart consumes PnPoints as plotted point data” is correct but incomplete: the plotted data are appended to a persistent dataset and the renderer has an independent line-fan layer.
+
+### 7.4 Scale constants differ
+
+`sketch1.js` and `sketch2.js` use the valid `xyScale` literal ending in `...fffffff`; `sketch.js` has an additional trailing `d` separated by whitespace. Do not normalize these constants silently: their exact values affect pixel-space coordinates.
+
+## 8. Acceptance work still required
 
 1. Verify the exact HTML page used for the historical screenshot/session.
 2. Run that page in a browser and record console errors, especially the classic-script/CommonJS export mismatch.
