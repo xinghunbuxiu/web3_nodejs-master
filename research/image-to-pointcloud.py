@@ -237,8 +237,10 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
     with Image.open(image_path) as source:
         source = ImageOps.exif_transpose(source)
         rgba = source.convert("RGBA")
+        alpha = rgba.getchannel("A")
         white = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
         image = Image.alpha_composite(white, rgba).convert("L")
+        alpha_pixels = alpha.load()
     source_sha256 = hashlib.sha256(image_path.read_bytes()).hexdigest()
     width, height = image.size
     pixels = image.load()
@@ -247,7 +249,8 @@ def extract_points(image_path: Path, threshold: int = 128, polarity: str = "dark
         row = []
         for x in range(width):
             value = pixels[x, y]
-            row.append(value <= threshold if polarity == "dark" else value >= threshold)
+            visible = alpha_pixels[x, y] > 0
+            row.append(visible and (value <= threshold if polarity == "dark" else value >= threshold))
         mask.append(row)
     foreground_count = sum(sum(row) for row in mask)
     topology = None
