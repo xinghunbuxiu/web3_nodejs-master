@@ -437,6 +437,26 @@ class PointCloudFilterStressTests(unittest.TestCase):
         self.assertAlmostEqual(center["orientationPeaks"][0]["angleDegrees"], 5.0)
         self.assertGreater(center["sampleCount"], 0)
 
+
+    def test_local_orientation_distribution_keeps_parallel_strokes_as_one_axis(self):
+        mask = [[False] * 31 for _ in range(21)]
+        for x in range(4, 27):
+            mask[8][x] = True
+            mask[10][x] = True
+        original = [row[:] for row in mask]
+        result = MODULE.local_orientation_distribution(mask, radius=4.5)
+        center = next(p for p in result["points"]
+                      if (p["x"], p["y"]) == (15, 8))
+        self.assertEqual(mask, original)
+        self.assertFalse(result["sourceMaskModified"])
+        self.assertEqual(MODULE.skeleton_topology(mask)["components"], 2)
+        # Two nearby, disconnected strokes share an axis; orientation
+        # similarity must not be mistaken for topological connectivity.
+        self.assertEqual(center["peakCount"], 1)
+        self.assertAlmostEqual(center["orientationPeaks"][0]["angleDegrees"], 5.0)
+        self.assertGreater(center["sampleCount"], 10)
+
+
     def test_local_orientation_distribution_validates_parameters_and_mask(self):
         with self.assertRaises(ValueError):
             MODULE.local_orientation_distribution([[True]], radius=0)
