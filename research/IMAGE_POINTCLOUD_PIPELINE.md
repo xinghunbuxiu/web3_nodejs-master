@@ -80,3 +80,22 @@ The benchmark currently evaluates 30 single-line fixtures: two square resolution
 A separate topology suite evaluates four deterministic fixtures: a cross, a T-junction, a broken line, and a line with three isolated foreground noise pixels. It reports component count, endpoint count, degree-based junction pixels, crossing-number junction pixels, and isolated pixels. The topology summary compares observed component count, endpoint count, and junction presence against each fixture's known expected values. The CI run currently passes all four topology fixtures. Degree-based junction pixels are retained as a diagnostic only: diagonal 8-neighbor adjacency can inflate local degree along rasterized oblique lines. Crossing number is a complementary local diagnostic, not a universal graph-topology proof.
 
 This is a controlled synthetic rasterization benchmark, not an annotated real-world image benchmark. The ideal geometry is the reference; rasterization and thinning can legitimately introduce pixel-scale endpoint and centerline deviations. Results must be interpreted per fixture as well as in aggregate. Synthetic fixture success must not be presented as real-image accuracy. The CI smoke test runs a smaller six-fixture subset to keep regression feedback fast.
+
+
+### Deterministic degradation benchmark
+
+The full CI benchmark also evaluates five controlled degradations at 96×96 pixels with a 3-pixel source stroke: a 7×7 interruption, eight isolated black salt-noise pixels, four short white pepper-noise interruptions, Gaussian blur (radius 1.0), and JPEG quality 35 with 4:2:0 subsampling. These are deterministic diagnostic fixtures, not a statistically representative noise study.
+
+Verified CI results (run [50999232524](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/50999232524)):
+
+| Degradation | Components | Endpoints | Truth coverage ≤1.5 px | Symmetric mean distance / diagonal |
+|---|---:|---:|---:|---:|
+| 7×7 gap | 2 | 4 | 86.15% | 0.001947 |
+| 8 isolated salt pixels | 9 | 2 | 98.46% | 0.015518 |
+| Four pepper interruptions | 5 | 10 | 80.00% | 0.002290 |
+| Gaussian blur | 1 | 2 | 96.92% | 0.000344 |
+| JPEG quality 35 | 1 | 2 | 98.46% | 0.000229 |
+
+The salt-noise case is the clearest false-positive failure: eight isolated pixels are retained, reducing skeleton precision to 88.57% and increasing the symmetric distance. Pepper interruptions produce five components and ten endpoints, so the topology diagnostics expose the breaks rather than concealing them. The gap fixture likewise remains two components with four endpoints. Blur and this particular JPEG fixture preserve one component and two endpoints, but this single setting does not establish general compression robustness.
+
+Do not automatically remove small components or connect nearby endpoints based on these results. A minimum-component-size filter can erase legitimate short marks, while automatic gap repair can invent geometry. Any cleanup should be evaluated as a separately configurable stage against both noise rejection and preservation of small true features.
