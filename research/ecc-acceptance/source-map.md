@@ -230,3 +230,40 @@ The current provenance chain is consequently:
 5. The original script or authoring process that produced the committed 65-point dataset remains unidentified.
 
 No secret-dependent table selection, scalar-index sequence, or recovery procedure is part of this provenance review. Browser execution and image reproduction remain **NOT RUN**.
+
+
+## 14. points.js history and browser-vs-Node table discrepancy
+
+### 14.1 Git history
+
+Path-specific GitHub commit history for all four files below returns only the repository's initial import commit `6737746baf5a2a43d88eca5691bc621cd6aac3f6` (2026-12-18):
+
+- `points.js`
+- `Ecc/points.js`
+- `Ecc/eth.js`
+- `Ecc/sketch2.js`
+
+There is no earlier repository commit available for these paths. Therefore Git history in this repository cannot identify who or what generated the static point arrays before import. The initial import establishes only that the arrays were already present at repository creation.
+
+### 14.2 Root Node data versus browser data
+
+The root `points.js` and `Ecc/points.js` are not byte-identical and do not contain exactly the same `p0` length:
+
+| Dataset | p0 | p1–p42 | Total |
+|---|---:|---:|---:|
+| Root `points.js` | 64 | 42 × 64 | 2,752 |
+| Browser `Ecc/points.js` | 65 | 42 × 64 | 2,753 |
+
+The first 64 coordinate pairs of both `p0` arrays are identical and in the same order. Browser `Ecc/points.js` has one additional trailing coordinate pair; root `points.js` does not.
+
+The browser's inline `lookTables` is identical to all 65 entries of browser `Ecc/points.js` `p0`. This means the browser H5 background includes 65 lookup-table entries plus the 65-entry `p0` array, before adding `p1` through `p42`: **2,818 point records** from `allPoints` in total. Since the two 65-entry arrays are coordinate-identical, those 65 points are duplicated in that flattened background.
+
+By contrast, the Node-side variants that import root `points.js` and set `lookTables = points[0]` receive a 64-entry `p0`. Do not assume Node and browser table cardinalities are interchangeable.
+
+### 14.3 Generator status
+
+No generator for either committed `points.js` variant was found in the repository search performed in this pass. `precomb.js` contains a 64-entry local table-construction experiment, but its generated values are only logged; the inspected code does not populate the exported static arrays or write either committed file. The file's `point_precomb.log` output path is declared, but the relevant file-writing line is commented out.
+
+Thus the 64-versus-65 discrepancy is established from source, but its historical cause is unknown. It must not be silently normalized during reproduction.
+
+Browser runtime and screenshot reproduction remain **NOT RUN**.
