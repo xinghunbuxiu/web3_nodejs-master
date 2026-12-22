@@ -33,7 +33,7 @@ footer{color:#8290aa;font-size:12px;margin-top:18px}
 </div>
 <div class="legend" id="legend"></div>
 <div class="panels" id="panels"></div>
-<footer>Projection: affine x/y independently normalized to the fixture bounding box, then quantized to the selected grid. Pixel collisions are display collisions only; original affine points remain distinct.</footer>
+<footer>Projection: affine x/y share one scale (aspect-preserving), are centered in the unit square, then quantized to the selected grid. Pixel collisions are display collisions only; original affine points remain distinct.</footer>
 <script>
 const P=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn;
 const GX=0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n;
@@ -46,13 +46,13 @@ const colors=['#7dd3fc','#a78bfa','#34d399','#fbbf24','#fb7185','#60a5fa','#f472
 const seg=i=>Math.min(6,Math.floor((i-1)/6));
 const minX=pts.reduce((a,p)=>p.x<a?p.x:a,pts[0].x),maxX=pts.reduce((a,p)=>p.x>a?p.x:a,pts[0].x);
 const minY=pts.reduce((a,p)=>p.y<a?p.y:a,pts[0].y),maxY=pts.reduce((a,p)=>p.y>a?p.y:a,pts[0].y);
-const norm=(v,lo,hi)=>Number((v-lo)*1000000n/(hi-lo))/1000000;
+const span=(maxX-minX)>(maxY-minY)?(maxX-minX):(maxY-minY);const centerX=minX+(maxX-minX)/2n,centerY=minY+(maxY-minY)/2n;const norm=(v,c)=>Number((v-c)*1000000n/span)/1000000+0.5;
 const legend=document.getElementById('legend');
 for(let s=0;s<7;s++){let a=s*6+1,b=s===6?43:s*6+6;legend.innerHTML+=`<span><i class="dot" style="background:${colors[s]}"></i>S${s+1}: ${a}–${b}</span>`}
 function render(){const N=+document.getElementById('grid').value,showLabels=document.getElementById('labels').checked,useSeg=document.getElementById('segments').checked;document.getElementById('gridValue').textContent=N+' × '+N;const sizes=[{name:'Coarse',n:N},{name:'Medium',n:Math.min(256,N*4)},{name:'Fine',n:256}];const host=document.getElementById('panels');host.innerHTML='';
-for(const z of sizes){const cells=pts.map(p=>{const x=norm(p.x,minX,maxX),y=norm(p.y,minY,maxY);return{...p,x,y,cx:Math.min(z.n-1,Math.floor(x*z.n)),cy:Math.min(z.n-1,Math.floor(y*z.n))}});const keys=cells.map(p=>p.cx+','+p.cy);const unique=new Set(keys).size,collisions=43-unique;const W=420,pad=24,scale=(W-2*pad)/z.n;let svg='<svg viewBox="0 0 420 420" role="img" aria-label="'+z.name+' quantized plot">';for(let k=0;k<=z.n;k+=Math.max(1,Math.floor(z.n/8))){let t=pad+k*scale;svg+=`<path d="M${t} ${pad}V${W-pad} M${pad} ${t}H${W-pad}" stroke="#26344e" stroke-width=".7"/>`}
+for(const z of sizes){const cells=pts.map(p=>{const x=norm(p.x,centerX),y=norm(p.y,centerY);return{...p,x,y,cx:Math.min(z.n-1,Math.floor(x*z.n)),cy:Math.min(z.n-1,Math.floor(y*z.n))}});const keys=cells.map(p=>p.cx+','+p.cy);const unique=new Set(keys).size,collisions=43-unique;const W=420,pad=24,scale=(W-2*pad)/z.n;let svg='<svg viewBox="0 0 420 420" role="img" aria-label="'+z.name+' quantized plot">';for(let k=0;k<=z.n;k+=Math.max(1,Math.floor(z.n/8))){let t=pad+k*scale;svg+=`<path d="M${t} ${pad}V${W-pad} M${pad} ${t}H${W-pad}" stroke="#26344e" stroke-width=".7"/>`}
 const coords=cells.map(p=>({x:pad+(p.cx+.5)*scale,y:pad+(p.cy+.5)*scale}));svg+='<polyline fill="none" stroke="#dce7fa" stroke-opacity=".5" stroke-width="1.5" points="'+coords.map(p=>p.x+','+p.y).join(' ')+'"/>';
-cells.forEach((p,i)=>{let x=coords[i].x,y=coords[i].y,c=useSeg?colors[seg(p.i)]:'#7dd3fc';svg+=`<circle cx="${x}" cy="${y}" r="${p.i===43?6:4}" fill="${c}" stroke="${p.i===43?'#fff':'#09111f'}" stroke-width="${p.i===43?2:1}"/>`;if(showLabels)svg+=`<text x="${x+6}" y="${y-6}" font-size="9" fill="#dce7fa">${p.i}</text>`});svg+='</svg>';const div=document.createElement('section');div.className='panel';div.innerHTML=`<h2>${z.name} · ${z.n} × ${z.n}</h2><div class="meta">Same 43 source points; only display quantization changes.</div>${svg}<div class="stats">Occupied cells: ${unique}/43 · collision excess: ${collisions} · terminal point: ${cells[42].i===43?'visible (43)':'error'}</div>`;host.appendChild(div)}}
+cells.forEach((p,i)=>{let x=coords[i].x,y=coords[i].y,c=useSeg?colors[seg(p.i)]:'#7dd3fc';svg+=`<circle cx="${x}" cy="${y}" r="${p.i===43?6:4}" fill="${c}" stroke="${p.i===43?'#fff':'#09111f'}" stroke-width="${p.i===43?2:1}"/>`;if(showLabels)svg+=`<text x="${x+6}" y="${y-6}" font-size="9" fill="#dce7fa">${p.i}</text>`});svg+='</svg>';const div=document.createElement('section');div.className='panel';div.innerHTML=`<h2>${z.name} · ${z.n} × ${z.n}</h2><div class="meta">Same 43 source points; aspect ratio is preserved and only display quantization changes.</div>${svg}<div class="stats">Occupied cells: ${unique}/43 · collision excess: ${collisions} · terminal point: ${cells[42].i===43?'visible (43)':'error'}</div>`;host.appendChild(div)}}
 document.getElementById('grid').addEventListener('input',render);document.getElementById('labels').addEventListener('change',render);document.getElementById('segments').addEventListener('change',render);render();
 </script>
 </body></html>
