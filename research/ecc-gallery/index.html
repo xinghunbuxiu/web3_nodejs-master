@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECC Research Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--line:#25334d;--muted:#93a4bd;--text:#e8eef8;--accent:#70a7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}.side{background:#0e1729;border-right:1px solid var(--line);padding:24px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:0 12px 22px;border-bottom:1px solid var(--line)}.brand small{color:var(--muted);letter-spacing:.14em;text-transform:uppercase}.brand h1{font-size:19px;margin:6px 0 0}
+.group{margin:22px 0 8px;padding:0 12px;color:#71839f;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.nav{display:flex;gap:11px;align-items:flex-start;width:100%;border:1px solid transparent;background:transparent;color:#cbd6e7;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer;margin:3px 0}
+.nav:hover{background:#17243a}.nav.active{background:#1a2b48;border-color:#31527f;color:#fff}.num{font:12px ui-monospace,monospace;color:var(--accent);padding-top:2px}.nav strong{display:block;font-size:13px}.nav small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.main{padding:34px clamp(20px,4vw,64px);max-width:1400px;width:100%;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.15em;text-transform:uppercase}.top h2{font-size:28px;margin:5px 0}.status{border:1px solid #31527f;color:#a9caff;border-radius:99px;padding:5px 10px;font-size:11px;white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.panel h3{margin:0 0 12px;font-size:16px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{background:#0c1425;border:1px solid var(--line);border-radius:10px;padding:15px}.metric b{font-size:22px;display:block}.metric span{color:var(--muted);font-size:12px}
+ul{padding-left:20px}.tag{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:#b9c8dd;font-size:11px;margin:3px 4px 3px 0}
+a{color:#91baff}.experiment{display:none}.experiment.active{display:block}.callout{border-left:3px solid var(--accent);padding:10px 14px;background:#101e34;color:#c9d9f0;border-radius:0 8px 8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.link{display:inline-block;border:1px solid #365783;padding:8px 12px;border-radius:8px;text-decoration:none}
+footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;padding:16px}.brand{padding-bottom:12px}.navwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.group{grid-column:1/-1}.main{padding:22px 16px}.top h2{font-size:23px}}
+</style>
+</head>
+<body><div class="app">
+<aside class="side"><div class="brand"><small>Research workspace</small><h1>ECC Research Lab</h1><div class="muted" style="font-size:11px;margin-top:5px">secp256k1 · Geometry & provenance</div></div>
+<div class="navwrap"><div class="group">实验目录 / Experiments</div>
+<button class="nav active" data-id="overview"><span class="num">⌂</span><span><strong>实验总览</strong><small>目录与研究状态</small></span></button>
+<button class="nav" data-id="exp001"><span class="num">01</span><span><strong>43 状态来源验证</strong><small>正向 comb / 合成输入</small></span></button>
+<button class="nav" data-id="exp002"><span class="num">02</span><span><strong>七段共享边界</strong><small>7 × 7 − 6 = 43</small></span></button>
+<button class="nav" data-id="exp003"><span class="num">03</span><span><strong>轨迹与坐标视图</strong><small>全局 / 局部坐标</small></span></button>
+<button class="nav" data-id="exp004"><span class="num">04</span><span><strong>多尺度量化</strong><small>栅格碰撞与位移</small></span></button>
+<button class="nav" data-id="exp005"><span class="num">05</span><span><strong>H5 源码与绘图审计</strong><small>入口、数据流、差异</small></span></button>
+</div></aside>
+<main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
+<section class="experiment active" id="overview"><div class="grid">
+<div class="metric"><b>43</b><span>comb 中间状态（合成输入）</span></div><div class="metric"><b>7</b><span>重叠分段，每段 7 点</span></div><div class="metric"><b>6</b><span>相邻段共享边界</span></div><div class="metric"><b>NOT RUN</b><span>浏览器截图验收状态</span></div></div>
+<div class="panel"><h3>实验目录</h3><p class="muted">实验使用固定 ID。已有实验更新原条目；只有研究问题发生变化时才增加新条目。左侧点击实验，右侧展示对应内容。</p><div class="callout">研究边界：当前 43 状态来自确定性合成标量的正向 comb 计算，不是从随机公钥反推私钥。可视化只用于公开数学结构、数据来源与渲染行为验收。</div></div>
+<div class="panel"><h3>当前数据链</h3><p><span class="tag">Ecc/eth.js</span><span class="tag">Ecc/points.js</span><span class="tag">secp256k1</span><span class="tag">width = 6</span><span class="tag">rounds = 43</span></p><p class="muted">确定性种子 → 合成标量（不输出）→ 原始 comb 计算 → 43 个中间 R 状态 → 分段展示。最终点另行与独立点乘校验。</p></div>
+</section>
+<section class="experiment" id="exp001"><div class="panel"><h3>实验 01 · 43 状态来源验证</h3><p>核对原始 H5 代码的 comb 轮数与合成输入下的正向状态来源。</p><div class="grid"><div class="metric"><b>256 bit</b><span>标量宽度</span></div><div class="metric"><b>6</b><span>comb width</span></div><div class="metric"><b>43</b><span>ceil(256 / 6)</span></div></div><ul><li>测试种子默认值：<code>20261222</code>，通过 SHA-256 派生确定性合成标量。</li><li>按 <code>Ecc/eth.js</code> 的位提取与 comb 计算生成 43 个中间状态。</li><li>合成标量不写入报告；最终点与独立标量乘法核对。</li><li>这验证的是正向数据来源，不是公钥反推。</li></ul><p class="muted">源码：research/ecc-source-trajectory-provenance.js。状态：源码级核对；浏览器验收未完成。</p></div></section>
+<section class="experiment" id="exp002"><div class="panel"><h3>实验 02 · 七段共享边界</h3><p>将 43 个有序状态展示为 7 段，每段 7 个状态，相邻段共享一个边界状态。</p><div class="grid"><div class="metric"><b>7 × 7</b><span>展示点位次数</span></div><div class="metric"><b>− 6</b><span>六个重复边界</span></div><div class="metric"><b>= 43</b><span>唯一状态数</span></div></div><p><code>7 × 7 − (7 − 1) = 43</code></p><div class="callout">S1 1–7 · S2 7–13 · S3 13–19 · S4 19–25 · S5 25–31 · S6 31–37 · S7 37–43</div><p class="muted">每段的首尾点是边界。拼接时只去掉后续段重复的第一个边界点，才能得到 43 个唯一状态。</p></div></section>
+<section class="experiment" id="exp003"><div class="panel"><h3>实验 03 · 轨迹与坐标视图</h3><p>同一组已知顺序的公开合成点，比较共享全局坐标与每段独立归一化的局部坐标。</p><ul><li>全局坐标保留各段之间的相对位置。</li><li>局部坐标更便于观察单段内部形状，但改变显示尺度和位置。</li><li>局部面板不能直接当作等尺度拼图；需要保留原坐标或完整变换参数。</li></ul><div class="actions"><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/seven-segment-viewer.html" target="_blank" rel="noopener">打开交互式七段 Viewer ↗</a><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/seven-segment-aspect-ratio-correction.md" target="_blank" rel="noopener">比例修正记录 ↗</a></div></div></section>
+<section class="experiment" id="exp004"><div class="panel"><h3>实验 04 · 多尺度量化</h3><p>比较同一合成轨迹在不同栅格分辨率下的占用格、碰撞与投影位移。</p><p class="muted">历史测量结果属于早期已知顺序合成 fixture，不能未经重新计算就移植到当前 source-faithful 43 状态 fixture。</p><div class="actions"><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/seven-segment-multiscale-distortion.md" target="_blank" rel="noopener">查看失真测量报告 ↗</a></div></div></section>
+<section class="experiment" id="exp005"><div class="panel"><h3>实验 05 · H5 源码与绘图审计</h3><p>记录 HTML 入口、脚本引用、点表、数据结构与绘制顺序，避免把不同 sketch 版本混为一谈。</p><ul><li><code>index.html</code> 使用 <code>sketch.js</code>。</li><li><code>index1.html</code> 使用 <code>sketch1.js</code>。</li><li><code>sketch2.js</code> 不在上述两个 HTML 的正式 script 引用链中。</li><li>历史部署版本尚未完全确认，原始 H5 图复现仍未通过运行验收。</li></ul><div class="actions"><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/source-map.md" target="_blank" rel="noopener">源码映射 ↗</a><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/deployment-provenance.md" target="_blank" rel="noopener">部署来源审计 ↗</a></div></div></section>
+<footer>ECC Research Lab · 固定实验 ID · 研究记录以 GitHub 分支 research/ecc-math-validation 为版本依据。此页面不提供私钥恢复功能。</footer>
+</main></div>
+<script>
+const names={overview:"实验总览",exp001:"实验 01 · 43 状态来源验证",exp002:"实验 02 · 七段共享边界",exp003:"实验 03 · 轨迹与坐标视图",exp004:"实验 04 · 多尺度量化",exp005:"实验 05 · H5 源码与绘图审计"};
+function show(id){document.querySelectorAll(".experiment").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.id===id));document.getElementById("pageTitle").textContent=names[id]||names.overview;history.replaceState(null,"","#"+id)}
+document.querySelectorAll(".nav").forEach(x=>x.addEventListener("click",()=>show(x.dataset.id)));const initial=location.hash.slice(1);if(names[initial])show(initial);
+</script></body></html>
