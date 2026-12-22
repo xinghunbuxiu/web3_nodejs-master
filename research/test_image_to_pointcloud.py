@@ -96,6 +96,26 @@ class ImagePointCloudTests(unittest.TestCase):
         self.assertLessEqual(result["skeletonTopology"]["skeletonPixels"], 9)
         self.assertGreater(result["skeletonTopology"]["endpoints"], 0)
 
+    def test_topology_detects_four_arms_of_crossing_structure(self):
+        mask = [[False] * 9 for _ in range(9)]
+        for y in range(1, 8):
+            mask[y][4] = True
+        for x in range(1, 8):
+            mask[4][x] = True
+        topology = MODULE.skeleton_topology(mask)
+        self.assertEqual(topology["components"], 1)
+        self.assertEqual(topology["endpoints"], 4)
+        self.assertGreater(topology["junctions"], 0)
+
+    def test_topology_counts_disconnected_stroke_components(self):
+        mask = [[False] * 12 for _ in range(5)]
+        for x in (1, 2, 3, 8, 9, 10):
+            mask[2][x] = True
+        topology = MODULE.skeleton_topology(mask)
+        self.assertEqual(topology["components"], 2)
+        self.assertEqual(topology["endpoints"], 4)
+        self.assertEqual(topology["skeletonPixels"], 6)
+
     def test_endpoint_candidates_are_diagnostics_not_automatic_joins(self):
         mask = [[False] * 10 for _ in range(7)]
         for x in (1, 2, 3, 6, 7, 8):
