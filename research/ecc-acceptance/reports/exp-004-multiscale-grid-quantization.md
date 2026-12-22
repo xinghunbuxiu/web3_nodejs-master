@@ -9,7 +9,7 @@
 
 ## 量化定义
 
-历史 `Ecc/sketch2.js` 使用：
+本实验使用独立的 N 分辨率分箱规则；它不是对 `Ecc/sketch2.js` 固定除数的复刻。
 
 ```js
 const xyScale = BigInt('0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff');
@@ -17,11 +17,11 @@ const x = BigInt(point.x) / xyScale;
 const y = BigInt(point.y) / xyScale;
 ```
 
-该常数等于 `floor((2^256-1)/16)`，因此 EXP-004 将其推广为每个分辨率 N 的统一分箱宽度：
+本实验定义每个分辨率 N 的统一分箱宽度：
 
 `unit(N) = floor((2^256-1)/N)`，`cellX=floor(x/unit)`，`cellY=floor(y/unit)`。
 
-所有运算使用完整 256-bit 整数，不先转浮点数。该定义忠实保留 16×16 时的源码除法规则；边界上理论允许出现 cell=N，本 fixture 的观测范围如下表。误差以每轴坐标到其栅格左/下边界的非负余量计算，报告其 L∞ 最大值及均值，再除以 fixture 的全局最大轴跨度。
+所有运算使用完整 256-bit 整数，不先转浮点数。该定义是本实验统一的多尺度量化规则；它不等同于 sketch2.js 中实际的固定除数（59 个十六进制 f，即 2^236−1）。边界上理论允许出现 cell=N，本 fixture 的观测范围如下表。误差以每轴坐标到其栅格左/下边界的非负余量计算，报告其 L∞ 最大值及均值，再除以 fixture 的全局最大轴跨度。
 
 ## 结果
 
@@ -46,6 +46,7 @@ const y = BigInt(point.y) / xyScale;
 
 - fixture 数量为 43，位置严格为 1…43：PASS。
 - 所有点使用 BigInt 整数除法量化：PASS。
-- 16×16 规则与 sketch2 的 `xyScale` 常数一致：PASS。
+- 通用 N 分辨率分箱规则（BigInt）：PASS。
+- 与 sketch2 固定除数一致：NO；sketch2 实际使用 2^236−1，本实验使用 floor((2^256−1)/N)。
 - 四种分辨率均统计占用、碰撞与量化误差：PASS。
 - 页面从同一 fixture 动态计算并展示结果：实现已提交；尚未进行真实浏览器截图验收。
