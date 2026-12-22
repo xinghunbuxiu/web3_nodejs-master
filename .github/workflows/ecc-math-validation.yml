@@ -260,6 +260,23 @@ jobs:
               | node research/ecc-seven-piece-one-point-identifiability-audit.js \
               > "artifacts/ecc-seven-piece-one-point-identifiability/seed-${seed}.json"
           done
+      - name: Run seven-piece transition shape fingerprint audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/ecc-seven-piece-transition-shape
+          for seed in 20270181 20270182 20270183; do
+            printf '{"seed":"%s","samples":64}\n' "$seed" \
+              | node research/ecc-seven-piece-transition-shape-audit.js \
+              > "artifacts/ecc-seven-piece-transition-shape/seed-${seed}.json"
+          done
+      - name: Upload transition shape fingerprint audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-seven-piece-transition-shape-${{ github.run_id }}
+          path: artifacts/ecc-seven-piece-transition-shape/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload one-point order identifiability audit
         uses: actions/upload-artifact@v4
         with:
