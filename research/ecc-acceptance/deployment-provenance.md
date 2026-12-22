@@ -92,13 +92,14 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 ## Gallery EXP-012 部署记录（2026-12-22）
 
 - 固定 Pages 项目：`ecc-research-gallery`；复用原项目。
-- 分支：`research/ecc-math-validation`；关联提交：`a5df12e048056da6ab4c5b6dc212d9c15c4f7e68`。
-- Deployment ID：`02fc0501-655f-450d-9607-a47306f9998e`。
-- Preview URL：`https://02fc0501.ecc-research-gallery.pages.dev`。
-- Direct Upload 资源键按 `BLAKE3(UTF-8(base64(file_bytes) + extension))[0:32]` 计算：
-  - `/index.html` → `eb56b5b00a88329a66b9c4081bf3522e`
+- 分支：`research/ecc-math-validation`；最终导航排序提交：`e57fc9ff2c03d16598943f57819a278b1516b2b9`。
+- 最终 Deployment ID：`dbd6f4b3-e16c-4779-9dcf-aee6f9566d2d`。
+- 最终 Preview URL：`https://dbd6f4b3.ecc-research-gallery.pages.dev`。
+- 前一版内容部署（EXP-012 功能页，尚未排序导航）ID：`02fc0501-655f-450d-9607-a47306f9998e`，由最终排序版本取代。
+- 最终 Direct Upload 资源键按 `BLAKE3(UTF-8(base64(file_bytes) + extension))[0:32]` 计算：
+  - `/index.html` → `0e752c8b42e408827978be43449c8d01`
   - `/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`
   - `/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`
 - BLAKE3 empty 与 abc 标准向量自检通过；check-missing 返回 index.html 1 项缺失，上传结果 `successful_key_count=1`、`unsuccessful_keys=[]`；两个 JSON fixture 已存在并复用。
-- Cloudflare deployment API 返回最新阶段 `deploy / success`，触发分支、提交 SHA 和提交说明均与本次研究提交一致。
+- Cloudflare deployment API 最终阶段 `deploy / success`，触发分支、提交 SHA 和提交说明均与最终导航排序提交一致。
 - 浏览器端页面加载、交互与截图尚未独立验收（NOT RUN）。
