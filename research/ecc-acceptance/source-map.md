@@ -216,6 +216,19 @@ A static calculation over the active `lookTables` entries and `p0` through `p41`
 
 This confirms that many distinct source coordinates collapse onto the same coarse display coordinate. It is a static calculation from committed source data, not a browser screenshot or visual acceptance run.
 
+### 12.6 Pixel mapping and SVG draw order
+
+For the current background data, both quantized axes span 0 through 15. The D3 scales therefore map the 16 × 16 integer grid through these source-defined ranges:
+
+- X: domain [0, 15] → pixel range [30, w − 60].
+- Y: domain [0, 15] → pixel range [h − 30, 30] (vertical inversion).
+- SVG dimensions: `w = 2 × window.innerWidth − 100`, `h = 2 × window.innerHeight − 100`.
+- The configured `otherPoints[0]` maps to quantized cell (15, 5).
+
+Thus the renderer expands a 16 × 16 quantized grid across a viewport-sized SVG; it does not plot native 256-bit coordinate geometry.
+
+The SVG append order is also significant: `updateChart()` appends trajectory circles and the orange trajectory path first, then appends the background dataset circles, and finally the text labels. The background circles are therefore later SVG elements and can visually cover portions of the trajectory markers or path where they overlap. Background points use radius 3 by default (the `otherPoints` record has radius 10); trajectory markers use radii 9, 5, and 10 for first, interior, and last entries respectively.
+
 ### 12.4 What remains unknown
 
 - No source comment or verified generation script in this pass establishes the original authoring procedure for all 65 table points.
