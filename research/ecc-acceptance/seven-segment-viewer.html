@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECC Geometry Lab — Seven Segment Multiscale Viewer</title>
+<style>
+:root{color-scheme:dark;font:14px/1.45 ui-sans-serif,system-ui;background:#0b1020;color:#e8edf8}
+body{margin:0;padding:24px;max-width:1280px;margin-inline:auto}
+h1{font-size:24px;margin:0 0 6px}.sub{color:#9eabc4;margin:0 0 20px}
+.notice{border:1px solid #35415c;background:#111a2d;padding:12px 14px;border-radius:10px;margin:16px 0}
+.controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px;border:1px solid #293550;border-radius:12px;background:#10182a}
+label{display:flex;gap:8px;align-items:center;color:#cbd5e8}input{accent-color:#7dd3fc}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.panel{background:#111a2b;border:1px solid #293550;border-radius:12px;padding:12px;min-width:0}
+.panel h2{font-size:15px;margin:0 0 4px}.meta{font-size:12px;color:#9eabc4;min-height:36px}
+svg{width:100%;height:auto;display:block;background:#0b1324;border-radius:8px;margin-top:8px}
+.stats{font-size:12px;color:#cbd5e8;margin-top:8px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;color:#cbd5e8;font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
+footer{color:#8290aa;font-size:12px;margin-top:18px}
+@media(max-width:850px){.panels{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>ECC Geometry Lab · 7-segment multiscale viewer</h1>
+<p class="sub">Known-order synthetic forward trace · 43 public generator multiples · no unknown-order search</p>
+<div class="notice"><b>Scope:</b> this fixture is the public sequence G, 2G, …, 43G on secp256k1. It is a deterministic visualization control, not the historical H5 trace and not evidence about private-key recovery. All points and their order are known by construction.</div>
+<div class="controls">
+<label>Display grid <input id="grid" type="range" min="8" max="256" step="8" value="16"><output id="gridValue">16 × 16</output></label>
+<label><input id="labels" type="checkbox" checked> show point indices</label>
+<label><input id="segments" type="checkbox" checked> color seven segments</label>
+</div>
+<div class="legend" id="legend"></div>
+<div class="panels" id="panels"></div>
+<footer>Projection: affine x/y independently normalized to the fixture bounding box, then quantized to the selected grid. Pixel collisions are display collisions only; original affine points remain distinct.</footer>
+<script>
+const P=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn;
+const GX=0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n;
+const GY=0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n;
+const mod=a=>((a%P)+P)%P;
+function pow(a,n){let r=1n;a=mod(a);while(n){if(n&1n)r=mod(r*a);a=mod(a*a);n>>=1n}return r}
+function add(A,B){if(!A)return B;if(!B)return A;if(A.x===B.x&&mod(A.y+B.y)===0n)return null;let m;if(A.x===B.x&&A.y===B.y)m=mod(3n*A.x*A.x*pow(2n*A.y,P-2n));else m=mod((B.y-A.y)*pow(B.x-A.x,P-2n));const x=mod(m*m-A.x-B.x),y=mod(m*(A.x-x)-A.y);return{x,y}}
+let q=null;const pts=[];for(let i=1;i<=43;i++){q=add(q,{x:GX,y:GY});pts.push({i,x:q.x,y:q.y})}
+const colors=['#7dd3fc','#a78bfa','#34d399','#fbbf24','#fb7185','#60a5fa','#f472b6'];
+const seg=i=>Math.min(6,Math.floor((i-1)/6));
+const minX=pts.reduce((a,p)=>p.x<a?p.x:a,pts[0].x),maxX=pts.reduce((a,p)=>p.x>a?p.x:a,pts[0].x);
+const minY=pts.reduce((a,p)=>p.y<a?p.y:a,pts[0].y),maxY=pts.reduce((a,p)=>p.y>a?p.y:a,pts[0].y);
+const norm=(v,lo,hi)=>Number((v-lo)*1000000n/(hi-lo))/1000000;
+const legend=document.getElementById('legend');
+for(let s=0;s<7;s++){let a=s*6+1,b=s===6?43:s*6+6;legend.innerHTML+=`<span><i class="dot" style="background:${colors[s]}"></i>S${s+1}: ${a}–${b}</span>`}
+function render(){const N=+document.getElementById('grid').value,showLabels=document.getElementById('labels').checked,useSeg=document.getElementById('segments').checked;document.getElementById('gridValue').textContent=N+' × '+N;const sizes=[{name:'Coarse',n:N},{name:'Medium',n:Math.min(256,N*4)},{name:'Fine',n:256}];const host=document.getElementById('panels');host.innerHTML='';
+for(const z of sizes){const cells=pts.map(p=>{const x=norm(p.x,minX,maxX),y=norm(p.y,minY,maxY);return{...p,x,y,cx:Math.min(z.n-1,Math.floor(x*z.n)),cy:Math.min(z.n-1,Math.floor(y*z.n))}});const keys=cells.map(p=>p.cx+','+p.cy);const unique=new Set(keys).size,collisions=43-unique;const W=420,pad=24,scale=(W-2*pad)/z.n;let svg='<svg viewBox="0 0 420 420" role="img" aria-label="'+z.name+' quantized plot">';for(let k=0;k<=z.n;k+=Math.max(1,Math.floor(z.n/8))){let t=pad+k*scale;svg+=`<path d="M${t} ${pad}V${W-pad} M${pad} ${t}H${W-pad}" stroke="#26344e" stroke-width=".7"/>`}
+const coords=cells.map(p=>({x:pad+(p.cx+.5)*scale,y:pad+(p.cy+.5)*scale}));svg+='<polyline fill="none" stroke="#dce7fa" stroke-opacity=".5" stroke-width="1.5" points="'+coords.map(p=>p.x+','+p.y).join(' ')+'"/>';
+cells.forEach((p,i)=>{let x=coords[i].x,y=coords[i].y,c=useSeg?colors[seg(p.i)]:'#7dd3fc';svg+=`<circle cx="${x}" cy="${y}" r="${p.i===43?6:4}" fill="${c}" stroke="${p.i===43?'#fff':'#09111f'}" stroke-width="${p.i===43?2:1}"/>`;if(showLabels)svg+=`<text x="${x+6}" y="${y-6}" font-size="9" fill="#dce7fa">${p.i}</text>`});svg+='</svg>';const div=document.createElement('section');div.className='panel';div.innerHTML=`<h2>${z.name} · ${z.n} × ${z.n}</h2><div class="meta">Same 43 source points; only display quantization changes.</div>${svg}<div class="stats">Occupied cells: ${unique}/43 · collision excess: ${collisions} · terminal point: ${cells[42].i===43?'visible (43)':'error'}</div>`;host.appendChild(div)}}
+document.getElementById('grid').addEventListener('input',render);document.getElementById('labels').addEventListener('change',render);document.getElementById('segments').addEventListener('change',render);render();
+</script>
+</body></html>
