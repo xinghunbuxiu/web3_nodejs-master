@@ -1,6 +1,6 @@
 # ECC Geometry Lab: seven-segment multiscale visualization
 
-Status: design/acceptance specification; implementation and measurements not yet run.
+Status: viewer implemented; deterministic source-level fixture checks added; browser execution and screenshot acceptance remain NOT RUN.
 
 ## Research question
 
@@ -84,3 +84,8 @@ Create one deterministic synthetic forward trace with 43 labelled positions. Ren
 - a collision overlay for the coarsest scale.
 
 Record the fixture seed and renderer parameters. Do not report accuracy or success percentages until a reproducible test suite has been run on multiple independent fixtures.
+
+
+## Implementation status update (2026-12-22)
+
+The companion `seven-segment-viewer.html` now includes in-page fixture integrity checks for: 43 source positions, exact once-only coverage by seven declared segments, terminal point inclusion in S7, the 6/6/6/6/6/6/7 partition, and exact source-order reassembly. These checks are computed from the viewer's known public synthetic fixture. The code has been committed, but no browser run has been performed in this update; the checks are therefore implemented, not yet runtime-accepted. The existing multiscale distortion measurements remain specific to their documented deterministic fixture and projection.
