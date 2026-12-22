@@ -232,7 +232,7 @@ def make_topology_fixture(kind, size=96, stroke_width=3):
 
 def evaluate_topology_fixture(kind, size=96, stroke_width=3):
     image, expected = make_topology_fixture(kind, size, stroke_width)
-    gray = processed_image.convert("L")
+    gray = image.convert("L")
     mask = [[gray.getpixel((x, y)) <= 128 for x in range(size)]
             for y in range(size)]
     skeleton = MODULE.zhang_suen_thinning(mask)
@@ -295,7 +295,7 @@ def evaluate_degradation_fixture(kind, size=96, stroke_width=3):
             path, threshold=128, polarity="dark", representation="skeleton"
         )
 
-    gray = Image.open(path).convert("L") if False else image.convert("L")
+    gray = processed_image.convert("L")
     mask = [[gray.getpixel((x, y)) <= 128 for x in range(size)]
             for y in range(size)]
     skeleton = MODULE.zhang_suen_thinning(mask)
