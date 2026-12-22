@@ -405,5 +405,49 @@ class PointCloudFilterStressTests(unittest.TestCase):
         self.assertEqual(broad["radiusPixels"], 6.0)
 
 
+    def test_local_orientation_distribution_separates_cross_and_t_axes(self):
+        cross = [[False] * 25 for _ in range(25)]
+        tee = [[False] * 25 for _ in range(25)]
+        for value in range(5, 20):
+            cross[12][value] = True
+            cross[value][12] = True
+            tee[8][value] = True
+        for value in range(8, 20):
+            tee[value][12] = True
+        cross_result = MODULE.local_orientation_distribution(cross, radius=4.5)
+        tee_result = MODULE.local_orientation_distribution(tee, radius=4.5)
+        cross_center = next(p for p in cross_result["points"]
+                            if (p["x"], p["y"]) == (12, 12))
+        tee_center = next(p for p in tee_result["points"]
+                          if (p["x"], p["y"]) == (12, 8))
+        self.assertEqual(cross_center["peakCount"], 2)
+        self.assertEqual(tee_center["peakCount"], 2)
+        self.assertEqual(cross_center["status"], "multi_direction")
+        self.assertEqual(tee_center["status"], "multi_direction")
+        self.assertFalse(cross_result["sourceMaskModified"])
+        self.assertFalse(tee_result["sourceMaskModified"])
+
+    def test_local_orientation_distribution_is_single_axis_on_straight_line(self):
+        mask = [[False] * 25 for _ in range(15)]
+        for x in range(4, 21):
+            mask[7][x] = True
+        result = MODULE.local_orientation_distribution(mask, radius=4.5)
+        center = next(p for p in result["points"] if (p["x"], p["y"]) == (12, 7))
+        self.assertEqual(center["peakCount"], 1)
+        self.assertAlmostEqual(center["orientationPeaks"][0]["angleDegrees"], 5.0)
+        self.assertGreater(center["sampleCount"], 0)
+
+    def test_local_orientation_distribution_validates_parameters_and_mask(self):
+        with self.assertRaises(ValueError):
+            MODULE.local_orientation_distribution([[True]], radius=0)
+        with self.assertRaises(ValueError):
+            MODULE.local_orientation_distribution([[True]], bin_count=3)
+        with self.assertRaises(ValueError):
+            MODULE.local_orientation_distribution([[True]], min_peak_ratio=0)
+        with self.assertRaises(ValueError):
+            MODULE.local_orientation_distribution([[True], [True, False]])
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
