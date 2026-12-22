@@ -457,6 +457,45 @@ class PointCloudFilterStressTests(unittest.TestCase):
         self.assertGreater(center["sampleCount"], 10)
 
 
+
+    def test_local_orientation_distribution_isolates_remote_noise_and_keeps_gaps(self):
+        clean = [[False] * 41 for _ in range(25)]
+        noisy = [[False] * 41 for _ in range(25)]
+        # Two collinear but disconnected stroke fragments.
+        for x in range(4, 14):
+            clean[12][x] = True
+            noisy[12][x] = True
+        for x in range(18, 29):
+            clean[12][x] = True
+            noisy[12][x] = True
+        # Remote isolated noise must not contaminate a local neighborhood.
+        for x, y in ((35, 2), (38, 5), (33, 21), (39, 19)):
+            noisy[y][x] = True
+
+        narrow = MODULE.local_orientation_distribution(
+            clean, radius=2.5, bin_count=18,
+        )
+        wide = MODULE.local_orientation_distribution(
+            clean, radius=5.0, bin_count=18,
+        )
+        noisy_result = MODULE.local_orientation_distribution(
+            noisy, radius=2.5, bin_count=18,
+        )
+        left = next(p for p in narrow["points"] if (p["x"], p["y"]) == (10, 12))
+        left_wide = next(p for p in wide["points"] if (p["x"], p["y"]) == (10, 12))
+        left_noisy = next(p for p in noisy_result["points"]
+                          if (p["x"], p["y"]) == (10, 12))
+        self.assertEqual(MODULE.skeleton_topology(clean)["components"], 2)
+        self.assertEqual(left["peakCount"], 1)
+        self.assertEqual(left_wide["peakCount"], 1)
+        self.assertEqual(left_noisy["peakCount"], 1)
+        self.assertEqual(left["orientationPeaks"], left_noisy["orientationPeaks"])
+        self.assertGreater(left_wide["sampleCount"], left["sampleCount"])
+        self.assertFalse(narrow["sourceMaskModified"])
+        self.assertFalse(wide["sourceMaskModified"])
+        self.assertFalse(noisy_result["sourceMaskModified"])
+
+
     def test_local_orientation_distribution_validates_parameters_and_mask(self):
         with self.assertRaises(ValueError):
             MODULE.local_orientation_distribution([[True]], radius=0)
