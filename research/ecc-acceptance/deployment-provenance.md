@@ -121,3 +121,20 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - Profile 文件 SHA-256：`2ed9e5bfa853ae305de9108ce1f29fea9be4d0750019e144f2cc44a9b4bf9fea`。
 - 固定参数：除数 (2^{236}-1)；背景 Domain maxX=1,047,478、maxY=1,047,930；参考视口 1440×900；SVG 2780×1700；绘图区 2690×1640 px。
 - 浏览器抓取工具无法访问 pages.dev，因此 Cloudflare API 部署状态为 PASS；浏览器端实际加载、交互和截图仍 NOT RUN，需在普通浏览器打开链接验收。
+
+
+## Gallery EXP-014 Shared Renderer Profile 接入部署（2026-12-22）
+
+- Pages 项目：`ecc-research-gallery`（复用原项目）。
+- 分支：`research/ecc-math-validation`；部署代码提交：`a133a08a6156edcc46868a5cf8b420bbb38336b0`。
+- Deployment ID：`bce1a878-2939-49df-a911-1a47ee2c8cd9`。
+- Preview URL：`https://bce1a878.ecc-research-gallery.pages.dev`。
+- Cloudflare deployment detail：`deploy / success`；trigger branch 和 commit SHA 匹配，`commit_dirty=false`。
+- BLAKE3 empty/abc 标准向量通过；check-missing 检出 1 项（更新后的 index.html），上传结果 `successful_key_count=1`、`unsuccessful_keys=[]`；Profile 和两份公开 fixture 复用；upsert 成功。
+- 最终 manifest：
+  - `/index.html` → `c68b0dcabab7c8ad91ce09a8daa5bcc2`
+  - `/data/renderer-profile-v1.json` → `c31cc1295a1bee3b2725ab32576fba5e`
+  - `/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`
+  - `/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`
+- 静态源码审计：EXP-009、010、012 均 fetch 同一 Profile，均使用 profile.quantization.divisorHex；三个函数区间内未发现各自硬编码除数或 maxX/maxY。背景极值独立复算与 Profile 一致；五组视口复算与原基准一致。
+- Gallery 浏览器运行时的 EXP-014 自动检查已加入，但当前未取得真实浏览器执行结果；页面交互状态仍需浏览器打开后确认，不能仅凭 API 部署成功判为浏览器 PASS。
