@@ -13,6 +13,7 @@ on:
     paths:
       - "research/image-to-pointcloud.py"
       - "research/test_image_to_pointcloud.py"
+      - "research/image-pointcloud-benchmark.py"
       - ".github/workflows/image-pointcloud-tests.yml"
 
 permissions:
