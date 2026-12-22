@@ -107,8 +107,12 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 
 ## Gallery EXP-013 Profile 版本化部署记录（2026-12-22）
 
-- 固定 Pages 项目：`ecc-research-gallery`；复用既有项目，不创建新站点。
-- 本次变更包括 Gallery EXP-013、profile JSON、验收报告与 README 记录。
+- 固定 Pages 项目：`ecc-research-gallery`；复用既有项目，没有创建新站点。
+- 代码分支：`research/ecc-math-validation`；部署关联提交：`52e317c0e85d12bdb31b323fe7732283cacce277`。
+- Deployment ID：`f75c8eb8-2409-4770-b32a-421348893c62`。
+- Preview URL：`https://f75c8eb8.ecc-research-gallery.pages.dev`。
+- Cloudflare deployment list/detail 均确认最新阶段 `deploy / success`；trigger branch、commit SHA、commit message 与本次 Gallery 变更一致；`commit_dirty=false`。
+- 本次 Direct Upload manifest 包含四项：`/index.html`、`/data/renderer-profile-v1.json`、`/data/exp-001-source-fixture.json`、`/data/exp-005-public-background-cloud.json`。原有两份 fixture 复用，新增 Profile JSON 与更新后的 Gallery HTML 一并上传。
 - Profile 文件 SHA-256：`2ed9e5bfa853ae305de9108ce1f29fea9be4d0750019e144f2cc44a9b4bf9fea`。
 - 参考视口 1440×900；SVG 2780×1700；X/Y 绘图区跨度 2690×1640；背景 Domain maxX=1,047,478、maxY=1,047,930。
-- 本节待部署完成后补充 deployment ID、preview URL、manifest 资源键与 Cloudflare stage 状态。浏览器端真实加载与交互仍需独立验收。
+- 浏览器抓取工具无法访问 pages.dev，因此 Cloudflare API 部署状态为 PASS；浏览器端实际加载、交互和截图仍 NOT RUN，需在普通浏览器打开链接验收。
