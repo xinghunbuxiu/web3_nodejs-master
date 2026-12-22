@@ -74,4 +74,4 @@ const report={
  interpretation:'If true adjacency ranks do not beat the 1/6 baseline consistently across independent fixtures, these within-fragment shape fingerprints do not provide a reliable ordering signal. This test does not reconstruct coordinates or infer any private scalar.',
  rows
 };
-process.stdout.write(JSON.stringify(report,null,2)+'\\n');
+process.stdout.write(JSON.stringify(report,null,2)+'\n');
