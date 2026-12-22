@@ -73,6 +73,16 @@
 - 坐标轴 domain 由累计 dataset 的最大 X/Y 值计算，因此历史记录未清除时会影响后续尺度。
 - 上述均为静态函数结构审计；当前 sketch.js 顶层 BigInt 初始化错误仍会阻断后续代码，未声称浏览器运行通过。
 
+## EXP-008 双版本图层合成审计（2026-12-22）
+
+- `sketch.js` 初始 dataset 为 4 条（otherPoints 1 + p0[0] 三个倍点）；全点表背景遍历代码被注释。
+- `sketch.js` 单独遍历 p42 的 64 个坐标项绘制锚点线束；PnPoints 则追加到 dataset，重绘不清空。
+- `sketch2.js` 的 allPoints 为 lookTables + p0..p41 共 43 组，合计 2753 条点表记录；加 otherPoints 后初始 dataset 为 2754。
+- `sketch2.js` 的 PnPoints 只进入独立轨迹层，不进入背景 dataset；p42 不在其 allPoints 中。
+- sketch.js 以累计 dataset 计算 domain；sketch2.js 以静态背景 dataset 计算 domain。
+- SVG append 顺序不同：sketch.js 的线束最后追加；sketch2.js 的背景圆在轨迹圆和路径之后追加，可能遮挡轨迹。
+- 以上为静态源码审计；未声称浏览器截图或历史图复刻通过。详见 `reports/exp-008-renderer-layer-composition.md`。
+
 ## 验收原则
 
 1. 每个用例固定公开测试输入、曲线参数、数据版本和运行命令。
