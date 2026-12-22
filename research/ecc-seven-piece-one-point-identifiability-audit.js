@@ -1,5 +1,6 @@
 'use strict';
 // Identifiability limit for seven 7-point fragments with one shared endpoint.
+// Join residuals are measured at the duplicated endpoints before deduplication.
 // Uses source-faithful secp256k1 trajectories from public deterministic fixtures.
 // No private-scalar inference is attempted.
 const crypto = require('node:crypto');
@@ -36,18 +37,21 @@ function transformPiece(points, index, sample) {
 function assembleByTranslation(pieces, order) {
   let cursor = {x:0,y:0};
   const assembled = [];
+  const joinErrors = [];
   for (let pos=0;pos<order.length;pos++) {
     const piece=pieces[order[pos]], start=piece[0];
     const shift={x:cursor.x-start.x,y:cursor.y-start.y};
     const placed=piece.map(p=>({x:p.x+shift.x,y:p.y+shift.y}));
     if (pos) {
       const prev=assembled[assembled.length-1];
-      if (Math.hypot(prev.x-placed[0].x,prev.y-placed[0].y)>1e-12) throw new Error('join failed');
+      const joinError=Math.hypot(prev.x-placed[0].x,prev.y-placed[0].y);
+      joinErrors.push(joinError);
+      if (joinError>1e-12) throw new Error('join failed');
       assembled.push(...placed.slice(1));
     } else assembled.push(...placed);
     cursor=assembled[assembled.length-1];
   }
-  return assembled;
+  return {assembled,joinErrors};
 }
 function globalEndpointMatch(pieces) {
   const pairs=[];
@@ -67,12 +71,8 @@ for(let s=0;s<samples;s++) {
   let validOrders=0,uniqueGeometries=new Set();
   let minJoinError=Infinity,maxJoinError=0;
   for(const order of orders) {
-    const assembled=assembleByTranslation(local,order);
-    let err=0;
-    for(let i=1;i<7;i++) {
-      const a=assembled[i*6-1],b=assembled[i*6];
-      err=Math.max(err,Math.hypot(a.x-b.x,a.y-b.y));
-    }
+    const {joinErrors}=assembleByTranslation(local,order);
+    const err=joinErrors.length ? Math.max(...joinErrors) : 0;
     if(err<1e-12)validOrders++;
     minJoinError=Math.min(minJoinError,err);maxJoinError=Math.max(maxJoinError,err);
     // An order is a distinct labeled reconstruction even if visual shapes overlap.
