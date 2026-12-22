@@ -103,3 +103,12 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - BLAKE3 empty 与 abc 标准向量自检通过；check-missing 返回 index.html 1 项缺失，上传结果 `successful_key_count=1`、`unsuccessful_keys=[]`；两个 JSON fixture 已存在并复用。
 - Cloudflare deployment API 最终阶段 `deploy / success`，触发分支、提交 SHA 和提交说明均与最终导航排序提交一致。
 - 浏览器端页面加载、交互与截图尚未独立验收（NOT RUN）。
+
+
+## Gallery EXP-013 Profile 版本化部署记录（2026-12-22）
+
+- 固定 Pages 项目：`ecc-research-gallery`；复用既有项目，不创建新站点。
+- 本次变更包括 Gallery EXP-013、profile JSON、验收报告与 README 记录。
+- Profile 文件 SHA-256：`2ed9e5bfa853ae305de9108ce1f29fea9be4d0750019e144f2cc44a9b4bf9fea`。
+- 参考视口 1440×900；SVG 2780×1700；X/Y 绘图区跨度 2690×1640；背景 Domain maxX=1,047,478、maxY=1,047,930。
+- 本节待部署完成后补充 deployment ID、preview URL、manifest 资源键与 Cloudflare stage 状态。浏览器端真实加载与交互仍需独立验收。
