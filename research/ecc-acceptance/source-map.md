@@ -210,3 +210,23 @@ This has two implications for reproduction:
 - Exact identity between the duplicated arrays does not prove the H5 deployment used this branch snapshot.
 - The 63-hex-digit divisor is a renderer-specific coarse scaling choice; it is not a curve parameter and must not be interpreted as changing secp256k1 arithmetic.
 - Browser rendering and screenshot reproduction remain **NOT RUN**.
+
+
+## 13. Lookup-table generator provenance check
+
+The repository's `precomb.js` was inspected because it contains a table-construction experiment.
+
+- It begins with an empty `lookTables` array and its `precompute()` function returns that array as the lookup table.
+- Later in the file, it constructs local point variables named `table0` through `table63` from the curve generator and intermediate power-of-two points, then logs those local values.
+- The inspected code does not append those local values to `lookTables`, does not write a generated `points.js`, and does not export the resulting 64-entry local table as `p0`.
+- Therefore, `precomb.js` is evidence of a related precomputation experiment, but it is **not a demonstrated generator for the 65-entry `p0` array** used by the browser files.
+
+The current provenance chain is consequently:
+
+1. The browser files contain a static 65-point `p0` dataset.
+2. `Ecc/eth.js` duplicates those exact 65 coordinates as `lookTables`.
+3. `sketch2.js` includes both arrays in its background flattening.
+4. Other Node experiments often select the first exported point array as their lookup-table input.
+5. The original script or authoring process that produced the committed 65-point dataset remains unidentified.
+
+No secret-dependent table selection, scalar-index sequence, or recovery procedure is part of this provenance review. Browser execution and image reproduction remain **NOT RUN**.
