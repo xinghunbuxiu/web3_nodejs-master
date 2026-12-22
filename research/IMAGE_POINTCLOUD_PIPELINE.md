@@ -136,3 +136,12 @@ The direction field does not modify the mask, remove pixels, infer semantic stro
 ### Curvature and neighborhood-scale checks
 
 Curved synthetic centerlines are included in the regression suite to ensure local PCA directions vary along a bend rather than being treated as one global straight axis. The neighborhood radius is an explicit measurement scale: a smaller radius follows local changes more closely but has fewer samples and is more sensitive to rasterization; a larger radius is more stable on noisy pixels but can mix curvature or nearby strokes. These tests establish behavior on constructed curves only, not accuracy on unannotated real handwriting or diagrams.
+
+
+### Local multi-direction orientation diagnostics
+
+Skeleton mode also emits `localOrientationDistribution`. It builds undirected 8-neighbor skeleton edges, suppressing diagonal edges when an orthogonal foreground bridge already connects the same corner pair. For each skeleton pixel, edge midpoints inside a configurable circular radius contribute to an unoriented [0°,180°) histogram. The default uses 18 bins (10° each), light circular smoothing, a relative peak-strength threshold, and a minimum angular separation between peaks.
+
+The output includes the local edge sample count, normalized histogram entropy, peak angles and strengths, and a coarse single/multi-direction status. Straight lines should produce one dominant axis; crossing and T-shaped neighborhoods can expose two axes. This is a local distribution summary, not a stroke decomposition: curved strokes can broaden or split a peak, nearby parallel strokes can merge, and rasterization can alter bins. Thresholds are explicit diagnostics, not learned universal constants.
+
+The orientation distribution does not alter the mask, point set, or tangent field and does not join components or infer missing geometry. Synthetic tests cover a straight line, a cross, a T-junction, and invalid inputs. Real annotated raster validation remains outstanding.
