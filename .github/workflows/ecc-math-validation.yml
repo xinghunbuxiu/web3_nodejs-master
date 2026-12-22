@@ -17,26 +17,6 @@ permissions:
   contents: write
 
 jobs:
-  ecc-source-lookup-visualization:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Render source lookup-table coordinates (shared global scale)
-        run: node research/ecc-lookup-table-visualization.js Ecc/points.js
-      - name: Validate lookup-table extraction and SVG output
-        run: node --test test/ecc-lookup-table-visualization.test.js
-      - name: Upload source lookup-table visuals
-        uses: actions/upload-artifact@v4
-        with:
-          name: ecc-source-lookup-visualization-${{ github.run_id }}
-          path: artifacts/ecc-lookup-table-visualization/
-          if-no-files-found: error
-          retention-days: 30
-
   image-pointcloud-validation:
     runs-on: ubuntu-latest
     timeout-minutes: 5

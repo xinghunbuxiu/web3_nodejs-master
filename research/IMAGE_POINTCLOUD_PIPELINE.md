@@ -44,3 +44,7 @@ before reporting real-image extraction or reconstruction accuracy.
 This pipeline measures visible image geometry only. It does not infer or recover ECC
 private keys.
 \n## Representation comparison\n\nFor each real source image, run three fixed extractions: `pixels` (baseline), `centroids` (density reduction), and `skeleton` (centerline geometry). Compare foreground retention, point count, connected components, endpoints, junctions, endpoint-link candidate precision/recall, nearest-neighbor distances, and downstream segment-link precision/recall. Do not select a representation solely because it produces the cleanest-looking SVG; judge it against known source geometry or manually annotated landmarks.\n
+
+### Deterministic endpoint diagnostics
+
+Endpoint enumeration uses row-major coordinate order. This prevents Python set/hash iteration order from changing the orientation/order of equally ranked candidate pairs between runs; geometric scores are unchanged and candidates are never automatically joined.

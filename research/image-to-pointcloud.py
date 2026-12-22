@@ -152,7 +152,8 @@ def endpoint_connection_candidates(mask, max_gap_ratio=0.12, min_alignment=0.5):
         components.append(members)
 
     endpoints = []
-    for x, y in foreground:
+    # Stable row-major endpoint order stabilizes ties between equal-score links.
+    for x, y in sorted(foreground, key=lambda point: (point[1], point[0])):
         neighbors = [(x + dx, y + dy)
                      for dy in (-1, 0, 1) for dx in (-1, 0, 1)
                      if (dx != 0 or dy != 0) and (x + dx, y + dy) in foreground]
