@@ -35,7 +35,16 @@
 | EXP-001 合成 43 状态 fixture | ACCEPTED（数学/数据） | `reports/exp-001-source-fixture.md`；65 项表逐项一致，43 状态顺序完整，最终 offset 点通过独立点乘核验；浏览器渲染仍 NOT RUN |
 | EXP-002 七段共享边界重建 | ACCEPTED（数学/数据） | `reports/exp-002-seven-segment-reconstruction.md`；7 段各 7 点、6 个共享边界坐标一致，去重后 43 点坐标与顺序逐项完全一致；浏览器截图仍 NOT RUN |
 | EXP-003 全局/局部尺度对照 | ACCEPTED（数值变换） | `reports/exp-003-global-local-scale.md`；统一全局比例尺与七段独立等比例视窗已量化，局部倍率 1.019×–1.260×；浏览器截图仍 NOT RUN |
+| EXP-004 多尺度栅格量化 | ACCEPTED（数值/页面逻辑） | `reports/exp-004-multiscale-grid-quantization.md`；基于同一 43 点 fixture 和 sketch2 整数除法规则，16²/32²/64²/128² 四种尺度统计占用、碰撞与量化误差；浏览器截图仍 NOT RUN |
 | 历史合成输入验证 | HISTORICAL | 历史记录中有 32 组独立合成输入验证通过的记录；此处仅登记为历史证据，后续需定位脚本、workflow、artifact 并复核可复现性 |
+
+## EXP-004 补充结论（2026-12-22）
+
+- 43 个合成状态的原始坐标均唯一。
+- 16×16 栅格占用 39 格，4 个额外点与其他点发生格子碰撞；最大单格 2 点。
+- 32×32、64×64、128×128 栅格下，43 个点均各自占据独立格子。
+- 该实验统计的是 EXP-001 的 43 点轨迹，不是 sketch2 历史背景点云 2,753 条记录。
+- 页面动态计算量化结果；浏览器截图/真实交互验收仍未执行。
 
 ## 当前阶段结论（2026-12-22）
 
