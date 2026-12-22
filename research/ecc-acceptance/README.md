@@ -35,7 +35,7 @@
 | EXP-001 合成 43 状态 fixture | ACCEPTED（数学/数据） | `reports/exp-001-source-fixture.md`；65 项表逐项一致，43 状态顺序完整，最终 offset 点通过独立点乘核验；浏览器渲染仍 NOT RUN |
 | EXP-002 七段共享边界重建 | ACCEPTED（数学/数据） | `reports/exp-002-seven-segment-reconstruction.md`；7 段各 7 点、6 个共享边界坐标一致，去重后 43 点坐标与顺序逐项完全一致；浏览器截图仍 NOT RUN |
 | EXP-003 全局/局部尺度对照 | ACCEPTED（数值变换） | `reports/exp-003-global-local-scale.md`；统一全局比例尺与七段独立等比例视窗已量化，局部倍率 1.019×–1.260×；浏览器截图仍 NOT RUN |
-| EXP-004 多尺度栅格量化 | ACCEPTED（数值/页面逻辑） | `reports/exp-004-multiscale-grid-quantization.md`；基于同一 43 点 fixture 和 sketch2 整数除法规则，16²/32²/64²/128² 四种尺度统计占用、碰撞与量化误差；浏览器截图仍 NOT RUN |
+| EXP-004 多尺度栅格量化 | ACCEPTED（数值/页面逻辑） | `reports/exp-004-multiscale-grid-quantization.md`；基于同一 43 点 fixture 的通用 N 分辨率 BigInt 分箱规则，16²/32²/64²/128² 四种尺度统计占用、碰撞与量化误差；不复刻 sketch2 固定除数；浏览器截图仍 NOT RUN |
 | EXP-005 renderer 图层语义 | ACCEPTED（静态源码/合成渲染逻辑） | `reports/exp-005-renderer-layer-audit.md`；提取 2,753 条公开背景点记录，按 sketch2 量化并对照轨迹/背景 SVG 叠放顺序；历史 H5 像素复刻仍 NOT VERIFIED |
 | 历史合成输入验证 | HISTORICAL | 历史记录中有 32 组独立合成输入验证通过的记录；此处仅登记为历史证据，后续需定位脚本、workflow、artifact 并复核可复现性 |
 
@@ -49,9 +49,9 @@
 
 ## EXP-005 补充结论（2026-12-22）
 
-- 原始 sketch2 背景点云按 active 数据记录数为 2,753（64 + 65 + 41×64）；其中有重复坐标记录。
+- 原始 sketch2 背景点云按 active 数据记录数为 2,753（64 + 65 + 41×64）；其中有 105 条重复记录。
 - 工作台实验05将公开背景点云与 EXP-001 的43点合成轨迹分层展示，并允许切换 SVG 绘制顺序。
-- 原源码先画轨迹、再画背景点，后绘制的背景圆可能遮挡轨迹。
+- 原源码先画轨迹、再画背景点，后绘制的背景圆可能遮挡轨迹。真实 `xyScale` 是 59 位 hex f（2^236−1），不是旧报告写的 2^252−1。
 - 这是一项独立的合成渲染语义验证，不证明 sketch2 是历史线上页面的实际脚本；浏览器截图和历史页面复刻仍未验收。
 
 ## 当前阶段结论（2026-12-22）
