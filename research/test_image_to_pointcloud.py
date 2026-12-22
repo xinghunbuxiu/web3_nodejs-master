@@ -198,6 +198,21 @@ class GeometricTruthBenchmarkTests(unittest.TestCase):
             )
 
 
+    def test_degradation_benchmark_covers_gaps_noise_blur_and_jpeg(self):
+        report = BENCHMARK.run_benchmark(
+            sizes=(64,), widths=(1,), angles=(0,),
+        )
+        fixtures = {row["kind"]: row for row in report["degradationFixtures"]}
+        self.assertEqual(set(fixtures), {
+            "gap", "salt_noise", "pepper_noise", "blur", "jpeg",
+        })
+        self.assertGreater(fixtures["gap"]["components"], 1)
+        self.assertGreater(fixtures["salt_noise"]["isolatedPixels"], 0)
+        self.assertEqual(report["degradationSummary"]["fixtureCount"], 5)
+        for row in fixtures.values():
+            self.assertIn("truthCoverageRateAt1_5px", row)
+            self.assertIn("symmetricMeanDistanceDiagonal", row)
+
     def test_topology_benchmark_covers_crossing_breaks_and_noise(self):
         report = BENCHMARK.run_benchmark(
             sizes=(64,), widths=(1,), angles=(0,),
