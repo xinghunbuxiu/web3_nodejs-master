@@ -9,7 +9,7 @@ on:
       - "research/test_image_to_pointcloud.py"
       - "research/image-pointcloud-benchmark.py"
       - "research/image-pointcloud-filter-benchmark.py"
-      - "research/image-pointcloud-filter-stress-benchmark.py"
+      - "research/image-pointcloud-filter-stress-benchmark.py"\n      - "research/image-pointcloud-orientation-stress-benchmark.py"
       - ".github/workflows/image-pointcloud-tests.yml"
   pull_request:
     paths:
@@ -42,7 +42,7 @@ jobs:
         run: python research/image-pointcloud-filter-benchmark.py --output image-pointcloud-filter-benchmark.json
       - name: Run tiny-feature cleanup stress benchmark
         run: python research/image-pointcloud-filter-stress-benchmark.py --output image-pointcloud-filter-stress-benchmark.json
-      - name: Upload tiny-feature stress report
+      - name: Run orientation peak sensitivity sweep\n        run: python research/image-pointcloud-orientation-stress-benchmark.py --output image-pointcloud-orientation-stress-benchmark.json\n      - name: Upload orientation sensitivity report\n        uses: actions/upload-artifact@v4\n        with:\n          name: image-pointcloud-orientation-stress-benchmark\n          path: image-pointcloud-orientation-stress-benchmark.json\n          if-no-files-found: error\n      - name: Upload tiny-feature stress report
         uses: actions/upload-artifact@v4
         with:
           name: image-pointcloud-filter-stress-benchmark
