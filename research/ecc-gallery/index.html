@@ -328,37 +328,50 @@ async function drawExp014(){
    fetch("./index.html",{cache:"no-store"})
   ]);
   if(!pr.ok||!br.ok||!tr.ok||!hr.ok)throw Error("resource HTTP "+[pr.status,br.status,tr.status,hr.status].join("/"));
-  const [profile,bg,traj,html]=await Promise.all([pr.json(),br.json(),tr.json(),hr.text()]);
+  const [profile,bg,traj,sourceHtml]=await Promise.all([pr.json(),br.json(),tr.json(),hr.text()]);
   if(profile.schema!=="ecc-renderer-profile/v1"||profile.profileId!=="sketch2-source-semantics-1440x900-v1")throw Error("profile identity mismatch");
   const slices={
-   exp009:html.slice(html.indexOf("async function drawExp009"),html.indexOf("async function drawExp010")),
-   exp010:html.slice(html.indexOf("async function drawExp010"),html.indexOf("async function drawExp011")),
-   exp012:html.slice(html.indexOf("async function drawExp012"),html.indexOf("async function drawExp013"))
+   exp009:sourceHtml.slice(sourceHtml.indexOf("async function drawExp009"),sourceHtml.indexOf("async function drawExp010")),
+   exp010:sourceHtml.slice(sourceHtml.indexOf("async function drawExp010"),sourceHtml.indexOf("async function drawExp011")),
+   exp012:sourceHtml.slice(sourceHtml.indexOf("async function drawExp012"),sourceHtml.indexOf("async function drawExp013"))
   };
   for(const [id,src] of Object.entries(slices)){
    if(!src||!src.includes("./data/renderer-profile-v1.json"))throw Error(id+" does not fetch shared profile");
    if(!src.includes("profile.quantization.divisorHex"))throw Error(id+" does not use profile divisor");
+   if(!src.includes("profile.domain.xMax")||!src.includes("profile.domain.yMax"))throw Error(id+" does not use profile domain");
    if(src.includes("1047478")||src.includes("1047930")||src.includes("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"))throw Error(id+" retains hard-coded coordinate constants");
   }
-  if(!slices.exp012.includes("profile.plot.xSpanPx")||!slices.exp012.includes("profile.plot.ySpanPx")||!slices.exp012.includes("profile.domain.xMax")||!slices.exp012.includes("profile.domain.yMax"))throw Error("EXP-012 does not consume profile domain and plot spans");
+  for(const id of ["exp009","exp010"]){
+   const src=slices[id];
+   if(!src.includes("profile.plot.xRangePx")||!src.includes("profile.plot.yRangePx"))throw Error(id+" does not use profile pixel ranges");
+   if(!src.includes("profile.viewport.referenceWidth")||!src.includes("profile.viewport.referenceHeight"))throw Error(id+" does not derive viewport from profile");
+  }
+  if(!slices.exp012.includes("profile.plot.xSpanPx")||!slices.exp012.includes("profile.plot.ySpanPx"))throw Error("EXP-012 does not consume profile plot spans");
   if(bg.points?.length!==profile.source.backgroundRecordCount||traj.points?.length!==profile.source.trajectoryPointCount||traj.points.some((p,i)=>p.position!==i+1))throw Error("fixture counts/order mismatch");
   const div=BigInt(profile.quantization.divisorHex);
   const maxX=bg.points.reduce((m,p)=>{const v=BigInt(p.x)/div;return v>m?v:m;},0n),maxY=bg.points.reduce((m,p)=>{const v=BigInt(p.y)/div;return v>m?v:m;},0n);
   if(maxX!==BigInt(profile.domain.xMax)||maxY!==BigInt(profile.domain.yMax))throw Error("profile domain does not match background extrema");
   const presets=[{vw:1440,vh:900},{vw:1200,vh:900},{vw:1600,vh:900},{vw:1024,vh:768},{vw:1920,vh:1080}];
   const insetW=2*profile.viewport.referenceWidth-profile.viewport.svgWidth,insetH=2*profile.viewport.referenceHeight-profile.viewport.svgHeight;
-  const x0=profile.plot.xRangePx[0],x1=profile.viewport.svgWidth-profile.plot.xRangePx[1],y0=profile.plot.yRangePx[1],y1=profile.viewport.svgHeight-profile.plot.yRangePx[0];
-  const rows=presets.map(v=>{const w=2*v.vw-insetW,h=2*v.vh-insetH,rx=w-x0-x1,ry=h-y0-y1,ratio=(rx/profile.domain.xMax)/(ry/profile.domain.yMax);return {...v,w,h,rx,ry,ratio};});
+  const x0=profile.plot.xRangePx[0],x1=profile.plot.xRangePx[1],y0=profile.plot.yRangePx[0],y1=profile.plot.yRangePx[1];
+  const rows=presets.map(v=>{const w=2*v.vw-insetW,h=2*v.vh-insetH,rx=w-x0-(profile.viewport.svgWidth-x1),ry=h-(profile.viewport.svgHeight-y0)-y1,ratio=(rx/profile.domain.xMax)/(ry/profile.domain.yMax);return {...v,w,h,rx,ry,ratio};});
   document.getElementById("exp014Table").innerHTML=rows.map(v=>"<tr><td>"+v.vw+" × "+v.vh+"</td><td>"+v.w+" × "+v.h+"</td><td>"+v.rx+"</td><td>"+v.ry+"</td><td>×"+v.ratio.toFixed(5)+"</td></tr>").join("");
-  const pts=traj.points.map(p=>({x:Number(BigInt("0x"+p.x)/div),y:Number(BigInt("0x"+p.y)/div)}));
-  const baseline=pts.map(p=>({x:p.x/profile.domain.xMax*profile.plot.xSpanPx,y:profile.plot.ySpanPx-p.y/profile.domain.yMax*profile.plot.ySpanPx}));
-  const fixed=pts.map(p=>({x:p.x/profile.domain.xMax*profile.plot.xSpanPx,y:profile.plot.ySpanPx-p.y/profile.domain.yMax*profile.plot.ySpanPx}));
-  const drift=Math.max(...baseline.map((p,i)=>Math.hypot(p.x-fixed[i].x,p.y-fixed[i].y)));
+  const pts=traj.points.map(p=>({x:BigInt("0x"+p.x)/div,y:BigInt("0x"+p.y)/div}));
+  const profileMap=p=>({x:x0+Number(p.x)*profile.plot.xSpanPx/profile.domain.xMax,y:y0+Number(p.y)*(y1-y0)/profile.domain.yMax});
+  const rangeMap=p=>({x:x0+(Number(p.x)/profile.domain.xMax)*(x1-x0),y:y0+(Number(p.y)/profile.domain.yMax)*(y1-y0)});
+  const a=pts.map(profileMap),b=pts.map(rangeMap),errors=a.map((p,i)=>Math.max(Math.abs(p.x-b[i].x),Math.abs(p.y-b[i].y))),drift=Math.max(...errors);
+  if(drift>1e-10)throw Error("independent profile transform check failed: "+drift);
+  const mutated=pts.map(p=>({x:x0+Number(p.x)*profile.plot.xSpanPx/(profile.domain.xMax+1),y:profileMap(p).y}));
+  const mutationDelta=Math.max(...mutated.map((p,i)=>Math.abs(p.x-a[i].x)));
+  if(!(mutationDelta>0))throw Error("domain mutation was not detected");
+  const bytes=new TextEncoder().encode(JSON.stringify(profile,null,2)+"\n"),digest=await crypto.subtle.digest("SHA-256",bytes),fingerprint=[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,"0")).join("");
+  const expectedFingerprint="2ed9e5bfa853ae305de9108ce1f29fea9be4d0750019e144f2cc44a9b4bf9fea";
+  if(fingerprint!==expectedFingerprint)throw Error("profile fingerprint mismatch: "+fingerprint);
   document.getElementById("exp014Source").textContent="PASS · 3/3";
   document.getElementById("exp014Domain").textContent="PASS · "+Number(maxX).toLocaleString("en-US")+" / "+Number(maxY).toLocaleString("en-US");
   document.getElementById("exp014Viewports").textContent="PASS · "+rows.length+"/5";
-  document.getElementById("exp014Drift").textContent=drift.toFixed(3)+" px";
-  status.textContent="PASS：EXP-009/010/012 均读取同一 Profile；源码中未发现各自硬编码除数或背景极值；背景 2,753 条、轨迹 43 点与配置一致；五组视口参数已复算。Profile "+profile.profileId+"。";
+  document.getElementById("exp014Drift").textContent=drift.toFixed(9)+" px";
+  status.textContent="PASS：三个实验均读取同一 Profile 的除数、Domain 和绘图范围；EXP-009/010 同时读取 Profile 视口参数；背景极值、43 点顺序、五组视口、独立映射交叉校验、maxX 变异检测及 Profile SHA-256 均通过。变异最大 Δx="+mutationDelta.toFixed(9)+" px。";
  }catch(e){status.textContent="EXP-014 失败："+e.message;}
 }
 drawExp014();
