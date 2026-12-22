@@ -216,9 +216,19 @@ def local_tangent_field(mask, radius=4.0, min_samples=3, isotropy_threshold=0.15
     foreground = [(x, y) for y, row in enumerate(mask)
                   for x, value in enumerate(row) if value]
     radius_sq = radius * radius
+    # Spatial buckets keep neighborhood lookup local instead of O(N^2).
+    buckets = {}
+    for point in foreground:
+        key = (int(point[0] // radius), int(point[1] // radius))
+        buckets.setdefault(key, []).append(point)
     results = []
     for x, y in foreground:
-        neighbors = [(nx, ny) for nx, ny in foreground
+        bx, by = int(x // radius), int(y // radius)
+        nearby = (point
+                  for cy in range(by - 1, by + 2)
+                  for cx in range(bx - 1, bx + 2)
+                  for point in buckets.get((cx, cy), ()))
+        neighbors = [(nx, ny) for nx, ny in nearby
                      if (nx-x)**2 + (ny-y)**2 <= radius_sq]
         count = len(neighbors)
         if count < min_samples:
