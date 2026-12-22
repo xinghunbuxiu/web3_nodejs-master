@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const { add, mul, N, P } = require('./ecc-coordinate-leakage-audit');
-const { scalarDigits, buildTrajectory, ROUNDS, WIDTH } = require('./ecc-trajectory-scale-audit');
+const WIDTH = 6, ROUNDS = 43;
 
 function extractArray(source, declaration) {
   const match = source.match(new RegExp('(?:const|let|var)\\s+' + declaration + '\\s*=\\s*\\['));
@@ -36,22 +36,40 @@ function makeScalar(seed) {
   }
 }
 function sourceDigits(scalar) {
+  // Literal reproduction of eth.js: top=257, d=43, six bits appended
+  // from high j to low j. Do not reverse this sequence or substitute the
+  // separate research helper's digit convention.
   const d = Math.ceil(256 / WIDTH);
   const fullComb = d * WIDTH;
   const words = [];
   let x = scalar;
-  for (let i = 0; i < Math.ceil(fullComb / 32); i++) { words.push(Number(x & 0xffffffffn)); x >>= 32n; }
+  for (let i = 0; i < Math.ceil(fullComb / 32); i++) {
+    words.push(Number(x & 0xffffffffn));
+    x >>= 32n;
+  }
   const top = fullComb - 1;
   const out = [];
   for (let i = 0; i < d; i++) {
-    let digit = 0;
+    let secretIndex = 0;
     for (let j = top - i; j >= 0; j -= d) {
-      const bit = (words[j >>> 5] >>> (j & 31)) & 1;
-      digit = (digit << 1) | bit;
+      const secretBit = (words[j >>> 5] >>> (j & 0x1f));
+      secretIndex ^= secretBit >>> 1;
+      secretIndex <<= 1;
+      secretIndex ^= secretBit;
     }
-    out.push(digit);
+    out.push(secretIndex);
   }
   return out;
+}
+function sourceCombTrajectory(digits, table) {
+  let point = null;
+  const points = [];
+  for (let i = 0; i < ROUNDS; i++) {
+    point = add(point, point);
+    point = add(point, table[digits[i]]);
+    points.push(point);
+  }
+  return { points, preOffsetPoint: point, finalPoint: add(point, table[64]) };
 }
 const neg = q => q ? ({ x: q.x, y: (P - q.y) % P }) : null;
 const eq = (a,b) => (!a || !b) ? a === b : a.x === b.x && a.y === b.y;
@@ -88,10 +106,9 @@ function audit({ seed = '20261222' } = {}) {
 
   const scalar = makeScalar(seed);
   const digits = sourceDigits(scalar);
-  const helperDigits = scalarDigits(scalar);
-  if (JSON.stringify(digits) !== JSON.stringify(helperDigits)) throw new Error('source bit extraction differs from helper digits');
-  const trajectory = buildTrajectory(digits);
-  if (trajectory.scalar !== scalar || !eq(trajectory.finalPoint, mul(scalar))) throw new Error('comb final-point validation failed');
+  if (digits.length !== 43 || digits.some(d => !Number.isInteger(d) || d < 0 || d >= 64)) throw new Error('source produced invalid 6-bit lookup indices');
+  const trajectory = sourceCombTrajectory(digits, p0);
+  if (!eq(trajectory.finalPoint, mul(scalar))) throw new Error('literal eth.js comb plus offset does not equal independent scalar multiplication');
   const decomposition = buildPnDecomposition(trajectory.preOffsetPoint, digits, p0);
   if (decomposition.displaySequence.length !== 85 || decomposition.residualStates.length !== 43 || decomposition.summands.length !== 42) {
     throw new Error('unexpected PnPoints decomposition cardinality');
@@ -102,7 +119,7 @@ function audit({ seed = '20261222' } = {}) {
     seed: String(seed),
     scalarPolicy: 'deterministic synthetic fixture; scalar is intentionally omitted from the report',
     sourceTable: { ethLookTablesEntries: ethTable.length, pointsP0Entries: p0.length, exactEntrywiseMatch: true },
-    comb: { rounds: ROUNDS, width: WIDTH, sourceDigitExtractionMatchesHelper: true, intermediateRStates: trajectory.points.length, offsetPointMatchesIndependentScalarMultiplication: true },
+    comb: { rounds: ROUNDS, width: WIDTH, sourceDigitExtraction: 'literal eth.js high-to-low bit assembly', intermediateRStates: trajectory.points.length, offsetPointMatchesIndependentScalarMultiplication: true },
     decomposition: {
       sourcePnPointsEntries: decomposition.displaySequence.length,
       residualStateCount: decomposition.residualStates.length,
