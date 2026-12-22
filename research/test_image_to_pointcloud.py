@@ -544,5 +544,28 @@ class PointCloudFilterStressTests(unittest.TestCase):
 
 
 
+    def test_orientation_sensitivity_benchmark_has_expected_sweep_shape(self):
+        import importlib.util
+        from pathlib import Path
+        benchmark_path = Path(__file__).with_name(
+            "image-pointcloud-orientation-stress-benchmark.py"
+        )
+        spec = importlib.util.spec_from_file_location(
+            "orientation_sensitivity_benchmark", benchmark_path
+        )
+        benchmark = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(benchmark)
+        report = benchmark.evaluate()
+        self.assertEqual(len(report["summary"]), 12)
+        self.assertEqual(len(report["rows"]), 252)
+        self.assertTrue(all(
+            0.0 <= row["straightFalseMultiDirectionRate"] <= 1.0 and
+            0.0 <= row["branchSecondDirectionRecall"] <= 1.0
+            for row in report["summary"]
+        ))
+        self.assertIn("not semantic branch-vs-artifact classification",
+                      report["purpose"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
