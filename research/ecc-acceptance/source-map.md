@@ -157,3 +157,12 @@ Established by static source: sketch2.js has a coherent data-to-polyline rendere
 Not established: that this exact file produced the user's historical H5 image; that the deployed page used the same script versions as this branch; or that the page ran successfully in a browser. Those require the actual historical URL/build or browser capture.
 
 Do not substitute sketch2.js into an HTML page and call the resulting image an original reproduction. First identify the historical page/build; a separate disposable fixture may then test the renderer using an explicitly public synthetic forward input.
+## 11. Renderer input state, output point, and sensitive trace exposure
+
+- In Ecc/eth.js, multiplyPositive() assigns the pre-offset accumulated point to shared lastPoint, then adds the configured offset to a separate local R and returns that offset-adjusted point.
+- The page's calculateKey() calls calcPnPoints() after multiplyPositive(). calcPnPoints() reads the shared lastPoint, not the returned offset-adjusted point. Therefore the trajectory expansion starts from the pre-offset accumulated state; it is not simply a path whose endpoint is the returned public point.
+- The sketch2 renderer plots the ordered PnPoints array over the precomputed background cloud. The sequence has 85 entries under the fixed 43-iteration loop: two appended entries for each of 42 iterations, followed by one final residual entry. This is a structural count from the loop, not a claim that the image was browser-verified.
+- The code also writes scalar-dependent internal indices and selected table entries to the browser console, and updateChart() exposes the internal index list in the #var14s label. These values are sensitive computation traces. A page accepting real wallet private keys must not expose them to users, logs, telemetry, or a server endpoint.
+- The renderer's click handler sends a point representation to /find and displays the point in an alert. Treat this as a data disclosure surface; do not connect it to real wallet secrets or publish a database of secret-dependent trace associations.
+
+Acceptance rule: use only explicitly public synthetic inputs. Validate the visual renderer with non-sensitive fixture points; do not derive, enumerate, or infer scalar bits, internal indices, or secret ordering from points or trajectories.
