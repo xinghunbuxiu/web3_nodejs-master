@@ -26,7 +26,7 @@ The fixture contains 43 affine points, one for each forward comb round. The synt
 
 ## Display contract
 
-The experiment page draws a connected affine-coordinate view of these 43 known, forward-generated states. It normalizes the two coordinate ranges only for screen placement; it does not modify the stored coordinates. The path order is the fixture's supplied forward order. The terminal state is highlighted.
+The experiment page draws a connected affine-coordinate view of these 43 known, forward-generated states. It uses one shared scale for both axes and centers the displayed bounding range, preserving the affine x/y aspect ratio; it does not modify the stored coordinates. The path order is the fixture's supplied forward order. The terminal state is highlighted.
 
 The separate 85-entry `pnDisplaySequence` is not used by this view. That sequence alternates residual states and removed summands and must not be described as a continuous 43-state R trajectory.
 
