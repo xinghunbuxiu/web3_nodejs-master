@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Regression tests for raster-to-point-cloud extraction.
+
+These tests cover image measurement only. They do not perform ECC key or
+secret-scalar inference.
+"""
+from __future__ import annotations
+
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+MODULE_PATH = Path(__file__).with_name("image-to-pointcloud.py")
+SPEC = importlib.util.spec_from_file_location("image_to_pointcloud", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(MODULE)
+
+
+class ImagePointCloudTests(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp_dir.cleanup)
+        self.root = Path(self.temp_dir.name)
+
+    def save_line(self, name="line.png"):
+        path = self.root / name
+        image = Image.new("RGB", (10, 7), "white")
+        ImageDraw.Draw(image).line((1, 3, 7, 3), fill="black", width=1)
+        image.save(path)
+        return path
+
+    def test_pixel_representation_preserves_foreground_pixels_and_hash(self):
+        path = self.save_line()
+        result = MODULE.extract_points(path, threshold=128, representation="pixels")
+        self.assertEqual(result["foregroundPixels"], 7)
+        self.assertEqual(result["pointCount"], 7)
+        self.assertEqual(len(result["sourceSha256"]), 64)
+        self.assertEqual(result["points"][0]["x"], 1.0)
+        self.assertEqual(result["points"][-1]["x"], 7.0)
+
+    def test_centroids_reduce_dense_pixels_without_losing_bins(self):
+        result = MODULE.extract_points(
+            self.save_line(), threshold=128, representation="centroids",
+            cell_size=3,
+        )
+        self.assertEqual(result["foregroundPixels"], 7)
+        self.assertEqual(result["pointCount"], 3)
+        self.assertEqual([p["pixels"] for p in result["points"]], [2, 3, 2])
+
+    def test_skeleton_reports_line_topology(self):
+        result = MODULE.extract_points(
+            self.save_line(), threshold=128, representation="skeleton",
+        )
+        topology = result["skeletonTopology"]
+        self.assertEqual(topology["components"], 1)
+        self.assertEqual(topology["endpoints"], 2)
+        self.assertEqual(topology["skeletonPixels"], 7)
+        self.assertEqual(result["pointCount"], 7)
+
+    def test_transparent_black_pixels_are_composited_on_white(self):
+        path = self.root / "transparent.png"
+        image = Image.new("RGBA", (3, 3), (0, 0, 0, 0))
+        image.putpixel((1, 1), (0, 0, 0, 255))
+        image.save(path)
+        result = MODULE.extract_points(path, threshold=128, representation="pixels")
+        self.assertEqual(result["foregroundPixels"], 1)
+        self.assertEqual(result["points"][0]["x"], 1.0)
+        self.assertEqual(result["points"][0]["y"], 1.0)
+
+    def test_endpoint_candidates_are_diagnostics_not_automatic_joins(self):
+        mask = [[False] * 10 for _ in range(7)]
+        for x in (1, 2, 3, 6, 7, 8):
+            mask[3][x] = True
+        result = MODULE.endpoint_connection_candidates(
+            mask, max_gap_ratio=0.5, min_alignment=0.5,
+        )
+        self.assertGreaterEqual(result["candidateCount"], 1)
+        self.assertIn("candidates", result)
+        self.assertNotIn("joinedMask", result)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
