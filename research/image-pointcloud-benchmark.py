@@ -290,6 +290,10 @@ def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)
             row["truthCoverageRateAt1_5px"] for row in rows
         ),
     }
+    topology_rows = [
+        evaluate_topology_fixture(kind)
+        for kind in ("cross", "tee", "broken", "isolated_noise")
+    ]
     return {
         "schema": "raster-line-geometric-benchmark/v1",
         "purpose": "known synthetic line geometry; not real-image validation",
@@ -297,33 +301,18 @@ def run_benchmark(sizes=(128, 256), widths=(1, 3, 5), angles=(0, 30, 45, 60, 90)
         "dimensions": {"sizes": list(sizes), "strokeWidths": list(widths), "anglesDegrees": list(angles)},
         "summary": summary,
         "fixtures": rows,
-        "topologyFixtures": [
-            evaluate_topology_fixture(kind)
-            for kind in ("cross", "tee", "broken", "isolated_noise")
-        ],
+        "topologyFixtures": topology_rows,
         "topologySummary": {
-            "fixtureCount": 4,
+            "fixtureCount": len(topology_rows),
             "componentCountExactRate": sum(
-                row["componentCountExact"]
-                for row in [
-                    evaluate_topology_fixture(kind)
-                    for kind in ("cross", "tee", "broken", "isolated_noise")
-                ]
-            ) / 4,
+                row["componentCountExact"] for row in topology_rows
+            ) / len(topology_rows),
             "endpointCountExactRate": sum(
-                row["endpointCountExact"]
-                for row in [
-                    evaluate_topology_fixture(kind)
-                    for kind in ("cross", "tee", "broken", "isolated_noise")
-                ]
-            ) / 4,
+                row["endpointCountExact"] for row in topology_rows
+            ) / len(topology_rows),
             "junctionPresenceExactRate": sum(
-                row["junctionPresenceExact"]
-                for row in [
-                    evaluate_topology_fixture(kind)
-                    for kind in ("cross", "tee", "broken", "isolated_noise")
-                ]
-            ) / 4,
+                row["junctionPresenceExact"] for row in topology_rows
+            ) / len(topology_rows),
         },
     }
 
