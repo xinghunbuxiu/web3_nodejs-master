@@ -111,7 +111,18 @@ This also means the prior phrase “the chart consumes PnPoints as plotted point
 
 `sketch1.js` and `sketch2.js` use the valid `xyScale` literal ending in `...fffffff`; `sketch.js` has an additional trailing `d` separated by whitespace. Do not normalize these constants silently: their exact values affect pixel-space coordinates.
 
-## 8. Acceptance work still required
+## 8. Alternate page `index1.html` is also not a clean reproduction path
+
+`index1.html` loads `sketch1.js`, whose scale literal is syntactically valid, but its normal `calcPoint` handler calls `calcPnPoints111()` rather than the `PnPoints` expansion.
+
+The current `calcPnPoints111()` implementation has two concrete structural defects:
+
+1. It assigns `point1 = allPoints[1]`, but inside the inner loop assigns `p1 = point[i]` instead of using `point1[j]`. Thus the inner loop repeatedly reuses the same outer-loop point; the inner index does not select a point from the second table.
+2. It pushes objects shaped as `{p0, p2}` into `trajectoryPoints`, while `updateChart()` later treats every entry as a point with direct `.x` and `.y` fields. Those entries do not have that shape, so coordinate conversion cannot work as written.
+
+This is independent of the `index.html` scale typo. Therefore the two HTML entry points checked in this snapshot are both unsuitable as-is for claiming a successful reproduction.
+
+## 9. Acceptance work still required
 
 1. Verify the exact HTML page used for the historical screenshot/session.
 2. Run that page in a browser and record console errors, especially the classic-script/CommonJS export mismatch.
