@@ -108,4 +108,4 @@ const report={
  rows,
  limits:'Does not test extra side information such as timestamps, fragment IDs, shared coordinate frame, two or more shared points, external landmarks, or a known transition model. No private scalar is recovered.'
 };
-process.stdout.write(JSON.stringify(report,null,2)+'\\n');
+process.stdout.write(JSON.stringify(report,null,2)+'\n');
