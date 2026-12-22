@@ -117,3 +117,10 @@ Verified CI run [51003709848](https://github.com/xinghunbuxiu/web3_nodejs-master
 For the 1-pixel feature, every tested filter that removes isolated specks also removes that feature. This demonstrates an information limitation of size-only filtering: without additional image context or semantics, a one-pixel mark and a one-pixel isolated noise sample have the same local evidence. The density radius-2 settings also retain the deliberately nearby noise pixel because it lies within the neighborhood of the true feature. A radius-1.5 setting removes it in this fixture, but that result is not a general guarantee.
 
 No cleanup strategy is promoted to production default. Preserve the raw mask and expose cleanup as an optional, auditable derived layer. For ambiguous components, retain provenance and allow review rather than silently deleting them. Real-image validation with annotated small marks and noise remains outstanding.
+
+
+### Non-destructive component audit
+
+`component_audit(mask, near_distance=3.0)` reports each 8-connected component's pixel count, bounding box, centroid, nearest other component's bounding-box gap, and review reasons. Single-pixel components, components of at most three pixels, and components whose bounding boxes are nearby are marked as review candidates. The input mask is never modified, and the result explicitly reports `sourceMaskModified: false`.
+
+The proximity measure is a bounding-box gap, not an exact nearest-pixel distance; it is a coarse review signal and can flag elongated or irregular components whose actual strokes are farther apart. It must not be interpreted as evidence that two components belong together. This audit is deliberately separate from extraction and cleanup: all raw points remain available, and no candidate is deleted or joined.
