@@ -89,3 +89,15 @@ Record the fixture seed and renderer parameters. Do not report accuracy or succe
 ## Implementation status update (2026-12-22)
 
 The companion `seven-segment-viewer.html` now includes in-page fixture integrity checks for: 43 source positions, exact once-only coverage by seven declared segments, terminal point inclusion in S7, the 6/6/6/6/6/6/7 partition, and exact source-order reassembly. These checks are computed from the viewer's known public synthetic fixture. The code has been committed, but no browser run has been performed in this update; the checks are therefore implemented, not yet runtime-accepted. The existing multiscale distortion measurements remain specific to their documented deterministic fixture and projection.
+
+
+## Global-frame versus local-frame comparison
+
+The viewer now renders each of the seven **known, source-ordered** segments in two coordinate frames:
+
+- **Global frame:** every segment uses the full fixture's shared center and shared scale. Relative placement across segments is preserved.
+- **Local frame:** each segment computes its own bounding box, center, and aspect-preserving scale before being fitted into the same display square. This makes within-segment geometry easier to inspect, but removes the segment's original global placement and changes its apparent scale relative to the other segments.
+
+For each segment, the viewer reports the ratio `global span / local span` as a local magnification indicator and the source bounding-box x/y aspect ratio. These are descriptive properties of this one synthetic fixture, not matching scores or evidence that independently normalized pieces can be reassembled without their original transforms. Reassembly remains defined only by the supplied source order and original coordinates.
+
+The new comparison is implemented in the HTML source. It has **not** yet been executed in a browser; runtime layout, numerical output, and screenshot acceptance remain NOT RUN.
