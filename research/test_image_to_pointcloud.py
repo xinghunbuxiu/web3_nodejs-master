@@ -304,7 +304,7 @@ class PointCloudFilterStressTests(unittest.TestCase):
         for x in range(2, 11):
             mask[3][x] = True
         # A single isolated mark and a nearby two-pixel feature.
-        mask[1][2] = True
+        mask[0][0] = True
         mask[3][12] = True
         mask[4][12] = True
         original = [row[:] for row in mask]
