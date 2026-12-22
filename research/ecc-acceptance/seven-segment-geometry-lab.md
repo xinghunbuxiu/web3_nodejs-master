@@ -101,3 +101,22 @@ The viewer now renders each of the seven **known, source-ordered** segments in t
 For each segment, the viewer reports the ratio `global span / local span` as a local magnification indicator and the source bounding-box x/y aspect ratio. These are descriptive properties of this one synthetic fixture, not matching scores or evidence that independently normalized pieces can be reassembled without their original transforms. Reassembly remains defined only by the supplied source order and original coordinates.
 
 The new comparison is implemented in the HTML source. It has **not** yet been executed in a browser; runtime layout, numerical output, and screenshot acceptance remain NOT RUN.
+
+
+### First quantitative comparison (known G through 43G fixture)
+
+The segment magnification is defined as `globalSpan / segmentLocalSpan`, where each span is the larger of that frame's x-range and y-range. The aspect ratio is the source bounding-box `x-range / y-range` before local normalization.
+
+| Segment | Source positions | Points | Local magnification | Source bbox aspect x/y |
+|---|---:|---:|---:|---:|
+| S1 | 1–6 | 6 | 1.1769× | 1.0982 |
+| S2 | 7–12 | 6 | 1.5230× | 1.2863 |
+| S3 | 13–18 | 6 | 1.0341× | 0.7121 |
+| S4 | 19–24 | 6 | 1.1618× | 1.6113 |
+| S5 | 25–30 | 6 | 1.7569× | 0.9526 |
+| S6 | 31–36 | 6 | 1.1072× | 0.9101 |
+| S7 | 37–43 | 7 | 1.0614× | 0.6738 |
+
+In this fixture, local magnification ranges from 1.0341× to 1.7569×. S5 is the most enlarged relative to the global frame; S3 is closest to the global scale. The aspect ratios also vary materially, so equal-sized local panels should not be interpreted as equal-scale pieces. These measurements are specific to this 43-point fixture and its affine x/y bounding-box projection.
+
+The local display coordinates are rounded to six decimal places for rendering. They are not a lossless representation. Any future display that needs to preserve original geometry must retain each segment's original coordinates or its complete per-segment affine transform (scale and translation); panel pixels alone are insufficient. The viewer's integrity checks now also reject a segment with a degenerate local bounding box. Browser execution is still NOT RUN.
