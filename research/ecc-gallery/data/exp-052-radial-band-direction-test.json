@@ -1,0 +1,1172 @@
+{
+  "schema": "ecc-radial-band-direction-test/v1",
+  "experiment": "EXP-052",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "radialBands": 4,
+    "angularSectors": 16,
+    "simulations": 499,
+    "bandDefinition": "four equal-width normalized radial bands from anchor to observed maximum radius; same fixed boundaries applied to each simulated cloud",
+    "nullModel": "uniform rejection-sampled points in the intersection of the observed bounding rectangle and the fixed observed maximum-radius disk; exactly same point count; anchor and radial boundaries held fixed",
+    "globalStatistic": "maximum absolute standardized residual over all 64 radial-band × angular-sector cells; calibrated by the same maximum statistic in each Monte Carlo replicate",
+    "randomGenerator": "deterministic 32-bit LCG; independent seed per anchor"
+  },
+  "bounds": {
+    "minX": 0.0000926033768728317,
+    "maxX": 1,
+    "minY": 0.00048381094157052477,
+    "maxY": 1
+  },
+  "anchors": [
+    {
+      "anchorId": "centroid",
+      "label": "质心",
+      "anchor": [
+        0.5016712581245861,
+        0.49047226588236065
+      ],
+      "maxObservedRadius": 0.7076737769588357,
+      "observedCells": [
+        {
+          "band": 1,
+          "sector": 1,
+          "observed": 20,
+          "expected": 16.19,
+          "z": 0.965
+        },
+        {
+          "band": 1,
+          "sector": 2,
+          "observed": 17,
+          "expected": 16.367,
+          "z": 0.159
+        },
+        {
+          "band": 1,
+          "sector": 3,
+          "observed": 13,
+          "expected": 16.283,
+          "z": -0.845
+        },
+        {
+          "band": 1,
+          "sector": 4,
+          "observed": 17,
+          "expected": 16.214,
+          "z": 0.196
+        },
+        {
+          "band": 1,
+          "sector": 5,
+          "observed": 13,
+          "expected": 16.389,
+          "z": -0.83
+        },
+        {
+          "band": 1,
+          "sector": 6,
+          "observed": 18,
+          "expected": 16.182,
+          "z": 0.468
+        },
+        {
+          "band": 1,
+          "sector": 7,
+          "observed": 10,
+          "expected": 16.369,
+          "z": -1.538
+        },
+        {
+          "band": 1,
+          "sector": 8,
+          "observed": 23,
+          "expected": 16.313,
+          "z": 1.622
+        },
+        {
+          "band": 1,
+          "sector": 9,
+          "observed": 15,
+          "expected": 16.234,
+          "z": -0.305
+        },
+        {
+          "band": 1,
+          "sector": 10,
+          "observed": 17,
+          "expected": 16.271,
+          "z": 0.171
+        },
+        {
+          "band": 1,
+          "sector": 11,
+          "observed": 16,
+          "expected": 16.407,
+          "z": -0.103
+        },
+        {
+          "band": 1,
+          "sector": 12,
+          "observed": 12,
+          "expected": 16.613,
+          "z": -1.156
+        },
+        {
+          "band": 1,
+          "sector": 13,
+          "observed": 16,
+          "expected": 16.417,
+          "z": -0.108
+        },
+        {
+          "band": 1,
+          "sector": 14,
+          "observed": 7,
+          "expected": 16.066,
+          "z": -2.26
+        },
+        {
+          "band": 1,
+          "sector": 15,
+          "observed": 15,
+          "expected": 16.619,
+          "z": -0.38
+        },
+        {
+          "band": 1,
+          "sector": 16,
+          "observed": 16,
+          "expected": 16.146,
+          "z": -0.035
+        },
+        {
+          "band": 2,
+          "sector": 1,
+          "observed": 55,
+          "expected": 48.86,
+          "z": 0.927
+        },
+        {
+          "band": 2,
+          "sector": 2,
+          "observed": 45,
+          "expected": 48.715,
+          "z": -0.551
+        },
+        {
+          "band": 2,
+          "sector": 3,
+          "observed": 64,
+          "expected": 48.788,
+          "z": 2.132
+        },
+        {
+          "band": 2,
+          "sector": 4,
+          "observed": 43,
+          "expected": 48.906,
+          "z": -0.871
+        },
+        {
+          "band": 2,
+          "sector": 5,
+          "observed": 62,
+          "expected": 48.884,
+          "z": 1.91
+        },
+        {
+          "band": 2,
+          "sector": 6,
+          "observed": 55,
+          "expected": 47.926,
+          "z": 1.008
+        },
+        {
+          "band": 2,
+          "sector": 7,
+          "observed": 50,
+          "expected": 48.836,
+          "z": 0.171
+        },
+        {
+          "band": 2,
+          "sector": 8,
+          "observed": 54,
+          "expected": 48.505,
+          "z": 0.774
+        },
+        {
+          "band": 2,
+          "sector": 9,
+          "observed": 44,
+          "expected": 48.816,
+          "z": -0.65
+        },
+        {
+          "band": 2,
+          "sector": 10,
+          "observed": 54,
+          "expected": 48.82,
+          "z": 0.752
+        },
+        {
+          "band": 2,
+          "sector": 11,
+          "observed": 48,
+          "expected": 48.906,
+          "z": -0.132
+        },
+        {
+          "band": 2,
+          "sector": 12,
+          "observed": 47,
+          "expected": 48.802,
+          "z": -0.248
+        },
+        {
+          "band": 2,
+          "sector": 13,
+          "observed": 53,
+          "expected": 48.772,
+          "z": 0.632
+        },
+        {
+          "band": 2,
+          "sector": 14,
+          "observed": 45,
+          "expected": 48.882,
+          "z": -0.57
+        },
+        {
+          "band": 2,
+          "sector": 15,
+          "observed": 45,
+          "expected": 49.03,
+          "z": -0.558
+        },
+        {
+          "band": 2,
+          "sector": 16,
+          "observed": 57,
+          "expected": 48.944,
+          "z": 1.2
+        },
+        {
+          "band": 3,
+          "sector": 1,
+          "observed": 79,
+          "expected": 71.176,
+          "z": 0.959
+        },
+        {
+          "band": 3,
+          "sector": 2,
+          "observed": 69,
+          "expected": 81.214,
+          "z": -1.333
+        },
+        {
+          "band": 3,
+          "sector": 3,
+          "observed": 73,
+          "expected": 81.854,
+          "z": -0.961
+        },
+        {
+          "band": 3,
+          "sector": 4,
+          "observed": 65,
+          "expected": 75.319,
+          "z": -1.186
+        },
+        {
+          "band": 3,
+          "sector": 5,
+          "observed": 61,
+          "expected": 76.06,
+          "z": -1.795
+        },
+        {
+          "band": 3,
+          "sector": 6,
+          "observed": 80,
+          "expected": 81.645,
+          "z": -0.186
+        },
+        {
+          "band": 3,
+          "sector": 7,
+          "observed": 65,
+          "expected": 81.697,
+          "z": -1.774
+        },
+        {
+          "band": 3,
+          "sector": 8,
+          "observed": 63,
+          "expected": 71.952,
+          "z": -0.984
+        },
+        {
+          "band": 3,
+          "sector": 9,
+          "observed": 72,
+          "expected": 72.038,
+          "z": -0.005
+        },
+        {
+          "band": 3,
+          "sector": 10,
+          "observed": 81,
+          "expected": 81.24,
+          "z": -0.028
+        },
+        {
+          "band": 3,
+          "sector": 11,
+          "observed": 88,
+          "expected": 81.481,
+          "z": 0.738
+        },
+        {
+          "band": 3,
+          "sector": 12,
+          "observed": 75,
+          "expected": 66.86,
+          "z": 1.03
+        },
+        {
+          "band": 3,
+          "sector": 13,
+          "observed": 65,
+          "expected": 66.864,
+          "z": -0.233
+        },
+        {
+          "band": 3,
+          "sector": 14,
+          "observed": 89,
+          "expected": 81.824,
+          "z": 0.798
+        },
+        {
+          "band": 3,
+          "sector": 15,
+          "observed": 89,
+          "expected": 81.976,
+          "z": 0.782
+        },
+        {
+          "band": 3,
+          "sector": 16,
+          "observed": 76,
+          "expected": 70.88,
+          "z": 0.651
+        },
+        {
+          "band": 4,
+          "sector": 1,
+          "observed": 1,
+          "expected": 0.251,
+          "z": 1.555
+        },
+        {
+          "band": 4,
+          "sector": 2,
+          "observed": 45,
+          "expected": 46.246,
+          "z": -0.185
+        },
+        {
+          "band": 4,
+          "sector": 3,
+          "observed": 59,
+          "expected": 54.559,
+          "z": 0.615
+        },
+        {
+          "band": 4,
+          "sector": 4,
+          "observed": 1,
+          "expected": 1.501,
+          "z": -0.429
+        },
+        {
+          "band": 4,
+          "sector": 5,
+          "observed": 5,
+          "expected": 1.567,
+          "z": 2.704
+        },
+        {
+          "band": 4,
+          "sector": 6,
+          "observed": 53,
+          "expected": 54.449,
+          "z": -0.191
+        },
+        {
+          "band": 4,
+          "sector": 7,
+          "observed": 41,
+          "expected": 48.605,
+          "z": -1.167
+        },
+        {
+          "band": 4,
+          "sector": 8,
+          "observed": 0,
+          "expected": 0.483,
+          "z": -0.658
+        },
+        {
+          "band": 4,
+          "sector": 9,
+          "observed": 0,
+          "expected": 0.491,
+          "z": -0.724
+        },
+        {
+          "band": 4,
+          "sector": 10,
+          "observed": 65,
+          "expected": 49,
+          "z": 2.3
+        },
+        {
+          "band": 4,
+          "sector": 11,
+          "observed": 42,
+          "expected": 39.525,
+          "z": 0.401
+        },
+        {
+          "band": 4,
+          "sector": 12,
+          "observed": 0,
+          "expected": 0,
+          "z": 0
+        },
+        {
+          "band": 4,
+          "sector": 13,
+          "observed": 0,
+          "expected": 0,
+          "z": 0
+        },
+        {
+          "band": 4,
+          "sector": 14,
+          "observed": 39,
+          "expected": 39.713,
+          "z": -0.116
+        },
+        {
+          "band": 4,
+          "sector": 15,
+          "observed": 41,
+          "expected": 45.792,
+          "z": -0.723
+        },
+        {
+          "band": 4,
+          "sector": 16,
+          "observed": 0,
+          "expected": 0.269,
+          "z": -0.518
+        }
+      ],
+      "bandSummaries": [
+        {
+          "band": 1,
+          "normalizedRadiusRange": [
+            0,
+            0.25
+          ],
+          "total": 245,
+          "maxAbsStandardScore": 2.2605,
+          "sectorCounts": [
+            20,
+            17,
+            13,
+            17,
+            13,
+            18,
+            10,
+            23,
+            15,
+            17,
+            16,
+            12,
+            16,
+            7,
+            15,
+            16
+          ]
+        },
+        {
+          "band": 2,
+          "normalizedRadiusRange": [
+            0.25,
+            0.5
+          ],
+          "total": 821,
+          "maxAbsStandardScore": 2.1315,
+          "sectorCounts": [
+            55,
+            45,
+            64,
+            43,
+            62,
+            55,
+            50,
+            54,
+            44,
+            54,
+            48,
+            47,
+            53,
+            45,
+            45,
+            57
+          ]
+        },
+        {
+          "band": 3,
+          "normalizedRadiusRange": [
+            0.5,
+            0.75
+          ],
+          "total": 1190,
+          "maxAbsStandardScore": 1.7949,
+          "sectorCounts": [
+            79,
+            69,
+            73,
+            65,
+            61,
+            80,
+            65,
+            63,
+            72,
+            81,
+            88,
+            75,
+            65,
+            89,
+            89,
+            76
+          ]
+        },
+        {
+          "band": 4,
+          "normalizedRadiusRange": [
+            0.75,
+            1
+          ],
+          "total": 392,
+          "maxAbsStandardScore": 2.7043,
+          "sectorCounts": [
+            1,
+            45,
+            59,
+            1,
+            5,
+            53,
+            41,
+            0,
+            0,
+            65,
+            42,
+            0,
+            0,
+            39,
+            41,
+            0
+          ]
+        }
+      ],
+      "maxAbsStandardScore": 2.7043,
+      "jointMonteCarloP": 0.376
+    },
+    {
+      "anchorId": "bounds-center",
+      "label": "包围盒中心",
+      "anchor": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "maxObservedRadius": 0.6996111167765791,
+      "observedCells": [
+        {
+          "band": 1,
+          "sector": 1,
+          "observed": 21,
+          "expected": 15.667,
+          "z": 1.366
+        },
+        {
+          "band": 1,
+          "sector": 2,
+          "observed": 18,
+          "expected": 16.267,
+          "z": 0.433
+        },
+        {
+          "band": 1,
+          "sector": 3,
+          "observed": 12,
+          "expected": 15.944,
+          "z": -0.971
+        },
+        {
+          "band": 1,
+          "sector": 4,
+          "observed": 16,
+          "expected": 15.898,
+          "z": 0.026
+        },
+        {
+          "band": 1,
+          "sector": 5,
+          "observed": 13,
+          "expected": 15.942,
+          "z": -0.695
+        },
+        {
+          "band": 1,
+          "sector": 6,
+          "observed": 19,
+          "expected": 16.186,
+          "z": 0.65
+        },
+        {
+          "band": 1,
+          "sector": 7,
+          "observed": 8,
+          "expected": 15.892,
+          "z": -1.901
+        },
+        {
+          "band": 1,
+          "sector": 8,
+          "observed": 20,
+          "expected": 15.806,
+          "z": 1.03
+        },
+        {
+          "band": 1,
+          "sector": 9,
+          "observed": 17,
+          "expected": 15.844,
+          "z": 0.277
+        },
+        {
+          "band": 1,
+          "sector": 10,
+          "observed": 16,
+          "expected": 15.85,
+          "z": 0.039
+        },
+        {
+          "band": 1,
+          "sector": 11,
+          "observed": 18,
+          "expected": 15.739,
+          "z": 0.596
+        },
+        {
+          "band": 1,
+          "sector": 12,
+          "observed": 13,
+          "expected": 16.05,
+          "z": -0.777
+        },
+        {
+          "band": 1,
+          "sector": 13,
+          "observed": 15,
+          "expected": 15.792,
+          "z": -0.197
+        },
+        {
+          "band": 1,
+          "sector": 14,
+          "observed": 10,
+          "expected": 16.07,
+          "z": -1.582
+        },
+        {
+          "band": 1,
+          "sector": 15,
+          "observed": 8,
+          "expected": 15.968,
+          "z": -1.961
+        },
+        {
+          "band": 1,
+          "sector": 16,
+          "observed": 20,
+          "expected": 16.048,
+          "z": 0.996
+        },
+        {
+          "band": 2,
+          "sector": 1,
+          "observed": 52,
+          "expected": 47.713,
+          "z": 0.633
+        },
+        {
+          "band": 2,
+          "sector": 2,
+          "observed": 54,
+          "expected": 47.894,
+          "z": 0.893
+        },
+        {
+          "band": 2,
+          "sector": 3,
+          "observed": 53,
+          "expected": 48.166,
+          "z": 0.709
+        },
+        {
+          "band": 2,
+          "sector": 4,
+          "observed": 43,
+          "expected": 47.725,
+          "z": -0.731
+        },
+        {
+          "band": 2,
+          "sector": 5,
+          "observed": 57,
+          "expected": 47.605,
+          "z": 1.378
+        },
+        {
+          "band": 2,
+          "sector": 6,
+          "observed": 58,
+          "expected": 47.858,
+          "z": 1.505
+        },
+        {
+          "band": 2,
+          "sector": 7,
+          "observed": 53,
+          "expected": 48.04,
+          "z": 0.701
+        },
+        {
+          "band": 2,
+          "sector": 8,
+          "observed": 54,
+          "expected": 47.479,
+          "z": 0.909
+        },
+        {
+          "band": 2,
+          "sector": 9,
+          "observed": 35,
+          "expected": 48.469,
+          "z": -1.945
+        },
+        {
+          "band": 2,
+          "sector": 10,
+          "observed": 56,
+          "expected": 47.83,
+          "z": 1.138
+        },
+        {
+          "band": 2,
+          "sector": 11,
+          "observed": 48,
+          "expected": 47.936,
+          "z": 0.01
+        },
+        {
+          "band": 2,
+          "sector": 12,
+          "observed": 46,
+          "expected": 48.136,
+          "z": -0.313
+        },
+        {
+          "band": 2,
+          "sector": 13,
+          "observed": 49,
+          "expected": 47.88,
+          "z": 0.163
+        },
+        {
+          "band": 2,
+          "sector": 14,
+          "observed": 43,
+          "expected": 47.743,
+          "z": -0.728
+        },
+        {
+          "band": 2,
+          "sector": 15,
+          "observed": 47,
+          "expected": 47.645,
+          "z": -0.097
+        },
+        {
+          "band": 2,
+          "sector": 16,
+          "observed": 52,
+          "expected": 48.196,
+          "z": 0.542
+        },
+        {
+          "band": 3,
+          "sector": 1,
+          "observed": 84,
+          "expected": 72.068,
+          "z": 1.493
+        },
+        {
+          "band": 3,
+          "sector": 2,
+          "observed": 66,
+          "expected": 78.992,
+          "z": -1.552
+        },
+        {
+          "band": 3,
+          "sector": 3,
+          "observed": 73,
+          "expected": 79.194,
+          "z": -0.711
+        },
+        {
+          "band": 3,
+          "sector": 4,
+          "observed": 63,
+          "expected": 72.134,
+          "z": -1.104
+        },
+        {
+          "band": 3,
+          "sector": 5,
+          "observed": 61,
+          "expected": 72.16,
+          "z": -1.331
+        },
+        {
+          "band": 3,
+          "sector": 6,
+          "observed": 76,
+          "expected": 79.894,
+          "z": -0.434
+        },
+        {
+          "band": 3,
+          "sector": 7,
+          "observed": 65,
+          "expected": 79.377,
+          "z": -1.612
+        },
+        {
+          "band": 3,
+          "sector": 8,
+          "observed": 63,
+          "expected": 72.9,
+          "z": -1.169
+        },
+        {
+          "band": 3,
+          "sector": 9,
+          "observed": 70,
+          "expected": 72.603,
+          "z": -0.316
+        },
+        {
+          "band": 3,
+          "sector": 10,
+          "observed": 77,
+          "expected": 79.597,
+          "z": -0.298
+        },
+        {
+          "band": 3,
+          "sector": 11,
+          "observed": 89,
+          "expected": 78.365,
+          "z": 1.245
+        },
+        {
+          "band": 3,
+          "sector": 12,
+          "observed": 77,
+          "expected": 72.238,
+          "z": 0.582
+        },
+        {
+          "band": 3,
+          "sector": 13,
+          "observed": 73,
+          "expected": 72.806,
+          "z": 0.024
+        },
+        {
+          "band": 3,
+          "sector": 14,
+          "observed": 85,
+          "expected": 79.198,
+          "z": 0.689
+        },
+        {
+          "band": 3,
+          "sector": 15,
+          "observed": 82,
+          "expected": 79.453,
+          "z": 0.288
+        },
+        {
+          "band": 3,
+          "sector": 16,
+          "observed": 76,
+          "expected": 72.228,
+          "z": 0.438
+        },
+        {
+          "band": 4,
+          "sector": 1,
+          "observed": 1,
+          "expected": 0.886,
+          "z": 0.124
+        },
+        {
+          "band": 4,
+          "sector": 2,
+          "observed": 51,
+          "expected": 51.048,
+          "z": -0.007
+        },
+        {
+          "band": 4,
+          "sector": 3,
+          "observed": 53,
+          "expected": 50.587,
+          "z": 0.329
+        },
+        {
+          "band": 4,
+          "sector": 4,
+          "observed": 1,
+          "expected": 0.894,
+          "z": 0.109
+        },
+        {
+          "band": 4,
+          "sector": 5,
+          "observed": 1,
+          "expected": 0.91,
+          "z": 0.097
+        },
+        {
+          "band": 4,
+          "sector": 6,
+          "observed": 48,
+          "expected": 50.878,
+          "z": -0.436
+        },
+        {
+          "band": 4,
+          "sector": 7,
+          "observed": 45,
+          "expected": 50.904,
+          "z": -0.838
+        },
+        {
+          "band": 4,
+          "sector": 8,
+          "observed": 1,
+          "expected": 0.966,
+          "z": 0.037
+        },
+        {
+          "band": 4,
+          "sector": 9,
+          "observed": 1,
+          "expected": 0.93,
+          "z": 0.078
+        },
+        {
+          "band": 4,
+          "sector": 10,
+          "observed": 67,
+          "expected": 50.916,
+          "z": 2.192
+        },
+        {
+          "band": 4,
+          "sector": 11,
+          "observed": 52,
+          "expected": 50.335,
+          "z": 0.238
+        },
+        {
+          "band": 4,
+          "sector": 12,
+          "observed": 2,
+          "expected": 0.964,
+          "z": 1.045
+        },
+        {
+          "band": 4,
+          "sector": 13,
+          "observed": 0,
+          "expected": 0.928,
+          "z": -0.97
+        },
+        {
+          "band": 4,
+          "sector": 14,
+          "observed": 50,
+          "expected": 50.912,
+          "z": -0.127
+        },
+        {
+          "band": 4,
+          "sector": 15,
+          "observed": 50,
+          "expected": 50.553,
+          "z": -0.076
+        },
+        {
+          "band": 4,
+          "sector": 16,
+          "observed": 1,
+          "expected": 0.904,
+          "z": 0.103
+        }
+      ],
+      "bandSummaries": [
+        {
+          "band": 1,
+          "normalizedRadiusRange": [
+            0,
+            0.25
+          ],
+          "total": 244,
+          "maxAbsStandardScore": 1.9608,
+          "sectorCounts": [
+            21,
+            18,
+            12,
+            16,
+            13,
+            19,
+            8,
+            20,
+            17,
+            16,
+            18,
+            13,
+            15,
+            10,
+            8,
+            20
+          ]
+        },
+        {
+          "band": 2,
+          "normalizedRadiusRange": [
+            0.25,
+            0.5
+          ],
+          "total": 800,
+          "maxAbsStandardScore": 1.9446,
+          "sectorCounts": [
+            52,
+            54,
+            53,
+            43,
+            57,
+            58,
+            53,
+            54,
+            35,
+            56,
+            48,
+            46,
+            49,
+            43,
+            47,
+            52
+          ]
+        },
+        {
+          "band": 3,
+          "normalizedRadiusRange": [
+            0.5,
+            0.75
+          ],
+          "total": 1180,
+          "maxAbsStandardScore": 1.6123,
+          "sectorCounts": [
+            84,
+            66,
+            73,
+            63,
+            61,
+            76,
+            65,
+            63,
+            70,
+            77,
+            89,
+            77,
+            73,
+            85,
+            82,
+            76
+          ]
+        },
+        {
+          "band": 4,
+          "normalizedRadiusRange": [
+            0.75,
+            1
+          ],
+          "total": 424,
+          "maxAbsStandardScore": 2.1917,
+          "sectorCounts": [
+            1,
+            51,
+            53,
+            1,
+            1,
+            48,
+            45,
+            1,
+            1,
+            67,
+            52,
+            2,
+            0,
+            50,
+            50,
+            1
+          ]
+        }
+      ],
+      "maxAbsStandardScore": 2.1917,
+      "jointMonteCarloP": 0.822
+    }
+  ],
+  "conclusion": "The radial-band test compares all 64 cells jointly against a uniform Monte Carlo null model conditioned on the intersection of the observed bounding rectangle and fixed maximum-radius disk; every simulated sample contains exactly 2648 points. A non-small joint p-value means no detectable departure under this specific null and sample; it does not prove isotropy, independence, or cryptographic structure."
+}
