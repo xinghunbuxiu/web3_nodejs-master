@@ -589,7 +589,7 @@ async function drawExp018(){
   const [source,base,bg,traj]=await Promise.all([responses[0].text(),responses[1].json(),responses[2].json(),responses[3].json()]);
   if(base.schema!=="ecc-renderer-profile/v1"||base.profileId!=="sketch2-source-semantics-1440x900-v1")throw Error("v1 Profile identity mismatch");
   if(bg.points?.length!==base.source.backgroundRecordCount||traj.points?.length!==base.source.trajectoryPointCount||traj.points.some((p,i)=>p.position!==i+1))throw Error("fixture count/order mismatch");
-  const extract=id=>{const start=source.indexOf("async function drawExp"+id);if(start<0)return "";const next=source.indexOf("\nasync function drawExp",start+10);const end=next<0?source.indexOf("\nfunction show",start):next;return source.slice(start,end<0?source.length:end);};
+  const extract=id=>{const start=source.indexOf("async function drawExp"+id);if(start<0)return "";const next=source.indexOf("\nasync function drawExp",start+10),validator=source.indexOf("\nfunction validateRendererProfile",start),end=validator>0&&validator<next?validator:(next<0?source.indexOf("\nfunction show",start):next);return source.slice(start,end<0?source.length:end);};
   const consumers=[
    {id:"009",fields:["quantization.divisorHex","domain.xMax","domain.yMax","plot.xRangePx","plot.yRangePx","viewport.referenceWidth","viewport.referenceHeight"]},
    {id:"010",fields:["quantization.divisorHex","domain.xMax","domain.yMax","plot.xRangePx","plot.yRangePx","viewport.referenceWidth","viewport.referenceHeight"]},
