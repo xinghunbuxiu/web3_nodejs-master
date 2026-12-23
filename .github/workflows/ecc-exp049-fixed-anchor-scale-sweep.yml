@@ -1,0 +1,34 @@
+name: ECC EXP-049 Fixed Anchor Scale Sweep
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp049-fixed-anchor-scale-sweep.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp049-fixed-anchor-scale-sweep.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp049-fixed-anchor-scale-sweep
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run fixed-anchor scale sweep
+        run: node scripts/exp049-fixed-anchor-scale-sweep.mjs
+      - name: Upload deterministic result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp049-fixed-anchor-scale-sweep
+          path: |
+            research/ecc-acceptance/results/exp-049-fixed-anchor-scale-sweep.json
+            research/ecc-gallery/data/exp-049-fixed-anchor-scale-sweep.json
