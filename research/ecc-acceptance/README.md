@@ -172,3 +172,5 @@
 - Gallery EXP-016 按 schema 显式分派，v1 复用严格旧校验器，v2 先校验新增字段再复用共同契约；未知 v3 拒绝。
 - 运行时逐点比较同一份 43 点公开合成轨迹在 v1/v2 下的像素映射，并拒绝四类不兼容变异。
 - 浏览器端实际执行未完成前，运行时结果保持 NOT RUN。详见 `reports/exp-016-profile-version-compatibility.md`。
+
+- EXP-016 已部署至既有 Pages 项目，Deployment `e41878be-28fd-4acc-acfd-aebf3cc818c1`；API `deploy / success`。当前工具环境公网探测返回 403，浏览器运行状态仍 NOT RUN。
