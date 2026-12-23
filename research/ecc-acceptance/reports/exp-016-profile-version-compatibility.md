@@ -41,3 +41,12 @@ Gallery EXP-016 按版本显式分派：
 - 不修改 v1 历史 Profile，不自动将 v1 改写为 v2。
 
 静态源码与资源提交不等同于浏览器运行 PASS。部署后仍需在普通浏览器打开 EXP-016，确认两个 JSON 成功加载、表格与状态实际渲染。
+
+## 部署记录
+
+- Pages 项目：`ecc-research-gallery`（复用既有项目）。
+- Deployment ID：`e41878be-28fd-4acc-acfd-aebf3cc818c1`。
+- Preview URL：`https://e41878be.ecc-research-gallery.pages.dev`。
+- 触发提交：`fb578952f33cf9f7c50ac4704fa38d911622d31c`；Cloudflare API 阶段 `deploy / success`。
+- 新增资源键：index `c474fd25875033292e39961703180766`；v2 Profile `c93f380c07fc1e8d94487dfd21fcf436`。v1 Profile 与两份 fixture 复用既有资源。
+- 当前工具环境访问 pages.dev 返回 HTTP 403，浏览器端脚本执行和截图仍 NOT RUN。
