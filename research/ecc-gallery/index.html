@@ -232,9 +232,11 @@ async function drawExp011(){
   const divisor=BigInt(profile.quantization.divisorHex);
   const records=bg.points.map((p,i)=>({i,x:BigInt(p.x)/divisor,y:BigInt(p.y)/divisor}));
   const pts=traj.points.map(p=>({x:Number(BigInt("0x"+p.x)/divisor),y:Number(BigInt("0x"+p.y)/divisor)}));
-  const originalX=records.reduce((m,p)=>p.x>m?p.x:m,0n),originalY=records.reduce((m,p)=>p.y>m?p.y:m,0n);
+  const measuredX=records.reduce((m,p)=>p.x>m?p.x:m,0n),measuredY=records.reduce((m,p)=>p.y>m?p.y:m,0n);
+  const originalX=BigInt(profile.domain.xMax),originalY=BigInt(profile.domain.yMax);
+  if(measuredX!==originalX||measuredY!==originalY)throw Error("background extrema disagree with renderer profile");
   const byX=[...records].sort((a,b)=>a.x===b.x?a.i-b.i:a.x>b.x?-1:1),byY=[...records].sort((a,b)=>a.y===b.y?a.i-b.i:a.y>b.y?-1:1);
-  const ks=[1,5,10,25,50,100,250,500],plotW=2690,plotH=1640,ox=Number(originalX),oy=Number(originalY);
+  const ks=[1,5,10,25,50,100,250,500],plotW=profile.plot.xSpanPx,plotH=profile.plot.ySpanPx,ox=Number(originalX),oy=Number(originalY);
   const baseline=pts.map(p=>({x:p.x/ox*plotW,y:plotH-p.y/oy*plotH}));
   function evaluate(k){
    const removed=new Set([...byX.slice(0,k),...byY.slice(0,k)].map(p=>p.i)),remaining=records.filter(p=>!removed.has(p.i));
@@ -545,7 +547,7 @@ async function drawExp017(){
   const defs=[
    {id:"009",fn:"drawExp009",version:"v1",must:["profile.quantization.divisorHex","profile.domain.xMax","profile.domain.yMax","profile.plot.xRangePx","profile.plot.yRangePx"]},
    {id:"010",fn:"drawExp010",version:"v1",must:["profile.quantization.divisorHex","profile.domain.xMax","profile.domain.yMax","profile.plot.xRangePx","profile.plot.yRangePx","profile.viewport.referenceWidth"]},
-   {id:"011",fn:"drawExp011",version:"v1",must:["renderer-profile-v1.json","profile.quantization.divisorHex","profile.source.backgroundRecordCount","profile.source.trajectoryPointCount"]},
+   {id:"011",fn:"drawExp011",version:"v1",must:["renderer-profile-v1.json","profile.quantization.divisorHex","profile.source.backgroundRecordCount","profile.source.trajectoryPointCount","profile.domain.xMax","profile.domain.yMax","profile.plot.xSpanPx","profile.plot.ySpanPx"]},
    {id:"012",fn:"drawExp012",version:"v1",must:["renderer-profile-v1.json","profile.quantization.divisorHex","profile.domain.xMax","profile.domain.yMax","profile.plot.xSpanPx","profile.plot.ySpanPx"]},
    {id:"013",fn:"drawExp013",version:"v1",must:["renderer-profile-v1.json","profile.quantization.divisorHex","profile.domain.xMax","profile.domain.yMax"]},
    {id:"014",fn:"drawExp014",version:"v1",must:["renderer-profile-v1.json","profile.quantization.divisorHex","profile.domain.xMax","profile.domain.yMax"]},
@@ -553,7 +555,7 @@ async function drawExp017(){
    {id:"016",fn:"drawExp016",version:"v1+v2",must:["renderer-profile-v1.json","renderer-profile-v2.json","ecc-renderer-profile/v2","validateRendererProfile(v1,bg,traj)"]}
   ];
   const extract=id=>{const start=source.indexOf("async function drawExp"+id);if(start<0)return "";const next=source.indexOf("\nasync function drawExp",start+10);const end=next<0?source.indexOf("\nfunction show",start):next;return source.slice(start,end<0?source.length:end);};
-  const rows=defs.map(d=>{const src=extract(d.id);const missing=d.must.filter(x=>!src.includes(x));const badHardcodes=d.id==="011"&&(/0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff|1047478|1047930/.test(src));const versionOK=d.version==="v1+v2"?!missing.length&&src.includes('p.schema!=="ecc-renderer-profile/v2"'):!missing.length&&src.includes("renderer-profile-v1.json");const ok=!!src&&versionOK&&!badHardcodes;return {id:d.id,version:d.version,ok,missing,badHardcodes};});
+  const rows=defs.map(d=>{const src=extract(d.id);const missing=d.must.filter(x=>!src.includes(x));const badHardcodes=d.id==="011"&&(/0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff|1047478|1047930|plotW=2690|plotH=1640/.test(src));const versionOK=d.version==="v1+v2"?!missing.length&&src.includes('p.schema!=="ecc-renderer-profile/v2"'):!missing.length&&src.includes("renderer-profile-v1.json");const ok=!!src&&versionOK&&!badHardcodes;return {id:d.id,version:d.version,ok,missing,badHardcodes};});
   const pass=rows.filter(x=>x.ok).length,drift=rows.filter(x=>x.badHardcodes).length;
   document.getElementById("exp017Coverage").textContent=rows.length+"/8";
   document.getElementById("exp017Versions").textContent=pass+"/8";
