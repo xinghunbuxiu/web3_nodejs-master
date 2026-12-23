@@ -371,5 +371,5 @@ EXP-027 extends the Ripley K/L cumulative spatial test to radius 0.25 with 50 cu
 ## ECC Research EXP-027
 
 - [EXP-027 扩展半径 Ripley K/L 全曲线报告](research/ecc-acceptance/reports/exp-027-ripley-kl-extended.md)
-- [EXP-027 复算结果 JSON](research/ecc-acceptance/results/exp-027-ripley-kl-extended.json)
-- [ECC 实验展示页](https://ecc-research-gallery.pages.dev/#exp027)
+- [EXP-027 Gallery 展示数据 JSON](research/ecc-gallery/data/exp-027-ripley-kl-extended.json)
+- [ECC 实验展示页](https://34dcbb80.ecc-research-gallery.pages.dev/#exp027)
