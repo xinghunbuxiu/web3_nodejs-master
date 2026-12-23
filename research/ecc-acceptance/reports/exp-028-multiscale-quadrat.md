@@ -1,7 +1,7 @@
 # EXP-028 多尺度区域强度均匀性检验
 
 日期：2026-12-23  
-状态：**数值复算完成；GitHub Actions 自动工作流尚未触发，待 CI 验收**
+状态：**数值复算完成；数值复算完成；GitHub Actions 运行记录尚未取得**
 
 ## 研究问题
 
@@ -53,7 +53,7 @@ EXP-027 的 Ripley K/L 检验分析点对距离的累计结构。本实验从区
 
 - 输入 fixture 和 Renderer Profile 只读；统计只使用去重后的无序空间坐标。
 - 999 组模拟使用固定种子流，可确定性复算。
-- 数值已由独立执行的 JavaScript 复算流程生成并存入 Gallery JSON；GitHub Actions 工作流已建立，但当前尚未观察到该 workflow 的运行记录，因此 CI 状态不标记 PASS。
+- 数值已由独立执行的 JavaScript 复算流程生成，完整结果 JSON 已归档到 acceptance/results，并同步到 Gallery/data。既有 ECC GitHub Actions 工作流已扩展为包含 EXP-028，但本轮尚未取得该工作流的运行记录，因此 CI 状态不标记 PASS。
 - 不涉及轨迹顺序、秘密标量、私钥或隐藏索引的恢复。
 
 ## 可复现资产
@@ -61,5 +61,5 @@ EXP-027 的 Ripley K/L 检验分析点对距离的累计结构。本实验从区
 - 脚本：`scripts/exp028-multiscale-quadrat.mjs`
 - 工作流：`.github/workflows/ecc-exp028-multiscale-quadrat.yml`
 - Gallery 结果：`research/ecc-gallery/data/exp-028-multiscale-quadrat.json`
-- 完整结果：`research/ecc-acceptance/results/exp-028-multiscale-quadrat.json`（CI artifact / workflow 产物）
+- 完整结果：`research/ecc-acceptance/results/exp-028-multiscale-quadrat.json`（完整精度复算归档）
 - Gallery：`research/ecc-gallery/index.html#exp028`
