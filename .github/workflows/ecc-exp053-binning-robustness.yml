@@ -1,0 +1,33 @@
+name: ECC EXP-053 Binning Robustness
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp053-binning-robustness.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp053-binning-robustness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/exp053-binning-robustness.mjs
+      - name: Assert deterministic acceptance
+        run: |
+          node -e "const fs=require('node:fs'); const p='./research/ecc-acceptance/results/exp-053-binning-robustness.json'; const d=require(p); const g=fs.readFileSync('./research/ecc-gallery/data/exp-053-binning-robustness.json','utf8'); if(d.schema!=='ecc-binning-robustness/v1'||d.source.uniqueCoordinates!==2648||d.source.coordinateOrderUsed!==false||d.method.configurations!==12||d.method.simulationsPerConfiguration!==199||d.anchors.length!==2||d.anchors.some(a=>a.configurations.length!==12||a.configurations.some(c=>c.totalObserved!==2648||c.bandTotals.reduce((s,v)=>s+v,0)!==2648))) process.exit(1); if(g!==fs.readFileSync(p,'utf8'))process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp053-binning-robustness
+          path: |
+            research/ecc-acceptance/results/exp-053-binning-robustness.json
+            research/ecc-gallery/data/exp-053-binning-robustness.json
