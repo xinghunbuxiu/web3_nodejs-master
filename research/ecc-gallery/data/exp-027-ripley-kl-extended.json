@@ -1,0 +1,335 @@
+{
+  "schema": "ecc-ripley-kl-display-result/v1",
+  "experiment": "EXP-027",
+  "precision": "Display values rounded to 10 significant decimal places from the successful GitHub Actions artifact; full-precision artifact is linked from the report.",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "duplicateRecords": 105,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateDomain": "[0,1]^2",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "distanceRange": [
+      0.005,
+      0.25
+    ],
+    "radii": 50,
+    "pilotSimulations": 199,
+    "calibrationSimulations": 499,
+    "edgeCorrection": "translation: 1/((1-|dx|)(1-|dy|))",
+    "envelope": "two-sided 95% simultaneous max-standardized-deviation; independent calibration"
+  },
+  "summary": {
+    "observedMaxStandardizedDeviation": 2.112874087265144,
+    "criticalValue": 2.914423065051037,
+    "globalMonteCarloPValue": 0.242,
+    "calibrationExceedances": 120,
+    "calibrationCount": 499,
+    "simultaneousEnvelopeOutlierRadii": [],
+    "globalRejectAt05": false
+  },
+  "rows": [
+    {
+      "radius": 0.005,
+      "observedLminusR": -0.0000372527,
+      "simultaneousLow": -0.0004526771,
+      "simultaneousHigh": 0.0004477303
+    },
+    {
+      "radius": 0.01,
+      "observedLminusR": -0.0001370561,
+      "simultaneousLow": -0.0004260469,
+      "simultaneousHigh": 0.0004245561
+    },
+    {
+      "radius": 0.015,
+      "observedLminusR": -0.0000139864,
+      "simultaneousLow": -0.0004495317,
+      "simultaneousHigh": 0.0004453907
+    },
+    {
+      "radius": 0.02,
+      "observedLminusR": 0.0000711554,
+      "simultaneousLow": -0.0004673166,
+      "simultaneousHigh": 0.0004823661
+    },
+    {
+      "radius": 0.025,
+      "observedLminusR": -0.0000410205,
+      "simultaneousLow": -0.0004909697,
+      "simultaneousHigh": 0.000484817
+    },
+    {
+      "radius": 0.03,
+      "observedLminusR": -0.0000475811,
+      "simultaneousLow": -0.0005067258,
+      "simultaneousHigh": 0.0005032489
+    },
+    {
+      "radius": 0.035,
+      "observedLminusR": -0.0002093394,
+      "simultaneousLow": -0.0004978813,
+      "simultaneousHigh": 0.0005053
+    },
+    {
+      "radius": 0.04,
+      "observedLminusR": -0.0003427809,
+      "simultaneousLow": -0.0005126992,
+      "simultaneousHigh": 0.0005056335
+    },
+    {
+      "radius": 0.045,
+      "observedLminusR": -0.0003879748,
+      "simultaneousLow": -0.0005319718,
+      "simultaneousHigh": 0.0005151709
+    },
+    {
+      "radius": 0.05,
+      "observedLminusR": -0.0003069792,
+      "simultaneousLow": -0.0005668734,
+      "simultaneousHigh": 0.0005525776
+    },
+    {
+      "radius": 0.055,
+      "observedLminusR": -0.0003450753,
+      "simultaneousLow": -0.0006119914,
+      "simultaneousHigh": 0.0005981048
+    },
+    {
+      "radius": 0.06,
+      "observedLminusR": -0.0003992175,
+      "simultaneousLow": -0.0006288208,
+      "simultaneousHigh": 0.0006213405
+    },
+    {
+      "radius": 0.065,
+      "observedLminusR": -0.0003818859,
+      "simultaneousLow": -0.0006666972,
+      "simultaneousHigh": 0.0006548057
+    },
+    {
+      "radius": 0.07,
+      "observedLminusR": -0.0004414567,
+      "simultaneousLow": -0.0007022195,
+      "simultaneousHigh": 0.0006977158
+    },
+    {
+      "radius": 0.075,
+      "observedLminusR": -0.0005155317,
+      "simultaneousLow": -0.0007483112,
+      "simultaneousHigh": 0.0007539971
+    },
+    {
+      "radius": 0.08,
+      "observedLminusR": -0.0004618622,
+      "simultaneousLow": -0.0008147212,
+      "simultaneousHigh": 0.000817611
+    },
+    {
+      "radius": 0.085,
+      "observedLminusR": -0.0004665367,
+      "simultaneousLow": -0.0008813551,
+      "simultaneousHigh": 0.0008878769
+    },
+    {
+      "radius": 0.09,
+      "observedLminusR": -0.0005306241,
+      "simultaneousLow": -0.0009445338,
+      "simultaneousHigh": 0.0009528507
+    },
+    {
+      "radius": 0.095,
+      "observedLminusR": -0.0005599266,
+      "simultaneousLow": -0.001000681,
+      "simultaneousHigh": 0.0010134434
+    },
+    {
+      "radius": 0.1,
+      "observedLminusR": -0.0004931812,
+      "simultaneousLow": -0.0010869192,
+      "simultaneousHigh": 0.0011017305
+    },
+    {
+      "radius": 0.105,
+      "observedLminusR": -0.000572777,
+      "simultaneousLow": -0.0011393819,
+      "simultaneousHigh": 0.0011533888
+    },
+    {
+      "radius": 0.11,
+      "observedLminusR": -0.0006123817,
+      "simultaneousLow": -0.0012075299,
+      "simultaneousHigh": 0.0012254099
+    },
+    {
+      "radius": 0.115,
+      "observedLminusR": -0.0005958643,
+      "simultaneousLow": -0.0012497626,
+      "simultaneousHigh": 0.0012775578
+    },
+    {
+      "radius": 0.12,
+      "observedLminusR": -0.0005081342,
+      "simultaneousLow": -0.0012975471,
+      "simultaneousHigh": 0.0013230145
+    },
+    {
+      "radius": 0.125,
+      "observedLminusR": -0.0004980984,
+      "simultaneousLow": -0.0013677282,
+      "simultaneousHigh": 0.0013997993
+    },
+    {
+      "radius": 0.13,
+      "observedLminusR": -0.0004782323,
+      "simultaneousLow": -0.0014393568,
+      "simultaneousHigh": 0.0014796537
+    },
+    {
+      "radius": 0.135,
+      "observedLminusR": -0.0004852438,
+      "simultaneousLow": -0.0015056832,
+      "simultaneousHigh": 0.0015516889
+    },
+    {
+      "radius": 0.14,
+      "observedLminusR": -0.0003905024,
+      "simultaneousLow": -0.0015892254,
+      "simultaneousHigh": 0.0016478053
+    },
+    {
+      "radius": 0.145,
+      "observedLminusR": -0.0004107761,
+      "simultaneousLow": -0.0016451395,
+      "simultaneousHigh": 0.0017020299
+    },
+    {
+      "radius": 0.15,
+      "observedLminusR": -0.0005024039,
+      "simultaneousLow": -0.0017132403,
+      "simultaneousHigh": 0.0017716275
+    },
+    {
+      "radius": 0.155,
+      "observedLminusR": -0.0004685119,
+      "simultaneousLow": -0.0017808724,
+      "simultaneousHigh": 0.0018482017
+    },
+    {
+      "radius": 0.16,
+      "observedLminusR": -0.0005147074,
+      "simultaneousLow": -0.0018565095,
+      "simultaneousHigh": 0.0019258537
+    },
+    {
+      "radius": 0.165,
+      "observedLminusR": -0.0005205334,
+      "simultaneousLow": -0.0019175779,
+      "simultaneousHigh": 0.0019840372
+    },
+    {
+      "radius": 0.17,
+      "observedLminusR": -0.0004665382,
+      "simultaneousLow": -0.0020041778,
+      "simultaneousHigh": 0.0020772435
+    },
+    {
+      "radius": 0.175,
+      "observedLminusR": -0.0003966152,
+      "simultaneousLow": -0.0020823791,
+      "simultaneousHigh": 0.0021593842
+    },
+    {
+      "radius": 0.18,
+      "observedLminusR": -0.0004003002,
+      "simultaneousLow": -0.0021551722,
+      "simultaneousHigh": 0.0022423678
+    },
+    {
+      "radius": 0.185,
+      "observedLminusR": -0.0003923759,
+      "simultaneousLow": -0.0022336579,
+      "simultaneousHigh": 0.0023182371
+    },
+    {
+      "radius": 0.19,
+      "observedLminusR": -0.0004083886,
+      "simultaneousLow": -0.0023004051,
+      "simultaneousHigh": 0.0024000126
+    },
+    {
+      "radius": 0.195,
+      "observedLminusR": -0.00039759,
+      "simultaneousLow": -0.0023620127,
+      "simultaneousHigh": 0.0024604779
+    },
+    {
+      "radius": 0.2,
+      "observedLminusR": -0.0003647388,
+      "simultaneousLow": -0.0024580226,
+      "simultaneousHigh": 0.0025485588
+    },
+    {
+      "radius": 0.205,
+      "observedLminusR": -0.0004067104,
+      "simultaneousLow": -0.0025360096,
+      "simultaneousHigh": 0.0026184726
+    },
+    {
+      "radius": 0.21,
+      "observedLminusR": -0.0003964054,
+      "simultaneousLow": -0.0026154596,
+      "simultaneousHigh": 0.0027058124
+    },
+    {
+      "radius": 0.215,
+      "observedLminusR": -0.0003879067,
+      "simultaneousLow": -0.0027021138,
+      "simultaneousHigh": 0.002799508
+    },
+    {
+      "radius": 0.22,
+      "observedLminusR": -0.0003719386,
+      "simultaneousLow": -0.0027802761,
+      "simultaneousHigh": 0.002884249
+    },
+    {
+      "radius": 0.225,
+      "observedLminusR": -0.000348477,
+      "simultaneousLow": -0.0028735105,
+      "simultaneousHigh": 0.0029778563
+    },
+    {
+      "radius": 0.23,
+      "observedLminusR": -0.0003434805,
+      "simultaneousLow": -0.0029592925,
+      "simultaneousHigh": 0.003061801
+    },
+    {
+      "radius": 0.235,
+      "observedLminusR": -0.0003077666,
+      "simultaneousLow": -0.0030435227,
+      "simultaneousHigh": 0.0031478514
+    },
+    {
+      "radius": 0.24,
+      "observedLminusR": -0.0003462137,
+      "simultaneousLow": -0.003140247,
+      "simultaneousHigh": 0.0032520014
+    },
+    {
+      "radius": 0.245,
+      "observedLminusR": -0.0003025676,
+      "simultaneousLow": -0.0032104595,
+      "simultaneousHigh": 0.0033283185
+    },
+    {
+      "radius": 0.25,
+      "observedLminusR": -0.0003192643,
+      "simultaneousLow": -0.003286608,
+      "simultaneousHigh": 0.0034002423
+    }
+  ]
+}
