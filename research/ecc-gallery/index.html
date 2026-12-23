@@ -599,7 +599,7 @@ async function drawExp018(){
    {id:"014",fields:["quantization.divisorHex","source.backgroundRecordCount","source.trajectoryPointCount","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx","plot.xRangePx","plot.yRangePx","viewport.referenceWidth","viewport.referenceHeight"]},
    {id:"015",fields:[],guard:true},{id:"016",fields:[],guard:true},{id:"017",fields:[],guard:true}
   ];
-  const sourceById=Object.fromEntries(consumers.map(c=>[c.id,c.guard?(source.slice(source.indexOf("function validateRendererProfile"),source.indexOf("async function drawExp015"))+extract(c.id)):extract(c.id)]));
+  const validatorSource=source.slice(source.indexOf("function validateRendererProfile"),source.indexOf("async function drawExp015"));const sourceById=Object.fromEntries(consumers.map(c=>[c.id,c.guard?(c.id==="017"?extract(c.id):validatorSource+extract(c.id)):extract(c.id)]));
   const fieldDefs=[
    {path:"quantization.divisorHex",label:"quantization.divisorHex",mutate:p=>{p.quantization.divisorHex="0x"+(BigInt(p.quantization.divisorHex)+1n).toString(16);}},
    {path:"domain.xMax",label:"domain.xMax",mutate:p=>{p.domain.xMax+=1;}},
@@ -615,13 +615,13 @@ async function drawExp018(){
   const divisor0=BigInt(base.quantization.divisorHex),bgMax=ps=>{const d=BigInt(ps.quantization.divisorHex);return {x:bg.points.reduce((m,p)=>{const n=BigInt(p.x)/d;return n>m?n:m;},0n),y:bg.points.reduce((m,p)=>{const n=BigInt(p.y)/d;return n>m?n:m;},0n)};};
   const first=traj.points[0],quant=(v,d)=>Number(BigInt("0x"+v)/d);
   const baselineQ={x:quant(first.x,divisor0),y:quant(first.y,divisor0)};
-  const baselineMap={x:base.plot.xRangePx[0]+baselineQ.x*base.plot.xSpanPx/base.domain.xMax,y:base.plot.yRangePx[1]+baselineQ.y*base.plot.ySpanPx/base.domain.yMax};
+  const baselineMap={x:base.plot.xRangePx[0]+baselineQ.x*base.plot.xSpanPx/base.domain.xMax,y:base.plot.yRangePx[0]+baselineQ.y*(base.plot.yRangePx[1]-base.plot.yRangePx[0])/base.domain.yMax};
   const rows=[];
   for(const def of fieldDefs){
    const altered=deep(base);def.mutate(altered);
    const direct=directFor(def.path);
    const max=bgMax(altered),d=BigInt(altered.quantization.divisorHex),q={x:quant(first.x,d),y:quant(first.y,d)};
-   const mapped={x:altered.plot.xRangePx[0]+q.x*altered.plot.xSpanPx/altered.domain.xMax,y:altered.plot.yRangePx[1]+q.y*altered.plot.ySpanPx/altered.domain.yMax};
+   const mapped={x:altered.plot.xRangePx[0]+q.x*altered.plot.xSpanPx/altered.domain.xMax,y:altered.plot.yRangePx[0]+q.y*(altered.plot.yRangePx[1]-altered.plot.yRangePx[0])/altered.domain.yMax};
    let impact;
    if(def.path==="quantization.divisorHex")impact="背景极值 ΔX="+(Number(max.x)-base.domain.xMax)+" / ΔY="+(Number(max.y)-base.domain.yMax);
    else if(def.path==="domain.xMax"||def.path==="domain.yMax")impact="首点投影 Δx="+(mapped.x-baselineMap.x).toFixed(9)+" / Δy="+(mapped.y-baselineMap.y).toFixed(9)+" px";
@@ -630,7 +630,7 @@ async function drawExp018(){
    const ok=direct.length>0;
    rows.push({field:def.label,direct:direct.join(", ")||"未命中",guard:guard.join(", "),impact,ok});
   }
-  const matrix=consumers.map(c=>{const fields=c.fields.filter(f=>sourceById[c.id].includes("profile."+f));return {id:c.id,fields,guard:!!c.guard,ok:c.guard?sourceById[c.id].includes("validateRendererProfile"):fields.length>0};});
+  const matrix=consumers.map(c=>{const fields=c.fields.filter(f=>sourceById[c.id].includes("profile."+f));return {id:c.id,fields,guard:!!c.guard,ok:c.id==="017"?(sourceById[c.id].includes("v1.schema")&&sourceById[c.id].includes("v1.domain.xMax")&&sourceById[c.id].includes("v1.quantization.divisorHex")):c.guard?sourceById[c.id].includes("validateRendererProfile"):fields.length>0};});
   const coverage=matrix.filter(x=>x.ok).length;
   document.getElementById("exp018Variants").textContent=rows.length+"/7";
   document.getElementById("exp018Coverage").textContent=rows.filter(x=>x.ok).length+"/7";
