@@ -41,6 +41,7 @@ Pilot 199 组，Calibration 499 组，使用独立固定种子流。统计量为
 
 - 脚本：`scripts/exp027-ripley-kl-extended.mjs`
 - 工作流：`.github/workflows/ecc-ripley-kl-extended.yml`
-- 结果：`research/ecc-acceptance/results/exp-027-ripley-kl-extended.json`
+- 结果：`research/ecc-gallery/data/exp-027-ripley-kl-extended.json`（Gallery 展示数据，数值按 10 位小数精度展示；完整精度复算产物见 CI artifact）
 - Gallery：`research/ecc-gallery/index.html#exp027`
-- CI：[Run 51303105151](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51303105151)
+- CI：[Run 51303105151](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51303105151)（完整精度 JSON artifact）
+- Cloudflare Pages 预览：[打开 EXP-027 Gallery](https://34dcbb80.ecc-research-gallery.pages.dev/#exp027)
