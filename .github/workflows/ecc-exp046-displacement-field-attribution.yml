@@ -1,0 +1,54 @@
+name: ECC EXP-046 Displacement Field Attribution
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp046-displacement-field-attribution.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp046-displacement-field-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp046-displacement-field-attribution
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-046
+        run: node scripts/exp046-displacement-field-attribution.mjs
+      - name: Assert vector-field design, covariance identity, and synchronized outputs
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-046-displacement-field-attribution.json','utf8'));
+          const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-046-displacement-field-attribution.json','utf8'));
+          if(d.experiment!=='EXP-046'||d.input.uniqueCoordinates!==2648||d.rows.length!==216) throw new Error('schema/input mismatch');
+          if(d.method.replicatesPerCondition!==99||d.method.totalReplicates!==21384) throw new Error('replicate mismatch');
+          if([...new Set(d.rows.map(r=>r.spatialPattern))].sort().join(',')!=='edge,local,random') throw new Error('spatial strata missing');
+          if([...new Set(d.rows.map(r=>r.vectorField))].sort().join(',')!=='coherent,independent-isotropic,local-axis,radial-outward') throw new Error('vector fields missing');
+          for(const r of d.rows){
+            if(![1.042498826553464,1.5].includes(r.targetEigenvalueRatio)) throw new Error('unexpected covariance ratio');
+            if(![0.005,0.01,0.02].includes(r.contaminationFraction)||![0.01,0.02,0.04].includes(r.displacementMagnitude)) throw new Error('condition mismatch');
+            for(const k of ['crossOnly','displacementOnly','combined','interaction','actual']) for(const q of ['median','p90','max']) if(!Number.isFinite(r[k][q])) throw new Error('non-finite '+k+'.'+q);
+            if(r.combinedVsActualIdentityReplicates!==99) throw new Error('combined perturbation does not match actual PCA');
+            if(r.opposingComponentReplicates<0||r.opposingComponentReplicates>99) throw new Error('opposition count invalid');
+          }
+          if(JSON.stringify(d)!==JSON.stringify(g)) throw new Error('acceptance/gallery results diverged');
+          console.log('PASS: 2648 points, 3 spatial strata, 4 vector fields, 216 conditions, 21384 simulations, PCA identity and synchronized results');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp046-displacement-field-attribution
+          path: |
+            research/ecc-acceptance/results/exp-046-displacement-field-attribution.json
+            research/ecc-gallery/data/exp-046-displacement-field-attribution.json
