@@ -174,3 +174,11 @@
 - 浏览器端实际执行未完成前，运行时结果保持 NOT RUN。详见 `reports/exp-016-profile-version-compatibility.md`。
 
 - EXP-016 已部署至既有 Pages 项目，Deployment `e41878be-28fd-4acc-acfd-aebf3cc818c1`；API `deploy / success`。当前工具环境公网探测返回 403，浏览器运行状态仍 NOT RUN。
+
+
+## EXP-017 跨实验 Profile 引用一致性（2026-12-23）
+
+- 审计 EXP-009 至 EXP-016 的 8 个实验函数，校验 Profile 路径、Schema 版本、Profile ID 和参数依赖。
+- 发现 EXP-011 仍硬编码 236-bit 除数与数据数量；已改为读取 v1 Profile 的 quantization/source 字段，敏感性计算定义不变。
+- EXP-009 至 EXP-015 固定使用 v1；EXP-016 显式读取 v1/v2。新增 Gallery EXP-017 运行时引用矩阵与 fixture 极值检查。
+- 浏览器实际执行仍需独立验收，静态源码接入不代表运行时 PASS。详见 `reports/exp-017-cross-experiment-profile-reference-audit.md`。
