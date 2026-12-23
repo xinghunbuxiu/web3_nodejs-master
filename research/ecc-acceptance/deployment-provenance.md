@@ -235,3 +235,12 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - 自动化回归 workflow：`ECC Profile Regression Gate`；Run ID `51239316215`，Job ID `158271596727`，结果 `success`。
 - 回归日志：7/7 消费者基线匹配、7/7 异常参数拒绝、4 项版本检查通过、原始文件变更 0。
 - 页面浏览器运行与截图尚未独立验收；API 部署成功与 Node CI PASS 分别记录，不互相替代。
+
+
+## EXP-020 Gallery 更新状态（2026-12-23）
+
+- Gallery 源码新增固定 EXP-020，提交：`9bcededd627c0cab8ef647160528a0c4aa389d78`；实验回归脚本提交：`f06d8bf497494e8c65f6a7ad776a39fe741edd16`。
+- EXP-020 报告提交：`d693016bce4f14a7be5e27620b4e2a15a64914c6`；README 索引提交：`a1ec48f640977b1852f91f6b3198279afd15bcf0`。
+- GitHub Actions Run `51239915145` / Job `158273563751` 实际执行 `success`；数值门禁 86 个轴值、6 个边界、2 个半像素探针和负 unsigned 输入拒绝均通过。
+- 尝试通过 Pages Direct Upload 更新既有项目 `ecc-research-gallery` 时，Cloudflare `POST /accounts/{account_id}/pages/assets/check-missing` 返回 HTTP 404（code 1000 `not_found`），因此未创建新 deployment；不得把既有 `b440ea68` 页面称为含 EXP-020 的版本。
+- 当前状态：GitHub 源码与 CI 已验收；Cloudflare 页面发布待解决 Direct Upload API 端点问题；浏览器 DOM/截图仍 NOT RUN。
