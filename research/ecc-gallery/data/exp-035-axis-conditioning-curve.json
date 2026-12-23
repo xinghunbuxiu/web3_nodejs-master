@@ -1,0 +1,209 @@
+{
+  "schema": "ecc-axis-conditioning-curve/v1",
+  "experiment": "EXP-035",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "duplicateRecords": 105,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "unorderedCoordinatesOnly": true
+  },
+  "method": {
+    "construction": "PCA-aligned deterministic anisotropic rescaling with total covariance trace preserved",
+    "jitter": "independent uniform X/Y coordinate noise in [-0.001,+0.001]",
+    "replicatesPerCondition": 199,
+    "targetEigenvalueRatios": [
+      1,
+      1.0025,
+      1.005,
+      1.01,
+      1.02,
+      1.042498826553464,
+      1.06,
+      1.1,
+      1.2,
+      1.5,
+      2,
+      3
+    ],
+    "statistics": [
+      "median/P90/max undirected principal-axis drift",
+      "achieved covariance eigenvalue gap",
+      "noisy covariance eigenvalue ratio"
+    ],
+    "randomSeeds": "deterministic per target ratio"
+  },
+  "baseline": {
+    "eigenvalueRatio": 1.042498826553464,
+    "principalAxisDeg": 45.13235283711608,
+    "eigenvalueGapRatio": 0.02080727097658956
+  },
+  "summary": {
+    "conditionCount": 12,
+    "replicatesPerCondition": 199,
+    "jitterAmplitude": 0.001,
+    "minimumTargetRatio": 1,
+    "maximumTargetRatio": 3,
+    "isotropicOrientationUndefined": true,
+    "independentRecomputation": true,
+    "ciStatus": "pending"
+  },
+  "rows": [
+    {
+      "targetEigenvalueRatio": 1,
+      "achievedEigenvalueRatio": 1.0000000000000027,
+      "achievedGapRatio": 1.327351131357387e-15,
+      "orientationDefined": false,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": null,
+      "axisDeltaP90Deg": null,
+      "axisDeltaMaxDeg": null,
+      "noisyEigenvalueRatioMedian": 1.000134519824889,
+      "noisyEigenvalueGapRatioMedian": 0.00006725538885291573
+    },
+    {
+      "targetEigenvalueRatio": 1.0025,
+      "achievedEigenvalueRatio": 1.0025,
+      "achievedGapRatio": 0.001248439450686634,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.8740158738673927,
+      "axisDeltaP90Deg": 2.072539504324425,
+      "axisDeltaMaxDeg": 3.3743629711183303,
+      "noisyEigenvalueRatioMedian": 1.0024912209763557,
+      "noisyEigenvalueGapRatioMedian": 0.0012440608729065749
+    },
+    {
+      "targetEigenvalueRatio": 1.005,
+      "achievedEigenvalueRatio": 1.0050000000000001,
+      "achievedGapRatio": 0.0024937655860349274,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.3712248308162316,
+      "axisDeltaP90Deg": 0.9773286817729172,
+      "axisDeltaMaxDeg": 1.8724880391055194,
+      "noisyEigenvalueRatioMedian": 1.0049919622847154,
+      "noisyEigenvalueGapRatioMedian": 0.0024897667315468557
+    },
+    {
+      "targetEigenvalueRatio": 1.01,
+      "achievedEigenvalueRatio": 1.0100000000000002,
+      "achievedGapRatio": 0.004975124378109567,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.22989153905223247,
+      "axisDeltaP90Deg": 0.4958743997461852,
+      "axisDeltaMaxDeg": 0.9101238880118672,
+      "noisyEigenvalueRatioMedian": 1.0099977791702255,
+      "noisyEigenvalueGapRatioMedian": 0.004974024983427037
+    },
+    {
+      "targetEigenvalueRatio": 1.02,
+      "achievedEigenvalueRatio": 1.02,
+      "achievedGapRatio": 0.009900990099009903,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.09257461053459792,
+      "axisDeltaP90Deg": 0.2658151986524899,
+      "axisDeltaMaxDeg": 0.39324770230655304,
+      "noisyEigenvalueRatioMedian": 1.0200037522851566,
+      "noisyEigenvalueGapRatioMedian": 0.009902829285156522
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "achievedEigenvalueRatio": 1.0424988265534638,
+      "achievedGapRatio": 0.0208072709765894,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.04979127699482433,
+      "axisDeltaP90Deg": 0.11793730655915624,
+      "axisDeltaMaxDeg": 0.19265991058495047,
+      "noisyEigenvalueRatioMedian": 1.0425034533082396,
+      "noisyEigenvalueGapRatioMedian": 0.020809489080371838
+    },
+    {
+      "targetEigenvalueRatio": 1.06,
+      "achievedEigenvalueRatio": 1.0600000000000003,
+      "achievedGapRatio": 0.02912621359223313,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.03496177375518528,
+      "axisDeltaP90Deg": 0.0820685347053427,
+      "axisDeltaMaxDeg": 0.16278978821912915,
+      "noisyEigenvalueRatioMedian": 1.059990653377091,
+      "noisyEigenvalueGapRatioMedian": 0.02912180852798734
+    },
+    {
+      "targetEigenvalueRatio": 1.1,
+      "achievedEigenvalueRatio": 1.1000000000000005,
+      "achievedGapRatio": 0.0476190476190479,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.021092325061886186,
+      "axisDeltaP90Deg": 0.05105099440925187,
+      "axisDeltaMaxDeg": 0.08686041001408285,
+      "noisyEigenvalueRatioMedian": 1.1000145147525089,
+      "noisyEigenvalueGapRatioMedian": 0.0476256302277491
+    },
+    {
+      "targetEigenvalueRatio": 1.2,
+      "achievedEigenvalueRatio": 1.200000000000001,
+      "achievedGapRatio": 0.09090909090909136,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.01245609200157105,
+      "axisDeltaP90Deg": 0.03230426737718517,
+      "axisDeltaMaxDeg": 0.04916877241396378,
+      "noisyEigenvalueRatioMedian": 1.1999988983936705,
+      "noisyEigenvalueGapRatioMedian": 0.0909086356996359
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "achievedEigenvalueRatio": 1.4999999999999984,
+      "achievedGapRatio": 0.1999999999999995,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.004983505945688194,
+      "axisDeltaP90Deg": 0.013334289157114654,
+      "axisDeltaMaxDeg": 0.020499736882186426,
+      "noisyEigenvalueRatioMedian": 1.500012159383749,
+      "noisyEigenvalueGapRatioMedian": 0.200003890983875
+    },
+    {
+      "targetEigenvalueRatio": 2,
+      "achievedEigenvalueRatio": 1.9999999999999991,
+      "achievedGapRatio": 0.3333333333333331,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.0031374606431882057,
+      "axisDeltaP90Deg": 0.008025164079754177,
+      "axisDeltaMaxDeg": 0.012560627999505414,
+      "noisyEigenvalueRatioMedian": 2.0000164211794105,
+      "noisyEigenvalueGapRatioMedian": 0.3333369827643391
+    },
+    {
+      "targetEigenvalueRatio": 3,
+      "achievedEigenvalueRatio": 3.0000000000000036,
+      "achievedGapRatio": 0.5000000000000004,
+      "orientationDefined": true,
+      "jitterAmplitude": 0.001,
+      "replicates": 199,
+      "axisDeltaMedianDeg": 0.002054849715477758,
+      "axisDeltaP90Deg": 0.004980111697250322,
+      "axisDeltaMaxDeg": 0.009580331697861766,
+      "noisyEigenvalueRatioMedian": 3.0000003743548618,
+      "noisyEigenvalueGapRatioMedian": 0.5000000467943534
+    }
+  ]
+}
