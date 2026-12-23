@@ -1,6 +1,6 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-23 11:02 UTC  
+> 生成时间：2026-12-23 11:03 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
@@ -8,37 +8,37 @@
 
 - 匹配的 Actions 运行：**56**
 - 成功运行：**47**
-- JSON 文件：**120**
-- 原始记录：**25521**
-- 有效记录：**8552**
+- JSON 文件：**122**
+- 原始记录：**26521**
+- 有效记录：**9552**
 - 跳过记录：**1195**
 
 ## 2. Full-window consensus 实测指标
 
 | 真实共享点数 | 有效记录 | Top-1 | 中位真实排名 |
 |---:|---:|---:|---:|
-| 3 | 2268 | 71.1% | 1.00 |
-| 4 | 2540 | 91.7% | 1.00 |
-| 5 | 2092 | 97.0% | 1.00 |
-| 6 | 1652 | 98.0% | 1.00 |
+| 3 | 2516 | 71.3% | 1.00 |
+| 4 | 2848 | 91.7% | 1.00 |
+| 5 | 2332 | 97.0% | 1.00 |
+| 6 | 1856 | 98.0% | 1.00 |
 
-- 总体 Top-1：**88.8%**（7590/8552）
+- 总体 Top-1：**88.8%**（8484/9552）
 - 中位真实排名：**1.00**
-- 共享点数不少于 4 的 Top-1：**95.1%**（5977/6284）
-- 错误排名中 score margin 为 0：**859/962**
+- 共享点数不少于 4 的 Top-1：**95.1%**（6691/7036）
+- 错误排名中 score margin 为 0：**954/1068**
 - 同一合成轨迹可能在不同网格、丢失率和连接边界下重复采样；记录数不等于独立轨迹数。
 
 ## 3. 置信度拒绝机制（冻结阈值 0.005）
 
-- 新种子测试记录：**6000**
-- 接受：**4278**；拒绝：**1722**；覆盖率：**71.3%**
-- 接受集 Top-1：**100.0%**（4278/4278）
+- 新种子测试记录：**7000**
+- 接受：**4991**；拒绝：**2009**；覆盖率：**71.3%**
+- 接受集 Top-1：**100.0%**（4991/4991）
 | 共享点数 | 测试数 | 接受数 | 接受集 Top-1 |
 |---:|---:|---:|---:|
-| 3 | 1488 | 966 | 100.0% |
-| 4 | 1848 | 1452 | 100.0% |
-| 5 | 1440 | 1062 | 100.0% |
-| 6 | 1224 | 798 | 100.0% |
+| 3 | 1736 | 1127 | 100.0% |
+| 4 | 2156 | 1694 | 100.0% |
+| 5 | 1680 | 1239 | 100.0% |
+| 6 | 1428 | 931 | 100.0% |
 
 ## 4. Actions 运行记录
 
@@ -61,7 +61,7 @@
 | ECC full-window boundary consensus audit | [51312044643](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044643) | success | 2026-12-23T10:52:22Z |
 | ECC missing boundary observations audit | [51312044468](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044468) | success | 2026-12-23T10:52:37Z |
 | ECC affine segment distortion audit | [51312044620](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044620) | success | 2026-12-23T10:52:19Z |
-| ECC math validation and experiments | [51312044725](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044725) | queued | 2026-12-23T10:41:25Z |
+| ECC math validation and experiments | [51312044725](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044725) | in_progress | 2026-12-23T11:02:36Z |
 | ECC full-window consensus independent holdout | [51310983593](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51310983593) | success | 2026-12-23T10:49:27Z |
 | ECC boundary discovery with spurious observations | [51310983684](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51310983684) | success | 2026-12-23T10:49:41Z |
 | ECC affine segment distortion audit | [51310983453](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51310983453) | success | 2026-12-23T10:49:24Z |
@@ -119,6 +119,8 @@
 
 ## 7. 采集警告
 
+- JSON parse run=51312044725 summary.json: Extra data: line 113 column 2 (char 2069)
+- Artifact contained no JSON run=51312044725 name=ecc-source-seven-piece-visualization-51312044725
 - JSON parse run=51310983753 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51310983753 name=ecc-source-seven-piece-visualization-51310983753
 - JSON parse run=51310971663 summary.json: Extra data: line 113 column 2 (char 2069)
@@ -129,5 +131,9 @@
 - Artifact contained no JSON run=51309889141 name=ecc-source-seven-piece-visualization-51309889141
 - JSON parse run=51309828348 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51309828348 name=ecc-source-seven-piece-visualization-51309828348
+- JSON parse run=51309774886 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=51309774886 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=51309774886 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=51309774886 name=ecc-trajectory-scale-audit-51309774886
 - JSON parse run=51309774886 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51309774886 name=ecc-source-seven-piece-visualization-51309774886
