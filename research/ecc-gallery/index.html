@@ -610,7 +610,7 @@ async function drawExp018(){
    {path:"viewport.referenceHeight",label:"viewport.referenceHeight",mutate:p=>{p.viewport.referenceHeight+=1;p.viewport.svgHeight+=2;}}
   ];
   const deep=x=>JSON.parse(JSON.stringify(x));
-  const directFor=path=>consumers.filter(c=>!c.guard&&sourceById[c.id].includes("profile."+path)).map(c=>"EXP-"+c.id);
+  const hasField=(id,path)=>sourceById[id].includes(path);const directFor=path=>consumers.filter(c=>hasField(c.id,path)).map(c=>"EXP-"+c.id);
   const guard=["EXP-015","EXP-016","EXP-017"];
   const divisor0=BigInt(base.quantization.divisorHex),bgMax=ps=>{const d=BigInt(ps.quantization.divisorHex);return {x:bg.points.reduce((m,p)=>{const n=BigInt(p.x)/d;return n>m?n:m;},0n),y:bg.points.reduce((m,p)=>{const n=BigInt(p.y)/d;return n>m?n:m;},0n)};};
   const first=traj.points[0],quant=(v,d)=>Number(BigInt("0x"+v)/d);
@@ -630,7 +630,7 @@ async function drawExp018(){
    const ok=direct.length>0;
    rows.push({field:def.label,direct:direct.join(", ")||"未命中",guard:guard.join(", "),impact,ok});
   }
-  const matrix=consumers.map(c=>{const fields=c.fields.filter(f=>sourceById[c.id].includes("profile."+f));return {id:c.id,fields,guard:!!c.guard,ok:c.id==="017"?(sourceById[c.id].includes("v1.schema")&&sourceById[c.id].includes("v1.domain.xMax")&&sourceById[c.id].includes("v1.quantization.divisorHex")):c.guard?sourceById[c.id].includes("validateRendererProfile"):fields.length>0};});
+  const matrix=consumers.map(c=>{const fields=["quantization.divisorHex","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx","viewport.referenceWidth","viewport.referenceHeight"].filter(f=>hasField(c.id,f));return {id:c.id,fields,guard:!!c.guard,ok:c.id==="017"?(sourceById[c.id].includes("v1.schema")&&sourceById[c.id].includes("v1.domain.xMax")&&sourceById[c.id].includes("v1.quantization.divisorHex")):c.guard?sourceById[c.id].includes("validateRendererProfile"):fields.length>0};});
   const coverage=matrix.filter(x=>x.ok).length;
   document.getElementById("exp018Variants").textContent=rows.length+"/7";
   document.getElementById("exp018Coverage").textContent=rows.filter(x=>x.ok).length+"/7";
