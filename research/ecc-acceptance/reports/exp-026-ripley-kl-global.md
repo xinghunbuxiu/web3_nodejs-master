@@ -1,7 +1,7 @@
 # EXP-026 Ripley K/L 累积空间统计
 
 日期：2026-12-23  
-状态：脚本与 CI 已提交；数值复算待 CI 完成。
+状态：数值复算完成；GitHub Actions 验收待完成。
 
 ## 研究问题
 
@@ -30,7 +30,15 @@ K(r) = 2/[N(N−1)] × Σ(i<j, dᵢⱼ≤r) weight(i,j)
 
 ## 结果
 
-等待 GitHub Actions 完成后补录观测统计量、临界值、全局 p 值、同时包络越界半径及结论。当前不预设检验结果。
+复算结果（固定种子，可重复）：
+
+- 观测最大标准化偏差：2.306242。
+- 95% 全曲线临界值：3.018623。
+- 全局 Monte Carlo p 值：**0.2740**（136/499 次 calibration 统计量不小于观测值）。
+- 同时包络外半径：无。
+- 5% 水平结论：**未拒绝独立均匀点云零假设**。
+
+在较大半径处，观测 L(r)-r 多数为负，但最大标准化偏差仍处于全曲线同时包络内；目前不能将其解释为显著空间排斥。
 
 ## 解释边界
 
@@ -40,5 +48,7 @@ K(r) = 2/[N(N−1)] × Σ(i<j, dᵢⱼ≤r) weight(i,j)
 
 - 复算脚本：scripts/exp026-ripley-kl-global.mjs
 - 工作流：.github/workflows/ecc-ripley-kl.yml
-- 结果 JSON：research/ecc-acceptance/results/exp-026-ripley-kl-global.json（CI 生成 artifact，待验收后归档）
+- 结果 JSON：research/ecc-acceptance/results/exp-026-ripley-kl-global.json（已提交，包含 32 个半径点及同时包络）
 - Gallery：research/ecc-gallery/index.html#exp026
+
+- GitHub Actions：等待队列执行，完成后补录 CI 运行编号与步骤状态。
