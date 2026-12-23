@@ -50,8 +50,8 @@ const report=`# EXP-036 Davis–Kahan 主轴扰动上界验证
 
 ## 汇总
 - 总重复数：${rows.length*reps}
-- 覆盖：${result.summary.coveredReplicates}/${rows.length*reps}
-- 全部覆盖：${result.summary.allReplicatesCovered}
+- 有定义主轴的适用重复：${result.summary.applicableReplicates}\n- 理论界覆盖：${result.summary.coveredReplicates}/${result.summary.applicableReplicates}
+- 全部适用重复均被覆盖：${result.summary.allApplicableReplicatesCovered}\n- 90° 平凡上界次数：${result.summary.trivial90DegreeBoundCount}
 
 ## 结果
 | 目标特征值比 | 归一化间隙 | 实际角度 P90 | 理论界 P90 | 覆盖 |
