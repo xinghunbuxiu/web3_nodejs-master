@@ -157,3 +157,17 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
   - `/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`
 - 新增/强化断言：三项实验的除数与 Domain 依赖、EXP-009/010 像素范围与视口依赖、EXP-012 像素跨度依赖、43 点映射交叉比较、maxX+1 变异检测、Profile SHA-256 指纹。
 - 浏览器页面实际加载、运行时 PASS 和截图仍 NOT RUN；API deploy success 不等同于浏览器验收。
+
+
+## Gallery EXP-015 Profile 异常配置拒绝部署（2026-12-23）
+
+- Pages 项目：`ecc-research-gallery`，复用既有项目。
+- 分支：`research/ecc-math-validation`；部署提交：`da4bcf310e2e5cb5ea7034dc7f79f417216cf7ec`。
+- Gallery EXP-015 代码提交：`2201517a90b6687b5c293843e38b5b7fbf3ed9af`。
+- EXP-015 报告提交：`14690b9e9f64120dfb4d64008cd7818ae800dcf1`；README 更新提交：`da4bcf310e2e5cb5ea7034dc7f79f417216cf7ec`。
+- Deployment ID：`7a1f3d33-6cc2-448c-82f9-10b0c1747fa0`。
+- Preview URL：`https://7a1f3d33.ecc-research-gallery.pages.dev`。
+- Cloudflare deployment detail 核验：`deploy / success`；trigger branch/commit 与部署提交一致，`commit_dirty=false`。
+- BLAKE3 empty/abc 标准向量自检通过；更新后的 `/index.html` 资源键：`52581ee20a7883846a00860ebbb3ad8b`；上传成功 1 项，失败 0 项；Profile 与两份 fixture 资源复用。
+- Gallery 新增严格 Profile 校验器与 9 项负向测试：Schema 版本、量化除数、Domain、轨迹点数、绘图跨度、绘图区越界、未知字段、轨迹顺序、背景记录缺失。
+- 浏览器实际执行 9 项负向测试与截图仍 NOT RUN；API deploy success 不等于浏览器运行 PASS。
