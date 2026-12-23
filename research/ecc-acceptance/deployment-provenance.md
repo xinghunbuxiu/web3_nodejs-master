@@ -222,3 +222,16 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - 新 index 资源键：`e515b9f3344381fcf3a4605584ff71aa`；v1/v2 Profile 和两个 fixture 资源均复用既有键。
 - 此部署取代本轮较早的 EXP-018 部署 `c7226e02-8c18-4eba-81f0-0e9f346ec146`，修正 EXP-017 元审计被误计为直接消费者，以及 EXP-014 函数提取范围包含校验器的问题。
 - 浏览器端实际加载与截图仍 NOT RUN；不得将 API deploy success 等同于页面运行 PASS。
+
+
+## Gallery EXP-019 部署记录（2026-12-23）
+
+- 固定 Pages 项目：`ecc-research-gallery`，复用既有项目。
+- Deployment ID：`b440ea68-28e0-45c8-adbb-0ae780d6a631`。
+- Preview URL：`https://b440ea68.ecc-research-gallery.pages.dev`。
+- 分支：`research/ecc-math-validation`；触发提交：`5d35a559d1ca12254a8c4acd0d2dbc2c08109ce2`；`commit_dirty=false`。
+- Cloudflare API 最终阶段：`deploy / success`。
+- index asset key：`251925790e1064960efe0e5a97ddb860`；Profile v1/v2 与两个 fixture 均复用既有资源。
+- 自动化回归 workflow：`ECC Profile Regression Gate`；Run ID `51239316215`，Job ID `158271596727`，结果 `success`。
+- 回归日志：7/7 消费者基线匹配、7/7 异常参数拒绝、4 项版本检查通过、原始文件变更 0。
+- 页面浏览器运行与截图尚未独立验收；API 部署成功与 Node CI PASS 分别记录，不互相替代。
