@@ -49,17 +49,7 @@ jobs:
       - name: Recompute EXP-028 multiscale quadrat global test
         run: node scripts/exp028-multiscale-quadrat.mjs
       - name: Assert EXP-028 result structure
-        run: |
-          node --input-type=module -e '
-            import fs from "node:fs";
-            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-028-multiscale-quadrat.json","utf8"));
-            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-028 unique point count mismatch");
-            if(x.method.grids.join(",")!=="4x4,8x8,16x16,32x32") throw new Error("EXP-028 grid levels mismatch");
-            if(x.grids.length!==4 || x.grids.some(g=>g.counts.length!==g.cells)) throw new Error("EXP-028 grid count shape mismatch");
-            if(x.summary.calibrationCount!==999) throw new Error("EXP-028 calibration count mismatch");
-            if(!(x.summary.globalMonteCarloPValue>0 && x.summary.globalMonteCarloPValue<=1)) throw new Error("EXP-028 invalid p-value");
-            console.log(JSON.stringify(x.summary));
-          '
+        run: node scripts/assert-exp028-result.mjs
       - name: Upload EXP-028 reproducible result
         uses: actions/upload-artifact@v4
         with:
