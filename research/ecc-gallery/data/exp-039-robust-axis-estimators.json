@@ -1,0 +1,336 @@
+{
+  "schema": "ecc-robust-axis-estimators/v2",
+  "experiment": "EXP-039",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "unorderedCoordinatesOnly": true
+  },
+  "method": {
+    "estimators": [
+      {
+        "id": "classical",
+        "description": "ordinary mean-centered covariance PCA"
+      },
+      {
+        "id": "trim10",
+        "description": "coordinate-wise median center, retain 90% smallest radial residuals, then covariance PCA"
+      },
+      {
+        "id": "sign",
+        "description": "coordinate-wise median center, normalize each residual vector to unit length, then sign-covariance PCA"
+      }
+    ],
+    "contaminationModels": [
+      "independent Gaussian coordinate noise N(0,0.001^2)",
+      "1% randomly selected points receive isotropic displacement magnitude 0.02"
+    ],
+    "targetEigenvalueRatios": [
+      1.042498826553464,
+      1.1,
+      1.5,
+      3
+    ],
+    "replicatesPerCondition": 199,
+    "conditions": 24,
+    "angleMetric": "within-estimator undirected principal-axis drift from its own clean baseline modulo 180 degrees",
+    "deterministicSeeds": true
+  },
+  "summary": {
+    "conditionCount": 24,
+    "totalReplicates": 4776,
+    "maxObservedAngleErrorDeg": 43.4293960762926,
+    "caution": "Each estimator is compared to its own clean-data reference to avoid conflating estimator bias with noise sensitivity. Results are conditional on this point cloud and synthetic contamination; no estimator is universally superior."
+  },
+  "rows": [
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contamination": "gaussian",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.13235283711609,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.08410339940581037,
+      "p90AngleErrorDeg": 0.20075414137624542,
+      "p95AngleErrorDeg": 0.25189837135600074,
+      "maxAngleErrorDeg": 0.3112963259140434,
+      "medianClassicalEigenvalueRatio": 1.0424929232931992
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contamination": "gaussian",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 146.90661853544867,
+      "replicates": 199,
+      "medianAngleErrorDeg": 4.114747389901492,
+      "p90AngleErrorDeg": 8.187401486285694,
+      "p95AngleErrorDeg": 10.04448974259276,
+      "maxAngleErrorDeg": 34.21370313170357,
+      "medianClassicalEigenvalueRatio": 1.0424919788134974
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contamination": "gaussian",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 32.981826093702125,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.24858506945607534,
+      "p90AngleErrorDeg": 0.6229282840528829,
+      "p95AngleErrorDeg": 0.8227401781181557,
+      "maxAngleErrorDeg": 1.4571273076036497,
+      "medianClassicalEigenvalueRatio": 1.0425100357168209
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contamination": "sparse-1pct",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.13235283711609,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.13381219659781507,
+      "p90AngleErrorDeg": 0.28527657538083856,
+      "p95AngleErrorDeg": 0.3395010886325332,
+      "maxAngleErrorDeg": 0.4627525814484612,
+      "medianClassicalEigenvalueRatio": 1.0425173281708957
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contamination": "sparse-1pct",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 146.90661853544867,
+      "replicates": 199,
+      "medianAngleErrorDeg": 1.4995108704826696,
+      "p90AngleErrorDeg": 6.776906562467054,
+      "p95AngleErrorDeg": 7.64665710113902,
+      "maxAngleErrorDeg": 13.176855486358585,
+      "medianClassicalEigenvalueRatio": 1.0425227181471723
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contamination": "sparse-1pct",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 32.981826093702125,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.1958831674912725,
+      "p90AngleErrorDeg": 0.4685188619805473,
+      "p95AngleErrorDeg": 0.5692102376210364,
+      "maxAngleErrorDeg": 1.24599528246201,
+      "medianClassicalEigenvalueRatio": 1.042464247571429
+    },
+    {
+      "targetEigenvalueRatio": 1.1,
+      "contamination": "gaussian",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.132352837116,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.036183915922117275,
+      "p90AngleErrorDeg": 0.09410744538866307,
+      "p95AngleErrorDeg": 0.1136631125141562,
+      "maxAngleErrorDeg": 0.23691765057620262,
+      "medianClassicalEigenvalueRatio": 1.0999883284251288
+    },
+    {
+      "targetEigenvalueRatio": 1.1,
+      "contamination": "gaussian",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 160.2111707687757,
+      "replicates": 199,
+      "medianAngleErrorDeg": 8.07666034651363,
+      "p90AngleErrorDeg": 15.635881226275245,
+      "p95AngleErrorDeg": 17.28858875293628,
+      "maxAngleErrorDeg": 43.4293960762926,
+      "medianClassicalEigenvalueRatio": 1.0999871468991933
+    },
+    {
+      "targetEigenvalueRatio": 1.1,
+      "contamination": "gaussian",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 38.52243752063674,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.2356173490360123,
+      "p90AngleErrorDeg": 0.5167955761536684,
+      "p95AngleErrorDeg": 0.6001960156311283,
+      "maxAngleErrorDeg": 0.7923876205441568,
+      "medianClassicalEigenvalueRatio": 1.1000061449803546
+    },
+    {
+      "targetEigenvalueRatio": 1.1,
+      "contamination": "sparse-1pct",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.132352837116,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.05359236101841518,
+      "p90AngleErrorDeg": 0.12377741426987168,
+      "p95AngleErrorDeg": 0.15320527724709243,
+      "maxAngleErrorDeg": 0.31175863656287867,
+      "medianClassicalEigenvalueRatio": 1.1000186476837834
+    },
+    {
+      "targetEigenvalueRatio": 1.1,
+      "contamination": "sparse-1pct",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 160.2111707687757,
+      "replicates": 199,
+      "medianAngleErrorDeg": 2.971886555349037,
+      "p90AngleErrorDeg": 12.327951119684373,
+      "p95AngleErrorDeg": 13.373529531070583,
+      "maxAngleErrorDeg": 16.236069148582523,
+      "medianClassicalEigenvalueRatio": 1.0999996047706941
+    },
+    {
+      "targetEigenvalueRatio": 1.1,
+      "contamination": "sparse-1pct",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 38.52243752063674,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.13012801792124432,
+      "p90AngleErrorDeg": 0.35332785002410694,
+      "p95AngleErrorDeg": 0.4026291500791433,
+      "maxAngleErrorDeg": 0.9043494483147703,
+      "medianClassicalEigenvalueRatio": 1.0999866009782246
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contamination": "gaussian",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.13235283711637,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.00883122409213295,
+      "p90AngleErrorDeg": 0.020262127533790406,
+      "p95AngleErrorDeg": 0.02312698010353459,
+      "maxAngleErrorDeg": 0.033894886296810034,
+      "medianClassicalEigenvalueRatio": 1.4999613182461873
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contamination": "gaussian",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 45.35264103616959,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.23064780860387887,
+      "p90AngleErrorDeg": 0.5423607324490577,
+      "p95AngleErrorDeg": 0.6809443941108391,
+      "maxAngleErrorDeg": 0.8947101830857422,
+      "medianClassicalEigenvalueRatio": 1.4999362786192654
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contamination": "gaussian",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 43.423514868035454,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.035289755436762334,
+      "p90AngleErrorDeg": 0.09658189639891088,
+      "p95AngleErrorDeg": 0.11854796107859997,
+      "maxAngleErrorDeg": 0.18463326181691977,
+      "medianClassicalEigenvalueRatio": 1.4999645311185577
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contamination": "sparse-1pct",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.13235283711637,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.012811009267520537,
+      "p90AngleErrorDeg": 0.03293080981473542,
+      "p95AngleErrorDeg": 0.03722323077663596,
+      "maxAngleErrorDeg": 0.06832895187135446,
+      "medianClassicalEigenvalueRatio": 1.50004227665384
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contamination": "sparse-1pct",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 45.35264103616959,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.13503500821643147,
+      "p90AngleErrorDeg": 0.3864972043730088,
+      "p95AngleErrorDeg": 0.4466113027870629,
+      "maxAngleErrorDeg": 0.8120807147297952,
+      "medianClassicalEigenvalueRatio": 1.499987237254723
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contamination": "sparse-1pct",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 43.423514868035454,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.0358231716829654,
+      "p90AngleErrorDeg": 0.07920400214340399,
+      "p95AngleErrorDeg": 0.0887872317008713,
+      "maxAngleErrorDeg": 0.18237112697117808,
+      "medianClassicalEigenvalueRatio": 1.5000422921100434
+    },
+    {
+      "targetEigenvalueRatio": 3,
+      "contamination": "gaussian",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.13235283711606,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.003947539313651517,
+      "p90AngleErrorDeg": 0.008830123675942842,
+      "p95AngleErrorDeg": 0.01033145897766346,
+      "maxAngleErrorDeg": 0.016082572762622725,
+      "medianClassicalEigenvalueRatio": 2.999935896722299
+    },
+    {
+      "targetEigenvalueRatio": 3,
+      "contamination": "gaussian",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 45.25213943179085,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.008360150696363285,
+      "p90AngleErrorDeg": 0.04521437436860464,
+      "p95AngleErrorDeg": 0.07692070556450989,
+      "maxAngleErrorDeg": 0.11902587092190436,
+      "medianClassicalEigenvalueRatio": 2.999945179503105
+    },
+    {
+      "targetEigenvalueRatio": 3,
+      "contamination": "gaussian",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 44.71008783179576,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.014697988382624122,
+      "p90AngleErrorDeg": 0.033457139348596135,
+      "p95AngleErrorDeg": 0.04163491253221396,
+      "maxAngleErrorDeg": 0.06877452613394708,
+      "medianClassicalEigenvalueRatio": 3.000017710284197
+    },
+    {
+      "targetEigenvalueRatio": 3,
+      "contamination": "sparse-1pct",
+      "estimator": "classical",
+      "cleanReferenceAngleDeg": 45.13235283711606,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.004756556283099421,
+      "p90AngleErrorDeg": 0.01251333303094421,
+      "p95AngleErrorDeg": 0.013856053946855804,
+      "maxAngleErrorDeg": 0.018035465305171732,
+      "medianClassicalEigenvalueRatio": 3.0000244013083726
+    },
+    {
+      "targetEigenvalueRatio": 3,
+      "contamination": "sparse-1pct",
+      "estimator": "trim10",
+      "cleanReferenceAngleDeg": 45.25213943179085,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.012082295794721741,
+      "p90AngleErrorDeg": 0.05838076823887749,
+      "p95AngleErrorDeg": 0.07656639307777925,
+      "maxAngleErrorDeg": 0.1109928493964622,
+      "medianClassicalEigenvalueRatio": 2.9998758248968906
+    },
+    {
+      "targetEigenvalueRatio": 3,
+      "contamination": "sparse-1pct",
+      "estimator": "sign",
+      "cleanReferenceAngleDeg": 44.71008783179576,
+      "replicates": 199,
+      "medianAngleErrorDeg": 0.012193303373194747,
+      "p90AngleErrorDeg": 0.03728777638692932,
+      "p95AngleErrorDeg": 0.047176914902266956,
+      "maxAngleErrorDeg": 0.07066904063162524,
+      "medianClassicalEigenvalueRatio": 2.999840721394979
+    }
+  ]
+}
