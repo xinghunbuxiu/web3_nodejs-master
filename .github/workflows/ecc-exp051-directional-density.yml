@@ -1,0 +1,32 @@
+name: ECC EXP-051 Directional Density
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp051-directional-density.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp051-directional-density.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/exp051-directional-density.mjs
+      - name: Assert deterministic acceptance
+        run: |
+          node -e "const d=require('./research/ecc-acceptance/results/exp-051-directional-density.json'); if(d.source.uniqueCoordinates!==2648||d.anchors.length!==2||d.method.simulations!==499||d.anchors.some(a=>a.sectorCounts.reduce((s,v)=>s+v,0)!==2648||a.radialBandSectorCounts.reduce((s,b)=>s+b.total,0)!==2648)) process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp051-directional-density
+          path: |
+            research/ecc-acceptance/results/exp-051-directional-density.json
+            research/ecc-gallery/data/exp-051-directional-density.json
