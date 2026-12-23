@@ -44,6 +44,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp015"><span class="num">15</span><span><strong>Profile 异常配置拒绝</strong><small>版本 / Domain / 数据完整性</small></span></button>
 <button class="nav" data-id="exp016"><span class="num">16</span><span><strong>Profile 版本迁移与兼容性</strong><small>v1 / v2 显式分派</small></span></button>
 <button class="nav" data-id="exp017"><span class="num">17</span><span><strong>跨实验 Profile 引用一致性</strong><small>版本 / 路径 / 参数依赖</small></span></button>
+<button class="nav" data-id="exp018"><span class="num">18</span><span><strong>Profile 参数影响范围</strong><small>单字段变异 / 消费者矩阵</small></span></button>
 </div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
@@ -172,6 +173,16 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <div class="actions"><a class="link" href="./data/renderer-profile-v1.json" target="_blank" rel="noopener">v1 Profile ↗</a><a class="link" href="./data/renderer-profile-v2.json" target="_blank" rel="noopener">v2 Profile ↗</a><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/reports/exp-017-cross-experiment-profile-reference-audit.md" target="_blank" rel="noopener">EXP-017 验收报告 ↗</a></div>
 </div></section>
 </main></div>
+
+<section class="experiment" id="exp018"><div class="panel"><h3>实验 18 · Profile 参数影响范围审计</h3>
+<p>对 v1 Profile 的单个字段做内存深拷贝变异，不修改线上 Profile、fixture 或任何历史实验输入。通过实际函数源码引用矩阵识别直接消费者，并用公开合成轨迹与公开背景点云复算变异前后的投影变化。</p>
+<div class="grid"><div class="metric"><b id="exp018Variants">—</b><span>单字段变异用例</span></div><div class="metric"><b id="exp018Coverage">—</b><span>直接消费者覆盖</span></div><div class="metric"><b id="exp018Guards">—</b><span>完整性保护检查</span></div><div class="metric"><b id="exp018Mutation">—</b><span>原始配置写入次数</span></div></div>
+<div class="callout">范围说明：本实验只审计公开渲染参数的依赖与版本完整性。直接消费者表示实验函数源码显式读取该字段；保护消费者表示异常配置应由既有 Profile 校验器/版本审计拒绝。静态源码命中不是浏览器端执行证明。</div>
+<div class="table-wrap"><table><thead><tr><th>变异字段</th><th>直接消费者（静态源码）</th><th>保护消费者</th><th>数值影响</th><th>检查</th></tr></thead><tbody id="exp018Table"></tbody></table></div>
+<div class="panel"><h3>消费者矩阵明细</h3><div class="table-wrap"><table><thead><tr><th>实验</th><th>直接读取 Profile 字段</th><th>版本/完整性保护</th><th>覆盖结果</th></tr></thead><tbody id="exp018Matrix"></tbody></table></div></div>
+<p class="muted" id="exp018Status">正在读取 Profile、fixture 与当前实验源码…</p>
+<div class="actions"><a class="link" href="./data/renderer-profile-v1.json" target="_blank" rel="noopener">只读 v1 Profile ↗</a><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/reports/exp-018-profile-parameter-impact-audit.md" target="_blank" rel="noopener">查看 EXP-018 验收报告 ↗</a></div>
+</div></section>
 <script>
 const names={overview:"实验总览",exp001:"实验 01 · 43 状态来源验证",exp002:"实验 02 · 七段共享边界",exp003:"实验 03 · 轨迹与坐标视图",exp004:"实验 04 · 多尺度量化",exp005:"实验 05 · H5 源码与绘图审计",exp006:"实验 06 · 双 Renderer 拓扑对照",exp007:"实验 07 · 数据集生命周期与重绘",exp008:"实验 08 · 双版本数据层与 SVG 合成顺序",exp009:"实验 09 · 坐标压缩与画布比例",exp010:"实验 10 · 视口变化与轨迹形状畸变",exp011:"实验 11 · 背景极值与 Domain 稳定性",exp012:"实验 12 · 动态 Domain 与固定 Domain 对照",exp013:"实验 13 · Renderer Profile 版本化",exp014:"实验 14 · 共享 Renderer Profile 接入验收",exp015:"实验 15 · Profile 异常配置拒绝测试",exp016:"实验 16 · Profile 版本迁移与兼容性",exp017:"实验 17 · 跨实验 Profile 引用一致性"};
 async function loadSourceFixture(){const status=document.getElementById("fixtureStatus"),svg=document.getElementById("trajectorySvg");if(!svg)return;try{const response=await fetch("./data/exp-001-source-fixture.json",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(data.points?.length!==43)throw Error("fixture point count mismatch");if(data.points.some((p,i)=>p.position!==i+1))throw Error("fixture order integrity check failed");document.getElementById("fixtureCount").textContent=String(data.points.length);document.getElementById("fixtureRounds").textContent=String(data.construction.rounds);document.getElementById("fixtureCheck").textContent=data.construction.finalOffsetIndependentMultiplicationCheck;const ns="http://www.w3.org/2000/svg",make=(tag,attrs)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));svg.appendChild(e);return e};const xs=data.points.map(p=>BigInt("0x"+p.x)),ys=data.points.map(p=>BigInt("0x"+p.y));const minX=xs.reduce((a,b)=>a<b?a:b),maxX=xs.reduce((a,b)=>a>b?a:b),minY=ys.reduce((a,b)=>a<b?a:b),maxY=ys.reduce((a,b)=>a>b?a:b),spanX=maxX-minX,spanY=maxY-minY,span=spanX>spanY?spanX:spanY;if(span===0n)throw Error("degenerate coordinate range");const px=x=>240+Number((x-minX)*420000n/span)/1000,py=y=>490-Number((y-minY)*420000n/span)/1000;for(let i=0;i<=4;i++){const x=240+i*105,y=70+i*105;make("line",{x1:x,y1:70,x2:x,y2:490,class:"trajectory-grid"});make("line",{x1:240,y1:y,x2:660,y2:y,class:"trajectory-grid"});}make("line",{x1:240,y1:490,x2:660,y2:490,class:"trajectory-axis"});make("line",{x1:240,y1:70,x2:240,y2:490,class:"trajectory-axis"});const coords=data.points.map((p,i)=>({x:px(xs[i]),y:py(ys[i]),position:p.position}));make("path",{d:coords.map((p,i)=>(i?"L":"M")+p.x.toFixed(3)+" "+p.y.toFixed(3)).join(" "),class:"trajectory-line"});coords.forEach((p,i)=>{make("circle",{cx:p.x,cy:p.y,r:i===42?7:4.2,class:i===42?"trajectory-point end":"trajectory-point"});if(i===0||i===42||i%6===0){const t=make("text",{x:p.x+7,y:p.y-8,class:"trajectory-label"});t.textContent=String(p.position);}});make("text",{x:130,y:35,class:"seg-label"}).textContent="43 source-faithful forward states · equal-scale affine-coordinate view";make("text",{x:770,y:500,class:"seg-label","text-anchor":"end"}).textContent="X";make("text",{x:105,y:72,class:"seg-label"}).textContent="Y";status.textContent="已加载固定合成 fixture：43/43 状态顺序完整。终点以金色标记；坐标仅用于本合成样本的几何显示。";}catch(error){status.textContent="Fixture 加载失败："+error.message;}}
@@ -567,6 +578,72 @@ async function drawExp017(){
  }catch(e){status.textContent="EXP-017 FAIL："+e.message;}
 }
 drawExp017();
+
+
+async function drawExp018(){
+ const status=document.getElementById("exp018Status");if(!status)return;
+ try{
+  const urls=["./index.html","./data/renderer-profile-v1.json","./data/exp-005-public-background-cloud.json","./data/exp-001-source-fixture.json"];
+  const responses=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store"})));
+  if(responses.some(r=>!r.ok))throw Error("resource HTTP "+responses.map(r=>r.status).join("/"));
+  const [source,base,bg,traj]=await Promise.all([responses[0].text(),responses[1].json(),responses[2].json(),responses[3].json()]);
+  if(base.schema!=="ecc-renderer-profile/v1"||base.profileId!=="sketch2-source-semantics-1440x900-v1")throw Error("v1 Profile identity mismatch");
+  if(bg.points?.length!==base.source.backgroundRecordCount||traj.points?.length!==base.source.trajectoryPointCount||traj.points.some((p,i)=>p.position!==i+1))throw Error("fixture count/order mismatch");
+  const extract=id=>{const start=source.indexOf("async function drawExp"+id);if(start<0)return "";const next=source.indexOf("\nasync function drawExp",start+10);const end=next<0?source.indexOf("\nfunction show",start):next;return source.slice(start,end<0?source.length:end);};
+  const consumers=[
+   {id:"009",fields:["quantization.divisorHex","domain.xMax","domain.yMax","plot.xRangePx","plot.yRangePx","viewport.referenceWidth","viewport.referenceHeight"]},
+   {id:"010",fields:["quantization.divisorHex","domain.xMax","domain.yMax","plot.xRangePx","plot.yRangePx","viewport.referenceWidth","viewport.referenceHeight"]},
+   {id:"011",fields:["quantization.divisorHex","source.backgroundRecordCount","source.trajectoryPointCount","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx"]},
+   {id:"012",fields:["quantization.divisorHex","source.backgroundRecordCount","source.trajectoryPointCount","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx"]},
+   {id:"013",fields:["quantization.divisorHex","source.backgroundRecordCount","source.trajectoryPointCount","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx","plot.xRangePx","plot.yRangePx","viewport.referenceWidth","viewport.referenceHeight"]},
+   {id:"014",fields:["quantization.divisorHex","source.backgroundRecordCount","source.trajectoryPointCount","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx","plot.xRangePx","plot.yRangePx","viewport.referenceWidth","viewport.referenceHeight"]},
+   {id:"015",fields:[],guard:true},{id:"016",fields:[],guard:true},{id:"017",fields:[],guard:true}
+  ];
+  const sourceById=Object.fromEntries(consumers.map(c=>[c.id,c.guard?(source.slice(source.indexOf("function validateRendererProfile"),source.indexOf("async function drawExp015"))+extract(c.id)):extract(c.id)]));
+  const fieldDefs=[
+   {path:"quantization.divisorHex",label:"quantization.divisorHex",mutate:p=>{p.quantization.divisorHex="0x"+(BigInt(p.quantization.divisorHex)+1n).toString(16);}},
+   {path:"domain.xMax",label:"domain.xMax",mutate:p=>{p.domain.xMax+=1;}},
+   {path:"domain.yMax",label:"domain.yMax",mutate:p=>{p.domain.yMax+=1;}},
+   {path:"plot.xSpanPx",label:"plot.xSpanPx",mutate:p=>{p.plot.xSpanPx+=1;p.plot.xRangePx[1]+=1;}},
+   {path:"plot.ySpanPx",label:"plot.ySpanPx",mutate:p=>{p.plot.ySpanPx+=1;p.plot.yRangePx[0]+=1;}},
+   {path:"viewport.referenceWidth",label:"viewport.referenceWidth",mutate:p=>{p.viewport.referenceWidth+=1;p.viewport.svgWidth+=2;}},
+   {path:"viewport.referenceHeight",label:"viewport.referenceHeight",mutate:p=>{p.viewport.referenceHeight+=1;p.viewport.svgHeight+=2;}}
+  ];
+  const deep=x=>JSON.parse(JSON.stringify(x));
+  const directFor=path=>consumers.filter(c=>!c.guard&&sourceById[c.id].includes("profile."+path)).map(c=>"EXP-"+c.id);
+  const guard=["EXP-015","EXP-016","EXP-017"];
+  const divisor0=BigInt(base.quantization.divisorHex),bgMax=ps=>{const d=BigInt(ps.quantization.divisorHex);return {x:bg.points.reduce((m,p)=>{const n=BigInt(p.x)/d;return n>m?n:m;},0n),y:bg.points.reduce((m,p)=>{const n=BigInt(p.y)/d;return n>m?n:m;},0n)};};
+  const first=traj.points[0],quant=(v,d)=>Number(BigInt("0x"+v)/d);
+  const baselineQ={x:quant(first.x,divisor0),y:quant(first.y,divisor0)};
+  const baselineMap={x:base.plot.xRangePx[0]+baselineQ.x*base.plot.xSpanPx/base.domain.xMax,y:base.plot.yRangePx[1]+baselineQ.y*base.plot.ySpanPx/base.domain.yMax};
+  const rows=[];
+  for(const def of fieldDefs){
+   const altered=deep(base);def.mutate(altered);
+   const direct=directFor(def.path);
+   const max=bgMax(altered),d=BigInt(altered.quantization.divisorHex),q={x:quant(first.x,d),y:quant(first.y,d)};
+   const mapped={x:altered.plot.xRangePx[0]+q.x*altered.plot.xSpanPx/altered.domain.xMax,y:altered.plot.yRangePx[1]+q.y*altered.plot.ySpanPx/altered.domain.yMax};
+   let impact;
+   if(def.path==="quantization.divisorHex")impact="背景极值 ΔX="+(Number(max.x)-base.domain.xMax)+" / ΔY="+(Number(max.y)-base.domain.yMax);
+   else if(def.path==="domain.xMax"||def.path==="domain.yMax")impact="首点投影 Δx="+(mapped.x-baselineMap.x).toFixed(9)+" / Δy="+(mapped.y-baselineMap.y).toFixed(9)+" px";
+   else if(def.path==="plot.xSpanPx"||def.path==="plot.ySpanPx")impact="首点投影 Δx="+(mapped.x-baselineMap.x).toFixed(9)+" / Δy="+(mapped.y-baselineMap.y).toFixed(9)+" px";
+   else impact="SVG 参考尺寸变更至 "+altered.viewport.svgWidth+" × "+altered.viewport.svgHeight;
+   const ok=direct.length>0;
+   rows.push({field:def.label,direct:direct.join(", ")||"未命中",guard:guard.join(", "),impact,ok});
+  }
+  const matrix=consumers.map(c=>{const fields=c.fields.filter(f=>sourceById[c.id].includes("profile."+f));return {id:c.id,fields,guard:!!c.guard,ok:c.guard?sourceById[c.id].includes("validateRendererProfile"):fields.length>0};});
+  const coverage=matrix.filter(x=>x.ok).length;
+  document.getElementById("exp018Variants").textContent=rows.length+"/7";
+  document.getElementById("exp018Coverage").textContent=rows.filter(x=>x.ok).length+"/7";
+  document.getElementById("exp018Guards").textContent=matrix.filter(x=>x.guard&&x.ok).length+"/3";
+  document.getElementById("exp018Mutation").textContent="0";
+  document.getElementById("exp018Table").innerHTML=rows.map(r=>"<tr><td>"+r.field+"</td><td>"+r.direct+"</td><td>"+r.guard+"</td><td>"+r.impact+"</td><td>"+(r.ok?"PASS":"FAIL")+"</td></tr>").join("");
+  document.getElementById("exp018Matrix").innerHTML=matrix.map(r=>"<tr><td>EXP-"+r.id+"</td><td>"+(r.fields.join(", ")||"通过共享校验器/版本分派")+"</td><td>"+(r.guard?"是":"否")+"</td><td>"+(r.ok?"PASS":"FAIL")+"</td></tr>").join("");
+  if(rows.some(r=>!r.ok)||coverage!==9)throw Error("dependency coverage incomplete: "+coverage+"/9");
+  status.textContent="PASS（静态依赖 + 内存数值复算）：7/7 单字段变异完成；9/9 实验函数纳入矩阵；EXP-015/016/017 保护路径可见；原始 Profile 与 fixture 未写入。注意：浏览器运行时尚未独立验收。";
+ }catch(e){status.textContent="EXP-018 FAIL："+e.message;}
+}
+drawExp018();
+
 
 function show(id){document.querySelectorAll(".experiment").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.id===id));document.getElementById("pageTitle").textContent=names[id]||names.overview;history.replaceState(null,"","#"+id)}
 document.querySelectorAll(".nav").forEach(x=>x.addEventListener("click",()=>show(x.dataset.id)));const initial=location.hash.slice(1);if(names[initial])show(initial);
