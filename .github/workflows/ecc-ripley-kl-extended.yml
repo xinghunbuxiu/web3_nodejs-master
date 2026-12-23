@@ -13,6 +13,7 @@ on:
       - "scripts/exp032-similarity-invariance.mjs"
       - "scripts/exp033-anisotropic-scale-response.mjs"
       - "scripts/exp034-principal-axis-noise-sensitivity.mjs"
+      - "scripts/exp035-axis-conditioning-curve.mjs"
       - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
       - "research/ecc-gallery/data/renderer-profile-v1.json"
       - ".github/workflows/ecc-ripley-kl-extended.yml"
@@ -197,11 +198,34 @@ jobs:
             research/ecc-acceptance/reports/exp-034-principal-axis-noise-sensitivity.md
             research/ecc-gallery/reports/exp-034-principal-axis-noise-sensitivity.md
           if-no-files-found: error
+      - name: Recompute EXP-035 principal-axis conditioning curve
+        run: node scripts/exp035-axis-conditioning-curve.mjs
+      - name: Assert EXP-035 conditioning response
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-035-axis-conditioning-curve.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-035 unique point count mismatch");
+            if(x.method.replicatesPerCondition!==199 || x.rows.length!==12) throw new Error("EXP-035 condition/replicate count mismatch");
+            if(x.rows[0].targetEigenvalueRatio!==1 || x.rows[0].orientationDefined!==false) throw new Error("EXP-035 isotropic orientation guard failed");
+            if(x.rows.at(-1).targetEigenvalueRatio!==3 || x.rows.some(r=>!Number.isFinite(r.axisDeltaP90Deg))) throw new Error("EXP-035 invalid response curve");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload EXP-035 reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-035-axis-conditioning-curve-result
+          path: |
+            research/ecc-acceptance/results/exp-035-axis-conditioning-curve.json
+            research/ecc-gallery/data/exp-035-axis-conditioning-curve.json
+            research/ecc-acceptance/reports/exp-035-axis-conditioning-curve.md
+            research/ecc-gallery/reports/exp-035-axis-conditioning-curve.md
+          if-no-files-found: error
       - name: Commit reproducible result JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json research/ecc-gallery/data/exp-031-local-axis-scale-persistence.json research/ecc-acceptance/reports/exp-031-local-axis-scale-persistence.md research/ecc-gallery/reports/exp-031-local-axis-scale-persistence.md research/ecc-acceptance/results/exp-032-similarity-invariance.json research/ecc-gallery/data/exp-032-similarity-invariance.json research/ecc-acceptance/reports/exp-032-similarity-invariance.md research/ecc-gallery/reports/exp-032-similarity-invariance.md research/ecc-acceptance/results/exp-033-anisotropic-scale-response.json research/ecc-gallery/data/exp-033-anisotropic-scale-response.json research/ecc-acceptance/reports/exp-033-anisotropic-scale-response.md research/ecc-gallery/reports/exp-033-anisotropic-scale-response.md research/ecc-acceptance/results/exp-034-principal-axis-noise-sensitivity.json research/ecc-gallery/data/exp-034-principal-axis-noise-sensitivity.json research/ecc-acceptance/reports/exp-034-principal-axis-noise-sensitivity.md research/ecc-gallery/reports/exp-034-principal-axis-noise-sensitivity.md
+          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json research/ecc-gallery/data/exp-031-local-axis-scale-persistence.json research/ecc-acceptance/reports/exp-031-local-axis-scale-persistence.md research/ecc-gallery/reports/exp-031-local-axis-scale-persistence.md research/ecc-acceptance/results/exp-032-similarity-invariance.json research/ecc-gallery/data/exp-032-similarity-invariance.json research/ecc-acceptance/reports/exp-032-similarity-invariance.md research/ecc-gallery/reports/exp-032-similarity-invariance.md research/ecc-acceptance/results/exp-033-anisotropic-scale-response.json research/ecc-gallery/data/exp-033-anisotropic-scale-response.json research/ecc-acceptance/reports/exp-033-anisotropic-scale-response.md research/ecc-gallery/reports/exp-033-anisotropic-scale-response.md research/ecc-acceptance/results/exp-034-principal-axis-noise-sensitivity.json research/ecc-gallery/data/exp-034-principal-axis-noise-sensitivity.json research/ecc-acceptance/reports/exp-034-principal-axis-noise-sensitivity.md research/ecc-gallery/reports/exp-034-principal-axis-noise-sensitivity.md research/ecc-acceptance/results/exp-035-axis-conditioning-curve.json research/ecc-gallery/data/exp-035-axis-conditioning-curve.json research/ecc-acceptance/reports/exp-035-axis-conditioning-curve.md research/ecc-gallery/reports/exp-035-axis-conditioning-curve.md
           if ! git diff --cached --quiet; then
             git commit -m "research: archive EXP-027 extended Ripley result"
             git pull --rebase origin "${GITHUB_REF_NAME}"
