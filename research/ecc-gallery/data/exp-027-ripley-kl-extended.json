@@ -1,7 +1,7 @@
 {
   "schema": "ecc-ripley-kl-display-result/v1",
   "experiment": "EXP-027",
-  "precision": "Display values rounded to 10 significant decimal places from the successful GitHub Actions artifact; full-precision artifact is linked from the report.",
+  "precision": "Display values rounded to 10 decimal places from the successful GitHub Actions artifact; full-precision artifact is linked from the report.",
   "input": {
     "rawRecords": 2753,
     "uniqueCoordinates": 2648,
