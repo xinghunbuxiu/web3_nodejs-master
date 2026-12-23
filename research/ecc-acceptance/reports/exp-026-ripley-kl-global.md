@@ -1,7 +1,7 @@
 # EXP-026 Ripley K/L 累积空间统计
 
 日期：2026-12-23  
-状态：数值复算完成；GitHub Actions 验收待完成。
+状态：数值复算完成；GitHub Actions PASS（Run 51301422269）。
 
 ## 研究问题
 
@@ -51,4 +51,5 @@ K(r) = 2/[N(N−1)] × Σ(i<j, dᵢⱼ≤r) weight(i,j)
 - 结果 JSON：research/ecc-acceptance/results/exp-026-ripley-kl-global.json（已提交，包含 32 个半径点及同时包络）
 - Gallery：research/ecc-gallery/index.html#exp026
 
-- GitHub Actions：等待队列执行，完成后补录 CI 运行编号与步骤状态。
+- GitHub Actions：PASS，Run [51301422269](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51301422269)；复算、结构断言、结果 artifact 上传均成功。
+- Artifact：[EXP-026 结果包](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51301422269/artifacts/17648717857)。
