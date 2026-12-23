@@ -1,0 +1,34 @@
+name: ECC EXP-054 Near Threshold Replication
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp054-near-threshold-replication.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp054-near-threshold-replication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/exp054-near-threshold-replication.mjs
+      - name: Assert deterministic acceptance
+        run: |
+          node -e "const fs=require('node:fs'); const p='./research/ecc-acceptance/results/exp-054-near-threshold-replication.json'; const d=require(p); const g=fs.readFileSync('./research/ecc-gallery/data/exp-054-near-threshold-replication.json','utf8'); if(d.schema!=='ecc-near-threshold-replication/v1'||d.source.uniqueCoordinates!==2648||d.source.coordinateOrderUsed!==false||d.method.simulationsPerSeed!==4999||d.results.length!==4||d.results.some(x=>x.simulations!==4999||x.observedCellTotal!==2648||x.jointMonteCarloP<0||x.jointMonteCarloP>1)) process.exit(1); if(g!==fs.readFileSync(p,'utf8'))process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp054-near-threshold-replication
+          path: |
+            research/ecc-acceptance/results/exp-054-near-threshold-replication.json
+            research/ecc-gallery/data/exp-054-near-threshold-replication.json
+            research/ecc-gallery/reports/exp-054-near-threshold-replication.md
