@@ -380,3 +380,16 @@ EXP-027 extends the Ripley K/L cumulative spatial test to radius 0.25 with 50 cu
 - [EXP-028 多尺度区域强度检验报告](research/ecc-acceptance/reports/exp-028-multiscale-quadrat.md)
 - [EXP-028 复算结果 JSON](research/ecc-gallery/data/exp-028-multiscale-quadrat.json)
 - [ECC 实验展示页](https://research-ecc-math-validation.ecc-research-gallery.pages.dev/#exp028)
+
+
+## ECC Research EXP-029
+
+- [EXP-029 多相位多方向检验报告](research/ecc-acceptance/reports/exp-029-multiphase-quadrat.md)
+- [EXP-029 结果 JSON](research/ecc-acceptance/results/exp-029-multiphase-quadrat.json)
+- [ECC Gallery EXP-029](https://research-ecc-math-validation.ecc-research-gallery.pages.dev/#exp029)
+
+## ECC Research EXP-030
+
+- [EXP-030 方向性成对空间结构检验报告](research/ecc-acceptance/reports/exp-030-directional-pair-anisotropy.md)
+- [EXP-030 结果 JSON](research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json)
+- [ECC Gallery EXP-030](https://research-ecc-math-validation.ecc-research-gallery.pages.dev/#exp030)
