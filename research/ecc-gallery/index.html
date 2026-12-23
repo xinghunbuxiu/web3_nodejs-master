@@ -610,7 +610,7 @@ async function drawExp018(){
    {path:"viewport.referenceHeight",label:"viewport.referenceHeight",mutate:p=>{p.viewport.referenceHeight+=1;p.viewport.svgHeight+=2;}}
   ];
   const deep=x=>JSON.parse(JSON.stringify(x));
-  const hasField=(id,path)=>{const src=sourceById[id].replaceAll("\\\"profile."+path+"\\\"","").replaceAll("\\'profile."+path+"\\'","");return src.includes("profile."+path)||id==="016"&&src.includes(path);};const directFor=path=>consumers.filter(c=>c.id!=="017"&&hasField(c.id,path)).map(c=>"EXP-"+c.id);
+  const hasField=(id,path)=>{const src=sourceById[id].replaceAll('"profile."+path+'"',"").replaceAll("'profile."+path+"'","");return src.includes("profile."+path)||id==="016"&&src.includes(path);};const directFor=path=>consumers.filter(c=>c.id!=="017"&&hasField(c.id,path)).map(c=>"EXP-"+c.id);
   const guard=["EXP-015","EXP-016","EXP-017"];
   const divisor0=BigInt(base.quantization.divisorHex),bgMax=ps=>{const d=BigInt(ps.quantization.divisorHex);return {x:bg.points.reduce((m,p)=>{const n=BigInt(p.x)/d;return n>m?n:m;},0n),y:bg.points.reduce((m,p)=>{const n=BigInt(p.y)/d;return n>m?n:m;},0n)};};
   const first=traj.points[0],quant=(v,d)=>Number(BigInt("0x"+v)/d);
