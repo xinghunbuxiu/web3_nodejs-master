@@ -73,3 +73,15 @@
 ## 结论
 
 EXP-019 把参数消费者清单和严格拒绝行为固化为回归基线。后续任何 Profile 参数变更，都必须显式更新消费者基线或发布新的 Profile 版本；如果旧 Profile 的既定契约发生漂移，门禁应失败，而不是自动修复或兼容降级。
+
+
+## 自动化执行结果
+
+- GitHub Actions workflow：`ECC Profile Regression Gate`。
+- Run ID：`51239316215`；Job ID：`158271596727`。
+- 运行分支：`research/ecc-math-validation`；执行提交：`d3f995110baf0ddb1a23b40873f10f5ddd1a646b`。
+- 结果：`success`；Node 20 回归脚本实际执行完成。
+- 日志摘要：`directConsumerFields=7`、`consumerMatches=7`、`invalidMutationsRejected=7`、`versionChecks=4`、`originalFilesMutated=0`。
+- [查看 GitHub Actions 运行记录](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51239316215)。
+
+本次首次将回归门禁落为独立 Node 脚本，并由仅监听 ECC Gallery/Profile/fixture 变更路径的 branch-scoped workflow 执行。CI 通过是脚本与生产校验器的实际执行证据；不等同于浏览器端页面 DOM 已执行。
