@@ -1,0 +1,54 @@
+name: ECC EXP-044 Counterfactual Covariance Attribution
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp044-counterfactual-covariance-attribution.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp044-counterfactual-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp044-counterfactual-attribution
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-044
+        run: node scripts/exp044-counterfactual-covariance-attribution.mjs
+      - name: Assert decomposition, identity, and synchronized results
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-044-counterfactual-covariance-attribution.json','utf8'));
+          const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-044-counterfactual-covariance-attribution.json','utf8'));
+          if(d.experiment!=='EXP-044'||d.input.uniqueCoordinates!==2648||d.rows.length!==72) throw new Error('schema/input mismatch');
+          if(d.method.replicatesPerCondition!==99||d.method.totalReplicates!==7128) throw new Error('replicate mismatch');
+          if(!Number.isFinite(d.summary.medianCancellationRatio)||d.summary.opposingComponentReplicates<0) throw new Error('summary invalid');
+          for(const r of d.rows){
+            for(const k of ['crossOnly','displacementOnly','combined','interaction','actual']) for(const q of ['median','p90','max']) if(!Number.isFinite(r[k][q])) throw new Error('non-finite '+k+'.'+q);
+            if(r.combinedVsActualIdentityReplicates!==99) throw new Error('combined counterfactual differs from observed PCA');
+            if(r.opposingComponentReplicates<0||r.opposingComponentReplicates>99) throw new Error('opposition count invalid');
+            if(r.medianCancellationRatio<0||r.medianCancellationRatio>1.000001) throw new Error('cancellation ratio out of range');
+          }
+          if(JSON.stringify(d)!==JSON.stringify(g)) throw new Error('acceptance/gallery results diverged');
+          console.log('PASS: 2648 points, 72 conditions, 7128 simulations, component counterfactuals, actual-PCA identity, synchronized results');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp044-counterfactual-covariance-attribution
+          path: |
+            research/ecc-acceptance/results/exp-044-counterfactual-covariance-attribution.json
+            research/ecc-gallery/data/exp-044-counterfactual-covariance-attribution.json
+            research/ecc-acceptance/reports/exp-044-counterfactual-covariance-attribution.md
+            research/ecc-gallery/reports/exp-044-counterfactual-covariance-attribution.md
