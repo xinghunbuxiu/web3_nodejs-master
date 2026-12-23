@@ -33,6 +33,7 @@ jobs:
           const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-046-displacement-field-attribution.json','utf8'));
           if(d.experiment!=='EXP-046'||d.input.uniqueCoordinates!==2648||d.rows.length!==216) throw new Error('schema/input mismatch');
           if(d.method.replicatesPerCondition!==99||d.method.totalReplicates!==21384) throw new Error('replicate mismatch');
+          if(!d.method.pairedDesign?.includes('same contaminated point subsets')) throw new Error('paired selection control missing');
           if([...new Set(d.rows.map(r=>r.spatialPattern))].sort().join(',')!=='edge,local,random') throw new Error('spatial strata missing');
           if([...new Set(d.rows.map(r=>r.vectorField))].sort().join(',')!=='coherent,independent-isotropic,local-axis,radial-outward') throw new Error('vector fields missing');
           for(const r of d.rows){
