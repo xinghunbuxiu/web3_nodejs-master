@@ -601,7 +601,7 @@ async function drawExp018(){
   ];
   const validatorSource=source.slice(source.indexOf("function validateRendererProfile"),source.indexOf("async function drawExp015"));const sourceById=Object.fromEntries(consumers.map(c=>[c.id,c.guard?(c.id==="017"?extract(c.id):validatorSource+extract(c.id)):extract(c.id)]));
   const fieldDefs=[
-   {path:"quantization.divisorHex",label:"quantization.divisorHex",mutate:p=>{p.quantization.divisorHex="0x"+(BigInt(p.quantization.divisorHex)+1n).toString(16);}},
+   {path:"quantization.divisorHex",label:"quantization.divisorHex",mutate:p=>{p.quantization.divisorHex="0x"+(BigInt(p.quantization.divisorHex)*2n).toString(16);}},
    {path:"domain.xMax",label:"domain.xMax",mutate:p=>{p.domain.xMax+=1;}},
    {path:"domain.yMax",label:"domain.yMax",mutate:p=>{p.domain.yMax+=1;}},
    {path:"plot.xSpanPx",label:"plot.xSpanPx",mutate:p=>{p.plot.xSpanPx+=1;p.plot.xRangePx[1]+=1;}},
