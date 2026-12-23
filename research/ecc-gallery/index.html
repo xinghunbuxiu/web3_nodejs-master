@@ -486,8 +486,8 @@ async function drawExp016(){
   rows.push(["新 v2 识别","独立 v2 文件 + projection 元数据","PASS","v2 专属字段严格校验"]);
   const map=(profile,p)=>{
    const q=BigInt("0x"+p.x)/BigInt(profile.quantization.divisorHex),r=BigInt("0x"+p.y)/BigInt(profile.quantization.divisorHex);
-   const x=profile.plot.xRangePx[0]+Number(q-BigInt(profile.domain.xMin))*profile.plot.xSpanPx/(profile.domain.xMax-profile.domain.xMin);
-   const y=profile.plot.yRangePx[0]+Number(r-BigInt(profile.domain.yMin))*profile.plot.ySpanPx/(profile.domain.yMax-profile.domain.yMin);
+   const x=profile.plot.xRangePx[0]+Number(q-BigInt(profile.domain.xMin))*(profile.plot.xRangePx[1]-profile.plot.xRangePx[0])/(profile.domain.xMax-profile.domain.xMin);
+   const y=profile.plot.yRangePx[0]+Number(r-BigInt(profile.domain.yMin))*(profile.plot.yRangePx[1]-profile.plot.yRangePx[0])/(profile.domain.yMax-profile.domain.yMin);
    return [x,y];
   };
   let maxDelta=0;
