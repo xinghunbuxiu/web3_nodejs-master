@@ -1,0 +1,296 @@
+{
+  "schema": "ecc-directional-pair-anisotropy-global-result/v1",
+  "experiment": "EXP-030",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "duplicateRecords": 105,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateDomain": "normalized unit square [0,1]^2",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "distanceShells": [
+      [
+        0.02,
+        0.04
+      ],
+      [
+        0.04,
+        0.06
+      ],
+      [
+        0.06,
+        0.1
+      ],
+      [
+        0.1,
+        0.16
+      ],
+      [
+        0.16,
+        0.24
+      ],
+      [
+        0.24,
+        0.36
+      ]
+    ],
+    "angularSectors": 8,
+    "angularSectorWidthDegrees": 22.5,
+    "angularConvention": "undirected pair orientation modulo 180 degrees",
+    "pairSamplesPerCloud": 120000,
+    "pairSampling": "uniform ordered distinct point indices, sampled with replacement",
+    "edgeCorrection": "translation correction weight 1/((1-|dx|)(1-|dy|))",
+    "cellStatistic": "weighted pair sum per distance-shell/angular-sector cell, standardized using independent pilot null mean and sample SD",
+    "globalStatistic": "maximum absolute standardized cell residual across all 48 cells",
+    "pilotSimulations": 199,
+    "calibrationSimulations": 999,
+    "calibration": "independent fixed-seed uniform point clouds; same pair-sampling and edge-correction pipeline; global 95th percentile; Monte Carlo p=(1+exceedances)/(999+1)",
+    "seedFamilies": [
+      "0x30a1xxxx",
+      "0x30a2xxxx",
+      "0x30a3xxxx",
+      "0x30a4xxxx",
+      "0x30a5xxxx"
+    ]
+  },
+  "summary": {
+    "observedGlobalMaxAbsZ": 2.01618114592422,
+    "criticalValue95": 3.3676398846899906,
+    "globalMonteCarloPValue": 0.899,
+    "calibrationExceedances": 898,
+    "calibrationCount": 999,
+    "globalRejectAt05": false
+  },
+  "byDistanceShell": [
+    {
+      "distanceRange": [
+        0.02,
+        0.04
+      ],
+      "maxAbsZ": 2.01618114592422,
+      "dominantSector": 5,
+      "sectorWeightedShare": [
+        0.10595526088410753,
+        0.1280460251281609,
+        0.12545757654347295,
+        0.1349811825482893,
+        0.13281360292732536,
+        0.1040350751058849,
+        0.1281630166054236,
+        0.14054826025733547
+      ],
+      "sectorZ": [
+        -1.8060179734820963,
+        -0.7938181954917963,
+        -0.924405303706934,
+        -0.4975844875549154,
+        -0.5344466752136818,
+        -2.01618114592422,
+        -0.9335366058516004,
+        -0.2727516880764909
+      ],
+      "rawPairCounts": [
+        40,
+        48,
+        47,
+        51,
+        50,
+        39,
+        48,
+        53
+      ]
+    },
+    {
+      "distanceRange": [
+        0.04,
+        0.06
+      ],
+      "maxAbsZ": 1.7151437978370496,
+      "dominantSector": 4,
+      "sectorWeightedShare": [
+        0.1265762460658316,
+        0.11711995524692471,
+        0.1112832757903294,
+        0.12254456568191785,
+        0.14310741410425498,
+        0.12096563473652455,
+        0.12481199699631368,
+        0.13359091137790313
+      ],
+      "sectorZ": [
+        0.3276103366751684,
+        -0.5455482221786532,
+        -0.8176061157996662,
+        -0.0737174771395206,
+        1.7151437978370496,
+        -0.027703306337560272,
+        0.12604064267750553,
+        0.8228720642750172
+      ],
+      "rawPairCounts": [
+        92,
+        84,
+        80,
+        89,
+        104,
+        87,
+        90,
+        97
+      ]
+    },
+    {
+      "distanceRange": [
+        0.06,
+        0.1
+      ],
+      "maxAbsZ": 1.5422411203635902,
+      "dominantSector": 2,
+      "sectorWeightedShare": [
+        0.1293830091141023,
+        0.12460778914710717,
+        0.11392686196106346,
+        0.12851334131007158,
+        0.133514001795933,
+        0.11767115959864868,
+        0.1320780498225851,
+        0.12030578725048856
+      ],
+      "sectorZ": [
+        0.355273097242573,
+        -0.3272163117166417,
+        -1.5422411203635902,
+        0.13839598381211465,
+        0.7846680126473777,
+        -1.1851431529497727,
+        0.48848724450349823,
+        -0.7032804282212675
+      ],
+      "rawPairCounts": [
+        277,
+        263,
+        240,
+        275,
+        286,
+        248,
+        278,
+        258
+      ]
+    },
+    {
+      "distanceRange": [
+        0.1,
+        0.16
+      ],
+      "maxAbsZ": 1.54694583061277,
+      "dominantSector": 3,
+      "sectorWeightedShare": [
+        0.11902333537454608,
+        0.12285465087078165,
+        0.1302811654630849,
+        0.13234204470349095,
+        0.11795981468107317,
+        0.11849624099059025,
+        0.1281528248120956,
+        0.13088992310433728
+      ],
+      "sectorZ": [
+        -1.2040224885200908,
+        -0.32423212710449345,
+        1.086451264507876,
+        1.54694583061277,
+        -1.3513037137915502,
+        -1.2394905449346527,
+        0.7847334133434721,
+        1.2210453555652747
+      ],
+      "rawPairCounts": [
+        596,
+        597,
+        634,
+        663,
+        591,
+        577,
+        622,
+        656
+      ]
+    },
+    {
+      "distanceRange": [
+        0.16,
+        0.24
+      ],
+      "maxAbsZ": 1.3669443730526911,
+      "dominantSector": 3,
+      "sectorWeightedShare": [
+        0.12295064266311406,
+        0.12071257877286051,
+        0.13023591890751565,
+        0.13147248656336752,
+        0.12362465528423401,
+        0.12143627824591029,
+        0.12571053312425579,
+        0.12385690643874218
+      ],
+      "sectorZ": [
+        -0.6544762139041781,
+        -1.3127435814725965,
+        1.08436944850496,
+        1.3669443730526911,
+        -0.5526046640517016,
+        -1.1026098497703674,
+        0.04348527304421159,
+        -0.5218017778833712
+      ],
+      "rawPairCounts": [
+        1134,
+        1069,
+        1151,
+        1213,
+        1142,
+        1077,
+        1111,
+        1142
+      ]
+    },
+    {
+      "distanceRange": [
+        0.24,
+        0.36
+      ],
+      "maxAbsZ": 0.8575145881171352,
+      "dominantSector": 3,
+      "sectorWeightedShare": [
+        0.12500368684999147,
+        0.12722526310547375,
+        0.12437504507632936,
+        0.1279376493566101,
+        0.12582159980738053,
+        0.12260996306322416,
+        0.12469087369959676,
+        0.12233591904139382
+      ],
+      "sectorZ": [
+        0.039012712015435304,
+        0.7707048752713752,
+        -0.197225575186797,
+        0.8575145881171352,
+        0.15850562138859975,
+        -0.7078920080227851,
+        -0.08024679886580907,
+        -0.8177233804577831
+      ],
+      "rawPairCounts": [
+        2246,
+        2151,
+        2100,
+        2292,
+        2259,
+        2066,
+        2108,
+        2199
+      ]
+    }
+  ]
+}
