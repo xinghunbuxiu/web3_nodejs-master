@@ -355,3 +355,11 @@ key=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855=== 0x41aD2b
 随机找一组数 计算出最后一个点 作为p2
 
 使用P1-p2	那么得到的结果便是两组数的差异 那么p2 是我自己构造的 k 是 已知的，那么如果知道了 两者之差 变可以求出P1 的 k
+
+## ECC Research Lab（持续实验目录）
+
+实验 01–026 的固定导航与展示页位于 [research/ecc-gallery/index.html](research/ecc-gallery/index.html)。本轮新增 EXP-026：Ripley K/L 累积空间统计，使用 2,648 个唯一公开坐标、32 个累计半径、199 组 Pilot 与 499 组独立 Calibration；CI 结果以工作流运行记录和生成的 JSON artifact 为准。研究仅涉及公开坐标的空间统计，不进行私钥或秘密标量反推。
+
+- 复算脚本：[scripts/exp026-ripley-kl-global.mjs](scripts/exp026-ripley-kl-global.mjs)
+- 工作流：[.github/workflows/ecc-ripley-kl.yml](.github/workflows/ecc-ripley-kl.yml)
+- Gallery：[ECC Research Lab](research/ecc-gallery/index.html#exp026)
