@@ -29,3 +29,13 @@ EXP-009、010、012、013、014、015 使用 `renderer-profile-v1.json`；EXP-01
 8 个实验函数均按声明读取正确版本；EXP-011 硬编码漂移数为 0；v1/v2 身份有效；fixture 完整性通过。
 
 本报告描述的是已加入页面的运行时审计逻辑。普通浏览器实际执行前，不将其标记为运行时 PASS。
+
+## 部署记录
+
+- Pages 项目：`ecc-research-gallery`（复用原项目）。
+- Deployment ID：`10d3813a-806b-4d8a-9ad2-e60901d1bfac`。
+- Preview URL：`https://10d3813a.ecc-research-gallery.pages.dev`。
+- 分支：`research/ecc-math-validation`；触发提交：`14c22333a40c5591a327be9592b886c941d42020`；`commit_dirty=false`。
+- Cloudflare Deployment detail：`deploy / success`。
+- BLAKE3 empty/abc 标准向量通过；check-missing 无缺失资源；本次复用现有 v1/v2 Profile 与两份 fixture 资源，index 资源键 `09633ef1926e4484a73239d274fa2c10`。
+- 普通浏览器运行与截图仍需单独验收；Cloudflare API 部署成功不等于页面 JS 运行 PASS。
