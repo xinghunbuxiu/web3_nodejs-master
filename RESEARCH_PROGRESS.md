@@ -8,37 +8,25 @@
 
 - 匹配的 Actions 运行：**55**
 - 成功运行：**47**
-- JSON 文件：**117**
-- 原始记录：**25521**
-- 有效记录：**8552**
+- JSON 文件：**15**
+- 原始记录：**19521**
+- 有效记录：**2552**
 - 跳过记录：**1195**
 
 ## 2. Full-window consensus 实测指标
 
 | 真实共享点数 | 有效记录 | Top-1 | 中位真实排名 |
 |---:|---:|---:|---:|
-| 3 | 2268 | 71.1% | 1.00 |
-| 4 | 2540 | 91.7% | 1.00 |
-| 5 | 2092 | 97.0% | 1.00 |
-| 6 | 1652 | 98.0% | 1.00 |
+| 3 | 780 | 68.3% | 1.00 |
+| 4 | 692 | 91.0% | 1.00 |
+| 5 | 652 | 97.9% | 1.00 |
+| 6 | 428 | 99.3% | 1.00 |
 
-- 总体 Top-1：**88.8%**（7590/8552）
+- 总体 Top-1：**87.2%**（2226/2552）
 - 中位真实排名：**1.00**
-- 共享点数不少于 4 的 Top-1：**95.1%**（5977/6284）
-- 错误排名中 score margin 为 0：**859/962**
+- 共享点数不少于 4 的 Top-1：**95.5%**（1693/1772）
+- 错误排名中 score margin 为 0：**289/326**
 - 同一合成轨迹可能在不同网格、丢失率和连接边界下重复采样；记录数不等于独立轨迹数。
-
-## 3. 置信度拒绝机制（冻结阈值 0.005）
-
-- 新种子测试记录：**6000**
-- 接受：**4278**；拒绝：**1722**；覆盖率：**71.3%**
-- 接受集 Top-1：**100.0%**（4278/4278）
-| 共享点数 | 测试数 | 接受数 | 接受集 Top-1 |
-|---:|---:|---:|---:|
-| 3 | 1488 | 966 | 100.0% |
-| 4 | 1848 | 1452 | 100.0% |
-| 5 | 1440 | 1062 | 100.0% |
-| 6 | 1224 | 798 | 100.0% |
 
 ## 4. Actions 运行记录
 
@@ -118,15 +106,33 @@
 
 ## 7. 采集警告
 
-- JSON parse run=51345594022 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51345594022 name=ecc-source-seven-piece-visualization-51345594022
-- JSON parse run=51345432514 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51345432514 name=ecc-source-seven-piece-visualization-51345432514
-- JSON parse run=51345421863 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51345421863 name=ecc-source-seven-piece-visualization-51345421863
-- JSON parse run=51345414324 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51345414324 name=ecc-source-seven-piece-visualization-51345414324
-- JSON parse run=51345407159 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51345407159 name=ecc-source-seven-piece-visualization-51345407159
-- JSON parse run=51345398364 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51345398364 name=ecc-source-seven-piece-visualization-51345398364
+- List artifacts run=51346467913: HTTP Error 403: Forbidden
+- List artifacts run=51346468028: HTTP Error 403: Forbidden
+- List artifacts run=51346467916: HTTP Error 403: Forbidden
+- List artifacts run=51345593875: HTTP Error 403: Forbidden
+- List artifacts run=51345594315: HTTP Error 403: Forbidden
+- List artifacts run=51345593898: HTTP Error 403: Forbidden
+- List artifacts run=51345593825: HTTP Error 403: Forbidden
+- List artifacts run=51345593905: HTTP Error 403: Forbidden
+- List artifacts run=51345594022: HTTP Error 403: Forbidden
+- List artifacts run=51345530585: HTTP Error 403: Forbidden
+- List artifacts run=51345530623: HTTP Error 403: Forbidden
+- List artifacts run=51345530582: HTTP Error 403: Forbidden
+- List artifacts run=51345530574: HTTP Error 403: Forbidden
+- List artifacts run=51345530464: HTTP Error 403: Forbidden
+- List artifacts run=51345432586: HTTP Error 403: Forbidden
+- List artifacts run=51345433032: HTTP Error 403: Forbidden
+- List artifacts run=51345432421: HTTP Error 403: Forbidden
+- List artifacts run=51345432596: HTTP Error 403: Forbidden
+- List artifacts run=51345432581: HTTP Error 403: Forbidden
+- List artifacts run=51345432514: HTTP Error 403: Forbidden
+- List artifacts run=51345421949: HTTP Error 403: Forbidden
+- List artifacts run=51345421632: HTTP Error 403: Forbidden
+- List artifacts run=51345421746: HTTP Error 403: Forbidden
+- List artifacts run=51345421685: HTTP Error 403: Forbidden
+- List artifacts run=51345421749: HTTP Error 403: Forbidden
+- List artifacts run=51345421863: HTTP Error 403: Forbidden
+- List artifacts run=51345414344: HTTP Error 403: Forbidden
+- List artifacts run=51345414347: HTTP Error 403: Forbidden
+- List artifacts run=51345414313: HTTP Error 403: Forbidden
+- List artifacts run=51345414359: HTTP Error 403: Forbidden
