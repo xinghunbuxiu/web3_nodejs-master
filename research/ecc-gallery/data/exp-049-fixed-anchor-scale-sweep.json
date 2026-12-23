@@ -1,0 +1,247 @@
+{
+  "schema": "ecc-fixed-anchor-scale-sweep/v1",
+  "experiment": "EXP-049",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false,
+    "knownPointSelection": "first coordinate in deterministic deduplicated fixture iteration; public sample only"
+  },
+  "method": {
+    "transform": "X' = P + s(X-P)",
+    "exponents": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scales": [
+      0.125,
+      0.25,
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "identityScale": 1,
+    "identityExponent": 0,
+    "sampledPoints": 120,
+    "viewport": "fixed [0,1] × [0,1]; no per-view normalization"
+  },
+  "anchors": [
+    {
+      "id": "centroid",
+      "label": "点云质心",
+      "point": [
+        0.5016712581245861,
+        0.49047226588236065
+      ],
+      "kind": "derived",
+      "rows": [
+        {
+          "exponent": -3,
+          "scale": 0.125,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": -2,
+          "scale": 0.25,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": -1,
+          "scale": 0.5,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 0,
+          "scale": 1,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 1,
+          "scale": 2,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 2,
+          "scale": 4,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 3,
+          "scale": 8,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 4,
+          "scale": 16,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 5,
+          "scale": 32,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        }
+      ]
+    },
+    {
+      "id": "bounds-center",
+      "label": "包围盒中心",
+      "point": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "kind": "derived",
+      "rows": [
+        {
+          "exponent": -3,
+          "scale": 0.125,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": -2,
+          "scale": 0.25,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": -1,
+          "scale": 0.5,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 0,
+          "scale": 1,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 1,
+          "scale": 2,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 2,
+          "scale": 4,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 3,
+          "scale": 8,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 4,
+          "scale": 16,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 5,
+          "scale": 32,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        }
+      ]
+    },
+    {
+      "id": "known-point",
+      "label": "固定公开样本点",
+      "point": [
+        0.47605964039340204,
+        0.28232133825732636
+      ],
+      "kind": "observed",
+      "sourceIndex": 0,
+      "rows": [
+        {
+          "exponent": -3,
+          "scale": 0.125,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": -2,
+          "scale": 0.25,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": -1,
+          "scale": 0.5,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 0,
+          "scale": 1,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 1,
+          "scale": 2,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 2,
+          "scale": 4,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 3,
+          "scale": 8,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 4,
+          "scale": 16,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        },
+        {
+          "exponent": 5,
+          "scale": 32,
+          "anchorDrift": 0,
+          "maxRadialRatioError": 0
+        }
+      ]
+    }
+  ],
+  "acceptance": {
+    "uniqueCoordinates": 2648,
+    "identityScalePresent": true,
+    "allAnchorDriftBelow1eMinus14": true,
+    "allRadialRatiosWithin1eMinus12": true
+  },
+  "conclusion": "Repeated scaling by 1/2 approaches the anchor and never reaches scale 1 in a finite number of halvings. Scale 1 is the identity layer (s=1, exponent 0). Scaling around any fixed anchor preserves that anchor and multiplies every distance from it by s. This is a general Euclidean similarity property, not evidence about ECC group operations or a private scalar."
+}
