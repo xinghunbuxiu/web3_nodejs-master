@@ -1,0 +1,364 @@
+{
+  "schema": "ecc-directional-density/v1",
+  "experiment": "EXP-051",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "angularSectors": 16,
+    "radialBands": "four equal-width bands of each anchor's maximum observed radius",
+    "nullModel": "uniform points sampled inside the observed point-cloud bounding rectangle; anchor held fixed",
+    "simulations": 499,
+    "randomGenerator": "deterministic 32-bit LCG; independent seed per anchor"
+  },
+  "bounds": {
+    "minX": 0.0000926033768728317,
+    "maxX": 1,
+    "minY": 0.00048381094157052477,
+    "maxY": 1
+  },
+  "anchors": [
+    {
+      "anchorId": "centroid",
+      "label": "质心",
+      "anchor": [
+        0.5016712581245861,
+        0.49047226588236065
+      ],
+      "sectorCounts": [
+        155,
+        176,
+        209,
+        126,
+        141,
+        206,
+        166,
+        140,
+        131,
+        217,
+        194,
+        134,
+        134,
+        180,
+        190,
+        149
+      ],
+      "simulationExpectedCounts": [
+        136.481,
+        193.768,
+        201.788,
+        141.99,
+        142.868,
+        200.707,
+        195.447,
+        137.062,
+        137.725,
+        194.347,
+        185.776,
+        133.325,
+        130.908,
+        186.19,
+        192.976,
+        136.643
+      ],
+      "sectorStandardScores": [
+        1.664,
+        -1.374,
+        0.545,
+        -1.428,
+        -0.157,
+        0.368,
+        -2.182,
+        0.259,
+        -0.552,
+        1.673,
+        0.635,
+        0.062,
+        0.285,
+        -0.486,
+        -0.221,
+        1.069
+      ],
+      "maxAbsStandardScore": 2.1817,
+      "monteCarloMaxStatisticP": 0.4,
+      "radialBandSectorCounts": [
+        {
+          "normalizedRadiusRange": [
+            0,
+            0.25
+          ],
+          "counts": [
+            20,
+            17,
+            13,
+            17,
+            13,
+            18,
+            10,
+            23,
+            15,
+            17,
+            16,
+            12,
+            16,
+            7,
+            15,
+            16
+          ],
+          "total": 245
+        },
+        {
+          "normalizedRadiusRange": [
+            0.25,
+            0.5
+          ],
+          "counts": [
+            55,
+            45,
+            64,
+            43,
+            62,
+            55,
+            50,
+            54,
+            44,
+            54,
+            48,
+            47,
+            53,
+            45,
+            45,
+            57
+          ],
+          "total": 821
+        },
+        {
+          "normalizedRadiusRange": [
+            0.5,
+            0.75
+          ],
+          "counts": [
+            79,
+            69,
+            73,
+            65,
+            61,
+            80,
+            65,
+            63,
+            72,
+            81,
+            88,
+            75,
+            65,
+            89,
+            89,
+            76
+          ],
+          "total": 1190
+        },
+        {
+          "normalizedRadiusRange": [
+            0.75,
+            1
+          ],
+          "counts": [
+            1,
+            45,
+            59,
+            1,
+            5,
+            53,
+            41,
+            0,
+            0,
+            65,
+            42,
+            0,
+            0,
+            39,
+            41,
+            0
+          ],
+          "total": 392
+        }
+      ]
+    },
+    {
+      "anchorId": "bounds-center",
+      "label": "包围盒中心",
+      "anchor": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "sectorCounts": [
+        158,
+        189,
+        191,
+        123,
+        132,
+        201,
+        171,
+        138,
+        123,
+        216,
+        207,
+        138,
+        137,
+        188,
+        187,
+        149
+      ],
+      "simulationExpectedCounts": [
+        136.325,
+        194.259,
+        193.188,
+        137.439,
+        137.359,
+        194.741,
+        194.383,
+        136.832,
+        137.575,
+        194.118,
+        191.998,
+        137.142,
+        137.425,
+        194.659,
+        193.427,
+        137.13
+      ],
+      "sectorStandardScores": [
+        1.882,
+        -0.384,
+        -0.161,
+        -1.268,
+        -0.466,
+        0.474,
+        -1.776,
+        0.102,
+        -1.306,
+        1.641,
+        1.104,
+        0.076,
+        -0.037,
+        -0.502,
+        -0.473,
+        1.028
+      ],
+      "maxAbsStandardScore": 1.8818,
+      "monteCarloMaxStatisticP": 0.6,
+      "radialBandSectorCounts": [
+        {
+          "normalizedRadiusRange": [
+            0,
+            0.25
+          ],
+          "counts": [
+            21,
+            18,
+            12,
+            16,
+            13,
+            19,
+            8,
+            20,
+            17,
+            16,
+            18,
+            13,
+            15,
+            10,
+            8,
+            20
+          ],
+          "total": 244
+        },
+        {
+          "normalizedRadiusRange": [
+            0.25,
+            0.5
+          ],
+          "counts": [
+            52,
+            54,
+            53,
+            43,
+            57,
+            58,
+            53,
+            54,
+            35,
+            56,
+            48,
+            46,
+            49,
+            43,
+            47,
+            52
+          ],
+          "total": 800
+        },
+        {
+          "normalizedRadiusRange": [
+            0.5,
+            0.75
+          ],
+          "counts": [
+            84,
+            66,
+            73,
+            63,
+            61,
+            76,
+            65,
+            63,
+            70,
+            77,
+            89,
+            77,
+            73,
+            85,
+            82,
+            76
+          ],
+          "total": 1180
+        },
+        {
+          "normalizedRadiusRange": [
+            0.75,
+            1
+          ],
+          "counts": [
+            1,
+            51,
+            53,
+            1,
+            1,
+            48,
+            45,
+            1,
+            1,
+            67,
+            52,
+            2,
+            0,
+            50,
+            50,
+            1
+          ],
+          "total": 424
+        }
+      ]
+    }
+  ],
+  "interpretation": {
+    "rectangularBoundaryAccountedFor": true,
+    "monteCarloPIsDescriptiveNotCryptographic": true
+  },
+  "conclusion": "A flat 1/16 angular expectation is inappropriate for a rectangular observation window. Against a uniform-in-bounding-rectangle Monte Carlo baseline, neither anchor shows a significant global directional-density departure in this descriptive test. This does not establish cryptographic structure or a special center."
+}
