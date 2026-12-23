@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T12:05:42.641863+00:00",
+  "generated_at": "2026-12-23T12:09:22.969185+00:00",
   "branch": "research/ecc-math-validation",
   "run_count": 59,
-  "json_files": 57,
+  "json_files": 66,
   "raw_records": 19521,
   "valid_records": 2552,
   "skipped_records": 1195,
@@ -277,17 +277,6 @@
       "head_sha": "4b739d56bf0e5f7f10ca1548be7b4692886e7fc7"
     },
     {
-      "id": 51326494797,
-      "name": "ECC full-window boundary consensus audit",
-      "path": ".github/workflows/ecc-full-window-consensus-audit.yml",
-      "status": "queued",
-      "conclusion": null,
-      "created_at": "2026-12-23T11:58:06Z",
-      "updated_at": "2026-12-23T11:58:06Z",
-      "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494797",
-      "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
-    },
-    {
       "id": 51326494748,
       "name": "ECC full-window consensus independent holdout",
       "path": ".github/workflows/ecc-full-window-consensus-holdout.yml",
@@ -296,28 +285,6 @@
       "created_at": "2026-12-23T11:58:06Z",
       "updated_at": "2026-12-23T11:58:06Z",
       "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494748",
-      "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
-    },
-    {
-      "id": 51326494621,
-      "name": "ECC affine segment distortion audit",
-      "path": ".github/workflows/ecc-affine-distortion-audit.yml",
-      "status": "queued",
-      "conclusion": null,
-      "created_at": "2026-12-23T11:58:06Z",
-      "updated_at": "2026-12-23T11:58:06Z",
-      "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494621",
-      "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
-    },
-    {
-      "id": 51326494681,
-      "name": "ECC missing boundary observations audit",
-      "path": ".github/workflows/ecc-missing-boundary-audit.yml",
-      "status": "queued",
-      "conclusion": null,
-      "created_at": "2026-12-23T11:58:06Z",
-      "updated_at": "2026-12-23T11:58:06Z",
-      "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494681",
       "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
     },
     {
@@ -332,14 +299,47 @@
       "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
     },
     {
+      "id": 51326494621,
+      "name": "ECC affine segment distortion audit",
+      "path": ".github/workflows/ecc-affine-distortion-audit.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-23T11:58:06Z",
+      "updated_at": "2026-12-23T12:07:20Z",
+      "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494621",
+      "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
+    },
+    {
+      "id": 51326494681,
+      "name": "ECC missing boundary observations audit",
+      "path": ".github/workflows/ecc-missing-boundary-audit.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-23T11:58:06Z",
+      "updated_at": "2026-12-23T12:07:14Z",
+      "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494681",
+      "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
+    },
+    {
       "id": 51326494723,
       "name": "ECC boundary discovery with spurious observations",
       "path": ".github/workflows/ecc-spurious-boundary-audit.yml",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-23T11:58:06Z",
-      "updated_at": "2026-12-23T11:58:06Z",
+      "updated_at": "2026-12-23T12:08:16Z",
       "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494723",
+      "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
+    },
+    {
+      "id": 51326494797,
+      "name": "ECC full-window boundary consensus audit",
+      "path": ".github/workflows/ecc-full-window-consensus-audit.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-23T11:58:06Z",
+      "updated_at": "2026-12-23T12:08:29Z",
+      "html_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51326494797",
       "head_sha": "8608c050d3be9db64a884b877df8cf7ff696caba"
     },
     {
@@ -664,6 +664,15 @@
   ],
   "warnings": [],
   "sources": [
+    "run-51326494621/ecc-seven-piece-affine-distortion-51326494621/seed-20270212.json",
+    "run-51326494621/ecc-seven-piece-affine-distortion-51326494621/seed-20270213.json",
+    "run-51326494621/ecc-seven-piece-affine-distortion-51326494621/seed-20270211.json",
+    "run-51326494681/ecc-seven-piece-missing-boundary-51326494681/seed-20270223.json",
+    "run-51326494681/ecc-seven-piece-missing-boundary-51326494681/seed-20270222.json",
+    "run-51326494681/ecc-seven-piece-missing-boundary-51326494681/seed-20270221.json",
+    "run-51326494797/ecc-full-window-consensus-51326494797/seed-20270243.json",
+    "run-51326494797/ecc-full-window-consensus-51326494797/seed-20270241.json",
+    "run-51326494797/ecc-full-window-consensus-51326494797/seed-20270242.json",
     "run-51325505838/ecc-seven-piece-affine-distortion-51325505838/seed-20270212.json",
     "run-51325505838/ecc-seven-piece-affine-distortion-51325505838/seed-20270213.json",
     "run-51325505838/ecc-seven-piece-affine-distortion-51325505838/seed-20270211.json",
