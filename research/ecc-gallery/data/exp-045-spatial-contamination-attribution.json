@@ -43,7 +43,6 @@
     "seedPolicy": "deterministic xorshift32 seed per condition and replicate"
   },
   "summary": {
-    "maxCombinedActualResidualDeg": 3.4673930393580576e-12,
     "opposingComponentReplicates": 10797,
     "totalReplicates": 21384,
     "medianCancellationRatio": 0.9995353312155038,
@@ -51,7 +50,8 @@
     "maxCrossP90": 2.795645743053986,
     "maxDisplacementP90": 0.25829059777531804,
     "maxInteractionP90": 0.02536613568632577,
-    "caution": "Spatial patterns are synthetic selection rules on one public point cloud; results do not establish universal contamination behavior."
+    "caution": "Spatial patterns are synthetic selection rules on one public point cloud; results do not establish universal contamination behavior.",
+    "maxMedianActualVsCombinedResidualDeg": 3.4673930393580576e-12
   },
   "rows": [
     {
