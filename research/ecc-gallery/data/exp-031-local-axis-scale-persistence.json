@@ -1,0 +1,264 @@
+{
+  "schema": "ecc-local-axis-scale-persistence-global-result/v1",
+  "experiment": "EXP-031",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "duplicateRecords": 105,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateDomain": "normalized unit square [0,1]^2",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "windowCenters": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "windowWidths": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "windowDefinition": "axis-aligned square centered at each listed center and clipped to [0,1]^2",
+    "minimumPointsPerWindow": 12,
+    "localAxis": "principal eigenvector of the population covariance matrix",
+    "anisotropy": "sqrt((Cxx-Cyy)^2+4*Cxy^2)/(Cxx+Cyy)",
+    "signedScaleCoherence": "sqrt(A_small*A_large)*cos(2*(theta_small-theta_large))",
+    "cellCount": 18,
+    "globalStatistic": "maximum absolute standardized coherence across all 18 center/adjacent-scale cells",
+    "pilotSimulations": 199,
+    "calibrationSimulations": 999,
+    "calibration": "independent uniform point clouds of N points; exact same windows and statistic; global 95th percentile; Monte Carlo p=(1+exceedances)/(999+1)",
+    "seedFamilies": [
+      "0x31a1xxxx",
+      "0x31a2xxxx"
+    ]
+  },
+  "summary": {
+    "observedGlobalMaxAbsZ": 2.2122463439570206,
+    "criticalValue95": 2.8421480467721723,
+    "globalMonteCarloPValue": 0.283,
+    "calibrationExceedances": 282,
+    "calibrationCount": 999,
+    "globalRejectAt05": false
+  },
+  "rows": [
+    {
+      "center": [
+        0.25,
+        0.25
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": -0.02192695178283682,
+      "standardizedZ": -0.7220017445024935,
+      "pilotMean": 0.010990549118016127,
+      "pilotSd": 0.04559199635111029
+    },
+    {
+      "center": [
+        0.25,
+        0.25
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.013267627187779255,
+      "standardizedZ": -0.2202729019595656,
+      "pilotMean": 0.01906291212056746,
+      "pilotSd": 0.026309568182163495
+    },
+    {
+      "center": [
+        0.5,
+        0.25
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": 0.006426815578445798,
+      "standardizedZ": 0.05848434781402275,
+      "pilotMean": 0.004145737380343351,
+      "pilotSd": 0.039003225364778966
+    },
+    {
+      "center": [
+        0.5,
+        0.25
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.047886819082545766,
+      "standardizedZ": 0.9545279540195775,
+      "pilotMean": 0.0003372498270174876,
+      "pilotSd": 0.049814747755991894
+    },
+    {
+      "center": [
+        0.75,
+        0.25
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": -0.05509288053921891,
+      "standardizedZ": -1.378439620583166,
+      "pilotMean": 0.003346968781209461,
+      "pilotSd": 0.042395654077111246
+    },
+    {
+      "center": [
+        0.75,
+        0.25
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.03053848831788229,
+      "standardizedZ": 0.5333441218854988,
+      "pilotMean": 0.01747458207433102,
+      "pilotSd": 0.02449432872226517
+    },
+    {
+      "center": [
+        0.25,
+        0.5
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": -0.08718508022547904,
+      "standardizedZ": -2.2122463439570206,
+      "pilotMean": 0.0024395447031801557,
+      "pilotSd": 0.040512949732509726
+    },
+    {
+      "center": [
+        0.25,
+        0.5
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.06113099279929401,
+      "standardizedZ": 1.0872387368554846,
+      "pilotMean": 0.004518235470076889,
+      "pilotSd": 0.05207021734063001
+    },
+    {
+      "center": [
+        0.5,
+        0.5
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": 0.04902582006986664,
+      "standardizedZ": 1.153923293848486,
+      "pilotMean": 0.0033306251756297436,
+      "pilotSd": 0.0395998548064988
+    },
+    {
+      "center": [
+        0.5,
+        0.5
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.007202220945706911,
+      "standardizedZ": -0.21411268284958057,
+      "pilotMean": 0.012170181700229835,
+      "pilotSd": 0.023202552452313337
+    },
+    {
+      "center": [
+        0.75,
+        0.5
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": 0.04287097763565845,
+      "standardizedZ": 0.8202869752387385,
+      "pilotMean": 0.007802964654975893,
+      "pilotSd": 0.04275090796178528
+    },
+    {
+      "center": [
+        0.75,
+        0.5
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.007904749421608947,
+      "standardizedZ": 0.15292534385038303,
+      "pilotMean": 0.0005460584609057827,
+      "pilotSd": 0.048119499197612776
+    },
+    {
+      "center": [
+        0.25,
+        0.75
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": 0.057665939061051046,
+      "standardizedZ": 1.1248719673718235,
+      "pilotMean": 0.009637035631753119,
+      "pilotSd": 0.04269721783672301
+    },
+    {
+      "center": [
+        0.25,
+        0.75
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.03260120031450426,
+      "standardizedZ": 0.618259960979724,
+      "pilotMean": 0.0166822946070445,
+      "pilotSd": 0.025747916268480185
+    },
+    {
+      "center": [
+        0.5,
+        0.75
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": 0.036620638481190924,
+      "standardizedZ": 0.6279999030179246,
+      "pilotMean": 0.010595820111404112,
+      "pilotSd": 0.041440799982168146
+    },
+    {
+      "center": [
+        0.5,
+        0.75
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": 0.049507753304211734,
+      "standardizedZ": 0.9786680686124921,
+      "pilotMean": 0.0006508889818593513,
+      "pilotSd": 0.0499217925763321
+    },
+    {
+      "center": [
+        0.75,
+        0.75
+      ],
+      "fromWindow": 0.25,
+      "toWindow": 0.5,
+      "observedCoherence": 0.029288388659659336,
+      "standardizedZ": 0.5297287087359498,
+      "pilotMean": 0.00729425625551198,
+      "pilotSd": 0.04151961568522543
+    },
+    {
+      "center": [
+        0.75,
+        0.75
+      ],
+      "fromWindow": 0.5,
+      "toWindow": 0.75,
+      "observedCoherence": -0.022486534941693722,
+      "standardizedZ": -1.7605832182479066,
+      "pilotMean": 0.02141338204603969,
+      "pilotSd": 0.024934871883773625
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "schema": "ecc-ripley-kl-global-result/v1",
+  "experiment": "EXP-027",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "duplicateRecords": 105,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateDomain": "[0,1]^2",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "statistic": "max_r |(L(r)-r - pilot_mean[r])/pilot_sd[r]|",
+    "estimator": "K(r)=2/[N(N-1)] * sum_{i<j,dij<=r} 1/[(1-|dx|)(1-|dy|)]; L(r)=sqrt(K(r)/pi)",
+    "edgeCorrection": "translation: 1/((1-|dx|)(1-|dy|))",
+    "distanceRange": [
+      0.005,
+      0.25
+    ],
+    "radii": 50,
+    "pilotSimulations": 199,
+    "calibrationSimulations": 499,
+    "pilotSeedBase": "0x27a10000",
+    "calibrationSeedBase": "0x27b20000",
+    "envelope": "two-sided 95% simultaneous max-standardized-deviation; independent calibration"
+  },
+  "summary": {
+    "observedMaxStandardizedDeviation": 2.112874087265144,
+    "criticalValue": 2.914423065051037,
+    "globalMonteCarloPValue": 0.242,
+    "calibrationExceedances": 120,
+    "calibrationCount": 499,
+    "simultaneousEnvelopeOutlierRadii": [],
+    "globalRejectAt05": false
+  },
+  "rows": [
+    {
+      "radius": 0.005,
+      "observedLminusR": -0.00003725274753461558,
+      "pilotMean": -0.000002473417598314275,
+      "pilotSd": 0.00015447438986236089,
+      "simultaneousLow": -0.000452677142372865,
+      "simultaneousHigh": 0.0004477303071762364,
+      "standardizedAbsDeviation": 0.22514625218646425
+    },
+    {
+      "radius": 0.01,
+      "observedLminusR": -0.00013705613571689777,
+      "pilotMean": -7.453929685745913e-7,
+      "pilotSd": 0.0001459298988295391,
+      "simultaneousLow": -0.00042604685599794773,
+      "simultaneousHigh": 0.00042455607006079856,
+      "standardizedAbsDeviation": 0.93408371993424
+    },
+    {
+      "radius": 0.015,
+      "observedLminusR": -0.000013986444506449563,
+      "pilotMean": -0.0000020704957113171034,
+      "pilotSd": 0.0001535333672984925,
+      "simultaneousLow": -0.0004495316826209963,
+      "simultaneousHigh": 0.0004453906911983621,
+      "standardizedAbsDeviation": 0.07761146000247635
+    },
+    {
+      "radius": 0.02,
+      "observedLminusR": 0.00007115542924025428,
+      "pilotMean": 0.000007524763036222454,
+      "pilotSd": 0.000162928082854471,
+      "simultaneousLow": -0.0004673165995793942,
+      "simultaneousHigh": 0.0004823661256518391,
+      "standardizedAbsDeviation": 0.3905444972360436
+    },
+    {
+      "radius": 0.025,
+      "observedLminusR": -0.000041020457767913104,
+      "pilotMean": -0.0000030763412019359925,
+      "pilotSd": 0.0001674064879190873,
+      "simultaneousLow": -0.0004909696708325119,
+      "simultaneousHigh": 0.0004848169884286399,
+      "standardizedAbsDeviation": 0.22665857839581863
+    },
+    {
+      "radius": 0.03,
+      "observedLminusR": -0.000047581120218662815,
+      "pilotMean": -0.0000017384601203747415,
+      "pilotSd": 0.00017327181474074637,
+      "simultaneousLow": -0.0005067258335240563,
+      "simultaneousHigh": 0.0005032489132833067,
+      "standardizedAbsDeviation": 0.26457078531138495
+    },
+    {
+      "radius": 0.035,
+      "observedLminusR": -0.0002093393874632865,
+      "pilotMean": 0.00000370935768212929,
+      "pilotSd": 0.00017210631681640291,
+      "simultaneousLow": -0.0004978812616885766,
+      "simultaneousHigh": 0.0005052999770528352,
+      "standardizedAbsDeviation": 1.2378903289917527
+    },
+    {
+      "radius": 0.04,
+      "observedLminusR": -0.00034278093738781407,
+      "pilotMean": -0.0000035328494068088247,
+      "pilotSd": 0.00017470569708118286,
+      "simultaneousLow": -0.0005126991625760278,
+      "simultaneousHigh": 0.0005056334637624102,
+      "standardizedAbsDeviation": 1.9418261318825925
+    },
+    {
+      "radius": 0.045,
+      "observedLminusR": -0.00038797480571452214,
+      "pilotMean": -0.000008400445321272924,
+      "pilotSd": 0.0001796483579788522,
+      "simultaneousLow": -0.0005319717634133854,
+      "simultaneousHigh": 0.0005151708727708396,
+      "standardizedAbsDeviation": 2.112874087265144
+    },
+    {
+      "radius": 0.05,
+      "observedLminusR": -0.0003069791663542071,
+      "pilotMean": -0.000007147914320234535,
+      "pilotSd": 0.00019205362775332594,
+      "simultaneousLow": -0.0005668734367712537,
+      "simultaneousHigh": 0.0005525776081307846,
+      "standardizedAbsDeviation": 1.5611850478506786
+    },
+    {
+      "radius": 0.055,
+      "observedLminusR": -0.00034507530039409873,
+      "pilotMean": -0.0000069433085793952925,
+      "pilotSd": 0.00020760475630863918,
+      "simultaneousLow": -0.0006119913987795931,
+      "simultaneousHigh": 0.0005981047816208026,
+      "standardizedAbsDeviation": 1.6287295042123875
+    },
+    {
+      "radius": 0.06,
+      "observedLminusR": -0.0003992175407129192,
+      "pilotMean": -0.0000037401432784060473,
+      "pilotSd": 0.00021447834323141892,
+      "simultaneousLow": -0.0006288207737459864,
+      "simultaneousHigh": 0.0006213404871891743,
+      "standardizedAbsDeviation": 1.843903638363147
+    },
+    {
+      "radius": 0.065,
+      "observedLminusR": -0.0003818859141919567,
+      "pilotMean": -0.000005945736744534389,
+      "pilotSd": 0.00022671775405495262,
+      "simultaneousLow": -0.0006666971884188566,
+      "simultaneousHigh": 0.000654805714929788,
+      "standardizedAbsDeviation": 1.6581858752724794
+    },
+    {
+      "radius": 0.07,
+      "observedLminusR": -0.0004414567493249977,
+      "pilotMean": -0.000002251846784475469,
+      "pilotSd": 0.00024017366034355573,
+      "simultaneousLow": -0.0007022195021074679,
+      "simultaneousHigh": 0.0006977158085385171,
+      "standardizedAbsDeviation": 1.8286972098116954
+    },
+    {
+      "radius": 0.075,
+      "observedLminusR": -0.0005155316564679768,
+      "pilotMean": 0.0000028429389839932643,
+      "pilotSd": 0.00025773683622609905,
+      "simultaneousLow": -0.0007483112412266315,
+      "simultaneousHigh": 0.0007539971191946181,
+      "standardizedAbsDeviation": 2.0112553682362546
+    },
+    {
+      "radius": 0.08,
+      "observedLminusR": -0.000461862204245142,
+      "pilotMean": 0.00000144487632393554,
+      "pilotSd": 0.0002800437898186206,
+      "simultaneousLow": -0.0008147212039477571,
+      "simultaneousHigh": 0.0008176109565956283,
+      "standardizedAbsDeviation": 1.6544094081470377
+    },
+    {
+      "radius": 0.085,
+      "observedLminusR": -0.000466536727025485,
+      "pilotMean": 0.0000032609251319896244,
+      "pilotSd": 0.0003035304088902347,
+      "simultaneousLow": -0.0008813550994820828,
+      "simultaneousHigh": 0.0008878769497460621,
+      "standardizedAbsDeviation": 1.5477778779238125
+    },
+    {
+      "radius": 0.09,
+      "observedLminusR": -0.000530624068255145,
+      "pilotMean": 0.000004158440251429521,
+      "pilotSd": 0.0003255163157615005,
+      "simultaneousLow": -0.000944533818454324,
+      "simultaneousHigh": 0.0009528506989571829,
+      "standardizedAbsDeviation": 1.6428746659150544
+    },
+    {
+      "radius": 0.095,
+      "observedLminusR": -0.0005599266383872759,
+      "pilotMean": 0.000006381093069358501,
+      "pilotSd": 0.00034554429455686114,
+      "simultaneousLow": -0.001000681168983947,
+      "simultaneousHigh": 0.0010134433551226643,
+      "standardizedAbsDeviation": 1.638886071561067
+    },
+    {
+      "radius": 0.1,
+      "observedLminusR": -0.0004931812415420178,
+      "pilotMean": 0.000007405660224312727,
+      "pilotSd": 0.00037548593300709053,
+      "simultaneousLow": -0.0010869192035337604,
+      "simultaneousHigh": 0.001101730523982386,
+      "standardizedAbsDeviation": 1.3331708534521256
+    },
+    {
+      "radius": 0.105,
+      "observedLminusR": -0.0005727769986263731,
+      "pilotMean": 0.000007003443889375964,
+      "pilotSd": 0.00039334897806723627,
+      "simultaneousLow": -0.0011393818904040318,
+      "simultaneousHigh": 0.0011533887781827838,
+      "standardizedAbsDeviation": 1.4739594478281461
+    },
+    {
+      "radius": 0.11,
+      "observedLminusR": -0.0006123817397584025,
+      "pilotMean": 0.000008939994473434678,
+      "pilotSd": 0.00041739648372470135,
+      "simultaneousLow": -0.0012075299449650348,
+      "simultaneousHigh": 0.0012254099339119042,
+      "standardizedAbsDeviation": 1.4885648501093678
+    },
+    {
+      "radius": 0.115,
+      "observedLminusR": -0.0005958643172999378,
+      "pilotMean": 0.00001389761454772651,
+      "pilotSd": 0.0004335884583577765,
+      "simultaneousLow": -0.0012497625892300985,
+      "simultaneousHigh": 0.0012775578183255513,
+      "standardizedAbsDeviation": 1.406314951641351
+    },
+    {
+      "radius": 0.12,
+      "observedLminusR": -0.0005081341746352441,
+      "pilotMean": 0.000012733671745348253,
+      "pilotSd": 0.0004495849750218919,
+      "simultaneousLow": -0.001297547149158848,
+      "simultaneousHigh": 0.0013230144926495444,
+      "standardizedAbsDeviation": 1.1585526103385229
+    },
+    {
+      "radius": 0.125,
+      "observedLminusR": -0.0004980984164362906,
+      "pilotMean": 0.000016035542234340363,
+      "pilotSd": 0.0004747985215900793,
+      "simultaneousLow": -0.0013677282203399196,
+      "simultaneousHigh": 0.0013997993048086002,
+      "standardizedAbsDeviation": 1.082846587114086
+    },
+    {
+      "radius": 0.13,
+      "observedLminusR": -0.0004782323274152567,
+      "pilotMean": 0.00002014844223471477,
+      "pilotSd": 0.000500787031775451,
+      "simultaneousLow": -0.0014393568338501063,
+      "simultaneousHigh": 0.0014796537183195358,
+      "standardizedAbsDeviation": 0.9951950390629154
+    },
+    {
+      "radius": 0.135,
+      "observedLminusR": -0.00048524380084419283,
+      "pilotMean": 0.000023002839411605604,
+      "pilotSd": 0.0005245244233068571,
+      "simultaneousLow": -0.0015056832380564926,
+      "simultaneousHigh": 0.0015516889168797037,
+      "standardizedAbsDeviation": 0.9689665870114578
+    },
+    {
+      "radius": 0.14,
+      "observedLminusR": -0.0003905023782003192,
+      "pilotMean": 0.00002928991332454097,
+      "pilotSd": 0.0005553467445977418,
+      "simultaneousLow": -0.0015892254482321251,
+      "simultaneousHigh": 0.0016478052748812072,
+      "standardizedAbsDeviation": 0.755910240959333
+    },
+    {
+      "radius": 0.145,
+      "observedLminusR": -0.00041077613784035183,
+      "pilotMean": 0.000028445223765475637,
+      "pilotSd": 0.0005742422015945066,
+      "simultaneousLow": -0.0016451394934872418,
+      "simultaneousHigh": 0.001702029941018193,
+      "standardizedAbsDeviation": 0.7648712692766836
+    },
+    {
+      "radius": 0.15,
+      "observedLminusR": -0.0005024039150184345,
+      "pilotMean": 0.000029193615366975912,
+      "pilotSd": 0.0005978658189226804,
+      "simultaneousLow": -0.0017132403171069106,
+      "simultaneousHigh": 0.0017716275478408625,
+      "standardizedAbsDeviation": 0.8891585930490532
+    },
+    {
+      "radius": 0.155,
+      "observedLminusR": -0.0004685119388480319,
+      "pilotMean": 0.00003366463107682366,
+      "pilotSd": 0.000622605921813971,
+      "simultaneousLow": -0.001780872427895176,
+      "simultaneousHigh": 0.0018482016900488235,
+      "standardizedAbsDeviation": 0.8065721065770739
+    },
+    {
+      "radius": 0.16,
+      "observedLminusR": -0.0005147074005499575,
+      "pilotMean": 0.00003467209722893551,
+      "pilotSd": 0.0006489042869634348,
+      "simultaneousLow": -0.001856509523707796,
+      "simultaneousHigh": 0.001925853718165667,
+      "standardizedAbsDeviation": 0.8466263959354148
+    },
+    {
+      "radius": 0.165,
+      "observedLminusR": -0.0005205334177567911,
+      "pilotMean": 0.000033229612895482606,
+      "pilotSd": 0.0006693631972526605,
+      "simultaneousLow": -0.001917577928073978,
+      "simultaneousHigh": 0.0019840371538649435,
+      "standardizedAbsDeviation": 0.8272982932511721
+    },
+    {
+      "radius": 0.17,
+      "observedLminusR": -0.0004665381690384385,
+      "pilotMean": 0.000036532889151386445,
+      "pilotSd": 0.0007002108513432018,
+      "simultaneousLow": -0.002004177766402264,
+      "simultaneousHigh": 0.0020772435447050366,
+      "standardizedAbsDeviation": 0.7184565295222044
+    },
+    {
+      "radius": 0.17500000000000002,
+      "observedLminusR": -0.00039661523298167856,
+      "pilotMean": 0.000038502568435930235,
+      "pilotSd": 0.0007277192080070869,
+      "simultaneousLow": -0.002082379076260597,
+      "simultaneousHigh": 0.0021593842131324577,
+      "standardizedAbsDeviation": 0.5979199073351537
+    },
+    {
+      "radius": 0.18,
+      "observedLminusR": -0.00040030021348977374,
+      "pilotMean": 0.0000435977862202584,
+      "pilotSd": 0.0007544443519751593,
+      "simultaneousLow": -0.002155172234473629,
+      "simultaneousHigh": 0.0022423678069141456,
+      "standardizedAbsDeviation": 0.588377391318383
+    },
+    {
+      "radius": 0.185,
+      "observedLminusR": -0.00039237590193783034,
+      "pilotMean": 0.00004228961521551568,
+      "pilotSd": 0.0007809255783821556,
+      "simultaneousLow": -0.00223365790250976,
+      "simultaneousHigh": 0.0023182371329407915,
+      "standardizedAbsDeviation": 0.5566029967334954
+    },
+    {
+      "radius": 0.19,
+      "observedLminusR": -0.00040838860299646784,
+      "pilotMean": 0.000049803721506722034,
+      "pilotSd": 0.000806406212419356,
+      "simultaneousLow": -0.0023004051437686955,
+      "simultaneousHigh": 0.00240001258678214,
+      "standardizedAbsDeviation": 0.5681904695755441
+    },
+    {
+      "radius": 0.195,
+      "observedLminusR": -0.00039758995523164753,
+      "pilotMean": 0.00004923260731113938,
+      "pilotSd": 0.0008273491105379696,
+      "simultaneousLow": -0.002362012723290179,
+      "simultaneousHigh": 0.002460477937912458,
+      "standardizedAbsDeviation": 0.5400653204936042
+    },
+    {
+      "radius": 0.2,
+      "observedLminusR": -0.00036473884064472384,
+      "pilotMean": 0.00004526811742096634,
+      "pilotSd": 0.0008589318270336386,
+      "simultaneousLow": -0.002458022610592298,
+      "simultaneousHigh": 0.0025485588454342307,
+      "standardizedAbsDeviation": 0.4773451689194805
+    },
+    {
+      "radius": 0.20500000000000002,
+      "observedLminusR": -0.00040671038898693057,
+      "pilotMean": 0.000041231495552671515,
+      "pilotSd": 0.0008843057671778574,
+      "simultaneousLow": -0.0025360096288681287,
+      "simultaneousHigh": 0.0026184726199734716,
+      "standardizedAbsDeviation": 0.5065463792791357
+    },
+    {
+      "radius": 0.21,
+      "observedLminusR": -0.00039640539911628414,
+      "pilotMean": 0.000045176416296485066,
+      "pilotSd": 0.0009129203073648215,
+      "simultaneousLow": -0.002615459584041033,
+      "simultaneousHigh": 0.0027058124166340035,
+      "standardizedAbsDeviation": 0.48370247857385446
+    },
+    {
+      "radius": 0.215,
+      "observedLminusR": -0.0003879066598959091,
+      "pilotMean": 0.00004869705967503973,
+      "pilotSd": 0.0009438612146276876,
+      "simultaneousLow": -0.0027021138344429808,
+      "simultaneousHigh": 0.00279950795379306,
+      "standardizedAbsDeviation": 0.46257194681229713
+    },
+    {
+      "radius": 0.22,
+      "observedLminusR": -0.0003719386073067765,
+      "pilotMean": 0.00005198645897248602,
+      "pilotSd": 0.000971808998782896,
+      "simultaneousLow": -0.0027802761019045416,
+      "simultaneousHigh": 0.0028842490198495133,
+      "standardizedAbsDeviation": 0.436222618652627
+    },
+    {
+      "radius": 0.225,
+      "observedLminusR": -0.00034847696241488424,
+      "pilotMean": 0.00005217289616078876,
+      "pilotSd": 0.0010038636682776778,
+      "simultaneousLow": -0.0028735105328344186,
+      "simultaneousHigh": 0.0029778563251559964,
+      "standardizedAbsDeviation": 0.39910783828153207
+    },
+    {
+      "radius": 0.23,
+      "observedLminusR": -0.0003434805408764341,
+      "pilotMean": 0.0000512542694041294,
+      "pilotSd": 0.0010329820544797,
+      "simultaneousLow": -0.0029592924559553157,
+      "simultaneousHigh": 0.0030618009947635744,
+      "standardizedAbsDeviation": 0.3821313338104275
+    },
+    {
+      "radius": 0.23500000000000001,
+      "observedLminusR": -0.0003077666162484005,
+      "pilotMean": 0.00005216432192927734,
+      "pilotSd": 0.0010621954951590034,
+      "simultaneousLow": -0.003043522728755429,
+      "simultaneousHigh": 0.003147851372613984,
+      "standardizedAbsDeviation": 0.3388556436344128
+    },
+    {
+      "radius": 0.24,
+      "observedLminusR": -0.00034621372671367334,
+      "pilotMean": 0.00005587722994938892,
+      "pilotSd": 0.0010966575955306947,
+      "simultaneousLow": -0.003140246960928679,
+      "simultaneousHigh": 0.0032520014208274562,
+      "standardizedAbsDeviation": 0.3666513215261892
+    },
+    {
+      "radius": 0.245,
+      "observedLminusR": -0.00030256756323876477,
+      "pilotMean": 0.00005892953295626957,
+      "pilotSd": 0.0011217962948710859,
+      "simultaneousLow": -0.0032104594631048177,
+      "simultaneousHigh": 0.0033283185290173566,
+      "standardizedAbsDeviation": 0.3222484312417672
+    },
+    {
+      "radius": 0.25,
+      "observedLminusR": -0.00031926434379378477,
+      "pilotMean": 0.00005681719781580245,
+      "pilotSd": 0.0011471996598324255,
+      "simultaneousLow": -0.003286607951018522,
+      "simultaneousHigh": 0.0034002423466501274,
+      "standardizedAbsDeviation": 0.32782570879119893
+    }
+  ]
+}
