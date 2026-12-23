@@ -1,0 +1,57 @@
+{
+  "schema": "ecc-renderer-profile/v2",
+  "profileId": "sketch2-source-semantics-1440x900-v2",
+  "renderer": "Ecc/sketch2.js",
+  "rendererSemanticsVersion": "sketch2-source-semantics-v1",
+  "source": {
+    "backgroundFixture": "./exp-005-public-background-cloud.json",
+    "trajectoryFixture": "./exp-001-source-fixture.json",
+    "backgroundRecordCount": 2753,
+    "trajectoryPointCount": 43
+  },
+  "quantization": {
+    "divisorHex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "divisorBits": 236,
+    "operation": "unsigned-coordinate-integer-division"
+  },
+  "domain": {
+    "mode": "fixed-versioned",
+    "xMin": 0,
+    "xMax": 1047478,
+    "yMin": 0,
+    "yMax": 1047930,
+    "derivedFrom": "background fixture quantized coordinates"
+  },
+  "viewport": {
+    "referenceWidth": 1440,
+    "referenceHeight": 900,
+    "svgWidth": 2780,
+    "svgHeight": 1700
+  },
+  "plot": {
+    "xRangePx": [
+      30,
+      2720
+    ],
+    "yRangePx": [
+      1670,
+      30
+    ],
+    "xSpanPx": 2690,
+    "ySpanPx": 1640
+  },
+  "axisMapping": {
+    "x": "independent-linear",
+    "y": "independent-linear",
+    "equalAspectRatio": false
+  },
+  "integrity": {
+    "coordinateOrder": "trajectory fixture position ascending",
+    "unknownFields": "rejected",
+    "parameterDrift": "profile version must change"
+  },
+  "projection": {
+    "integerDomainArithmetic": "bigint",
+    "pixelConversion": "number-after-normalization"
+  }
+}
