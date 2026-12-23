@@ -1,0 +1,62 @@
+name: ECC EXP-036 Davis-Kahan axis bound
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - "scripts/exp036-davis-kahan-axis-bound.mjs"
+      - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
+      - "research/ecc-gallery/data/renderer-profile-v1.json"
+      - ".github/workflows/ecc-exp036-davis-kahan.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ecc-exp036-davis-kahan-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-036 Davis-Kahan bound
+        run: node scripts/exp036-davis-kahan-axis-bound.mjs
+      - name: Assert EXP-036 coverage and structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-036-davis-kahan-axis-bound.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-036 unique point count mismatch");
+            if(x.method.replicatesPerCondition!==199 || x.rows.length!==12) throw new Error("EXP-036 experiment dimensions mismatch");
+            if(!x.summary.allReplicatesCovered || x.summary.coveredReplicates!==x.summary.totalReplicates) throw new Error("EXP-036 Davis-Kahan bound coverage failed");
+            if(x.rows[0].orientationDefined!==false || x.rows[0].observedAngleP90Deg!==null) throw new Error("EXP-036 isotropic axis must be undefined");
+            if(x.rows.some(r=>!Number.isFinite(r.davisKahanBoundP90Deg) || r.coverageCount!==199)) throw new Error("EXP-036 invalid bound/coverage row");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload EXP-036 reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-036-davis-kahan-axis-bound
+          path: |
+            research/ecc-acceptance/results/exp-036-davis-kahan-axis-bound.json
+            research/ecc-gallery/data/exp-036-davis-kahan-axis-bound.json
+            research/ecc-acceptance/reports/exp-036-davis-kahan-axis-bound.md
+            research/ecc-gallery/reports/exp-036-davis-kahan-axis-bound.md
+          if-no-files-found: error
+      - name: Commit reproducible result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ecc-acceptance/results/exp-036-davis-kahan-axis-bound.json research/ecc-gallery/data/exp-036-davis-kahan-axis-bound.json research/ecc-acceptance/reports/exp-036-davis-kahan-axis-bound.md research/ecc-gallery/reports/exp-036-davis-kahan-axis-bound.md
+          if ! git diff --cached --quiet; then
+            git commit -m "research: archive EXP-036 Davis-Kahan bound"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
