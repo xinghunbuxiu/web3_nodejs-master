@@ -9,7 +9,7 @@ for(const z of fixture.points){const x=Number(BigInt(z.x)/divisor),y=Number(BigI
 const points=[...unique.values()],N=points.length;
 function covariance(a){const mx=a.reduce((s,p)=>s+p[0],0)/a.length,my=a.reduce((s,p)=>s+p[1],0)/a.length;let xx=0,xy=0,yy=0;for(const p of a){const x=p[0]-mx,y=p[1]-my;xx+=x*x;xy+=x*y;yy+=y*y;}return{xx:xx/a.length,xy:xy/a.length,yy:yy/a.length,mx,my};}
 function eig(c){const d=Math.hypot(c.xx-c.yy,2*c.xy);return{theta:.5*Math.atan2(2*c.xy,c.xx-c.yy),l1:(c.xx+c.yy+d)/2,l2:(c.xx+c.yy-d)/2};}
-function stretch(a,target){const c=covariance(a),e=eig(c),ratio=e.l1/e.l2,ct=Math.cos(e.theta),st=Math.sin(e.theta),k1=Math.sqrt((2*target/(1+target))/(e.l1/(e.l1+e.l2))),k2=Math.sqrt((2/(1+target))/(e.l2/(e.l1+e.l2)));return a.map(p=>{const x=p[0]-c.mx,y=p[1]-c.my,q=ct*x+st*y,r=-st*x+ct*y;return[c.mx+ct*k1*q-st*k2*r,c.my+st*k1*q+ct*k2*r];});}
+function stretch(a,target){const c=covariance(a),e=eig(c),ratio=e.l1/e.l2,ct=Math.cos(e.theta),st=Math.sin(e.theta),k1=Math.sqrt((target/(1+target))/(e.l1/(e.l1+e.l2))),k2=Math.sqrt((1/(1+target))/(e.l2/(e.l1+e.l2)));return a.map(p=>{const x=p[0]-c.mx,y=p[1]-c.my,q=ct*x+st*y,r=-st*x+ct*y;return[c.mx+ct*k1*q-st*k2*r,c.my+st*k1*q+ct*k2*r];});}
 function rng(seed){let x=seed>>>0;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296;};}
 function quantile(a,p){const b=a.slice().sort((x,y)=>x-y);return b[Math.floor(p*(b.length-1))];}
 function signedAngle(a,b){let d=(a-b)*180/Math.PI;while(d>90)d-=180;while(d< -90)d+=180;return d;}
