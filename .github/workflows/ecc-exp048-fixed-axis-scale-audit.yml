@@ -1,0 +1,34 @@
+name: ECC EXP-048 Fixed Axis Scale Audit
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp048-fixed-axis-scale-audit.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp048-fixed-axis-scale-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp048-fixed-axis-scale-audit
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run fixed-axis and auto-normalization comparison
+        run: node scripts/exp048-fixed-axis-scale-audit.mjs
+      - name: Upload deterministic result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp048-fixed-axis-scale-audit
+          path: |
+            research/ecc-acceptance/results/exp-048-fixed-axis-scale-audit.json
+            research/ecc-gallery/data/exp-048-fixed-axis-scale-audit.json
