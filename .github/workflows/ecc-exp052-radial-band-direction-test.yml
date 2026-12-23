@@ -1,0 +1,32 @@
+name: ECC EXP-052 Radial Band Direction Test
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp052-radial-band-direction-test.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp052-radial-band-direction-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/exp052-radial-band-direction-test.mjs
+      - name: Assert deterministic acceptance
+        run: |
+          node -e "const d=require('./research/ecc-acceptance/results/exp-052-radial-band-direction-test.json'); if(d.source.uniqueCoordinates!==2648||d.anchors.length!==2||d.method.simulations!==499||d.anchors.some(a=>a.observedCells.length!==64||a.observedCells.reduce((s,c)=>s+c.observed,0)!==2648||a.bandSummaries.reduce((s,b)=>s+b.total,0)!==2648)) process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp052-radial-band-direction-test
+          path: |
+            research/ecc-acceptance/results/exp-052-radial-band-direction-test.json
+            research/ecc-gallery/data/exp-052-radial-band-direction-test.json
