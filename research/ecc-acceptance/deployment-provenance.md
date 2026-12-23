@@ -171,3 +171,12 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - BLAKE3 empty/abc 标准向量自检通过；更新后的 `/index.html` 资源键：`52581ee20a7883846a00860ebbb3ad8b`；上传成功 1 项，失败 0 项；Profile 与两份 fixture 资源复用。
 - Gallery 新增严格 Profile 校验器与 9 项负向测试：Schema 版本、量化除数、Domain、轨迹点数、绘图跨度、绘图区越界、未知字段、轨迹顺序、背景记录缺失。
 - 浏览器实际执行 9 项负向测试与截图仍 NOT RUN；API deploy success 不等于浏览器运行 PASS。
+
+
+## Gallery EXP-016 Profile 版本兼容性部署记录
+
+- 固定 Pages 项目：`ecc-research-gallery`，复用既有项目；分支 `research/ecc-math-validation`。
+- 新增独立 v2 Profile 资源 `/data/renderer-profile-v2.json`；历史 v1 Profile 不覆盖。
+- Gallery 增加固定 EXP-016：v1/v2 显式分派、43 点映射一致性比较、四项不兼容变异拒绝。
+- 本次部署提交与 Deployment ID/资源键将在 Cloudflare 部署核验后补录。
+- 浏览器实际运行和截图仍需单独验收；API 部署成功不等于浏览器 PASS。
