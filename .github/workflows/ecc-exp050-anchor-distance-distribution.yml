@@ -1,0 +1,29 @@
+name: ECC EXP-050 Anchor Distance Distribution
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp050-anchor-distance-distribution.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp050-anchor-distance-distribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/exp050-anchor-distance-distribution.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp050-anchor-distance-distribution
+          path: |
+            research/ecc-acceptance/results/exp-050-anchor-distance-distribution.json
+            research/ecc-gallery/data/exp-050-anchor-distance-distribution.json
