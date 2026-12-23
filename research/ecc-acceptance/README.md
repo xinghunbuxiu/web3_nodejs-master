@@ -202,3 +202,7 @@
 - 检查 v1/v2 schema、profileId 和版本分派隔离；未知 schema 不得静默进入 v2。
 - 变异均作用于深拷贝，原始 Profile 与 fixture 写入次数为 0。
 - 报告：`reports/exp-019-profile-regression-gate.md`。页面静态检查完成后部署；浏览器 DOM 实际执行仍需独立验收。
+
+
+- 自动化执行：`.github/workflows/ecc-profile-regression.yml` 只监听 ECC Gallery、Profile、fixture 与门禁脚本路径；Node 回归脚本 `scripts/profile-regression-gate.mjs` 已在 GitHub Actions Run `51239316215` 实际执行并 PASS（7/7 消费者、7/7 变异拒绝、4 项版本检查）。
+- Gallery 部署：`https://b440ea68.ecc-research-gallery.pages.dev/#exp019`，Cloudflare Deployment `b440ea68-28e0-45c8-adbb-0ae780d6a631`，API 最终阶段 `deploy / success`。
