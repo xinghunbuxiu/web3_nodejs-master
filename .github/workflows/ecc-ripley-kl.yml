@@ -1,0 +1,44 @@
+name: ECC Ripley K L global envelope
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - "scripts/exp026-ripley-kl-global.mjs"
+      - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
+      - "research/ecc-gallery/data/renderer-profile-v1.json"
+      - ".github/workflows/ecc-ripley-kl.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute Ripley K L global envelope
+        run: node scripts/exp026-ripley-kl-global.mjs
+      - name: Assert result structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-026-ripley-kl-global.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("unique point count mismatch");
+            if(x.method.pilotSimulations!==199 || x.method.calibrationSimulations!==499) throw new Error("simulation count mismatch");
+            if(x.rows.length!==32) throw new Error("radius count mismatch");
+            if(!(x.summary.globalMonteCarloPValue>0 && x.summary.globalMonteCarloPValue<=1)) throw new Error("invalid Monte Carlo p-value");
+            if(!Number.isFinite(x.summary.criticalValue)) throw new Error("invalid critical value");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-026-ripley-kl-global-result
+          path: research/ecc-acceptance/results/exp-026-ripley-kl-global.json
+          if-no-files-found: error
