@@ -366,3 +366,10 @@ key=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855=== 0x41aD2b
 
 
 EXP-027 extends the Ripley K/L cumulative spatial test to radius 0.25 with 50 cumulative radii, preserving the EXP-005 unique-coordinate fixture and Renderer Profile v1. See [the experiment report](research/ecc-acceptance/reports/exp-027-ripley-kl-extended.md), [reproduction script](scripts/exp027-ripley-kl-extended.mjs), and [gallery](research/ecc-gallery/index.html#exp027).
+
+
+## ECC Research EXP-027
+
+- [EXP-027 扩展半径 Ripley K/L 全曲线报告](research/ecc-acceptance/reports/exp-027-ripley-kl-extended.md)
+- [EXP-027 复算结果 JSON](research/ecc-acceptance/results/exp-027-ripley-kl-extended.json)
+- [ECC 实验展示页](https://ecc-research-gallery.pages.dev/#exp027)
