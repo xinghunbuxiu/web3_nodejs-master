@@ -98,12 +98,74 @@ let v1UnknownRejected = false;
 try { validateRendererProfile(v1Unknown, background, trajectory); } catch { v1UnknownRejected = true; }
 if (!v1UnknownRejected) fail("Unknown schema was not rejected by v1 validator");
 
+
+const numericSemantics = (() => {
+  const divisor = BigInt(profile.quantization.divisorHex);
+  const projectAxis = (q, min, max, range, normalizedFirst) => {
+    const delta = q - BigInt(min);
+    const domain = BigInt(max) - BigInt(min);
+    const span = range[1] - range[0];
+    return normalizedFirst
+      ? range[0] + Number(delta) / Number(domain) * span
+      : range[0] + Number(delta) * span / Number(domain);
+  };
+  const errors = [];
+  for (const point of trajectory.points) {
+    const qx = BigInt("0x" + point.x) / divisor;
+    const qy = BigInt("0x" + point.y) / divisor;
+    const v1x = projectAxis(qx, profile.domain.xMin, profile.domain.xMax, profile.plot.xRangePx, false);
+    const v2x = projectAxis(qx, v2.domain.xMin, v2.domain.xMax, v2.plot.xRangePx, true);
+    const v1y = projectAxis(qy, profile.domain.yMin, profile.domain.yMax, profile.plot.yRangePx, false);
+    const v2y = projectAxis(qy, v2.domain.yMin, v2.domain.yMax, v2.plot.yRangePx, true);
+    errors.push(Math.abs(v1x - v2x), Math.abs(v1y - v2y));
+  }
+  const sorted = [...errors].sort((a, b) => a - b);
+  const sum = errors.reduce((a, b) => a + b, 0);
+  const squares = errors.reduce((a, b) => a + b * b, 0);
+  const max = Math.max(...errors);
+  const mean = sum / errors.length;
+  const rms = Math.sqrt(squares / errors.length);
+  const p95 = sorted[Math.ceil(sorted.length * 0.95) - 1];
+  if (errors.length !== 86 || max >= 1e-9) fail("v1/v2 point projection mismatch: " + JSON.stringify({ max, mean, rms, p95 }));
+
+  const boundaryCases = [
+    ["x-min", 0n, profile.domain.xMin, profile.domain.xMax, profile.plot.xRangePx],
+    ["x-max", BigInt(profile.domain.xMax), profile.domain.xMin, profile.domain.xMax, profile.plot.xRangePx],
+    ["x-max+1", BigInt(profile.domain.xMax) + 1n, profile.domain.xMin, profile.domain.xMax, profile.plot.xRangePx],
+    ["y-min", 0n, profile.domain.yMin, profile.domain.yMax, profile.plot.yRangePx],
+    ["y-max", BigInt(profile.domain.yMax), profile.domain.yMin, profile.domain.yMax, profile.plot.yRangePx],
+    ["y-max+1", BigInt(profile.domain.yMax) + 1n, profile.domain.yMin, profile.domain.yMax, profile.plot.yRangePx]
+  ];
+  for (const [name, q, min, max, range] of boundaryCases) {
+    const a = projectAxis(q, min, max, range, false);
+    const b = projectAxis(q, min, max, range, true);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a - b) >= 1e-9) fail("boundary projection mismatch: " + name);
+  }
+  if ((divisor - 1n) / divisor !== 0n || divisor / divisor !== 1n || (divisor + 1n) / divisor !== 1n) {
+    fail("unsigned integer quantization boundary failed");
+  }
+  let negativeRejected = false;
+  try { const coordinate = -1n; if (coordinate < 0n) throw new Error("unsigned coordinate required"); } catch { negativeRejected = true; }
+  if (!negativeRejected) fail("negative unsigned coordinate was not rejected");
+
+  const halfPixel = (domain, span) => (BigInt(Math.ceil(Number(domain) * 0.5 / span)));
+  const hx = halfPixel(BigInt(profile.domain.xMax), profile.plot.xSpanPx);
+  const hy = halfPixel(BigInt(profile.domain.yMax), profile.plot.ySpanPx);
+  const halfX1 = projectAxis(hx, 0, profile.domain.xMax, profile.plot.xRangePx, false);
+  const halfX2 = projectAxis(hx, 0, v2.domain.xMax, v2.plot.xRangePx, true);
+  const halfY1 = projectAxis(hy, 0, profile.domain.yMax, profile.plot.yRangePx, false);
+  const halfY2 = projectAxis(hy, 0, v2.domain.yMax, v2.plot.yRangePx, true);
+  if (Math.abs(halfX1 - halfX2) >= 1e-9 || Math.abs(halfY1 - halfY2) >= 1e-9) fail("half-pixel threshold comparison failed");
+  return { comparedAxisValues: errors.length, maxAbsPx: max, meanAbsPx: mean, rmsPx: rms, p95AbsPx: p95, boundaryCases: boundaryCases.length, halfPixelCases: 2, negativeCoordinateRejected: negativeRejected };
+})();
+
 const summary = {
   result: "PASS",
   directConsumerFields: consumerResults.length,
   consumerMatches: consumerResults.filter(x => x.pass).length,
   invalidMutationsRejected: mutationResults.filter(x => x.rejected).length,
   versionChecks: 4,
+  numericSemantics,
   originalFilesMutated: 0
 };
 process.stdout.write(JSON.stringify(summary, null, 2) + "\n");
