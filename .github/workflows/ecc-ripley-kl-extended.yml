@@ -208,7 +208,7 @@ jobs:
             if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-035 unique point count mismatch");
             if(x.method.replicatesPerCondition!==199 || x.rows.length!==12) throw new Error("EXP-035 condition/replicate count mismatch");
             if(x.rows[0].targetEigenvalueRatio!==1 || x.rows[0].orientationDefined!==false) throw new Error("EXP-035 isotropic orientation guard failed");
-            if(x.rows.at(-1).targetEigenvalueRatio!==3 || x.rows.some(r=>!Number.isFinite(r.axisDeltaP90Deg))) throw new Error("EXP-035 invalid response curve");
+            if(x.rows.at(-1).targetEigenvalueRatio!==3 || x.rows.some(r=>r.orientationDefined?!Number.isFinite(r.axisDeltaP90Deg):r.axisDeltaP90Deg!==null)) throw new Error("EXP-035 invalid response curve or undefined-axis handling");
             console.log(JSON.stringify(x.summary));
           '
       - name: Upload EXP-035 reproducible result
