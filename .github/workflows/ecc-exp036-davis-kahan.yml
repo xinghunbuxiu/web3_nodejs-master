@@ -35,9 +35,9 @@ jobs:
             const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-036-davis-kahan-axis-bound.json","utf8"));
             if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-036 unique point count mismatch");
             if(x.method.replicatesPerCondition!==199 || x.rows.length!==12) throw new Error("EXP-036 experiment dimensions mismatch");
-            if(!x.summary.allReplicatesCovered || x.summary.coveredReplicates!==x.summary.totalReplicates) throw new Error("EXP-036 Davis-Kahan bound coverage failed");
+            if(!x.summary.allApplicableReplicatesCovered || x.summary.coveredReplicates!==x.summary.applicableReplicates) throw new Error("EXP-036 Davis-Kahan bound coverage failed");
             if(x.rows[0].orientationDefined!==false || x.rows[0].observedAngleP90Deg!==null) throw new Error("EXP-036 isotropic axis must be undefined");
-            if(x.rows.some(r=>!Number.isFinite(r.davisKahanBoundP90Deg) || r.coverageCount!==199)) throw new Error("EXP-036 invalid bound/coverage row");
+            if(x.rows.some(r=>!Number.isFinite(r.davisKahanBoundP90Deg) || (r.orientationDefined?r.coverageCount!==199:r.coverageCount!==null))) throw new Error("EXP-036 invalid bound/coverage row");
             console.log(JSON.stringify(x.summary));
           '
       - name: Upload EXP-036 reproducible result
