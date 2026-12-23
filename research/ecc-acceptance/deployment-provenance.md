@@ -179,5 +179,11 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - 新增独立 v2 Profile 资源 `/data/renderer-profile-v2.json`；历史 v1 Profile 不覆盖。
 - Gallery 增加固定 EXP-016：v1/v2 显式分派、43 点映射一致性比较、四项不兼容变异拒绝。
 - 本轮 GitHub 内容提交已完成：Gallery EXP-016 初版 `b7d30864176a0ba7dd3cb94ef49713d64596b487`；v2 Profile `dfc0aedab8b8a7c3c5f0e7bce061bc1d4221d229`；报告 `1ce0e1074d52314a0d688f942707dab21da1976d`；README `6fa8dc958fed4abd2a12b267b0e8523f10201090`；来源记录 `c33c42763240a71db0b41156933f2f20c762bf57`；映射公式修正 `a835f07152ec68c23de66fe6232da7bb4c75e7cd`。
-- Cloudflare Direct Upload 尚未执行，因此本轮没有新的 Deployment ID、Preview URL 或资源键；上一版线上页面仍为 EXP-015。
+- Cloudflare Pages Direct Upload 已完成，复用项目 `ecc-research-gallery`，未创建新站点。
+- Deployment ID：`e41878be-28fd-4acc-acfd-aebf3cc818c1`；Preview URL：`https://e41878be.ecc-research-gallery.pages.dev`。
+- 触发分支：`research/ecc-math-validation`；关联提交：`fb578952f33cf9f7c50ac4704fa38d911622d31c`；`commit_dirty=false`。
+- Cloudflare Deployment detail：`latest_stage.name=deploy`、`status=success`。
+- BLAKE3 empty/abc 标准向量自检通过；本次新增上传 2 项、失败 0 项；check-missing 后上传 index 与 v2 profile。
+- Manifest 资源键：`/index.html` → `c474fd25875033292e39961703180766`；`/data/renderer-profile-v1.json` → `c31cc1295a1bee3b2725ab32576fba5e`；`/data/renderer-profile-v2.json` → `c93f380c07fc1e8d94487dfd21fcf436`；`/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`；`/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`。
+- Pages 公网端到端探测在当前工具环境返回 HTTP 403（HTML 与 JSON 路径均如此），不能据此判定资源缺失或浏览器运行成功；页面 JS、EXP-016 表格与交互仍需普通浏览器验收。
 - 浏览器实际运行和截图仍需单独验收；API 部署成功不等于浏览器 PASS。
