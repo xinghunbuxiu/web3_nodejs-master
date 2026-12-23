@@ -198,3 +198,15 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - 分支 `research/ecc-math-validation`；触发提交 `14c22333a40c5591a327be9592b886c941d42020`；`commit_dirty=false`；Cloudflare `deploy / success`。
 - BLAKE3 empty/abc 自检通过；check-missing 无缺失；新增 index 资源键 `09633ef1926e4484a73239d274fa2c10`；v1/v2 Profile 和两份 fixture 资源复用。
 - 浏览器运行与截图仍 NOT RUN，需独立验收。
+
+
+## Gallery EXP-018 部署记录（2026-12-23）
+
+- 固定 Pages 项目：`ecc-research-gallery`；复用既有项目，不创建新站点。
+- 分支：`research/ecc-math-validation`；触发提交：`d388732bb1565d533113ac91f80c8d9553b19776`；`commit_dirty=false`。
+- Deployment ID：`c7226e02-8c18-4eba-81f0-0e9f346ec146`。
+- Preview URL：`https://c7226e02.ecc-research-gallery.pages.dev`。
+- `/index.html` Cloudflare asset key：`e49001b17fff01ec0c6ae96de3205ace`；本次仅上传该资源。
+- 复用资源：EXP-001 fixture `690dd2dc6213fbedac2d93a672f992d3`；EXP-005 背景 fixture `32c356e6310eb949a0a1e2acb4049a2d`；Profile v1 `c31cc1295a1bee3b2725ab32576fba5e`；Profile v2 `c93f380c07fc1e8d94487dfd21fcf436`。
+- BLAKE3 empty/abc 标准向量通过；check-missing、上传、upsert-hashes 均完成；Cloudflare deployment 最终阶段 `deploy / success`。
+- 浏览器抓取工具无法访问 pages.dev；普通浏览器实际加载、交互和截图验收仍 NOT RUN。
