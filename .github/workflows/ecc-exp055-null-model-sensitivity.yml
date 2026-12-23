@@ -35,6 +35,7 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add research/ecc-acceptance/results/exp-055-null-model-sensitivity.json research/ecc-gallery/data/exp-055-null-model-sensitivity.json research/ecc-acceptance/reports/exp-055-null-model-sensitivity.md research/ecc-gallery/reports/exp-055-null-model-sensitivity.md
           git commit -m "Publish EXP-055 null model sensitivity results" || echo "No generated result changes"
+          git pull --rebase origin research/ecc-math-validation
           git push origin research/ecc-math-validation
       - uses: actions/upload-artifact@v4
         with:
