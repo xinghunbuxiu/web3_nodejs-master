@@ -50,3 +50,4 @@ fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-027-ripley-
 console.log(JSON.stringify(output.summary));
 
 // EXP-027 extended-range reproduction; deterministic seeds are defined above.
+// The workflow archives the reproducible JSON alongside the CI artifact.
