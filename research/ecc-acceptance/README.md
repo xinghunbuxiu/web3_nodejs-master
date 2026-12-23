@@ -259,3 +259,12 @@
 - 初步结果整体围绕 g(r)=1，未见连续尺度的强聚集峰或强排斥谷；结果与近似均匀散点基准大体相容，不证明 Poisson 生成机制。
 - 复算脚本：`scripts/exp024-pair-correlation.mjs`；结果：`results/exp-024-pair-correlation.json`；报告：`reports/exp-024-pair-correlation.md`。
 - 数值复算完成；Gallery 浏览器执行、截图验收和 Cloudflare Pages 部署均 NOT RUN。
+
+
+## EXP-025 全曲线同时包络检验（2026-12-23）
+
+- 针对 EXP-024 的逐箱区间多重比较问题，以最大标准化偏差 T=max_b |(g_b−pilot_mean_b)/pilot_sd_b| 作为全局统计量。
+- 使用 199 组独立均匀点云估计每箱均值/标准差；另用 499 组独立点云校准 95% 最大统计量阈值，避免同一批模拟同时拟合尺度并校准极值。
+- 固定数据为 2,648 个去重公开背景坐标，r∈[0,0.08]、32 箱；仅使用无序空间坐标。
+- 脚本：`scripts/exp025-global-envelope.mjs`；结果：`results/exp-025-global-envelope.json`；报告：`reports/exp-025-global-envelope.md`。
+- 数值结果和全局结论以独立 CI 完成后生成的 JSON 为准；浏览器截图验收和 Cloudflare Pages 部署未执行。
