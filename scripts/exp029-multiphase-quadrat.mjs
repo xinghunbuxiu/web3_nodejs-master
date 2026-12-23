@@ -68,13 +68,13 @@ const p=(exceed+1)/(calibration.length+1);
 const output={
  schema:"ecc-multiphase-multiorientation-quadrat-global-result/v1",
  experiment:"EXP-029",
- input:{rawRecords:fixture.points.length,uniqueCoordinates:N,duplicateRecords:fixture.points.length-N,profileId:profile.profileId,coordinateDomain:"periodic unit square [0,1)^2",coordinateOrderUsed:false},
+ input:{rawRecords:fixture.points.length,uniqueCoordinates:N,duplicateRecords:fixture.points.length-N,profileId:profile.profileId,coordinateDomain:"unit square [0,1)^2 with centered rotation followed by coordinate-wise modulo-one wrapping",coordinateOrderUsed:false},
  method:{
   grids:levels.map(m=>m+"x"+m),
   orientationsDegrees:angleLabels,
   phases:phases.map(([x,y])=>({xFractionOfCell:x,yFractionOfCell:y})),
   configurationCount:angles.length*phases.length*levels.length,
-  transform:"rotate about unit-square center on a periodic torus, wrap coordinates into [0,1), then apply sub-cell phase shift modulo 1",
+  transform:"rotate about unit-square center, wrap each rotated coordinate modulo 1, then apply sub-cell phase shift modulo 1; equal-area cell probabilities are not assumed and each null simulation repeats this exact mapping",
   statistic:"maximum absolute binomial-standardized cell residual across all cells, all grid resolutions, all rotations and all phase shifts",
   expectedCount:"N/m^2",
   standardDeviation:"sqrt(N*p*(1-p)), p=1/m^2",
@@ -86,6 +86,6 @@ const output={
  configurations:observed.configs
 };
 fs.mkdirSync(path.join(root,"research/ecc-acceptance/results"),{recursive:true});
-fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-029-multiphase-quadrat.json"),JSON.stringify(output,null,2)+"\n");
+const serialized=JSON.stringify(output,null,2)+"\n";\nfs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-029-multiphase-quadrat.json"),serialized);\nfs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-029-multiphase-quadrat.json"),serialized);
 console.log(JSON.stringify(output.summary));
 console.log(JSON.stringify(output.byGrid));
