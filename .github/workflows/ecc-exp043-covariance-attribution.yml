@@ -1,0 +1,52 @@
+name: ECC EXP-043 Covariance Perturbation Attribution
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp043-covariance-perturbation-attribution.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp043-covariance-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp043-covariance-attribution
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-043
+        run: node scripts/exp043-covariance-perturbation-attribution.mjs
+      - name: Assert exact covariance-angle identity
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-043-covariance-perturbation-attribution.json','utf8'));
+          const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-043-covariance-perturbation-attribution.json','utf8'));
+          if(d.experiment!=='EXP-043'||d.input.uniqueCoordinates!==2648||d.rows.length!==72) throw new Error('schema/input mismatch');
+          if(d.method.replicatesPerCondition!==99||d.method.totalReplicates!==7128) throw new Error('replicate mismatch');
+          if(d.summary.identityVerified!==true||d.summary.maxPredictionResidualDeg>=1e-9) throw new Error('covariance-angle identity failed');
+          for(const r of d.rows){
+            for(const k of ['medianActualSignedAngleDeg','p90AbsoluteAngleDeg','medianPredictedSignedAngleDeg','maxPredictionResidualDeg','medianCrossTermFrobenius','medianDisplacementCovarianceFrobenius','medianTotalPerturbationFrobenius','medianEigengapBefore','medianEigengapAfter']) if(!Number.isFinite(r[k])) throw new Error('non-finite '+k);
+            if(r.maxPredictionResidualDeg>=1e-9) throw new Error('row identity residual too large');
+          }
+          if(JSON.stringify(d)!==JSON.stringify(g)) throw new Error('acceptance/gallery results diverged');
+          console.log('PASS: 2648 points, 72 conditions, 7128 simulations, exact 2x2 covariance-angle identity, synchronized outputs');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp043-covariance-perturbation-attribution
+          path: |
+            research/ecc-acceptance/results/exp-043-covariance-perturbation-attribution.json
+            research/ecc-gallery/data/exp-043-covariance-perturbation-attribution.json
+            research/ecc-acceptance/reports/exp-043-covariance-perturbation-attribution.md
+            research/ecc-gallery/reports/exp-043-covariance-perturbation-attribution.md
