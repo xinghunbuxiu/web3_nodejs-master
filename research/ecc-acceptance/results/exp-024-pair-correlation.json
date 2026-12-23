@@ -1,0 +1,360 @@
+{
+  "schema": "ecc-pair-correlation-result/v1",
+  "experiment": "EXP-024",
+  "input": {
+    "fixture": "research/ecc-gallery/data/exp-005-public-background-cloud.json",
+    "profile": "research/ecc-gallery/data/renderer-profile-v1.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "duplicateRecords": 105,
+    "coordinateDomain": "[0,1]^2",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "estimator": "translation-edge-corrected pair correlation",
+    "edgeCorrection": "1/((1-|dx|)(1-|dy|))",
+    "distanceRange": [
+      0,
+      0.08
+    ],
+    "bins": 32,
+    "binWidth": 0.0025,
+    "simulations": 199,
+    "simulationNull": "independent uniform points on unit square, same N",
+    "prng": "xorshift32",
+    "seedBase": "0x24ecc000",
+    "envelope": "pointwise empirical 2.5th–97.5th percentiles; not simultaneous/global"
+  },
+  "summary": {
+    "binsInsidePointwise95Envelope": 28,
+    "binsOutsidePointwise95Envelope": [
+      13,
+      18,
+      23,
+      29
+    ],
+    "maxAbsDeviationFromOne": 0.09724371
+  },
+  "rows": [
+    {
+      "bin": 1,
+      "rMin": 0,
+      "rMax": 0.0025,
+      "rMid": 0.00125,
+      "g": 0.90275629,
+      "envelope95Low": 0.78645537,
+      "simulationMedian": 0.99031336,
+      "envelope95High": 1.25227178
+    },
+    {
+      "bin": 2,
+      "rMin": 0.0025,
+      "rMax": 0.005,
+      "rMid": 0.00375,
+      "g": 1.01262045,
+      "envelope95Low": 0.84699855,
+      "simulationMedian": 0.99311299,
+      "envelope95High": 1.12963167
+    },
+    {
+      "bin": 3,
+      "rMin": 0.005,
+      "rMax": 0.0075,
+      "rMid": 0.00625,
+      "g": 1.02554602,
+      "envelope95Low": 0.89363674,
+      "simulationMedian": 0.99330492,
+      "envelope95High": 1.11915853
+    },
+    {
+      "bin": 4,
+      "rMin": 0.0075,
+      "rMax": 0.01,
+      "rMid": 0.00875,
+      "g": 0.92801116,
+      "envelope95Low": 0.89855382,
+      "simulationMedian": 0.99933631,
+      "envelope95High": 1.0750591
+    },
+    {
+      "bin": 5,
+      "rMin": 0.01,
+      "rMax": 0.0125,
+      "rMid": 0.01125,
+      "g": 1.01901912,
+      "envelope95Low": 0.93046363,
+      "simulationMedian": 0.99918666,
+      "envelope95High": 1.07963849
+    },
+    {
+      "bin": 6,
+      "rMin": 0.0125,
+      "rMax": 0.015,
+      "rMid": 0.01375,
+      "g": 1.01793622,
+      "envelope95Low": 0.91440746,
+      "simulationMedian": 0.99910761,
+      "envelope95High": 1.07965959
+    },
+    {
+      "bin": 7,
+      "rMin": 0.015,
+      "rMax": 0.0175,
+      "rMid": 0.01625,
+      "g": 1.01472692,
+      "envelope95Low": 0.93253779,
+      "simulationMedian": 1.002082,
+      "envelope95High": 1.06372471
+    },
+    {
+      "bin": 8,
+      "rMin": 0.0175,
+      "rMax": 0.02,
+      "rMid": 0.01875,
+      "g": 1.0221239,
+      "envelope95Low": 0.94381585,
+      "simulationMedian": 1.00034804,
+      "envelope95High": 1.06984946
+    },
+    {
+      "bin": 9,
+      "rMin": 0.02,
+      "rMax": 0.0225,
+      "rMid": 0.02125,
+      "g": 0.98306733,
+      "envelope95Low": 0.94170034,
+      "simulationMedian": 0.99797808,
+      "envelope95High": 1.05950983
+    },
+    {
+      "bin": 10,
+      "rMin": 0.0225,
+      "rMax": 0.025,
+      "rMid": 0.02375,
+      "g": 0.9738819,
+      "envelope95Low": 0.94072191,
+      "simulationMedian": 1.00149143,
+      "envelope95High": 1.05672271
+    },
+    {
+      "bin": 11,
+      "rMin": 0.025,
+      "rMax": 0.0275,
+      "rMid": 0.02625,
+      "g": 0.99696811,
+      "envelope95Low": 0.94124761,
+      "simulationMedian": 1.00081083,
+      "envelope95High": 1.04575313
+    },
+    {
+      "bin": 12,
+      "rMin": 0.0275,
+      "rMax": 0.03,
+      "rMid": 0.02875,
+      "g": 0.99718033,
+      "envelope95Low": 0.93839464,
+      "simulationMedian": 0.99865272,
+      "envelope95High": 1.04365055
+    },
+    {
+      "bin": 13,
+      "rMin": 0.03,
+      "rMax": 0.0325,
+      "rMid": 0.03125,
+      "g": 0.94764573,
+      "envelope95Low": 0.94907272,
+      "simulationMedian": 1.00033554,
+      "envelope95High": 1.05000044
+    },
+    {
+      "bin": 14,
+      "rMin": 0.0325,
+      "rMax": 0.035,
+      "rMid": 0.03375,
+      "g": 0.9788031,
+      "envelope95Low": 0.95167782,
+      "simulationMedian": 0.99950971,
+      "envelope95High": 1.04733127
+    },
+    {
+      "bin": 15,
+      "rMin": 0.035,
+      "rMax": 0.0375,
+      "rMid": 0.03625,
+      "g": 0.94885154,
+      "envelope95Low": 0.94637559,
+      "simulationMedian": 1.00030902,
+      "envelope95High": 1.04659341
+    },
+    {
+      "bin": 16,
+      "rMin": 0.0375,
+      "rMax": 0.04,
+      "rMid": 0.03875,
+      "g": 0.98232576,
+      "envelope95Low": 0.95078683,
+      "simulationMedian": 0.99993083,
+      "envelope95High": 1.04596419
+    },
+    {
+      "bin": 17,
+      "rMin": 0.04,
+      "rMax": 0.0425,
+      "rMid": 0.04125,
+      "g": 1.00912641,
+      "envelope95Low": 0.95356732,
+      "simulationMedian": 1.00299781,
+      "envelope95High": 1.04703488
+    },
+    {
+      "bin": 18,
+      "rMin": 0.0425,
+      "rMax": 0.045,
+      "rMid": 0.04375,
+      "g": 0.95728204,
+      "envelope95Low": 0.96185374,
+      "simulationMedian": 1.00134304,
+      "envelope95High": 1.04434729
+    },
+    {
+      "bin": 19,
+      "rMin": 0.045,
+      "rMax": 0.0475,
+      "rMid": 0.04625,
+      "g": 1.02116564,
+      "envelope95Low": 0.95297785,
+      "simulationMedian": 1.00040996,
+      "envelope95High": 1.03910284
+    },
+    {
+      "bin": 20,
+      "rMin": 0.0475,
+      "rMax": 0.05,
+      "rMid": 0.04875,
+      "g": 0.99700091,
+      "envelope95Low": 0.96071709,
+      "simulationMedian": 0.99633099,
+      "envelope95High": 1.04044454
+    },
+    {
+      "bin": 21,
+      "rMin": 0.05,
+      "rMax": 0.0525,
+      "rMid": 0.05125,
+      "g": 0.96831076,
+      "envelope95Low": 0.96218842,
+      "simulationMedian": 1.00319349,
+      "envelope95High": 1.03784887
+    },
+    {
+      "bin": 22,
+      "rMin": 0.0525,
+      "rMax": 0.055,
+      "rMid": 0.05375,
+      "g": 1.00329244,
+      "envelope95Low": 0.96279203,
+      "simulationMedian": 1.00064177,
+      "envelope95High": 1.04456083
+    },
+    {
+      "bin": 23,
+      "rMin": 0.055,
+      "rMax": 0.0575,
+      "rMid": 0.05625,
+      "g": 0.96394772,
+      "envelope95Low": 0.96394863,
+      "simulationMedian": 1.00004009,
+      "envelope95High": 1.03732245
+    },
+    {
+      "bin": 24,
+      "rMin": 0.0575,
+      "rMax": 0.06,
+      "rMid": 0.05875,
+      "g": 1.0007904,
+      "envelope95Low": 0.96371432,
+      "simulationMedian": 1.00026219,
+      "envelope95High": 1.03912688
+    },
+    {
+      "bin": 25,
+      "rMin": 0.06,
+      "rMax": 0.0625,
+      "rMid": 0.06125,
+      "g": 1.00889644,
+      "envelope95Low": 0.95833069,
+      "simulationMedian": 0.99878796,
+      "envelope95High": 1.040545
+    },
+    {
+      "bin": 26,
+      "rMin": 0.0625,
+      "rMax": 0.065,
+      "rMid": 0.06375,
+      "g": 0.98595408,
+      "envelope95Low": 0.96374487,
+      "simulationMedian": 0.99828236,
+      "envelope95High": 1.03623278
+    },
+    {
+      "bin": 27,
+      "rMin": 0.065,
+      "rMax": 0.0675,
+      "rMid": 0.06625,
+      "g": 0.98781487,
+      "envelope95Low": 0.96681417,
+      "simulationMedian": 1.00088403,
+      "envelope95High": 1.03800729
+    },
+    {
+      "bin": 28,
+      "rMin": 0.0675,
+      "rMax": 0.07,
+      "rMid": 0.06875,
+      "g": 0.97651373,
+      "envelope95Low": 0.9612971,
+      "simulationMedian": 0.99989449,
+      "envelope95High": 1.03950808
+    },
+    {
+      "bin": 29,
+      "rMin": 0.07,
+      "rMax": 0.0725,
+      "rMid": 0.07125,
+      "g": 0.9470771,
+      "envelope95Low": 0.96409337,
+      "simulationMedian": 1.00164401,
+      "envelope95High": 1.03094419
+    },
+    {
+      "bin": 30,
+      "rMin": 0.0725,
+      "rMax": 0.075,
+      "rMid": 0.07375,
+      "g": 1.00921727,
+      "envelope95Low": 0.96138782,
+      "simulationMedian": 1.00044105,
+      "envelope95High": 1.03416621
+    },
+    {
+      "bin": 31,
+      "rMin": 0.075,
+      "rMax": 0.0775,
+      "rMid": 0.07625,
+      "g": 1.00452169,
+      "envelope95Low": 0.96389896,
+      "simulationMedian": 0.99910153,
+      "envelope95High": 1.03122979
+    },
+    {
+      "bin": 32,
+      "rMin": 0.0775,
+      "rMax": 0.08,
+      "rMid": 0.07875,
+      "g": 1.00420431,
+      "envelope95Low": 0.95949851,
+      "simulationMedian": 1.00150183,
+      "envelope95High": 1.03108649
+    }
+  ]
+}
