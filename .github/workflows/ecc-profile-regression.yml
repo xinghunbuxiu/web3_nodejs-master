@@ -1,0 +1,40 @@
+name: ECC Profile Regression Gate
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - "research/ecc-gallery/index.html"
+      - "research/ecc-gallery/data/renderer-profile-*.json"
+      - "research/ecc-gallery/data/exp-001-source-fixture.json"
+      - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
+      - "research/ecc-acceptance/scripts/profile-regression-gate.mjs"
+      - ".github/workflows/ecc-profile-regression.yml"
+  pull_request:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - "research/ecc-gallery/index.html"
+      - "research/ecc-gallery/data/renderer-profile-*.json"
+      - "research/ecc-gallery/data/exp-001-source-fixture.json"
+      - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
+      - "research/ecc-acceptance/scripts/profile-regression-gate.mjs"
+      - ".github/workflows/ecc-profile-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  profile-regression:
+    name: Profile consumer and mutation checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run Profile regression gate
+        run: node research/ecc-acceptance/scripts/profile-regression-gate.mjs
