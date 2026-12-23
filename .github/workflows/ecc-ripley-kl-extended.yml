@@ -10,6 +10,7 @@ on:
       - "scripts/exp029-multiphase-quadrat.mjs"
       - "scripts/exp030-directional-pair-anisotropy.mjs"
       - "scripts/exp031-local-axis-scale-persistence.mjs"
+      - "scripts/exp032-similarity-invariance.mjs"
       - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
       - "research/ecc-gallery/data/renderer-profile-v1.json"
       - ".github/workflows/ecc-ripley-kl-extended.yml"
@@ -123,11 +124,32 @@ jobs:
             research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json
             research/ecc-gallery/data/exp-031-local-axis-scale-persistence.json
           if-no-files-found: error
+      - name: Recompute EXP-032 similarity invariance audit
+        run: node scripts/exp032-similarity-invariance.mjs
+      - name: Assert EXP-032 result structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-032-similarity-invariance.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-032 unique point count mismatch");
+            if(x.method.sampledUnorderedPairs!==120000 || x.rows.length!==9) throw new Error("EXP-032 sample/transform count mismatch");
+            if(!x.summary.similarityInvariantWithin1eMinus12 || !x.summary.negativeControlDetected) throw new Error("EXP-032 invariance/negative-control gate failed");
+            if(!Number.isFinite(x.summary.maxAbsNormalizedDistanceError)) throw new Error("EXP-032 invalid numerical error");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload EXP-032 reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-032-similarity-invariance-result
+          path: |
+            research/ecc-acceptance/results/exp-032-similarity-invariance.json
+            research/ecc-gallery/data/exp-032-similarity-invariance.json
+          if-no-files-found: error
       - name: Commit reproducible result JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json research/ecc-gallery/data/exp-031-local-axis-scale-persistence.json research/ecc-acceptance/reports/exp-031-local-axis-scale-persistence.md research/ecc-gallery/reports/exp-031-local-axis-scale-persistence.md
+          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json research/ecc-gallery/data/exp-031-local-axis-scale-persistence.json research/ecc-acceptance/reports/exp-031-local-axis-scale-persistence.md research/ecc-gallery/reports/exp-031-local-axis-scale-persistence.md research/ecc-acceptance/results/exp-032-similarity-invariance.json research/ecc-gallery/data/exp-032-similarity-invariance.json research/ecc-acceptance/reports/exp-032-similarity-invariance.md research/ecc-gallery/reports/exp-032-similarity-invariance.md
           if ! git diff --cached --quiet; then
             git commit -m "research: archive EXP-027 extended Ripley result"
             git push
