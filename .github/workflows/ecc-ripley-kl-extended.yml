@@ -8,6 +8,7 @@ on:
       - "scripts/exp027-ripley-kl-extended.mjs"
       - "scripts/exp028-multiscale-quadrat.mjs"
       - "scripts/exp029-multiphase-quadrat.mjs"
+      - "scripts/exp030-directional-pair-anisotropy.mjs"
       - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
       - "research/ecc-gallery/data/renderer-profile-v1.json"
       - ".github/workflows/ecc-ripley-kl-extended.yml"
@@ -87,11 +88,33 @@ jobs:
             research/ecc-acceptance/results/exp-029-multiphase-quadrat.json
             research/ecc-gallery/data/exp-029-multiphase-quadrat.json
           if-no-files-found: error
+      - name: Recompute EXP-030 directional pair anisotropy
+        run: node scripts/exp030-directional-pair-anisotropy.mjs
+      - name: Assert EXP-030 result structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-030 unique point count mismatch");
+            if(x.method.angularSectors!==8 || x.method.distanceShells.length!==6) throw new Error("EXP-030 geometry mismatch");
+            if(x.method.pilotSimulations!==199 || x.summary.calibrationCount!==999) throw new Error("EXP-030 simulation count mismatch");
+            if(!Number.isFinite(x.summary.observedGlobalMaxAbsZ) || !Number.isFinite(x.summary.criticalValue95)) throw new Error("EXP-030 invalid statistic");
+            if(!(x.summary.globalMonteCarloPValue>0 && x.summary.globalMonteCarloPValue<=1)) throw new Error("EXP-030 invalid p-value");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload EXP-030 reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-030-directional-pair-anisotropy-result
+          path: |
+            research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json
+            research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json
+          if-no-files-found: error
       - name: Commit reproducible result JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json
+          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json
           if ! git diff --cached --quiet; then
             git commit -m "research: archive EXP-027 extended Ripley result"
             git push
