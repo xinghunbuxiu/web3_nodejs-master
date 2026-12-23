@@ -9,6 +9,7 @@ on:
       - "scripts/exp028-multiscale-quadrat.mjs"
       - "scripts/exp029-multiphase-quadrat.mjs"
       - "scripts/exp030-directional-pair-anisotropy.mjs"
+      - "scripts/exp031-local-axis-scale-persistence.mjs"
       - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
       - "research/ecc-gallery/data/renderer-profile-v1.json"
       - ".github/workflows/ecc-ripley-kl-extended.yml"
@@ -51,7 +52,7 @@ jobs:
         run: |
           node --input-type=module -e '
             import fs from "node:fs";
-            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json","utf8"));
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-028-multiscale-quadrat.json","utf8"));
             if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-028 unique point count mismatch");
             if(x.method.grids.join(",")!=="4x4,8x8,16x16,32x32") throw new Error("EXP-028 grid levels mismatch");
             if(x.grids.length!==4 || x.grids.some(g=>g.counts.length!==g.cells)) throw new Error("EXP-028 grid count shape mismatch");
@@ -110,11 +111,33 @@ jobs:
             research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json
             research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json
           if-no-files-found: error
+      - name: Recompute EXP-031 local axis scale persistence
+        run: node scripts/exp031-local-axis-scale-persistence.mjs
+      - name: Assert EXP-031 result structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-031 unique point count mismatch");
+            if(x.method.cellCount!==18 || x.rows.length!==18) throw new Error("EXP-031 comparison cell mismatch");
+            if(x.method.pilotSimulations!==199 || x.summary.calibrationCount!==999) throw new Error("EXP-031 simulation count mismatch");
+            if(!Number.isFinite(x.summary.observedGlobalMaxAbsZ) || !Number.isFinite(x.summary.criticalValue95)) throw new Error("EXP-031 invalid statistic");
+            if(!(x.summary.globalMonteCarloPValue>0 && x.summary.globalMonteCarloPValue<=1)) throw new Error("EXP-031 invalid p-value");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload EXP-031 reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-031-local-axis-scale-persistence-result
+          path: |
+            research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json
+            research/ecc-gallery/data/exp-031-local-axis-scale-persistence.json
+          if-no-files-found: error
       - name: Commit reproducible result JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json
+          git add research/ecc-acceptance/results/exp-027-ripley-kl-extended.json research/ecc-acceptance/results/exp-028-multiscale-quadrat.json research/ecc-acceptance/results/exp-029-multiphase-quadrat.json research/ecc-gallery/data/exp-029-multiphase-quadrat.json research/ecc-acceptance/results/exp-030-directional-pair-anisotropy.json research/ecc-gallery/data/exp-030-directional-pair-anisotropy.json research/ecc-acceptance/results/exp-031-local-axis-scale-persistence.json research/ecc-gallery/data/exp-031-local-axis-scale-persistence.json research/ecc-acceptance/reports/exp-031-local-axis-scale-persistence.md research/ecc-gallery/reports/exp-031-local-axis-scale-persistence.md
           if ! git diff --cached --quiet; then
             git commit -m "research: archive EXP-027 extended Ripley result"
             git push
