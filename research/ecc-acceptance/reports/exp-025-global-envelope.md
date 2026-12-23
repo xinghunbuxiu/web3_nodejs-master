@@ -1,7 +1,7 @@
 # EXP-025 全曲线同时包络检验
 
 日期：2026-12-23  
-状态：数值计算完成；CI 待运行；浏览器截图验收 NOT RUN；Cloudflare Pages 未部署
+状态：数值计算完成；GitHub Actions PASS（Run 51299626696）；浏览器截图验收 NOT RUN；Cloudflare Pages 未部署
 
 ## 研究问题
 
@@ -77,6 +77,8 @@ Pilot 与 calibration 分离，避免用同一批模拟同时估计标准化参�
 - 结果不涉及任何私钥、秘密标量或隐藏序列推断。
 
 ## 验收
+
+- GitHub Actions：PASS，Run [51299626696](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51299626696)，复算步骤与结构断言均成功。
 
 - 复算脚本：`scripts/exp025-global-envelope.mjs`
 - 数值结果：`research/ecc-acceptance/results/exp-025-global-envelope.json`
