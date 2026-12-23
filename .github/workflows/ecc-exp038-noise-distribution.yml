@@ -1,0 +1,52 @@
+name: ECC EXP-038 Noise Distribution
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp038-axis-noise-distribution.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp038-noise-distribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp038-noise-distribution
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-038
+        run: node scripts/exp038-axis-noise-distribution.mjs
+      - name: Assert result invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-038-axis-noise-distribution.json','utf8'));
+          if(d.experiment!=='EXP-038'||d.input.uniqueCoordinates!==2648||d.rows.length!==12) throw new Error('EXP-038 schema/input mismatch');
+          if(d.method.replicatesPerCondition!==199||d.summary.maxObservedAngleDeg<=0) throw new Error('EXP-038 simulation invariant mismatch');
+          for(const r of d.rows){
+            if(!['uniform','gaussian','sparse-1pct-outliers'].includes(r.noise)||r.replicates!==199) throw new Error('noise row mismatch');
+            for(const k of ['medianDeg','p90Deg','p95Deg','maxDeg','medianEigenvalueRatio','medianRealizedCoordinateRms']) if(!Number.isFinite(r[k])) throw new Error('non-finite '+k);
+            if(!(r.medianDeg<=r.p90Deg&&r.p90Deg<=r.p95Deg&&r.p95Deg<=r.maxDeg)) throw new Error('quantile ordering mismatch');
+          }
+          const expected=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-038-axis-noise-distribution.json','utf8'));
+          if(JSON.stringify(d)!==JSON.stringify(expected)) throw new Error('acceptance/gallery results diverged');
+          console.log('PASS: 2648 unique points, 12 conditions, 2388 replicates, finite ordered quantiles, synchronized outputs');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp038-noise-distribution
+          path: |
+            research/ecc-acceptance/results/exp-038-axis-noise-distribution.json
+            research/ecc-gallery/data/exp-038-axis-noise-distribution.json
+            research/ecc-acceptance/reports/exp-038-axis-noise-distribution.md
+            research/ecc-gallery/reports/exp-038-axis-noise-distribution.md
