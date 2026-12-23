@@ -1,0 +1,146 @@
+{
+  "schema": "ecc-anchor-distance-distribution/v1",
+  "experiment": "EXP-050",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "distance": "Euclidean distance in normalized public coordinate domain",
+    "anchors": [
+      {
+        "id": "centroid",
+        "label": "质心",
+        "point": [
+          0.5016712581245861,
+          0.49047226588236065
+        ]
+      },
+      {
+        "id": "bounds-center",
+        "label": "包围盒中心",
+        "point": [
+          0.5000463016884364,
+          0.5002419054707853
+        ]
+      },
+      {
+        "id": "known-point",
+        "label": "固定公开样本点",
+        "point": [
+          0.47605964039340204,
+          0.28232133825732636
+        ]
+      }
+    ],
+    "normalization": "divide each anchor distance by its own mean",
+    "pairwiseControl": "120 deterministic public points; all unordered pairs"
+  },
+  "anchorDistanceDistributions": [
+    {
+      "id": "centroid",
+      "label": "质心",
+      "p": [
+        0.5016712581245861,
+        0.49047226588236065
+      ],
+      "distances": {
+        "min": 0.004131818803841124,
+        "p10": 0.18252617030954757,
+        "p25": 0.2794564687130454,
+        "median": 0.3967443901382675,
+        "p75": 0.49026704220716305,
+        "p90": 0.5616433983514839,
+        "max": 0.7076737769588357,
+        "mean": 0.3832917555006084
+      },
+      "normalizedByMean": {
+        "min": 0.01077982697134892,
+        "p10": 0.47620687815514035,
+        "p25": 0.7290959555027595,
+        "median": 1.0350976363164661,
+        "p75": 1.2790962371910086,
+        "p90": 1.46531562521593,
+        "max": 1.846305762654773,
+        "mean": 1.000000000000001
+      },
+      "zeroDistanceCount": 0
+    },
+    {
+      "id": "bounds-center",
+      "label": "包围盒中心",
+      "p": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "distances": {
+        "min": 0.004082962583709236,
+        "p10": 0.18360587918142532,
+        "p25": 0.2795344633635688,
+        "median": 0.397492108920229,
+        "p75": 0.49032350841643013,
+        "p90": 0.560369096744503,
+        "max": 0.6996111167765791,
+        "mean": 0.38336916248987307
+      },
+      "normalizedByMean": {
+        "min": 0.010650211292925984,
+        "p10": 0.47892709468063893,
+        "p25": 0.7291521872757617,
+        "median": 1.0368390257020939,
+        "p75": 1.278985261182505,
+        "p90": 1.4616958054348037,
+        "max": 1.8249019097749088,
+        "mean": 0.9999999999999979
+      },
+      "zeroDistanceCount": 0
+    },
+    {
+      "id": "known-point",
+      "label": "固定公开样本点",
+      "p": [
+        0.47605964039340204,
+        0.28232133825732636
+      ],
+      "distances": {
+        "min": 0,
+        "p10": 0.18094189191274487,
+        "p25": 0.28096276651823887,
+        "median": 0.4183642597870746,
+        "p75": 0.5465542378299452,
+        "p90": 0.685275388980124,
+        "max": 0.8719634145368158,
+        "mean": 0.4216843059652986
+      },
+      "normalizedByMean": {
+        "min": 0,
+        "p10": 0.42909325614701643,
+        "p25": 0.6662869889716971,
+        "median": 0.9921267020582513,
+        "p75": 1.2961218382998632,
+        "p90": 1.6250910439064723,
+        "max": 2.0678109244325804,
+        "mean": 0.9999999999999998
+      },
+      "zeroDistanceCount": 1
+    }
+  ],
+  "pairwiseControl": {
+    "samplePoints": 120,
+    "pairCount": 7140,
+    "min": 0.006997348272886766,
+    "max": 1.341977492839433,
+    "mean": 0.5300803630631452,
+    "rms": 0.587307790323788
+  },
+  "interpretation": {
+    "anchorDistanceDistributionsDependOnAnchor": true,
+    "meanNormalizedDistributionsShouldNotBeAssumedEqual": true,
+    "pairwiseDistancesIndependentOfAnchor": true
+  },
+  "conclusion": "The distance-to-anchor distribution is a property of both the point cloud and the chosen anchor; changing the anchor changes the distribution. Pairwise point distances do not depend on an external anchor. Mean-normalized radial distributions are descriptive comparisons, not proof of a special center or cryptographic relationship."
+}
