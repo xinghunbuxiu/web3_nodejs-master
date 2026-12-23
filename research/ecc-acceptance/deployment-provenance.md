@@ -210,3 +210,15 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - 复用资源：EXP-001 fixture `690dd2dc6213fbedac2d93a672f992d3`；EXP-005 背景 fixture `32c356e6310eb949a0a1e2acb4049a2d`；Profile v1 `c31cc1295a1bee3b2725ab32576fba5e`；Profile v2 `c93f380c07fc1e8d94487dfd21fcf436`。
 - BLAKE3 empty/abc 标准向量通过；check-missing、上传、upsert-hashes 均完成；Cloudflare deployment 最终阶段 `deploy / success`。
 - 浏览器抓取工具无法访问 pages.dev；普通浏览器实际加载、交互和截图验收仍 NOT RUN。
+
+
+## Gallery EXP-018 最终修正版部署（2026-12-23）
+
+- 固定 Pages 项目：`ecc-research-gallery`。
+- Deployment ID：`a93b6c54-90a3-49d2-9f7f-7a59ad1dc22f`。
+- Preview URL：`https://a93b6c54.ecc-research-gallery.pages.dev`。
+- 分支：`research/ecc-math-validation`；触发提交：`ff9bd0f32d914a59750932f4ab4aef56c1433300`；`commit_dirty=false`。
+- Cloudflare API 最终阶段：`deploy / success`。
+- 新 index 资源键：`e515b9f3344381fcf3a4605584ff71aa`；v1/v2 Profile 和两个 fixture 资源均复用既有键。
+- 此部署取代本轮较早的 EXP-018 部署 `c7226e02-8c18-4eba-81f0-0e9f346ec146`，修正 EXP-017 元审计被误计为直接消费者，以及 EXP-014 函数提取范围包含校验器的问题。
+- 浏览器端实际加载与截图仍 NOT RUN；不得将 API deploy success 等同于页面运行 PASS。
