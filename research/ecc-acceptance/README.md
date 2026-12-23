@@ -184,3 +184,12 @@
 - 浏览器实际执行仍需独立验收，静态源码接入不代表运行时 PASS。详见 `reports/exp-017-cross-experiment-profile-reference-audit.md`。
 
 - EXP-017 已部署到原 Pages 项目，Deployment `10d3813a-806b-4d8a-9ad2-e60901d1bfac`，Cloudflare `deploy / success`；浏览器执行状态仍 NOT RUN。
+
+
+## EXP-018 Profile 参数影响范围审计（2026-12-23）
+
+- 对 v1 Profile 的除数、X/Y Domain、X/Y plot span、viewport reference width/height 执行 7 类单字段内存变异。
+- 以当前页面函数源码审计 EXP-009 至 EXP-017 的字段消费者，并区分直接读取、严格配置校验与跨版本保护。
+- 使用 2,753 条公开背景点与 43 个公开合成轨迹状态复算变异前后的量化极值和首点像素投影。
+- 所有变异仅作用于内存深拷贝；原始 Profile 与 fixture 未修改。静态依赖与数值复算结果见 `reports/exp-018-profile-parameter-impact-audit.md`。
+- 7/7 字段均有消费者，9/9 实验函数纳入矩阵；普通浏览器运行与截图仍 NOT RUN。
