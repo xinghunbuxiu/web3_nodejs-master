@@ -193,3 +193,12 @@
 - 使用 2,753 条公开背景点与 43 个公开合成轨迹状态复算变异前后的量化极值和首点像素投影。
 - 所有变异仅作用于内存深拷贝；原始 Profile 与 fixture 未修改。静态依赖与数值复算结果见 `reports/exp-018-profile-parameter-impact-audit.md`。
 - 7/7 字段均有消费者，9/9 实验函数纳入矩阵；普通浏览器运行与截图仍 NOT RUN。
+
+
+## EXP-019 Profile 变更回归门禁（2026-12-23）
+
+- 固化七个 Profile 字段的直接消费者基线，函数提取限定在 EXP-009 至 EXP-014 的函数体，防止把校验器/后续实验误计入。
+- 对 v1 Profile 七个参数逐项做内存单字段变异，并调用既有 `validateRendererProfile`；任何异常参数被接受即判定门禁失败。
+- 检查 v1/v2 schema、profileId 和版本分派隔离；未知 schema 不得静默进入 v2。
+- 变异均作用于深拷贝，原始 Profile 与 fixture 写入次数为 0。
+- 报告：`reports/exp-019-profile-regression-gate.md`。页面静态检查完成后部署；浏览器 DOM 实际执行仍需独立验收。
