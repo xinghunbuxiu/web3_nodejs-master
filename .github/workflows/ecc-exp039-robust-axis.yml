@@ -1,0 +1,53 @@
+name: ECC EXP-039 Robust Axis Estimators
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp039-robust-axis-estimators.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp039-robust-axis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp039-robust-axis
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-039
+        run: node scripts/exp039-robust-axis-estimators.mjs
+      - name: Assert result invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-039-robust-axis-estimators.json','utf8'));
+          const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-039-robust-axis-estimators.json','utf8'));
+          if(d.experiment!=='EXP-039'||d.input.uniqueCoordinates!==2648||d.rows.length!==24) throw new Error('schema/input mismatch');
+          if(d.method.replicatesPerCondition!==199||d.summary.totalReplicates!==4776) throw new Error('replicate mismatch');
+          for(const r of d.rows){
+            if(!['classical','trim10','sign'].includes(r.estimator)) throw new Error('estimator mismatch');
+            if(!['gaussian','sparse-1pct'].includes(r.contamination)) throw new Error('contamination mismatch');
+            for(const k of ['medianAngleErrorDeg','p90AngleErrorDeg','p95AngleErrorDeg','maxAngleErrorDeg','medianClassicalEigenvalueRatio']) if(!Number.isFinite(r[k])) throw new Error('non-finite '+k);
+            if(!(r.medianAngleErrorDeg<=r.p90AngleErrorDeg&&r.p90AngleErrorDeg<=r.p95AngleErrorDeg&&r.p95AngleErrorDeg<=r.maxAngleErrorDeg)) throw new Error('quantile order mismatch');
+          }
+          if(JSON.stringify(d)!==JSON.stringify(g)) throw new Error('acceptance/gallery data mismatch');
+          console.log('PASS: 2648 points, 24 conditions, 4776 replicates, valid quantiles and synchronized outputs');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp039-robust-axis-estimators
+          path: |
+            research/ecc-acceptance/results/exp-039-robust-axis-estimators.json
+            research/ecc-gallery/data/exp-039-robust-axis-estimators.json
+            research/ecc-acceptance/reports/exp-039-robust-axis-estimators.md
+            research/ecc-gallery/reports/exp-039-robust-axis-estimators.md
