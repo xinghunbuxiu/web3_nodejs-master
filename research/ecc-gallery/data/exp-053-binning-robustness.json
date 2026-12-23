@@ -1,0 +1,423 @@
+{
+  "schema": "ecc-binning-robustness/v1",
+  "experiment": "EXP-053",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "radialBandOptions": [
+      3,
+      4,
+      5,
+      8
+    ],
+    "angularSectorOptions": [
+      8,
+      16,
+      32
+    ],
+    "configurations": 12,
+    "anchors": 2,
+    "simulationsPerConfiguration": 199,
+    "nullModel": "uniform rejection-sampled points in the intersection of the observed bounding rectangle and fixed observed maximum-radius disk; exactly 2648 points per replicate",
+    "globalStatistic": "maximum absolute standardized residual across all radial-band × angular-sector cells, calibrated by replicate maximum statistics",
+    "fixedSupport": true,
+    "deterministicSeeds": true
+  },
+  "bounds": {
+    "minX": 0.0000926033768728317,
+    "maxX": 1,
+    "minY": 0.00048381094157052477,
+    "maxY": 1
+  },
+  "anchors": [
+    {
+      "anchorId": "centroid",
+      "label": "质心",
+      "anchor": [
+        0.5016712581245861,
+        0.49047226588236065
+      ],
+      "maxObservedRadius": 0.7076737769588357,
+      "configurations": [
+        {
+          "radialBands": 3,
+          "angularSectors": 8,
+          "cells": 24,
+          "maxAbsStandardScore": 1.6498,
+          "jointMonteCarloP": 0.935,
+          "bandTotals": [
+            469,
+            1355,
+            824
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 3,
+          "angularSectors": 16,
+          "cells": 48,
+          "maxAbsStandardScore": 2.4589,
+          "jointMonteCarloP": 0.485,
+          "bandTotals": [
+            469,
+            1355,
+            824
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 3,
+          "angularSectors": 32,
+          "cells": 96,
+          "maxAbsStandardScore": 2.5496,
+          "jointMonteCarloP": 0.605,
+          "bandTotals": [
+            469,
+            1355,
+            824
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 4,
+          "angularSectors": 8,
+          "cells": 32,
+          "maxAbsStandardScore": 2.2006,
+          "jointMonteCarloP": 0.64,
+          "bandTotals": [
+            245,
+            821,
+            1190,
+            392
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 4,
+          "angularSectors": 16,
+          "cells": 64,
+          "maxAbsStandardScore": 2.8613,
+          "jointMonteCarloP": 0.31,
+          "bandTotals": [
+            245,
+            821,
+            1190,
+            392
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 4,
+          "angularSectors": 32,
+          "cells": 128,
+          "maxAbsStandardScore": 2.8593,
+          "jointMonteCarloP": 0.49,
+          "bandTotals": [
+            245,
+            821,
+            1190,
+            392
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 5,
+          "angularSectors": 8,
+          "cells": 40,
+          "maxAbsStandardScore": 2.6827,
+          "jointMonteCarloP": 0.295,
+          "bandTotals": [
+            155,
+            525,
+            798,
+            924,
+            246
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 5,
+          "angularSectors": 16,
+          "cells": 80,
+          "maxAbsStandardScore": 2.8987,
+          "jointMonteCarloP": 0.23,
+          "bandTotals": [
+            155,
+            525,
+            798,
+            924,
+            246
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 5,
+          "angularSectors": 32,
+          "cells": 160,
+          "maxAbsStandardScore": 2.9276,
+          "jointMonteCarloP": 0.49,
+          "bandTotals": [
+            155,
+            525,
+            798,
+            924,
+            246
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 8,
+          "angularSectors": 8,
+          "cells": 64,
+          "maxAbsStandardScore": 2.4934,
+          "jointMonteCarloP": 0.59,
+          "bandTotals": [
+            62,
+            183,
+            350,
+            471,
+            525,
+            665,
+            300,
+            92
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 8,
+          "angularSectors": 16,
+          "cells": 128,
+          "maxAbsStandardScore": 2.6622,
+          "jointMonteCarloP": 0.685,
+          "bandTotals": [
+            62,
+            183,
+            350,
+            471,
+            525,
+            665,
+            300,
+            92
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 8,
+          "angularSectors": 32,
+          "cells": 256,
+          "maxAbsStandardScore": 3.0522,
+          "jointMonteCarloP": 0.505,
+          "bandTotals": [
+            62,
+            183,
+            350,
+            471,
+            525,
+            665,
+            300,
+            92
+          ],
+          "totalObserved": 2648
+        }
+      ]
+    },
+    {
+      "anchorId": "bounds-center",
+      "label": "包围盒中心",
+      "anchor": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "maxObservedRadius": 0.6996111167765791,
+      "configurations": [
+        {
+          "radialBands": 3,
+          "angularSectors": 8,
+          "cells": 24,
+          "maxAbsStandardScore": 1.915,
+          "jointMonteCarloP": 0.745,
+          "bandTotals": [
+            457,
+            1325,
+            866
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 3,
+          "angularSectors": 16,
+          "cells": 48,
+          "maxAbsStandardScore": 2.368,
+          "jointMonteCarloP": 0.59,
+          "bandTotals": [
+            457,
+            1325,
+            866
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 3,
+          "angularSectors": 32,
+          "cells": 96,
+          "maxAbsStandardScore": 2.5943,
+          "jointMonteCarloP": 0.61,
+          "bandTotals": [
+            457,
+            1325,
+            866
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 4,
+          "angularSectors": 8,
+          "cells": 32,
+          "maxAbsStandardScore": 2.3455,
+          "jointMonteCarloP": 0.465,
+          "bandTotals": [
+            244,
+            800,
+            1180,
+            424
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 4,
+          "angularSectors": 16,
+          "cells": 64,
+          "maxAbsStandardScore": 2.3986,
+          "jointMonteCarloP": 0.645,
+          "bandTotals": [
+            244,
+            800,
+            1180,
+            424
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 4,
+          "angularSectors": 32,
+          "cells": 128,
+          "maxAbsStandardScore": 2.8043,
+          "jointMonteCarloP": 0.505,
+          "bandTotals": [
+            244,
+            800,
+            1180,
+            424
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 5,
+          "angularSectors": 8,
+          "cells": 40,
+          "maxAbsStandardScore": 2.691,
+          "jointMonteCarloP": 0.265,
+          "bandTotals": [
+            152,
+            512,
+            788,
+            927,
+            269
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 5,
+          "angularSectors": 16,
+          "cells": 80,
+          "maxAbsStandardScore": 2.818,
+          "jointMonteCarloP": 0.355,
+          "bandTotals": [
+            152,
+            512,
+            788,
+            927,
+            269
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 5,
+          "angularSectors": 32,
+          "cells": 160,
+          "maxAbsStandardScore": 3.5407,
+          "jointMonteCarloP": 0.085,
+          "bandTotals": [
+            152,
+            512,
+            788,
+            927,
+            269
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 8,
+          "angularSectors": 8,
+          "cells": 64,
+          "maxAbsStandardScore": 3.2704,
+          "jointMonteCarloP": 0.09,
+          "bandTotals": [
+            57,
+            187,
+            338,
+            462,
+            511,
+            669,
+            315,
+            109
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 8,
+          "angularSectors": 16,
+          "cells": 128,
+          "maxAbsStandardScore": 2.8995,
+          "jointMonteCarloP": 0.425,
+          "bandTotals": [
+            57,
+            187,
+            338,
+            462,
+            511,
+            669,
+            315,
+            109
+          ],
+          "totalObserved": 2648
+        },
+        {
+          "radialBands": 8,
+          "angularSectors": 32,
+          "cells": 256,
+          "maxAbsStandardScore": 2.637,
+          "jointMonteCarloP": 0.885,
+          "bandTotals": [
+            57,
+            187,
+            338,
+            462,
+            511,
+            669,
+            315,
+            109
+          ],
+          "totalObserved": 2648
+        }
+      ]
+    }
+  ],
+  "conclusion": "This is a binning-sensitivity audit against a conditioned uniform point-cloud null. Stability across bin counts indicates the inference is not driven by one selected grid; it does not prove isotropy, independence, or any cryptographic property."
+}
