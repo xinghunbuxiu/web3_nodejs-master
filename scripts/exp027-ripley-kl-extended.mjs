@@ -48,3 +48,5 @@ const output={schema:"ecc-ripley-kl-global-result/v1",experiment:"EXP-027",input
 fs.mkdirSync(path.join(root,"research/ecc-acceptance/results"),{recursive:true});
 fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-027-ripley-kl-global.json"),JSON.stringify(output,null,2)+"\n");
 console.log(JSON.stringify(output.summary));
+
+// EXP-027 extended-range reproduction; deterministic seeds are defined above.
