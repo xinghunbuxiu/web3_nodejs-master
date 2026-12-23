@@ -178,5 +178,6 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - 固定 Pages 项目：`ecc-research-gallery`，复用既有项目；分支 `research/ecc-math-validation`。
 - 新增独立 v2 Profile 资源 `/data/renderer-profile-v2.json`；历史 v1 Profile 不覆盖。
 - Gallery 增加固定 EXP-016：v1/v2 显式分派、43 点映射一致性比较、四项不兼容变异拒绝。
-- 本次部署提交与 Deployment ID/资源键将在 Cloudflare 部署核验后补录。
+- 本轮 GitHub 内容提交已完成：Gallery EXP-016 初版 `b7d30864176a0ba7dd3cb94ef49713d64596b487`；v2 Profile `dfc0aedab8b8a7c3c5f0e7bce061bc1d4221d229`；报告 `1ce0e1074d52314a0d688f942707dab21da1976d`；README `6fa8dc958fed4abd2a12b267b0e8523f10201090`；来源记录 `c33c42763240a71db0b41156933f2f20c762bf57`；映射公式修正 `a835f07152ec68c23de66fe6232da7bb4c75e7cd`。
+- Cloudflare Direct Upload 尚未执行，因此本轮没有新的 Deployment ID、Preview URL 或资源键；上一版线上页面仍为 EXP-015。
 - 浏览器实际运行和截图仍需单独验收；API 部署成功不等于浏览器 PASS。
