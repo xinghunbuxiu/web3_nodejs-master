@@ -1,0 +1,207 @@
+{
+  "schema": "ecc-null-model-sensitivity/v1",
+  "experiment": "EXP-055",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "geometry": {
+    "anchorId": "bounds-center",
+    "anchor": [
+      0.5000463016884364,
+      0.5002419054707853
+    ],
+    "maxObservedRadius": 0.6996111167765791,
+    "bounds": {
+      "minX": 0.0000926033768728317,
+      "maxX": 1,
+      "minY": 0.00048381094157052477,
+      "maxY": 1
+    }
+  },
+  "method": {
+    "simulationsPerSeed": 4999,
+    "seeds": [
+      "0x55ec1001",
+      "0x55ec2002"
+    ],
+    "configurations": [
+      {
+        "B": 5,
+        "S": 32,
+        "priorP": 0.085
+      },
+      {
+        "B": 8,
+        "S": 8,
+        "priorP": 0.09
+      }
+    ],
+    "models": [
+      {
+        "id": "conditioned-uniform",
+        "description": "Uniform proposals in the observed bounding rectangle, rejection-conditioned on the fixed maximum-radius disk."
+      },
+      {
+        "id": "independent-empirical-marginals",
+        "description": "Independently draw X and Y from their observed empirical marginal distributions, rejection-conditioned on the same fixed support. This preserves the proposal marginals, not the post-conditioning marginals exactly."
+      }
+    ],
+    "statistic": "Maximum absolute standardized residual across all radial-band × angular-sector cells, calibrated against replicate maxima under each null model.",
+    "fixedSupport": true,
+    "fixedObservedAnchor": true,
+    "fixedObservedMaxRadius": true,
+    "selectionEffect": "The two configurations were selected from EXP-053 after viewing its results; this is a sensitivity follow-up, not an independent confirmatory test."
+  },
+  "results": [
+    {
+      "model": "conditioned-uniform",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x55ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 3.572035,
+      "exceedances": 470,
+      "jointMonteCarloP": 0.0942,
+      "monteCarloSE": 0.004131,
+      "approx95CI": [
+        0.086103,
+        0.102297
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.99978
+    },
+    {
+      "model": "conditioned-uniform",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x55ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 3.553289,
+      "exceedances": 513,
+      "jointMonteCarloP": 0.1028,
+      "monteCarloSE": 0.004295,
+      "approx95CI": [
+        0.094382,
+        0.111218
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.999789
+    },
+    {
+      "model": "independent-empirical-marginals",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x55ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.680803,
+      "exceedances": 3514,
+      "jointMonteCarloP": 0.703,
+      "monteCarloSE": 0.006462,
+      "approx95CI": [
+        0.690334,
+        0.715666
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.999721
+    },
+    {
+      "model": "independent-empirical-marginals",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x55ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.635405,
+      "exceedances": 3641,
+      "jointMonteCarloP": 0.7284,
+      "monteCarloSE": 0.00629,
+      "approx95CI": [
+        0.716071,
+        0.740729
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.999737
+    },
+    {
+      "model": "conditioned-uniform",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x55ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.950193,
+      "exceedances": 1021,
+      "jointMonteCarloP": 0.2044,
+      "monteCarloSE": 0.005703,
+      "approx95CI": [
+        0.193222,
+        0.215578
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.999785
+    },
+    {
+      "model": "conditioned-uniform",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x55ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.95725,
+      "exceedances": 998,
+      "jointMonteCarloP": 0.1998,
+      "monteCarloSE": 0.005655,
+      "approx95CI": [
+        0.188717,
+        0.210883
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.999784
+    },
+    {
+      "model": "independent-empirical-marginals",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x55ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.409232,
+      "exceedances": 3236,
+      "jointMonteCarloP": 0.6474,
+      "monteCarloSE": 0.006757,
+      "approx95CI": [
+        0.634157,
+        0.660643
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.99973
+    },
+    {
+      "model": "independent-empirical-marginals",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x55ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.392211,
+      "exceedances": 3376,
+      "jointMonteCarloP": 0.6754,
+      "monteCarloSE": 0.006622,
+      "approx95CI": [
+        0.662421,
+        0.688379
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.999734
+    }
+  ],
+  "conclusion": "Compare each configuration across the two null models and seeds. A change in calibrated p-values indicates sensitivity to the assumed spatial background process; neither model is asserted to be the true generating mechanism."
+}
