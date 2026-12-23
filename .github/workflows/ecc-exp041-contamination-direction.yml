@@ -1,0 +1,54 @@
+name: ECC EXP-041 Contamination Direction
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp041-pca-contamination-direction.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp041-contamination-direction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp041-contamination-direction
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-041
+        run: node scripts/exp041-pca-contamination-direction.mjs
+      - name: Assert result invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-041-pca-contamination-direction.json','utf8'));
+          const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-041-pca-contamination-direction.json','utf8'));
+          if(d.experiment!=='EXP-041'||d.input.uniqueCoordinates!==2648||d.rows.length!==480) throw new Error('schema/input mismatch');
+          if(d.method.replicatesPerCondition!==49||d.method.totalReplicates!==23520) throw new Error('replicate mismatch');
+          if(!d.method.pairedAcrossEstimators) throw new Error('paired design missing');
+          for(const r of d.rows){
+            if(!['classical','trim10','sign'].includes(r.estimator)) throw new Error('estimator mismatch');
+            if(!['principal','minor','random','fixed45'].includes(r.directionModel)) throw new Error('direction mismatch');
+            for(const k of ['medianAngleErrorDeg','p90AngleErrorDeg','p95AngleErrorDeg','maxAngleErrorDeg','medianObservedEigenvalueRatio']) if(!Number.isFinite(r[k])) throw new Error('non-finite '+k);
+            if(!(r.medianAngleErrorDeg<=r.p90AngleErrorDeg&&r.p90AngleErrorDeg<=r.p95AngleErrorDeg&&r.p95AngleErrorDeg<=r.maxAngleErrorDeg)) throw new Error('quantile ordering mismatch');
+          }
+          if(JSON.stringify(d)!==JSON.stringify(g)) throw new Error('acceptance/gallery results diverged');
+          console.log('PASS: 2648 points, 480 conditions, 23520 paired simulations, synchronized results');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp041-pca-contamination-direction
+          path: |
+            research/ecc-acceptance/results/exp-041-pca-contamination-direction.json
+            research/ecc-gallery/data/exp-041-pca-contamination-direction.json
+            research/ecc-acceptance/reports/exp-041-pca-contamination-direction.md
+            research/ecc-gallery/reports/exp-041-pca-contamination-direction.md
