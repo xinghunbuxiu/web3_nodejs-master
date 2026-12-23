@@ -67,3 +67,12 @@
 - 最大误差必须小于 1e-9 px。
 
 所有测试只读取 fixture，变异只在内存中进行，不修改原始 Profile 或坐标数据。由现有 `ECC Profile Regression Gate` workflow 执行。
+
+## 自动化执行记录
+
+- GitHub Actions workflow：`ECC Profile Regression Gate`。
+- Run ID：`51239915145`；Job ID：`158273563751`；结果：`success`。
+- 执行提交：`f06d8bf497494e8c65f6a7ad776a39fe741edd16`。
+- 实际日志输出：86 个轴值；max/mean/RMS/P95 与上表一致；6 个边界、2 个半像素探针、负坐标拒绝均通过；原始文件变更 0。
+- Run URL：https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51239915145
+- Gallery 新版本尚未完成 Cloudflare Pages 部署；API 侧资源检查端点返回 404，本轮不把旧部署页面标记为包含 EXP-020。
