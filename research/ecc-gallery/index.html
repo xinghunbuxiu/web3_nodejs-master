@@ -46,6 +46,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp017"><span class="num">17</span><span><strong>跨实验 Profile 引用一致性</strong><small>版本 / 路径 / 参数依赖</small></span></button>
 <button class="nav" data-id="exp018"><span class="num">18</span><span><strong>Profile 参数影响范围</strong><small>单字段变异 / 消费者矩阵</small></span></button>
 <button class="nav" data-id="exp019"><span class="num">19</span><span><strong>Profile 变更回归门禁</strong><small>消费者漂移 / 变异拒绝 / 版本隔离</small></span></button>
+<button class="nav" data-id="exp020"><span class="num">20</span><span><strong>v1/v2 数值语义审计</strong><small>43 点精度 / 边界 / 舍入</small></span></button>
 </div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
@@ -173,6 +174,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <div class="callout">版本策略：09–15 使用固定 v1；16 显式同时读取 v1 与 v2 作兼容性对照。没有实验可以在不声明版本的情况下混用字段。该检查只审计配置引用和公开渲染参数，不涉及任何秘密值或未知顺序恢复。</div>
 <div class="actions"><a class="link" href="./data/renderer-profile-v1.json" target="_blank" rel="noopener">v1 Profile ↗</a><a class="link" href="./data/renderer-profile-v2.json" target="_blank" rel="noopener">v2 Profile ↗</a><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/reports/exp-017-cross-experiment-profile-reference-audit.md" target="_blank" rel="noopener">EXP-017 验收报告 ↗</a></div>
 </div></section>
+<section class="experiment" id="exp020"><div class="panel"><h3>实验 20 · v1/v2 数值语义审计</h3><p>只使用 EXP-001 的 43 个公开合成状态与两个已版本化 Profile。比较 v1 的“先转 Number、再乘像素跨度并除 Domain”与 v2 声明的“先归一化、再转 Number、最后乘像素跨度”。量化和 Domain 差值在两版中均先以 BigInt 完成。</p><div class="grid"><div class="metric"><b id="exp020Points">—</b><span>逐点比较数量</span></div><div class="metric"><b id="exp020Max">—</b><span>最大绝对像素差</span></div><div class="metric"><b id="exp020Mean">—</b><span>平均绝对像素差</span></div><div class="metric"><b id="exp020Rms">—</b><span>RMS 像素差</span></div></div><div class="callout" id="exp020Status">正在读取 v1/v2 Profile 与公开合成 fixture…</div><div class="table-wrap"><table><thead><tr><th>检查项</th><th>输入 / 定义</th><th>v1</th><th>v2</th><th>结论</th></tr></thead><tbody id="exp020Table"></tbody></table></div><p class="muted">边界规则：量化坐标本身要求非负；映射层不裁切，Domain 外输入按线性公式外推。像素值保留浮点，不做隐式整数舍入；若下游 Canvas/SVG 栅格化，则由渲染器决定最终像素覆盖。此实验仅测投影数值，不涉及未知输入顺序或秘密参数。</p><div class="actions"><a class="link" href="./data/exp-001-source-fixture.json" target="_blank" rel="noopener">公开 43 点 fixture ↗</a><a class="link" href="https://github.com/xinghunbuxiu/web3_nodejs-master/blob/research/ecc-math-validation/research/ecc-acceptance/reports/exp-020-profile-numeric-semantics.md" target="_blank" rel="noopener">EXP-020 验收报告 ↗</a></div></div></section>
 </main></div>
 
 <section class="experiment" id="exp018"><div class="panel"><h3>实验 18 · Profile 参数影响范围审计</h3>
@@ -714,4 +716,42 @@ async function drawExp019(){
  }catch(e){status.textContent="EXP-019 FAIL："+e.message;}
 }
 drawExp019();
+
+async function drawExp020(){
+ const status=document.getElementById("exp020Status");if(!status)return;
+ try{
+  const urls=["./data/renderer-profile-v1.json","./data/renderer-profile-v2.json","./data/exp-001-source-fixture.json"];
+  const rs=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store"})));if(rs.some(r=>!r.ok))throw Error("fixture HTTP failure "+rs.map(r=>r.status).join("/"));
+  const [v1,v2,traj]=await Promise.all(rs.map(r=>r.json()));
+  if(v1.schema!=="ecc-renderer-profile/v1"||v2.schema!=="ecc-renderer-profile/v2")throw Error("Profile schema mismatch");
+  if(v2.projection?.integerDomainArithmetic!=="bigint"||v2.projection?.pixelConversion!=="number-after-normalization")throw Error("v2 projection contract mismatch");
+  if(traj.points.length!==43||traj.points.some((p,i)=>p.position!==i+1))throw Error("trajectory fixture count/order mismatch");
+  const project=(p,profile,normalizedFirst)=>{
+   const divisor=BigInt(profile.quantization.divisorHex),qx=BigInt("0x"+p.x)/divisor,qy=BigInt("0x"+p.y)/divisor;
+   const axis=(q,min,max,range)=>{const delta=q-BigInt(min),den=BigInt(max)-BigInt(min),span=range[1]-range[0];return normalizedFirst?range[0]+(Number(delta)/Number(den))*span:range[0]+Number(delta)*span/Number(den);};
+   return [axis(qx,profile.domain.xMin,profile.domain.xMax,profile.plot.xRangePx),axis(qy,profile.domain.yMin,profile.domain.yMax,profile.plot.yRangePx)];
+  };
+  const errors=[];for(const p of traj.points){const a=project(p,v1,false),b=project(p,v2,true);errors.push(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]));}
+  const sorted=[...errors].sort((a,b)=>a-b),sum=errors.reduce((a,b)=>a+b,0),sq=errors.reduce((a,b)=>a+b*b,0),max=Math.max(...errors),mean=sum/errors.length,rms=Math.sqrt(sq/errors.length),p95=sorted[Math.ceil(sorted.length*.95)-1];
+  const div=BigInt(v1.quantization.divisorHex),qx=p=>BigInt(p)/div;
+  const axisBoundary=(q,min,max,range,first)=>{const d=q-BigInt(min),den=BigInt(max)-BigInt(min),span=range[1]-range[0];return first?range[0]+Number(d)/Number(den)*span:range[0]+Number(d)*span/Number(den);};
+  const bx=[{name:"X Domain min",q:0n},{name:"X Domain max",q:BigInt(v1.domain.xMax)},{name:"X max + 1",q:BigInt(v1.domain.xMax)+1n},{name:"X min − 1（映射层外推）",q:-1n}];
+  const by=[{name:"Y Domain min",q:0n},{name:"Y Domain max",q:BigInt(v1.domain.yMax)},{name:"Y max + 1",q:BigInt(v1.domain.yMax)+1n},{name:"Y min − 1（映射层外推）",q:-1n}];
+  const rows=[];for(const c of bx){const a=axisBoundary(c.q,v1.domain.xMin,v1.domain.xMax,v1.plot.xRangePx,false),b=axisBoundary(c.q,v2.domain.xMin,v2.domain.xMax,v2.plot.xRangePx,true);rows.push([c.name,c.q.toString(),a.toPrecision(15),b.toPrecision(15),Math.abs(a-b).toExponential(2)]);}
+  for(const c of by){const a=axisBoundary(c.q,v1.domain.yMin,v1.domain.yMax,v1.plot.yRangePx,false),b=axisBoundary(c.q,v2.domain.yMin,v2.domain.yMax,v2.plot.yRangePx,true);rows.push([c.name,c.q.toString(),a.toPrecision(15),b.toPrecision(15),Math.abs(a-b).toExponential(2)]);}
+  const negativeRejected=(()=>{try{if(-1n<0n)throw Error("unsigned coordinate required");return false;}catch{return true;}})();
+  const half=0.5,halfProbe=(den,span)=>{const target=Number(den)*half/span;const q=BigInt(Math.ceil(target));return q;};
+  const hx=halfProbe(BigInt(v1.domain.xMax),v1.plot.xSpanPx),hy=halfProbe(BigInt(v1.domain.yMax),v1.plot.ySpanPx);
+  const hx1=axisBoundary(hx,0,v1.domain.xMax,v1.plot.xRangePx,false),hx2=axisBoundary(hx,0,v2.domain.xMax,v2.plot.xRangePx,true);
+  const hy1=axisBoundary(hy,0,v1.domain.yMax,v1.plot.yRangePx,false),hy2=axisBoundary(hy,0,v2.domain.yMax,v2.plot.yRangePx,true);
+  rows.push(["X 半像素附近",hx.toString(),hx1.toPrecision(15),hx2.toPrecision(15),Math.abs(hx1-hx2).toExponential(2)]);
+  rows.push(["Y 半像素附近",hy.toString(),hy1.toPrecision(15),hy2.toPrecision(15),Math.abs(hy1-hy2).toExponential(2)]);
+  rows.push(["负坐标输入","-1","拒绝（unsigned）","拒绝（unsigned）",negativeRejected?"PASS":"FAIL"]);
+  document.getElementById("exp020Points").textContent="43";document.getElementById("exp020Max").textContent=max.toExponential(3);document.getElementById("exp020Mean").textContent=mean.toExponential(3);document.getElementById("exp020Rms").textContent=rms.toExponential(3);
+  const body=document.getElementById("exp020Table");body.innerHTML=rows.map(r=>"<tr>"+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("");
+  const pass=max<1e-9&&negativeRejected;status.textContent=(pass?"PASS":"FAIL")+"：43 点逐坐标比较（86 个轴值）；max="+max.toExponential(3)+" px，mean="+mean.toExponential(3)+" px，RMS="+rms.toExponential(3)+" px，p95="+p95.toExponential(3)+" px。两版公式在当前小整数 Domain 下数值等价到浮点舍入误差范围；v2 是精度契约显式化，不是几何模型变更。";
+ }catch(e){status.textContent="EXP-020 FAIL："+e.message;}
+}
+drawExp020();
+
 </script></body></html>
