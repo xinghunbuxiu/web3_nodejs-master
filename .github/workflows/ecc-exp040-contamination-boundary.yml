@@ -1,0 +1,53 @@
+name: ECC EXP-040 PCA Contamination Boundary
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp040-pca-contamination-boundary.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp040-contamination-boundary.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp040-contamination-boundary
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-040
+        run: node scripts/exp040-pca-contamination-boundary.mjs
+      - name: Assert result invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-040-pca-contamination-boundary.json','utf8'));
+          const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-040-pca-contamination-boundary.json','utf8'));
+          if(d.experiment!=='EXP-040'||d.input.uniqueCoordinates!==2648||d.rows.length!==180) throw new Error('schema/input mismatch');
+          if(d.method.replicatesPerCondition!==49||d.method.totalReplicates!==8820) throw new Error('replicate mismatch');
+          for(const r of d.rows){
+            if(!['classical','trim10','sign'].includes(r.estimator)) throw new Error('estimator mismatch');
+            if(![1.042498826553464,1.5].includes(r.targetEigenvalueRatio)) throw new Error('target ratio mismatch');
+            for(const k of ['medianAngleErrorDeg','p90AngleErrorDeg','p95AngleErrorDeg','maxAngleErrorDeg','medianObservedEigenvalueRatio']) if(!Number.isFinite(r[k])) throw new Error('non-finite '+k);
+            if(!(r.medianAngleErrorDeg<=r.p90AngleErrorDeg&&r.p90AngleErrorDeg<=r.p95AngleErrorDeg&&r.p95AngleErrorDeg<=r.maxAngleErrorDeg)) throw new Error('quantile ordering mismatch');
+          }
+          if(JSON.stringify(d)!==JSON.stringify(g)) throw new Error('acceptance/gallery results diverged');
+          console.log('PASS: 2648 points, 180 conditions, 8820 replicates, finite ordered quantiles, synchronized outputs');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp040-pca-contamination-boundary
+          path: |
+            research/ecc-acceptance/results/exp-040-pca-contamination-boundary.json
+            research/ecc-gallery/data/exp-040-pca-contamination-boundary.json
+            research/ecc-acceptance/reports/exp-040-pca-contamination-boundary.md
+            research/ecc-gallery/reports/exp-040-pca-contamination-boundary.md
