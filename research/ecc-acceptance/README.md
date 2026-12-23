@@ -146,6 +146,15 @@
 - 详见 `reports/exp-013-renderer-profile-versioning.md`。
 
 
+
+## EXP-015 Renderer Profile 异常配置拒绝（2026-12-23）
+
+- 新增严格 Profile 校验器：根对象与嵌套对象字段白名单、Schema/Profile/Renderer 身份、Fixture 引用、除数、Domain、视口、像素范围、轴映射语义均需精确匹配。
+- 重新校验背景记录数与量化极值；轨迹必须为 43 点且 position 连续递增。
+- 新增 9 项内存负向测试：Schema 版本、除数、Domain、轨迹数量、像素跨度、绘图区越界、未知字段、轨迹顺序、背景记录缺失。
+- 目标为基准配置 PASS、异常样本 9/9 REJECT、意外放行 0；浏览器实际执行未完成前保持 NOT RUN。
+- 详见 `reports/exp-015-profile-invalid-config-rejection.md`。
+
 ## EXP-014 Shared Renderer Profile 接入（2026-12-22）
 
 - EXP-009、EXP-010、EXP-012 已统一读取 EXP-013 的 `renderer-profile-v1.json`，不再分别硬编码量化除数和背景 maxX/maxY。
