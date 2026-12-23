@@ -1,0 +1,30 @@
+{
+  "schema": "ecc-public-group-halving-check/v1",
+  "experiment": "EXP-047",
+  "curve": "secp256k1",
+  "scope": "public generator only; no secret scalar input or recovery",
+  "fieldPrime": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+  "groupOrder": "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+  "inverseOfTwoModuloN": "7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a1",
+  "points": {
+    "G": {
+      "x": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "y": "483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+    },
+    "groupHalfH": {
+      "x": "3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+      "y": "c0c686408d517dfd67c2367651380d00d126e4229631fd03f8ff35eef1a61e3c"
+    },
+    "euclideanCoordinateHalf": {
+      "x": "3cdf333f7cee5dd62ad0314ae7438583814dfe6d96e7146cacf940ad8b7c0bcc",
+      "y": "241d6d3b9351e232aed27dfe070884547e8bda245342aa0cce23e847fd886a5c"
+    }
+  },
+  "checks": {
+    "generatorOnCurve": true,
+    "groupHalfOnCurve": true,
+    "doubleGroupHalfEqualsGenerator": true,
+    "euclideanCoordinateHalfOnCurve": false
+  },
+  "conclusion": "The unique group half H=(2^{-1} mod n)G is a valid curve point and satisfies 2H=G. Halving affine integer coordinates is not the elliptic-curve group-halving operation."
+}
