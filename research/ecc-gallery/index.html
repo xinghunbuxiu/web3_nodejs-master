@@ -695,9 +695,9 @@ async function drawExp019(){
   ];
   const rejected=mutations.map(([name,mutate])=>{const altered=clone();mutate(altered);try{validateRendererProfile(altered,bg,traj);return{name,ok:false,reason:"UNEXPECTED PASS"};}catch(e){return{name,ok:true,reason:e.message};}});
   const versionChecks=[];
-  const v1Dispatch=sourceText.includes('profile.schema==="ecc-renderer-profile/v1"')||sourceText.includes('profile.schema!== "ecc-renderer-profile/v1"')||sourceText.includes('schema==="ecc-renderer-profile/v1"');
+  const v1Dispatch=sourceText.includes('profile.schema!=="ecc-renderer-profile/v1"')||sourceText.includes('profile.schema!== "ecc-renderer-profile/v1"');
   const v2Dispatch=sourceText.includes('p.schema!=="ecc-renderer-profile/v2"')&&sourceText.includes('p.profileId!=="sketch2-source-semantics-1440x900-v2"');
-  versionChecks.push({name:"v1 schema + profileId 显式识别",ok:profile.schema==="ecc-renderer-profile/v1"&&profile.profileId==="sketch2-source-semantics-1440x900-v1",detail:"v1 文件身份字段与预期一致"});
+  versionChecks.push({name:"v1 schema + profileId 显式识别",ok:v1Dispatch&&profile.schema==="ecc-renderer-profile/v1"&&profile.profileId==="sketch2-source-semantics-1440x900-v1",detail:"严格校验器与 v1 文件身份字段均匹配"});
   versionChecks.push({name:"v2 schema + profileId 显式识别",ok:v2.schema==="ecc-renderer-profile/v2"&&v2.profileId==="sketch2-source-semantics-1440x900-v2",detail:"v2 文件身份字段与预期一致"});
   versionChecks.push({name:"源码存在 v2 严格分派",ok:v2Dispatch,detail:"validateV2 同时检查 schema、profileId 和 projection"});
   versionChecks.push({name:"未知 schema 不会进入 v2 分支",ok:v2Dispatch&&sourceText.includes("schema: unsupported version"),detail:"未知版本由显式校验拒绝"});
