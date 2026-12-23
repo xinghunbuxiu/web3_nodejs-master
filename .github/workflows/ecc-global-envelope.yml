@@ -1,0 +1,37 @@
+name: ECC global envelope reproducibility
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - "scripts/exp025-global-envelope.mjs"
+      - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
+      - "research/ecc-gallery/data/renderer-profile-v1.json"
+      - ".github/workflows/ecc-global-envelope.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute global envelope
+        run: node scripts/exp025-global-envelope.mjs
+      - name: Assert result structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-025-global-envelope.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("unique point count mismatch");
+            if(x.method.pilotSimulations!==199 || x.method.calibrationSimulations!==499) throw new Error("simulation count mismatch");
+            if(x.rows.length!==32) throw new Error("distance bin count mismatch");
+            if(!(x.summary.globalMonteCarloPValue>0 && x.summary.globalMonteCarloPValue<=1)) throw new Error("invalid Monte Carlo p-value");
+            console.log(JSON.stringify(x.summary));
+          '
