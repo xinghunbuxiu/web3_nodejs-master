@@ -1,0 +1,93 @@
+{
+  "schema": "ecc-similarity-invariance-audit/v1",
+  "experiment": "EXP-032",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "duplicateRecords": 105,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false,
+    "secretOrTrajectoryDataUsed": false
+  },
+  "method": {
+    "sampledUnorderedPairs": 120000,
+    "pairSampling": "deterministic uniform sample of distinct point-index pairs; identical pairs reused across all transforms",
+    "signature": "Euclidean pair distance divided by RMS radius about point-cloud centroid",
+    "similarityGroup": "rigid rotations + translations + positive uniform scaling",
+    "negativeControl": "anisotropic X stretch by 1.5; not a similarity transform",
+    "numericalExpectation": "similarity transforms preserve normalized pair distances up to floating-point error"
+  },
+  "summary": {
+    "similarityTransformCount": 8,
+    "maxAbsNormalizedDistanceError": 7.105427357601002e-15,
+    "negativeControlMeanAbsError": 0.15349432243369246,
+    "negativeControlMaxAbsError": 0.5211665366046576,
+    "similarityInvariantWithin1eMinus12": true,
+    "negativeControlDetected": true
+  },
+  "rows": [
+    {
+      "transform": "identity",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 8.881784197001252e-16,
+      "meanAbsNormalizedDistanceError": 2.6649884556084745e-17,
+      "rmsNormalizedDistanceError": 9.605075839934678e-17
+    },
+    {
+      "transform": "rotation-15",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 1.3322676295501878e-15,
+      "meanAbsNormalizedDistanceError": 1.298284902616816e-16,
+      "rmsNormalizedDistanceError": 2.123295597015527e-16
+    },
+    {
+      "transform": "rotation-30",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 1.7763568394002505e-15,
+      "meanAbsNormalizedDistanceError": 2.216091712625249e-16,
+      "rmsNormalizedDistanceError": 3.0485145678208466e-16
+    },
+    {
+      "transform": "rotation-45",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 1.7763568394002505e-15,
+      "meanAbsNormalizedDistanceError": 2.0123091561130567e-16,
+      "rmsNormalizedDistanceError": 2.8277643351282634e-16
+    },
+    {
+      "transform": "rotation-90",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 8.881784197001252e-16,
+      "meanAbsNormalizedDistanceError": 5.2613765485579983e-17,
+      "rmsNormalizedDistanceError": 1.3406226979391553e-16
+    },
+    {
+      "transform": "translated",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 4.884981308350689e-15,
+      "meanAbsNormalizedDistanceError": 1.4143331037580476e-15,
+      "rmsNormalizedDistanceError": 1.6300503875531608e-15
+    },
+    {
+      "transform": "uniform-scale-3.25",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 7.105427357601002e-15,
+      "meanAbsNormalizedDistanceError": 2.628352335400328e-15,
+      "rmsNormalizedDistanceError": 2.916303616840733e-15
+    },
+    {
+      "transform": "rotate-60-scale-2-translate",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 3.552713678800501e-15,
+      "meanAbsNormalizedDistanceError": 6.71054939769868e-16,
+      "rmsNormalizedDistanceError": 8.413472286022239e-16
+    },
+    {
+      "transform": "anisotropic-stretch-x1.5",
+      "sampledPairs": 120000,
+      "maxAbsNormalizedDistanceError": 0.5211665366046576,
+      "meanAbsNormalizedDistanceError": 0.15349432243369246,
+      "rmsNormalizedDistanceError": 0.18760379798920612
+    }
+  ]
+}
