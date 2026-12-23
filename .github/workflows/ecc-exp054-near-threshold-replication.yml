@@ -9,7 +9,7 @@ on:
       - '.github/workflows/ecc-exp054-near-threshold-replication.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -24,7 +24,14 @@ jobs:
       - run: node scripts/exp054-near-threshold-replication.mjs
       - name: Assert deterministic acceptance
         run: |
-          node -e "const fs=require('node:fs'); const p='./research/ecc-acceptance/results/exp-054-near-threshold-replication.json'; const d=require(p); const g=fs.readFileSync('./research/ecc-gallery/data/exp-054-near-threshold-replication.json','utf8'); if(d.schema!=='ecc-near-threshold-replication/v1'||d.source.uniqueCoordinates!==2648||d.source.coordinateOrderUsed!==false||d.method.simulationsPerSeed!==4999||d.results.length!==4||d.results.some(x=>x.simulations!==4999||x.observedCellTotal!==2648||x.jointMonteCarloP<0||x.jointMonteCarloP>1)) process.exit(1); if(g!==fs.readFileSync(p,'utf8'))process.exit(1)"
+          node -e "const fs=require('node:fs'); const p='./research/ecc-acceptance/results/exp-054-near-threshold-replication.json'; const d=require(p); const g=fs.readFileSync('./research/ecc-gallery/data/exp-054-near-threshold-replication.json','utf8'); if(d.schema!=='ecc-near-threshold-replication/v1'||d.source.uniqueCoordinates!==2648||d.source.coordinateOrderUsed!==false||d.method.simulationsPerSeed!==4999||d.results.length!==4||d.results.some(x=>x.simulations!==4999||x.observedCellTotal!==2648||x.jointMonteCarloP<0||x.jointMonteCarloP>1||!Number.isFinite(x.maxAbsStandardScore)||x.maxAbsStandardScore>100)) process.exit(1); if(g!==fs.readFileSync(p,'utf8'))process.exit(1)"
+      - name: Publish generated gallery data
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-054-near-threshold-replication.json research/ecc-gallery/data/exp-054-near-threshold-replication.json research/ecc-acceptance/reports/exp-054-near-threshold-replication.md research/ecc-gallery/reports/exp-054-near-threshold-replication.md
+          git commit -m "Publish EXP-054 replication results" || echo "No generated result changes"
+          git push origin research/ecc-math-validation
       - uses: actions/upload-artifact@v4
         with:
           name: exp054-near-threshold-replication
