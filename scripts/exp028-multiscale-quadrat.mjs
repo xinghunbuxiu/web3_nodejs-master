@@ -27,3 +27,5 @@ fs.mkdirSync(path.join(root,"research/ecc-acceptance/results"),{recursive:true})
 fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-028-multiscale-quadrat.json"),JSON.stringify(output,null,2)+"\n");
 console.log(JSON.stringify(output.summary));
 console.log(JSON.stringify(output.grids.map(({grid,pearsonChiSquare,maxAbsStandardizedCellResidual})=>({grid,pearsonChiSquare,maxAbsStandardizedCellResidual}))));
+
+// Trigger deterministic EXP-028 CI reproduction for this revision.
