@@ -193,4 +193,8 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 
 - 新增固定实验 17，审计 EXP-009 至 EXP-016 的 Profile 引用矩阵。
 - EXP-011 已从硬编码除数改为读取 `renderer-profile-v1.json`；既有数据算法与参数不变。
-- 部署后补录 Deployment ID、资源键和 API 阶段；浏览器运行状态单独记录。
+- Pages 项目：`ecc-research-gallery`（复用原项目）。
+- Deployment ID：`10d3813a-806b-4d8a-9ad2-e60901d1bfac`；Preview URL：`https://10d3813a.ecc-research-gallery.pages.dev`。
+- 分支 `research/ecc-math-validation`；触发提交 `14c22333a40c5591a327be9592b886c941d42020`；`commit_dirty=false`；Cloudflare `deploy / success`。
+- BLAKE3 empty/abc 自检通过；check-missing 无缺失；新增 index 资源键 `09633ef1926e4484a73239d274fa2c10`；v1/v2 Profile 和两份 fixture 资源复用。
+- 浏览器运行与截图仍 NOT RUN，需独立验收。
