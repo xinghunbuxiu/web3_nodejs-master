@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const fixture=JSON.parse(fs.readFileSync(path.join(root,"research/ecc-gallery/data/exp-005-public-background-cloud.json"),"utf8"));
+const profile=JSON.parse(fs.readFileSync(path.join(root,"research/ecc-gallery/data/renderer-profile-v1.json"),"utf8"));
+const divisor=BigInt(profile.quantization.divisorHex),map=new Map();
+for(const q of fixture.points){const x=BigInt(q.x)/divisor,y=BigInt(q.y)/divisor;map.set(x+","+y,[Number(x)/profile.domain.xMax,Number(y)/profile.domain.yMax]);}
+const points=[...map.values()];
+function stats(a){let sx=0,sy=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(const [x,y] of a){sx+=x;sy+=y;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}const cx=sx/a.length,cy=sy/a.length;let s=0;for(const [x,y] of a)s+=(x-cx)**2+(y-cy)**2;return{count:a.length,bounds:{minX,maxX,minY,maxY},centroid:{x:cx,y:cy},rmsRadius:Math.sqrt(s/a.length)};}
+const half=points.map(([x,y])=>[x/2,y/2]),original=stats(points),halfStats=stats(half);
+function autoNormalize(a){const z=stats(a);return a.map(([x,y])=>[(x-z.bounds.minX)/(z.bounds.maxX-z.bounds.minX),(y-z.bounds.minY)/(z.bounds.maxY-z.bounds.minY)]);}
+const a=autoNormalize(points),b=autoNormalize(half);let autoError=0;for(let i=0;i<a.length;i++)autoError=Math.max(autoError,Math.abs(a[i][0]-b[i][0]),Math.abs(a[i][1]-b[i][1]));
+const sample=[],step=Math.max(1,Math.floor(points.length/300));for(let i=0;i<points.length;i+=step)sample.push({x:points[i][0],y:points[i][1]});
+const result={schema:"ecc-fixed-axis-scale-audit/v1",experiment:"EXP-048",scope:"unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",source:{fixture:"exp-005-public-background-cloud.json",rawRecords:fixture.points.length,uniqueCoordinates:points.length,profileId:profile.profileId,coordinateOrderUsed:false},method:{scale:0.5,origin:"coordinate origin",fixedViewport:{xMin:0,xMax:1,yMin:0,yMax:1},autoViewport:"independently min-max normalize X and Y after each transform",sampledPoints:sample.length},original,halfScale:halfStats,derived:{rmsRadiusRatio:halfStats.rmsRadius/original.rmsRadius,centroidRatio:{x:halfStats.centroid.x/original.centroid.x,y:halfStats.centroid.y/original.centroid.y},autoViewportMaxCoordinateDifference:autoError},sample,conclusion:"With fixed axes, origin-based half scaling halves every coordinate and the cloud RMS radius. Independently min-max normalizing each view makes the clouds coincide up to floating-point precision. This unordered-cloud rendering result is not evidence about ECC group halving or any private scalar."};
+if(points.length!==2648||Math.abs(result.derived.rmsRadiusRatio-0.5)>1e-12||autoError>1e-12)throw new Error("EXP-048 acceptance failed");
+const out=JSON.stringify(result,null,2)+"\\n";for(const dir of ["research/ecc-acceptance/results","research/ecc-gallery/data"])fs.mkdirSync(path.join(root,dir),{recursive:true});fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-048-fixed-axis-scale-audit.json"),out);fs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-048-fixed-axis-scale-audit.json"),out);console.log(JSON.stringify({points:points.length,rmsRadiusRatio:result.derived.rmsRadiusRatio,autoViewportMaxCoordinateDifference:autoError,samplePoints:sample.length}));
