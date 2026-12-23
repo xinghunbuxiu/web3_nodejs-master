@@ -1,44 +1,44 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-23 14:52 UTC  
+> 生成时间：2026-12-23 14:54 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
 ## 1. 自动采集概况
 
 - 匹配的 Actions 运行：**58**
-- 成功运行：**48**
-- JSON 文件：**147**
-- 原始记录：**42769**
-- 有效记录：**12552**
+- 成功运行：**49**
+- JSON 文件：**150**
+- 原始记录：**41769**
+- 有效记录：**11552**
 - 跳过记录：**1195**
 
 ## 2. Full-window consensus 实测指标
 
 | 真实共享点数 | 有效记录 | Top-1 | 中位真实排名 |
 |---:|---:|---:|---:|
-| 3 | 3260 | 71.6% | 1.00 |
-| 4 | 3772 | 91.7% | 1.00 |
-| 5 | 3052 | 96.9% | 1.00 |
-| 6 | 2468 | 97.9% | 1.00 |
+| 3 | 3012 | 71.5% | 1.00 |
+| 4 | 3464 | 91.7% | 1.00 |
+| 5 | 2812 | 96.9% | 1.00 |
+| 6 | 2264 | 97.9% | 1.00 |
 
-- 总体 Top-1：**89.0%**（11166/12552）
+- 总体 Top-1：**88.9%**（10272/11552）
 - 中位真实排名：**1.00**
-- 共享点数不少于 4 的 Top-1：**95.1%**（8833/9292）
-- 错误排名中 score margin 为 0：**1239/1386**
+- 共享点数不少于 4 的 Top-1：**95.1%**（8119/8540）
+- 错误排名中 score margin 为 0：**1144/1280**
 - 同一合成轨迹可能在不同网格、丢失率和连接边界下重复采样；记录数不等于独立轨迹数。
 
 ## 3. 置信度拒绝机制（冻结阈值 0.005）
 
-- 新种子测试记录：**10000**
-- 接受：**7130**；拒绝：**2870**；覆盖率：**71.3%**
-- 接受集 Top-1：**100.0%**（7130/7130）
+- 新种子测试记录：**9000**
+- 接受：**6417**；拒绝：**2583**；覆盖率：**71.3%**
+- 接受集 Top-1：**100.0%**（6417/6417）
 | 共享点数 | 测试数 | 接受数 | 接受集 Top-1 |
 |---:|---:|---:|---:|
-| 3 | 2480 | 1610 | 100.0% |
-| 4 | 3080 | 2420 | 100.0% |
-| 5 | 2400 | 1770 | 100.0% |
-| 6 | 2040 | 1330 | 100.0% |
+| 3 | 2232 | 1449 | 100.0% |
+| 4 | 2772 | 2178 | 100.0% |
+| 5 | 2160 | 1593 | 100.0% |
+| 6 | 1836 | 1197 | 100.0% |
 
 ## 4. Actions 运行记录
 
@@ -99,9 +99,9 @@
 | ECC missing boundary observations audit | [51358880121](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51358880121) | success | 2026-12-23T14:41:57Z |
 | ECC boundary discovery with spurious observations | [51358880197](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51358880197) | success | 2026-12-23T14:42:43Z |
 | ECC full-window boundary consensus audit | [51358854501](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51358854501) | success | 2026-12-23T14:42:08Z |
-| ECC math validation and experiments | [51358850497](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51358850497) | in_progress | 2026-12-23T14:45:14Z |
 | ECC full-window consensus independent holdout | [51358850632](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51358850632) | success | 2026-12-23T14:43:05Z |
 | ECC affine segment distortion audit | [51358850561](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51358850561) | success | 2026-12-23T14:41:37Z |
+| ECC missing boundary observations audit | [51358850455](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51358850455) | success | 2026-12-23T14:41:37Z |
 
 ## 5. 已确认的研究边界
 
@@ -131,23 +131,23 @@
 - Artifact contained no JSON run=51359359006 name=ecc-source-seven-piece-visualization-51359359006
 - JSON parse run=51359051694 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51359051694 name=ecc-source-seven-piece-visualization-51359051694
+- JSON parse run=51359051694 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=51359051694 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=51359051694 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=51359051694 name=ecc-trajectory-scale-audit-51359051694
 - JSON parse run=51359040475 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=51359040475 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
 - JSON parse run=51359040475 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
 - Artifact contained no JSON run=51359040475 name=ecc-trajectory-scale-audit-51359040475
 - JSON parse run=51359040475 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51359040475 name=ecc-source-seven-piece-visualization-51359040475
+- JSON parse run=51359040475 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
+- JSON parse run=51359040475 seed-20270152.json: Extra data: line 170014 column 2 (char 4173217)
+- JSON parse run=51359040475 seed-20270153.json: Extra data: line 170014 column 2 (char 4176049)
+- Artifact contained no JSON run=51359040475 name=ecc-seven-piece-quantization-robustness-51359040475
+- JSON parse run=51359031811 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=51359031811 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=51359031811 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=51359031811 name=ecc-trajectory-scale-audit-51359031811
 - JSON parse run=51359031811 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51359031811 name=ecc-source-seven-piece-visualization-51359031811
-- JSON parse run=51359019716 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51359019716 name=ecc-source-seven-piece-visualization-51359019716
-- JSON parse run=51358880034 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51358880034 name=ecc-source-seven-piece-visualization-51358880034
-- JSON parse run=51358850497 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51358850497 name=ecc-source-seven-piece-visualization-51358850497
-- JSON parse run=51358850497 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
-- JSON parse run=51358850497 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
-- JSON parse run=51358850497 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
-- Artifact contained no JSON run=51358850497 name=ecc-trajectory-scale-audit-51358850497
-- JSON parse run=51358850497 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
-- JSON parse run=51358850497 seed-20270152.json: Extra data: line 170014 column 2 (char 4173217)
