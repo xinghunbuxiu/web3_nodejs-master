@@ -610,7 +610,7 @@ async function drawExp018(){
    {path:"viewport.referenceHeight",label:"viewport.referenceHeight",mutate:p=>{p.viewport.referenceHeight+=1;p.viewport.svgHeight+=2;}}
   ];
   const deep=x=>JSON.parse(JSON.stringify(x));
-  const hasField=(id,path)=>sourceById[id].includes(path);const directFor=path=>consumers.filter(c=>hasField(c.id,path)).map(c=>"EXP-"+c.id);
+  const hasField=(id,path)=>sourceById[id].includes(path);const directFor=path=>consumers.filter(c=>c.id!=="017"&&hasField(c.id,path)).map(c=>"EXP-"+c.id);
   const guard=["EXP-015","EXP-016","EXP-017"];
   const divisor0=BigInt(base.quantization.divisorHex),bgMax=ps=>{const d=BigInt(ps.quantization.divisorHex);return {x:bg.points.reduce((m,p)=>{const n=BigInt(p.x)/d;return n>m?n:m;},0n),y:bg.points.reduce((m,p)=>{const n=BigInt(p.y)/d;return n>m?n:m;},0n)};};
   const first=traj.points[0],quant=(v,d)=>Number(BigInt("0x"+v)/d);
@@ -630,14 +630,14 @@ async function drawExp018(){
    const ok=direct.length>0;
    rows.push({field:def.label,direct:direct.join(", ")||"未命中",guard:guard.join(", "),impact,ok});
   }
-  const matrix=consumers.map(c=>{const fields=["quantization.divisorHex","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx","viewport.referenceWidth","viewport.referenceHeight"].filter(f=>hasField(c.id,f));return {id:c.id,fields,guard:!!c.guard,ok:c.id==="017"?(sourceById[c.id].includes("v1.schema")&&sourceById[c.id].includes("v1.domain.xMax")&&sourceById[c.id].includes("v1.quantization.divisorHex")):c.guard?sourceById[c.id].includes("validateRendererProfile"):fields.length>0};});
+  const matrix=consumers.map(c=>{const fields=c.id==="017"?[]:["quantization.divisorHex","domain.xMax","domain.yMax","plot.xSpanPx","plot.ySpanPx","viewport.referenceWidth","viewport.referenceHeight"].filter(f=>hasField(c.id,f));return {id:c.id,fields,guard:!!c.guard,ok:c.id==="017"?(sourceById[c.id].includes("v1.schema")&&sourceById[c.id].includes("v1.domain.xMax")&&sourceById[c.id].includes("v1.quantization.divisorHex")):c.guard?sourceById[c.id].includes("validateRendererProfile"):fields.length>0};});
   const coverage=matrix.filter(x=>x.ok).length;
   document.getElementById("exp018Variants").textContent=rows.length+"/7";
   document.getElementById("exp018Coverage").textContent=rows.filter(x=>x.ok).length+"/7";
   document.getElementById("exp018Guards").textContent=matrix.filter(x=>x.guard&&x.ok).length+"/3";
   document.getElementById("exp018Mutation").textContent="0";
   document.getElementById("exp018Table").innerHTML=rows.map(r=>"<tr><td>"+r.field+"</td><td>"+r.direct+"</td><td>"+r.guard+"</td><td>"+r.impact+"</td><td>"+(r.ok?"PASS":"FAIL")+"</td></tr>").join("");
-  document.getElementById("exp018Matrix").innerHTML=matrix.map(r=>"<tr><td>EXP-"+r.id+"</td><td>"+(r.fields.join(", ")||"通过共享校验器/版本分派")+"</td><td>"+(r.guard?"是":"否")+"</td><td>"+(r.ok?"PASS":"FAIL")+"</td></tr>").join("");
+  document.getElementById("exp018Matrix").innerHTML=matrix.map(r=>"<tr><td>EXP-"+r.id+"</td><td>"+(r.fields.join(", ")||(r.id==="017"?"元审计：检查其他实验的字段引用":"通过共享校验器/版本分派"))+"</td><td>"+(r.guard?"是":"否")+"</td><td>"+(r.ok?"PASS":"FAIL")+"</td></tr>").join("");
   if(rows.some(r=>!r.ok)||coverage!==9)throw Error("dependency coverage incomplete: "+coverage+"/9");
   status.textContent="PASS（静态依赖 + 内存数值复算）：7/7 单字段变异完成；9/9 实验函数纳入矩阵；EXP-015/016/017 保护路径可见；原始 Profile 与 fixture 未写入。注意：浏览器运行时尚未独立验收。";
  }catch(e){status.textContent="EXP-018 FAIL："+e.message;}
