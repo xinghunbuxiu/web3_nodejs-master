@@ -1,0 +1,2713 @@
+{
+  "schema": "ecc-pca-counterfactual-covariance-attribution/v1",
+  "experiment": "EXP-044",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "unorderedCoordinatesOnly": true
+  },
+  "method": {
+    "targetEigenvalueRatios": [
+      1.042498826553464,
+      1.5
+    ],
+    "contaminationFractions": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "displacementMagnitudes": [
+      0.01,
+      0.02,
+      0.04
+    ],
+    "directionAnglesFromPrincipalDeg": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "replicatesPerCondition": 99,
+    "conditions": 72,
+    "totalReplicates": 7128,
+    "covarianceConvention": "population covariance with denominator N",
+    "components": "E_cross=Cov(x,delta)+Cov(delta,x); E_disp=Cov(delta,delta); E_total=E_cross+E_disp",
+    "counterfactual": "For each component E, theta(E)=0.5*atan2(2*E12, eigengap+E11-E22), evaluated in the clean PCA eigenbasis",
+    "interaction": "wrapped(theta(E_total)-theta(E_cross)-theta(E_disp)); nonlinear angle-map residual, not an independent physical perturbation",
+    "cancellation": "reported via signed component opposition count and abs(combined)/(abs(cross)+abs(displacement))"
+  },
+  "summary": {
+    "maxMedianActualVsCombinedResidualDeg": 3.3450182727878808e-12,
+    "medianCancellationRatio": 0.9995351775541423,
+    "opposingComponentReplicates": 3529,
+    "totalReplicates": 7128,
+    "caution": "Counterfactual component angles are not additive causal shares; interaction and cancellation must be retained. Synthetic contamination on one public point cloud only."
+  },
+  "rows": [
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.002454421250595461,
+        "p90": 0.0848849256789427,
+        "max": 0.16796703554366246
+      },
+      "displacementOnly": {
+        "median": 5.227857361067841e-17,
+        "p90": 6.099166921245816e-17,
+        "max": 6.447690745317005e-17
+      },
+      "combined": {
+        "median": 0.0024540772043848105,
+        "p90": 0.08487298689684576,
+        "max": 0.16794346839396268
+      },
+      "interaction": {
+        "median": -3.4404621069279437e-7,
+        "p90": 0.000011938782096977631,
+        "max": 0.0000235671496998269
+      },
+      "actual": {
+        "median": 0.0024540772042587985,
+        "p90": 0.0848729868961416,
+        "max": 0.16794346839305363
+      },
+      "opposingComponentReplicates": 43,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9998595948215379,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.004119172846453567,
+        "p90": 0.103395285859608,
+        "max": 0.2353766116324535
+      },
+      "displacementOnly": {
+        "median": 0.0040207874895481855,
+        "p90": 0.004020787489548288,
+        "max": 0.004020787489548373
+      },
+      "combined": {
+        "median": 0.008136482718343486,
+        "p90": 0.10284378664627011,
+        "max": 0.23939862321734134
+      },
+      "interaction": {
+        "median": -3.9266543015639005e-7,
+        "p90": 0.000015958755688062418,
+        "max": 0.00002679199652728427
+      },
+      "actual": {
+        "median": 0.00813648271772823,
+        "p90": 0.10284378664733491,
+        "max": 0.23939862321642982
+      },
+      "opposingComponentReplicates": 46,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9995601901556862,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.004136885121696169,
+        "p90": 0.10957884491644924,
+        "max": 0.17402306361648712
+      },
+      "displacementOnly": {
+        "median": -5.142169629676905e-17,
+        "p90": 6.05730151292449e-17,
+        "max": 6.710967143815622e-17
+      },
+      "combined": {
+        "median": -0.004137464357468787,
+        "p90": 0.10959423576685007,
+        "max": 0.17404743940532263
+      },
+      "interaction": {
+        "median": -5.792357725688838e-7,
+        "p90": 0.000015390850400765262,
+        "max": 0.000024375788835467717
+      },
+      "actual": {
+        "median": -0.004137464358181544,
+        "p90": 0.10959423576699054,
+        "max": 0.1740474394058293
+      },
+      "opposingComponentReplicates": 47,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0001403772552147,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.010473706142407668,
+        "p90": 0.10550601154581596,
+        "max": 0.18502263805311198
+      },
+      "displacementOnly": {
+        "median": -0.004020787489548124,
+        "p90": 0.0040207874895482575,
+        "max": 0.004020787489548334
+      },
+      "combined": {
+        "median": 0.006454651037805052,
+        "p90": 0.10149031550067326,
+        "max": 0.18098855545815457
+      },
+      "interaction": {
+        "median": 0.0000013663765896345173,
+        "p90": 0.000013998596486584393,
+        "max": 0.00002495131744672998
+      },
+      "actual": {
+        "median": 0.006454651036902475,
+        "p90": 0.10149031549981098,
+        "max": 0.18098855545730078
+      },
+      "opposingComponentReplicates": 60,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9144104649715248,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0010660600732910024,
+        "p90": 0.2126364667384407,
+        "max": 0.33299748378954963
+      },
+      "displacementOnly": {
+        "median": 2.368964677144386e-16,
+        "p90": 2.490896682585641e-16,
+        "max": 2.5257343984259997e-16
+      },
+      "combined": {
+        "median": -0.0010654629926883502,
+        "p90": 0.2125169666683358,
+        "max": 0.33281004989503504
+      },
+      "interaction": {
+        "median": 5.970806024030346e-7,
+        "p90": 0.00012013082407527701,
+        "max": 0.00018743389451477278
+      },
+      "actual": {
+        "median": -0.0010654629895473576,
+        "p90": 0.21251696667133954,
+        "max": 0.3328100498985166
+      },
+      "opposingComponentReplicates": 51,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.999439058410114,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0019671487204272406,
+        "p90": 0.20116928498588843,
+        "max": 0.3144239716938015
+      },
+      "displacementOnly": {
+        "median": 0.016083148374109464,
+        "p90": 0.016083148374109773,
+        "max": 0.01608314837411007
+      },
+      "combined": {
+        "median": 0.014164738126460115,
+        "p90": 0.19533056968490847,
+        "max": 0.29837918380607065
+      },
+      "interaction": {
+        "median": -0.000015492535601950574,
+        "p90": 0.00011470234760644835,
+        "max": 0.00014788103488707835
+      },
+      "actual": {
+        "median": 0.014164738125778665,
+        "p90": 0.1953305696856193,
+        "max": 0.2983791838067261
+      },
+      "opposingComponentReplicates": 52,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.8845476975620097,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0036242599325476297,
+        "p90": 0.22062130055773296,
+        "max": 0.3642291866679705
+      },
+      "displacementOnly": {
+        "median": -2.022857540519558e-16,
+        "p90": 2.3716260819884474e-16,
+        "max": 2.6506409151635584e-16
+      },
+      "combined": {
+        "median": -0.003626315108834584,
+        "p90": 0.22074547285062662,
+        "max": 0.3644334583981793
+      },
+      "interaction": {
+        "median": -0.000002055176286757103,
+        "p90": 0.00012417229289352172,
+        "max": 0.0002042717302090409
+      },
+      "actual": {
+        "median": -0.0036263151084290654,
+        "p90": 0.22074547284987078,
+        "max": 0.36443345839869656
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0005619042786766,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.00007589217824449761,
+        "p90": 0.21292906514331203,
+        "max": 0.4128728740880082
+      },
+      "displacementOnly": {
+        "median": -0.01608314837410949,
+        "p90": 0.016083148374109804,
+        "max": 0.01608314837411002
+      },
+      "combined": {
+        "median": -0.015945410826329224,
+        "p90": 0.22891000591118288,
+        "max": 0.39674294891876943
+      },
+      "interaction": {
+        "median": -0.000009977828365450442,
+        "p90": 0.0001102919267163445,
+        "max": 0.00017838226764142415
+      },
+      "actual": {
+        "median": -0.015945410828414084,
+        "p90": 0.22891000591386115,
+        "max": 0.3967429489168732
+      },
+      "opposingComponentReplicates": 50,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9867795538148594,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.05430707758888891,
+        "p90": 0.4226348851619447,
+        "max": 0.6948543316728403
+      },
+      "displacementOnly": {
+        "median": 8.416559818923251e-16,
+        "p90": 9.738168385531034e-16,
+        "max": 1.0294635150418524e-15
+      },
+      "combined": {
+        "median": 0.054186087596554515,
+        "p90": 0.42168928560623686,
+        "max": 0.6932860198871295
+      },
+      "interaction": {
+        "median": -0.00012098999233521094,
+        "p90": 0.0009455995557070254,
+        "max": 0.0015683117857116255
+      },
+      "actual": {
+        "median": 0.05418608759597128,
+        "p90": 0.42168928560726965,
+        "max": 0.6932860198860415
+      },
+      "opposingComponentReplicates": 40,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9977547363630951,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.006163687153322569,
+        "p90": 0.5502078441411152,
+        "max": 0.9369521340368333
+      },
+      "displacementOnly": {
+        "median": 0.06433249211541522,
+        "p90": 0.06433249211541664,
+        "max": 0.06433249211541733
+      },
+      "combined": {
+        "median": 0.07086628885587533,
+        "p90": 0.5041180203761756,
+        "max": 0.872819494173424
+      },
+      "interaction": {
+        "median": 0.00003035077565617661,
+        "p90": 0.0009846066270930154,
+        "max": 0.0015358684635514708
+      },
+      "actual": {
+        "median": 0.07086628885524479,
+        "p90": 0.5041180203767186,
+        "max": 0.8728194941738922
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9869364021633504,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.030250926700373718,
+        "p90": 0.4767550310996563,
+        "max": 0.7325051071596729
+      },
+      "displacementOnly": {
+        "median": -8.52431733230133e-16,
+        "p90": 9.712132042540039e-16,
+        "max": 1.048071803151803e-15
+      },
+      "combined": {
+        "median": 0.030319038944918383,
+        "p90": 0.4778490578024642,
+        "max": 0.7341306102767259
+      },
+      "interaction": {
+        "median": 0.0000681122445454889,
+        "p90": 0.0010940267028086822,
+        "max": 0.0016255031170537891
+      },
+      "actual": {
+        "median": 0.030319038945039647,
+        "p90": 0.47784905780241016,
+        "max": 0.7341306102767666
+      },
+      "opposingComponentReplicates": 51,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0022477743553904,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.045900682880045014,
+        "p90": 0.46250953912119225,
+        "max": 0.7984433123961444
+      },
+      "displacementOnly": {
+        "median": -0.06433249211541532,
+        "p90": 0.0643324921154169,
+        "max": 0.0643324921154178
+      },
+      "combined": {
+        "median": -0.018484726545501592,
+        "p90": 0.4561096265007487,
+        "max": 0.8635034854436247
+      },
+      "interaction": {
+        "median": -0.0000529173101312258,
+        "p90": 0.000883645503341482,
+        "max": 0.0012443246582807682
+      },
+      "actual": {
+        "median": -0.018484726547600812,
+        "p90": 0.4561096264987587,
+        "max": 0.8635034854455803
+      },
+      "opposingComponentReplicates": 56,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.7517566875215346,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0023080407716265894,
+        "p90": 0.13575825345147566,
+        "max": 0.23018566032261248
+      },
+      "displacementOnly": {
+        "median": 1.4635966978757064e-16,
+        "p90": 1.7859364468126178e-16,
+        "max": 2.0472930000047085e-16
+      },
+      "combined": {
+        "median": 0.002307397194800405,
+        "p90": 0.13572033168395928,
+        "max": 0.23012124911177173
+      },
+      "interaction": {
+        "median": -6.435768263498237e-7,
+        "p90": 0.000037921767516553464,
+        "max": 0.00006441121084087604
+      },
+      "actual": {
+        "median": 0.0023073971981454233,
+        "p90": 0.13572033168727604,
+        "max": 0.23012124911505594
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9997208638332569,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.004325584811336599,
+        "p90": 0.13581118202449455,
+        "max": 0.24314553721884186
+      },
+      "displacementOnly": {
+        "median": 0.008001901019087855,
+        "p90": 0.00800190101908794,
+        "max": 0.008001901019088
+      },
+      "combined": {
+        "median": 0.012328991456474182,
+        "p90": 0.1324057253181567,
+        "max": 0.23513173715545319
+      },
+      "interaction": {
+        "median": -0.000001936192392618455,
+        "p90": 0.00004025029695168235,
+        "max": 0.00006343874448634657
+      },
+      "actual": {
+        "median": 0.012328991455640769,
+        "p90": 0.13240572531863562,
+        "max": 0.23513173715638966
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9977868133895132,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.015048993309125642,
+        "p90": 0.14606947329504877,
+        "max": 0.2198740857438538
+      },
+      "displacementOnly": {
+        "median": -1.429547534154228e-16,
+        "p90": 1.935119223062431e-16,
+        "max": 2.1530380544883801e-16
+      },
+      "combined": {
+        "median": 0.015053198167568194,
+        "p90": 0.14611031972169328,
+        "max": 0.21993543055427914
+      },
+      "interaction": {
+        "median": 0.000004204858442641036,
+        "p90": 0.00004084642664468724,
+        "max": 0.0000613448104251877
+      },
+      "actual": {
+        "median": 0.015053198167874057,
+        "p90": 0.14611031972212682,
+        "max": 0.21993543055401824
+      },
+      "opposingComponentReplicates": 55,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0002794182416839,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.009900238051872129,
+        "p90": 0.12929953505287764,
+        "max": 0.28806194151158776
+      },
+      "displacementOnly": {
+        "median": -0.00800190101908785,
+        "p90": 0.00800190101908794,
+        "max": 0.008001901019088023
+      },
+      "combined": {
+        "median": -0.017923580807050372,
+        "p90": 0.12832797468666035,
+        "max": 0.2961172196193419
+      },
+      "interaction": {
+        "median": 0.0000029223454880624583,
+        "p90": 0.000046324115979845884,
+        "max": 0.00008704519357995676
+      },
+      "actual": {
+        "median": -0.017923580809542778,
+        "p90": 0.12832797468897048,
+        "max": 0.2961172196219916
+      },
+      "opposingComponentReplicates": 48,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.999037771264883,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0007019546196671869,
+        "p90": 0.3239531208990196,
+        "max": 0.38300892455864965
+      },
+      "displacementOnly": {
+        "median": 5.640576307625266e-16,
+        "p90": 7.102947942935522e-16,
+        "max": 8.25195422782215e-16
+      },
+      "combined": {
+        "median": 0.0007011707560136751,
+        "p90": 0.32358824352022425,
+        "max": 0.38258012400840896
+      },
+      "interaction": {
+        "median": -7.838636540757973e-7,
+        "p90": 0.0003648773787958571,
+        "max": 0.00042880055024136876
+      },
+      "actual": {
+        "median": 0.0007011707542593854,
+        "p90": 0.3235882435193609,
+        "max": 0.3825801240071426
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9988835169980494,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.01837903293534366,
+        "p90": 0.29313348101618397,
+        "max": 0.40538048237615787
+      },
+      "displacementOnly": {
+        "median": 0.03200759159033406,
+        "p90": 0.032007591590334485,
+        "max": 0.03200759159033469
+      },
+      "combined": {
+        "median": 0.013665581463947845,
+        "p90": 0.27690843369436685,
+        "max": 0.3840517800572819
+      },
+      "interaction": {
+        "median": -0.00002051786780754572,
+        "p90": 0.00032251974990354926,
+        "max": 0.0006959030647730735
+      },
+      "actual": {
+        "median": 0.013665581462785894,
+        "p90": 0.27690843369484053,
+        "max": 0.38405178005650137
+      },
+      "opposingComponentReplicates": 54,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.8216445924617123,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.013509166219509148,
+        "p90": 0.291150793383759,
+        "max": 0.45389741893577173
+      },
+      "displacementOnly": {
+        "median": -6.246431035938368e-16,
+        "p90": 7.851659123386216e-16,
+        "max": 8.584480641568931e-16
+      },
+      "combined": {
+        "median": -0.013524209833399149,
+        "p90": 0.2914771573481237,
+        "max": 0.454409984765831
+      },
+      "interaction": {
+        "median": -0.000015043613889337611,
+        "p90": 0.0003236130745931831,
+        "max": 0.0005125658300587719
+      },
+      "actual": {
+        "median": -0.013524209833230012,
+        "p90": 0.29147715734823104,
+        "max": 0.4544099847662296
+      },
+      "opposingComponentReplicates": 46,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0011208193663292,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0043951054227012775,
+        "p90": 0.27024304655339476,
+        "max": 0.40403083287982494
+      },
+      "displacementOnly": {
+        "median": -0.03200759159033414,
+        "p90": 0.032007591590334505,
+        "max": 0.03200759159033482
+      },
+      "combined": {
+        "median": -0.03657127721417962,
+        "p90": 0.2802212915492694,
+        "max": 0.43574522050721914
+      },
+      "interaction": {
+        "median": 0.000014429472719665326,
+        "p90": 0.000355141122798483,
+        "max": 0.0005582302032128422
+      },
+      "actual": {
+        "median": -0.03657127721653649,
+        "p90": 0.280221291547718,
+        "max": 0.43574522050887915
+      },
+      "opposingComponentReplicates": 48,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9956231195869752,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.06364680312431463,
+        "p90": 0.5216162093363137,
+        "max": 1.2023344780093699
+      },
+      "displacementOnly": {
+        "median": 2.345867794040796e-15,
+        "p90": 2.914983649399806e-15,
+        "max": 3.4840995047588157e-15
+      },
+      "combined": {
+        "median": 0.06336482819177833,
+        "p90": 0.5193447076823198,
+        "max": 1.1970045504872426
+      },
+      "interaction": {
+        "median": -0.0002819749325389676,
+        "p90": 0.002271501653996533,
+        "max": 0.005329927522124924
+      },
+      "actual": {
+        "median": 0.06336482819163354,
+        "p90": 0.5193447076824758,
+        "max": 1.1970045504871791
+      },
+      "opposingComponentReplicates": 40,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9955368641208467,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.04855854990592758,
+        "p90": 0.7090835392023214,
+        "max": 1.0757405551471362
+      },
+      "displacementOnly": {
+        "median": 0.12802956726576248,
+        "p90": 0.12802956726576395,
+        "max": 0.12802956726576556
+      },
+      "combined": {
+        "median": 0.08089461639968269,
+        "p90": 0.661592508211666,
+        "max": 1.2027633628505252
+      },
+      "interaction": {
+        "median": -0.00016737303189692798,
+        "p90": 0.0028247215042244422,
+        "max": 0.0044023612316811955
+      },
+      "actual": {
+        "median": 0.08089461640015423,
+        "p90": 0.6615925082107955,
+        "max": 1.2027633628508057
+      },
+      "opposingComponentReplicates": 53,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.7270636741511306,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.033945566605994154,
+        "p90": 0.6276693160374076,
+        "max": 1.1800297572411123
+      },
+      "displacementOnly": {
+        "median": -2.3669297799735692e-15,
+        "p90": 3.053199361149338e-15,
+        "max": 3.403336902565547e-15
+      },
+      "combined": {
+        "median": 0.03409824659716583,
+        "p90": 0.6305521884271734,
+        "max": 1.1853223674980524
+      },
+      "interaction": {
+        "median": 0.00015267999117415427,
+        "p90": 0.002882872389764103,
+        "max": 0.005292610256938388
+      },
+      "actual": {
+        "median": 0.0340982465969664,
+        "p90": 0.630552188427509,
+        "max": 1.185322367498511
+      },
+      "opposingComponentReplicates": 52,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0044851498230953,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.043885583646814934,
+        "p90": 0.7083329814204298,
+        "max": 1.0239028490603377
+      },
+      "displacementOnly": {
+        "median": -0.1280295672657625,
+        "p90": 0.12802956726576406,
+        "max": 0.1280295672657651
+      },
+      "combined": {
+        "median": -0.08359264411005159,
+        "p90": 0.6295150847256792,
+        "max": 0.9423513391080178
+      },
+      "interaction": {
+        "median": 0.00004565359034922056,
+        "p90": 0.0028974379264267436,
+        "max": 0.004970362251519284
+      },
+      "actual": {
+        "median": -0.08359264410919146,
+        "p90": 0.6295150847267095,
+        "max": 0.9423513391072553
+      },
+      "opposingComponentReplicates": 55,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.7115568990831215,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.027208362975485918,
+        "p90": 0.21647216659200944,
+        "max": 0.3191888183058664
+      },
+      "displacementOnly": {
+        "median": -3.657952448946058e-17,
+        "p90": 8.883598804583284e-17,
+        "max": 2.438634965964039e-16
+      },
+      "combined": {
+        "median": -0.02719309944870814,
+        "p90": 0.2163502937007565,
+        "max": 0.3190082164027201
+      },
+      "interaction": {
+        "median": 0.000015263526777813955,
+        "p90": 0.00012187289125285276,
+        "max": 0.0001806019031463469
+      },
+      "actual": {
+        "median": -0.0271930994508363,
+        "p90": 0.2163502936983354,
+        "max": 0.3190082164044778
+      },
+      "opposingComponentReplicates": 43,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9994373812915675,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.00004373044658687357,
+        "p90": 0.22480796587781482,
+        "max": 0.35004826833372626
+      },
+      "displacementOnly": {
+        "median": 0.01614359808701747,
+        "p90": 0.016143598087017562,
+        "max": 0.01614359808701768
+      },
+      "combined": {
+        "median": 0.01628555321373392,
+        "p90": 0.20886793394450254,
+        "max": 0.3661642086760606
+      },
+      "interaction": {
+        "median": 0.000006189139160343166,
+        "p90": 0.00010146174895344501,
+        "max": 0.00022839709417297321
+      },
+      "actual": {
+        "median": 0.016285553214833038,
+        "p90": 0.20886793394322717,
+        "max": 0.36616420867729926
+      },
+      "opposingComponentReplicates": 48,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9980222948066525,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.02391425224979906,
+        "p90": 0.2115525392508206,
+        "max": 0.3297305042035865
+      },
+      "displacementOnly": {
+        "median": 3.1389235003632734e-17,
+        "p90": 8.196078028726324e-17,
+        "max": 1.5345848223998226e-16
+      },
+      "combined": {
+        "median": 0.02392767974367747,
+        "p90": 0.21167194506238604,
+        "max": 0.3299172823312079
+      },
+      "interaction": {
+        "median": 0.000013427493878370165,
+        "p90": 0.00011940581156541144,
+        "max": 0.00018677812762130417
+      },
+      "actual": {
+        "median": 0.02392767974378146,
+        "p90": 0.2116719450622233,
+        "max": 0.3299172823319244
+      },
+      "opposingComponentReplicates": 45,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.000562941855103,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0017369269289820557,
+        "p90": 0.17519402955920219,
+        "max": 0.3205770513718135
+      },
+      "displacementOnly": {
+        "median": -0.016143598087017413,
+        "p90": 0.016143598087017527,
+        "max": 0.01614359808701763
+      },
+      "combined": {
+        "median": -0.017898851837999937,
+        "p90": 0.18764610961643852,
+        "max": 0.3367101271003788
+      },
+      "interaction": {
+        "median": 0.000010522358452180053,
+        "p90": 0.00012898308256981822,
+        "max": 0.0001788030415883178
+      },
+      "actual": {
+        "median": -0.017898851838146556,
+        "p90": 0.1876461096166207,
+        "max": 0.3367101271012667
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.995592197751351,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0244927652831143,
+        "p90": 0.44716889321146136,
+        "max": 0.6812106757830807
+      },
+      "displacementOnly": {
+        "median": -1.8085017556530915e-16,
+        "p90": 3.060541432643693e-16,
+        "max": 8.068700140606099e-16
+      },
+      "combined": {
+        "median": 0.024437894204540626,
+        "p90": 0.4461733738490337,
+        "max": 0.679656420352729
+      },
+      "interaction": {
+        "median": -0.000054871078573569014,
+        "p90": 0.0009955193624276576,
+        "max": 0.0015542554303518423
+      },
+      "actual": {
+        "median": 0.024437894204347204,
+        "p90": 0.4461733738496729,
+        "max": 0.6796564203531529
+      },
+      "opposingComponentReplicates": 50,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9977522392883499,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.07780971352821282,
+        "p90": 0.46592298347850636,
+        "max": 0.8200538812326578
+      },
+      "displacementOnly": {
+        "median": 0.064574289819603,
+        "p90": 0.0645742898196033,
+        "max": 0.06457428981960352
+      },
+      "combined": {
+        "median": -0.01208126484432189,
+        "p90": 0.45163122341364265,
+        "max": 0.755565041416323
+      },
+      "interaction": {
+        "median": 0.00004672984264929292,
+        "p90": 0.0008557261569079461,
+        "max": 0.0016168944758506443
+      },
+      "actual": {
+        "median": -0.012081264842602848,
+        "p90": 0.4516312234115779,
+        "max": 0.7555650414141795
+      },
+      "opposingComponentReplicates": 60,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.7781687825895319,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.028640908162622592,
+        "p90": 0.4042573469212897,
+        "max": 0.5992520648323234
+      },
+      "displacementOnly": {
+        "median": 1.6070570261918008e-16,
+        "p90": 3.4237301862347063e-16,
+        "max": 6.567972194001271e-16
+      },
+      "combined": {
+        "median": 0.028705699862703028,
+        "p90": 0.4051615007220445,
+        "max": 0.60061958505739
+      },
+      "interaction": {
+        "median": 0.00006479170008026844,
+        "p90": 0.0009071798437209921,
+        "max": 0.0013675202250663918
+      },
+      "actual": {
+        "median": 0.028705699860630526,
+        "p90": 0.4051615007191897,
+        "max": 0.6006195850553487
+      },
+      "opposingComponentReplicates": 47,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0022629665154665,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.04046452714004179,
+        "p90": 0.4500778514038497,
+        "max": 0.5904683533401036
+      },
+      "displacementOnly": {
+        "median": -0.06457428981960263,
+        "p90": 0.06457428981960317,
+        "max": 0.06457428981960352
+      },
+      "combined": {
+        "median": -0.10583342892285584,
+        "p90": 0.47282032113932454,
+        "max": 0.6363497856996514
+      },
+      "interaction": {
+        "median": -0.00007271042014940499,
+        "p90": 0.0010108732092008604,
+        "max": 0.0016850705795246612
+      },
+      "actual": {
+        "median": -0.10583342892241475,
+        "p90": 0.47282032113880146,
+        "max": 0.6363497856990977
+      },
+      "opposingComponentReplicates": 44,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9955375238731737,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.05029576733637066,
+        "p90": 0.8723965478044162,
+        "max": 1.527783601564119
+      },
+      "displacementOnly": {
+        "median": -6.080060653307658e-16,
+        "p90": 1.3818319666608315e-15,
+        "max": 3.4269432773188628e-15
+      },
+      "combined": {
+        "median": -0.04984470289893412,
+        "p90": 0.8649216187387613,
+        "max": 1.5139955207412015
+      },
+      "interaction": {
+        "median": 0.0004510644374389991,
+        "p90": 0.007474929065654227,
+        "max": 0.01378808082291694
+      },
+      "actual": {
+        "median": -0.0498447028993757,
+        "p90": 0.8649216187380051,
+        "max": 1.5139955207404465
+      },
+      "opposingComponentReplicates": 41,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9910857771109791,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.14009432970865873,
+        "p90": 0.8904165943405353,
+        "max": 1.7802210490886614
+      },
+      "displacementOnly": {
+        "median": 0.2582905977753162,
+        "p90": 0.2582905977753182,
+        "max": 0.2582905977753212
+      },
+      "combined": {
+        "median": 0.11706210049918912,
+        "p90": 0.9829693080831491,
+        "max": 1.555893569144055
+      },
+      "interaction": {
+        "median": 0.00021553943933588782,
+        "p90": 0.0070786901330895935,
+        "max": 0.01179678622984831
+      },
+      "actual": {
+        "median": 0.11706210050118708,
+        "p90": 0.9829693080855483,
+        "max": 1.5558935691466722
+      },
+      "opposingComponentReplicates": 57,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.6099090927218349,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.04758725459463095,
+        "p90": 0.7535779317020765,
+        "max": 1.2924397351951347
+      },
+      "displacementOnly": {
+        "median": 5.346511329854394e-16,
+        "p90": 1.3788371324361335e-15,
+        "max": 2.8702323981323592e-15
+      },
+      "combined": {
+        "median": -0.04802657660998316,
+        "p90": 0.7602089576915638,
+        "max": 1.3035774266790905
+      },
+      "interaction": {
+        "median": -0.0004393220153520708,
+        "p90": 0.006631025989486804,
+        "max": 0.011137691483956304
+      },
+      "actual": {
+        "median": -0.04802657660779297,
+        "p90": 0.7602089576931806,
+        "max": 1.303577426680206
+      },
+      "opposingComponentReplicates": 54,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0091241073714179,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.042498826553464,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0050372311015654874,
+        "p90": 0.8190889687685234,
+        "max": 1.452223812673801
+      },
+      "displacementOnly": {
+        "median": -0.2582905977753162,
+        "p90": 0.2582905977753182,
+        "max": 0.25829059777532
+      },
+      "combined": {
+        "median": -0.25942874284853146,
+        "p90": 1.0327121661017526,
+        "max": 1.550581947645853
+      },
+      "interaction": {
+        "median": -0.000344469714556761,
+        "p90": 0.007231036419744041,
+        "max": 0.010588967219678669
+      },
+      "actual": {
+        "median": -0.25942874284735473,
+        "p90": 1.032712166100904,
+        "max": 1.5505819476449123
+      },
+      "opposingComponentReplicates": 51,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9780055907716276,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0007035999861505805,
+        "p90": 0.010137074791365292,
+        "max": 0.012342419655741286
+      },
+      "displacementOnly": {
+        "median": 5.258237627634471e-18,
+        "p90": 6.300819226217167e-18,
+        "max": 6.9354341123109834e-18
+      },
+      "combined": {
+        "median": 0.000703589714576024,
+        "p90": 0.010136926822101851,
+        "max": 0.012342239422129902
+      },
+      "interaction": {
+        "median": -1.0271574562359331e-8,
+        "p90": 1.4796926344683288e-7,
+        "max": 1.8023361138020523e-7
+      },
+      "actual": {
+        "median": 0.0007035897140858477,
+        "p90": 0.01013692682167741,
+        "max": 0.012342239422606274
+      },
+      "opposingComponentReplicates": 43,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9999853980713858,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.000013499932701002285,
+        "p90": 0.009503166529144666,
+        "max": 0.018428087348953435
+      },
+      "displacementOnly": {
+        "median": 0.0004183080768885206,
+        "p90": 0.00041830807688853346,
+        "max": 0.00041830807688854224
+      },
+      "combined": {
+        "median": 0.0004047712072752184,
+        "p90": 0.009418948552487105,
+        "max": 0.01800969179819226
+      },
+      "interaction": {
+        "median": -2.0362171877059358e-8,
+        "p90": 1.4899061985345317e-7,
+        "max": 2.801126815335552e-7
+      },
+      "actual": {
+        "median": 0.00040477120703272175,
+        "p90": 0.009418948552261936,
+        "max": 0.01800969179842993
+      },
+      "opposingComponentReplicates": 50,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9556040500719115,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0007227792648075441,
+        "p90": 0.011223408636487846,
+        "max": 0.02200523689899857
+      },
+      "displacementOnly": {
+        "median": -5.077067354279961e-18,
+        "p90": 6.074348441727811e-18,
+        "max": 6.52765802693138e-18
+      },
+      "combined": {
+        "median": -0.0007227898190039884,
+        "p90": 0.011223572544019893,
+        "max": 0.02200555814988713
+      },
+      "interaction": {
+        "median": -1.0554196440329445e-8,
+        "p90": 1.6390753205341772e-7,
+        "max": 3.2125088855378335e-7
+      },
+      "actual": {
+        "median": -0.0007227898192994523,
+        "p90": 0.011223572543734999,
+        "max": 0.022005558150166502
+      },
+      "opposingComponentReplicates": 46,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.000014602166346,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.00012267784751752336,
+        "p90": 0.01200313813201091,
+        "max": 0.018432164829042214
+      },
+      "displacementOnly": {
+        "median": -0.0004183080768885284,
+        "p90": 0.00041830807688853703,
+        "max": 0.00041830807688854067
+      },
+      "combined": {
+        "median": -0.0005409721866553791,
+        "p90": 0.012041094878047071,
+        "max": 0.018013769894397014
+      },
+      "interaction": {
+        "median": 1.3737750668161089e-8,
+        "p90": 1.814915364147917e-7,
+        "max": 3.105654269056025e-7
+      },
+      "actual": {
+        "median": -0.000540972186941649,
+        "p90": 0.012041094878373343,
+        "max": 0.01801376989409709
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9998659653070621,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0017751633790368748,
+        "p90": 0.021521711366145498,
+        "max": 0.03304761376200056
+      },
+      "displacementOnly": {
+        "median": 2.375168816345369e-17,
+        "p90": 2.647134711346747e-17,
+        "max": 2.792183188680816e-17
+      },
+      "combined": {
+        "median": 0.0017750597045615248,
+        "p90": 0.02152045459083052,
+        "max": 0.03304568418710207
+      },
+      "interaction": {
+        "median": -1.0367447537602419e-7,
+        "p90": 0.0000012567753149506867,
+        "max": 0.0000019295748985159963
+      },
+      "actual": {
+        "median": 0.0017750597042740608,
+        "p90": 0.0215204545910868,
+        "max": 0.0330456841868488
+      },
+      "opposingComponentReplicates": 44,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9999415972199516,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0031004848976633574,
+        "p90": 0.019598403690511586,
+        "max": 0.040520690941964733
+      },
+      "displacementOnly": {
+        "median": 0.0016732323057703266,
+        "p90": 0.0016732323057703775,
+        "max": 0.0016732323057704372
+      },
+      "combined": {
+        "median": 0.004773380871174333,
+        "p90": 0.020969131200793092,
+        "max": 0.04219283003518875
+      },
+      "interaction": {
+        "median": -1.725263459699533e-7,
+        "p90": 0.0000010957880467042831,
+        "max": 0.000001628637245958955
+      },
+      "actual": {
+        "median": 0.004773380870875097,
+        "p90": 0.020969131201081046,
+        "max": 0.04219283003492841
+      },
+      "opposingComponentReplicates": 39,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9999273102382743,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.001975065891294114,
+        "p90": 0.022546382075072792,
+        "max": 0.04027476540301407
+      },
+      "displacementOnly": {
+        "median": -2.1578481517451173e-17,
+        "p90": 2.53864488440602e-17,
+        "max": 2.7018434841178357e-17
+      },
+      "combined": {
+        "median": 0.0019751812140883108,
+        "p90": 0.02254769856228891,
+        "max": 0.04027711874074485
+      },
+      "interaction": {
+        "median": 1.1532279422286886e-7,
+        "p90": 0.0000013164872160986779,
+        "max": 0.0000023533377307611297
+      },
+      "actual": {
+        "median": 0.0019751812137800235,
+        "p90": 0.02254769856260321,
+        "max": 0.04027711874107147
+      },
+      "opposingComponentReplicates": 53,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0000584074164325,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0022557384195632207,
+        "p90": 0.021218324247048052,
+        "max": 0.04920029344772533
+      },
+      "displacementOnly": {
+        "median": -0.0016732323057703686,
+        "p90": 0.0016732323057703912,
+        "max": 0.0016732323057704088
+      },
+      "combined": {
+        "median": 0.000583409393868476,
+        "p90": 0.02289115379866339,
+        "max": 0.047527069527776016
+      },
+      "interaction": {
+        "median": 8.385821028897289e-9,
+        "p90": 0.0000014177788864200725,
+        "max": 0.0000019628766757906566
+      },
+      "actual": {
+        "median": 0.0005834093935076735,
+        "p90": 0.022891153799015542,
+        "max": 0.04752706952741717
+      },
+      "opposingComponentReplicates": 60,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.8282177409209238,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.004143560274372366,
+        "p90": 0.04089385722035798,
+        "max": 0.061573628240921864
+      },
+      "displacementOnly": {
+        "median": 9.644034009163234e-17,
+        "p90": 1.0369149348198064e-16,
+        "max": 1.1094264687232893e-16
+      },
+      "combined": {
+        "median": -0.004142591795293583,
+        "p90": 0.04088430097993749,
+        "max": 0.06155923484396311
+      },
+      "interaction": {
+        "median": 9.684790786875022e-7,
+        "p90": 0.000009556240420586354,
+        "max": 0.00001439339695866211
+      },
+      "actual": {
+        "median": -0.004142591795603986,
+        "p90": 0.040884300979611356,
+        "max": 0.06155923484427927
+      },
+      "opposingComponentReplicates": 54,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9997663952571001,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0010932289834750882,
+        "p90": 0.04387536197955361,
+        "max": 0.06472979814720464
+      },
+      "displacementOnly": {
+        "median": 0.006692929108921473,
+        "p90": 0.006692929108921643,
+        "max": 0.006692929108921815
+      },
+      "combined": {
+        "median": 0.007794352396788478,
+        "p90": 0.0473087867107175,
+        "max": 0.0714259493839791
+      },
+      "interaction": {
+        "median": 0.0000011168239865784121,
+        "p90": 0.000009035791560441445,
+        "max": 0.000016777404717738427
+      },
+      "actual": {
+        "median": 0.007794352396474747,
+        "p90": 0.04730878671044339,
+        "max": 0.07142594938365858
+      },
+      "opposingComponentReplicates": 48,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9992376302327676,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0015475404518290323,
+        "p90": 0.049604094312372955,
+        "max": 0.07569894445026817
+      },
+      "displacementOnly": {
+        "median": -9.430905011995613e-17,
+        "p90": 1.022890466685678e-16,
+        "max": 1.0664177205871962e-16
+      },
+      "combined": {
+        "median": 0.0015479024435425715,
+        "p90": 0.04961569003435017,
+        "max": 0.0757166578802794
+      },
+      "interaction": {
+        "median": 3.619917136370711e-7,
+        "p90": 0.000011595721977116417,
+        "max": 0.00001771343001131719
+      },
+      "actual": {
+        "median": 0.0015479024431975265,
+        "p90": 0.04961569003465957,
+        "max": 0.075716657879965
+      },
+      "opposingComponentReplicates": 55,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.000233674812072,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.005,
+      "contaminatedPoints": 13,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.004564806321695553,
+        "p90": 0.04513473894174522,
+        "max": 0.06804921087975536
+      },
+      "displacementOnly": {
+        "median": -0.006692929108921529,
+        "p90": 0.006692929108921663,
+        "max": 0.006692929108921837
+      },
+      "combined": {
+        "median": -0.002122561189233373,
+        "p90": 0.04102556618589337,
+        "max": 0.0679506094050941
+      },
+      "interaction": {
+        "median": -0.0000017130946351594928,
+        "p90": 0.000009298379447074921,
+        "max": 0.000017206811486887748
+      },
+      "actual": {
+        "median": -0.002122561189650364,
+        "p90": 0.04102556618548579,
+        "max": 0.0679506094055174
+      },
+      "opposingComponentReplicates": 57,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.7260315899485837,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.001656305045926072,
+        "p90": 0.012461711008148609,
+        "max": 0.022942674922251917
+      },
+      "displacementOnly": {
+        "median": 1.5049221154489862e-17,
+        "p90": 1.940080317506524e-17,
+        "max": 2.1757910102876908e-17
+      },
+      "combined": {
+        "median": 0.0016562569201951326,
+        "p90": 0.012461348967410453,
+        "max": 0.022942007856401922
+      },
+      "interaction": {
+        "median": -4.812573095339833e-8,
+        "p90": 3.620407381723201e-7,
+        "max": 6.670658500134242e-7
+      },
+      "actual": {
+        "median": 0.0016562569198915293,
+        "p90": 0.01246134896716864,
+        "max": 0.022942007856132415
+      },
+      "opposingComponentReplicates": 42,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9999709431947249,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0004181934726244005,
+        "p90": 0.015526833196195912,
+        "max": 0.026470448200419987
+      },
+      "displacementOnly": {
+        "median": 0.0008324886355757265,
+        "p90": 0.000832488635575737,
+        "max": 0.0008324886355757442
+      },
+      "combined": {
+        "median": 0.0012502924556273875,
+        "p90": 0.016133444599752873,
+        "max": 0.027302917221862143
+      },
+      "interaction": {
+        "median": -1.961413356331345e-8,
+        "p90": 4.4048488160382433e-7,
+        "max": 8.235622188312256e-7
+      },
+      "actual": {
+        "median": 0.001250292455323382,
+        "p90": 0.016133444600045323,
+        "max": 0.027302917221587963
+      },
+      "opposingComponentReplicates": 46,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9999369262904065,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.002436695286922929,
+        "p90": 0.016960931456312407,
+        "max": 0.023963856029438423
+      },
+      "displacementOnly": {
+        "median": -1.4052800314449247e-17,
+        "p90": 1.8948614617547696e-17,
+        "max": 2.1033868857756292e-17
+      },
+      "combined": {
+        "median": -0.0024367660804749613,
+        "p90": 0.01696142437255476,
+        "max": 0.02396455232981147
+      },
+      "interaction": {
+        "median": -7.079355202482882e-8,
+        "p90": 4.929162423444531e-7,
+        "max": 6.963003730328829e-7
+      },
+      "actual": {
+        "median": -0.002436766080799612,
+        "p90": 0.016961424372924104,
+        "max": 0.023964552330156607
+      },
+      "opposingComponentReplicates": 39,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0000290585949914,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.002813634437745203,
+        "p90": 0.014528317962671452,
+        "max": 0.02589275166353548
+      },
+      "displacementOnly": {
+        "median": -0.0008324886355757267,
+        "p90": 0.0008324886355757343,
+        "max": 0.0008324886355757426
+      },
+      "combined": {
+        "median": -0.0036458197479468505,
+        "p90": 0.01536055926201541,
+        "max": 0.025060064579588523
+      },
+      "interaction": {
+        "median": 9.858012173930009e-9,
+        "p90": 4.812591815153179e-7,
+        "max": 6.535787305340717e-7
+      },
+      "actual": {
+        "median": -0.0036458197482866156,
+        "p90": 0.01536055926238442,
+        "max": 0.025060064579242078
+      },
+      "opposingComponentReplicates": 38,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9999682842429964,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.004015679628659394,
+        "p90": 0.027970996895771705,
+        "max": 0.04310617865736981
+      },
+      "displacementOnly": {
+        "median": 5.402743355507887e-17,
+        "p90": 7.288264526557619e-17,
+        "max": 8.484845269723796e-17
+      },
+      "combined": {
+        "median": -0.004015212755412513,
+        "p90": 0.02796775045428231,
+        "max": 0.04310116899499363
+      },
+      "interaction": {
+        "median": 4.6687324682938546e-7,
+        "p90": 0.0000032464414894448545,
+        "max": 0.000005009662376117764
+      },
+      "actual": {
+        "median": -0.0040152127557799965,
+        "p90": 0.027967750453963623,
+        "max": 0.04310116899531358
+      },
+      "opposingComponentReplicates": 58,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9998837641854877,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.003473787952866476,
+        "p90": 0.03239860505234278,
+        "max": 0.05096846425273327
+      },
+      "displacementOnly": {
+        "median": 0.003329954528243082,
+        "p90": 0.0033299545282431267,
+        "max": 0.0033299545282431562
+      },
+      "combined": {
+        "median": 0.006803627287940909,
+        "p90": 0.03296132554436021,
+        "max": 0.0542992452696514
+      },
+      "interaction": {
+        "median": -5.370736070164223e-7,
+        "p90": 0.000004405071168676715,
+        "max": 0.0000075861797665484
+      },
+      "actual": {
+        "median": 0.0068036272876684485,
+        "p90": 0.03296132554416197,
+        "max": 0.05429924526936308
+      },
+      "opposingComponentReplicates": 46,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9996834458562268,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0008795181700559722,
+        "p90": 0.03469041534597529,
+        "max": 0.05698590256685753
+      },
+      "displacementOnly": {
+        "median": -6.129368563314661e-17,
+        "p90": 7.54383823177189e-17,
+        "max": 8.776965635042295e-17
+      },
+      "combined": {
+        "median": -0.0008796203211053581,
+        "p90": 0.03469444668055827,
+        "max": 0.05699253664270276
+      },
+      "interaction": {
+        "median": -1.0215104931307834e-7,
+        "p90": 0.0000040313345829062254,
+        "max": 0.000006634075845297299
+      },
+      "actual": {
+        "median": -0.0008796203214375631,
+        "p90": 0.03469444668086175,
+        "max": 0.05699253664238158
+      },
+      "opposingComponentReplicates": 47,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0001162468805473,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0018184337749212812,
+        "p90": 0.030991019385228993,
+        "max": 0.06307142776851615
+      },
+      "displacementOnly": {
+        "median": -0.003329954528243107,
+        "p90": 0.00332995452824313,
+        "max": 0.0033299545282431606
+      },
+      "combined": {
+        "median": -0.005147059409952024,
+        "p90": 0.030464677735533137,
+        "max": 0.06639966555893911
+      },
+      "interaction": {
+        "median": 8.412609734916379e-8,
+        "p90": 0.0000036948908538839836,
+        "max": 0.000006353256747188788
+      },
+      "actual": {
+        "median": -0.005147059410301767,
+        "p90": 0.030464677735950314,
+        "max": 0.06639966555935475
+      },
+      "opposingComponentReplicates": 44,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9996600787660044,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0042378095384466305,
+        "p90": 0.0525315488473072,
+        "max": 0.10023341744242042
+      },
+      "displacementOnly": {
+        "median": 2.450323164521979e-16,
+        "p90": 3.0302813099709677e-16,
+        "max": 3.523245733602609e-16
+      },
+      "combined": {
+        "median": -0.004235841409812918,
+        "p90": 0.052507142001083904,
+        "max": 0.10018678858648619
+      },
+      "interaction": {
+        "median": 0.000001968128633379342,
+        "p90": 0.000024406846223042238,
+        "max": 0.00004662885593450429
+      },
+      "actual": {
+        "median": -0.0042358414100823584,
+        "p90": 0.05250714200130783,
+        "max": 0.10018678858627378
+      },
+      "opposingComponentReplicates": 55,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9995351775541423,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.00423798239341027,
+        "p90": 0.054953662695026634,
+        "max": 0.09033195630245812
+      },
+      "displacementOnly": {
+        "median": 0.013319817213144217,
+        "p90": 0.013319817213144363,
+        "max": 0.013319817213144442
+      },
+      "combined": {
+        "median": 0.01755794860896928,
+        "p90": 0.06245375747448618,
+        "max": 0.09180432218694243
+      },
+      "interaction": {
+        "median": -0.0000015306380075578302,
+        "p90": 0.00003027190919232224,
+        "max": 0.00004702249231166959
+      },
+      "actual": {
+        "median": 0.0175579486085967,
+        "p90": 0.06245375747411038,
+        "max": 0.09180432218660455
+      },
+      "opposingComponentReplicates": 45,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9993258268828222,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0014159562872026641,
+        "p90": 0.06236952207789701,
+        "max": 0.11777706825020587
+      },
+      "displacementOnly": {
+        "median": -2.4090654494295e-16,
+        "p90": 3.0911502453523105e-16,
+        "max": 3.4104239796140517e-16
+      },
+      "combined": {
+        "median": -0.0014166155567646417,
+        "p90": 0.062398565307483014,
+        "max": 0.11783186861515157
+      },
+      "interaction": {
+        "median": -6.592695618760463e-7,
+        "p90": 0.000029043229585765864,
+        "max": 0.000054800364945378303
+      },
+      "actual": {
+        "median": -0.0014166155567172563,
+        "p90": 0.06239856530745072,
+        "max": 0.11783186861513598
+      },
+      "opposingComponentReplicates": 45,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0004651341849375,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.01,
+      "contaminatedPoints": 26,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -2.665912229292771e-7,
+        "p90": 0.06572670110658584,
+        "max": 0.09396543725614794
+      },
+      "displacementOnly": {
+        "median": -0.013319817213144201,
+        "p90": 0.013319817213144342,
+        "max": 0.013319817213144472
+      },
+      "combined": {
+        "median": -0.013341260370684392,
+        "p90": 0.07359282812193818,
+        "max": 0.1072804524032992
+      },
+      "interaction": {
+        "median": 0.0000016987055897026149,
+        "p90": 0.00002646311690373583,
+        "max": 0.00004435515846324366
+      },
+      "actual": {
+        "median": -0.013341260371011429,
+        "p90": 0.07359282812223782,
+        "max": 0.10728045240359402
+      },
+      "opposingComponentReplicates": 49,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.998696765129897,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0009155521874165087,
+        "p90": 0.02099026335109589,
+        "max": 0.031232039723679682
+      },
+      "displacementOnly": {
+        "median": -5.076695592288477e-18,
+        "p90": 8.884217286504833e-18,
+        "max": 1.7224502902407333e-17
+      },
+      "combined": {
+        "median": -0.0009154985641828277,
+        "p90": 0.02098903343879797,
+        "max": 0.031230209252839515
+      },
+      "interaction": {
+        "median": 5.362323368516314e-8,
+        "p90": 0.0000012299122979227432,
+        "max": 0.0000018304708401627536
+      },
+      "actual": {
+        "median": -0.0009154985645015911,
+        "p90": 0.020989033439134133,
+        "max": 0.031230209252542634
+      },
+      "opposingComponentReplicates": 46,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9999413895596625,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0005217460925996104,
+        "p90": 0.024033054771415915,
+        "max": 0.03693138902417367
+      },
+      "displacementOnly": {
+        "median": 0.0016795212755230933,
+        "p90": 0.0016795212755231043,
+        "max": 0.0016795212755231182
+      },
+      "combined": {
+        "median": 0.002200535421513359,
+        "p90": 0.02475486397508161,
+        "max": 0.03861021874666987
+      },
+      "interaction": {
+        "median": 2.0997570751362868e-8,
+        "p90": 0.000001276417459173491,
+        "max": 0.0000022221831184894136
+      },
+      "actual": {
+        "median": 0.0022005354212574135,
+        "p90": 0.024754863975388904,
+        "max": 0.038610218746385996
+      },
+      "opposingComponentReplicates": 47,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9997726105307853,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.00008393490854242311,
+        "p90": 0.02460433911290581,
+        "max": 0.03747887582741115
+      },
+      "displacementOnly": {
+        "median": 6.1652817870790085e-18,
+        "p90": 1.015458176695366e-17,
+        "max": 1.9402504447572175e-17
+      },
+      "combined": {
+        "median": -0.00008393983009795597,
+        "p90": 0.02460578174904324,
+        "max": 0.0374810747153811
+      },
+      "interaction": {
+        "median": -4.921555537032385e-9,
+        "p90": 0.0000014426361374250205,
+        "max": 0.0000021988879699465353
+      },
+      "actual": {
+        "median": -0.00008393983010250583,
+        "p90": 0.02460578174903277,
+        "max": 0.03748107471541395
+      },
+      "opposingComponentReplicates": 50,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.000058630943134,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.01,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.001565725761138275,
+        "p90": 0.023973412674738025,
+        "max": 0.033635875238997005
+      },
+      "displacementOnly": {
+        "median": -0.0016795212755230913,
+        "p90": 0.0016795212755231043,
+        "max": 0.001679521275523114
+      },
+      "combined": {
+        "median": -0.003245276836879777,
+        "p90": 0.02434691618193784,
+        "max": 0.03365438292398987
+      },
+      "interaction": {
+        "median": -9.413148610560272e-8,
+        "p90": 0.000001389474304626685,
+        "max": 0.0000018158821568743048
+      },
+      "actual": {
+        "median": -0.003245276837108302,
+        "p90": 0.024346916181722016,
+        "max": 0.03365438292419761
+      },
+      "opposingComponentReplicates": 44,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9998300374203388,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.0027058712592694352,
+        "p90": 0.033127099777899384,
+        "max": 0.0574053158848788
+      },
+      "displacementOnly": {
+        "median": -2.0303211668770857e-17,
+        "p90": 4.133153803999781e-17,
+        "max": 7.613704375789071e-17
+      },
+      "combined": {
+        "median": 0.0027052366033410843,
+        "p90": 0.03311932795967881,
+        "max": 0.057391848677766207
+      },
+      "interaction": {
+        "median": -6.346559282979884e-7,
+        "p90": 0.000007771818220546671,
+        "max": 0.000013467207112596982
+      },
+      "actual": {
+        "median": 0.0027052366028265857,
+        "p90": 0.03311932795920301,
+        "max": 0.05739184867829387
+      },
+      "opposingComponentReplicates": 53,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9997655773111395,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.001216922475264054,
+        "p90": 0.041185403680230694,
+        "max": 0.06283481836605657
+      },
+      "displacementOnly": {
+        "median": 0.006718084986640436,
+        "p90": 0.006718084986640478,
+        "max": 0.006718084986640514
+      },
+      "combined": {
+        "median": 0.005505692325929801,
+        "p90": 0.0458644386710692,
+        "max": 0.06954358600618142
+      },
+      "interaction": {
+        "median": 4.2027377970561136e-7,
+        "p90": 0.000010960926210396536,
+        "max": 0.000020921333919054867
+      },
+      "actual": {
+        "median": 0.005505692325706333,
+        "p90": 0.045864438671291016,
+        "max": 0.06954358600592339
+      },
+      "opposingComponentReplicates": 50,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.7734123054091335,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0035830005488493985,
+        "p90": 0.04327241553125839,
+        "max": 0.1020702041387728
+      },
+      "displacementOnly": {
+        "median": 2.1763646066009507e-17,
+        "p90": 4.207638239428505e-17,
+        "max": 6.311457359142758e-17
+      },
+      "combined": {
+        "median": -0.0035838397979880117,
+        "p90": 0.04328258000116589,
+        "max": 0.1020941583895383
+      },
+      "interaction": {
+        "median": -8.392491386270437e-7,
+        "p90": 0.000010164469907528963,
+        "max": 0.000023954250765519323
+      },
+      "actual": {
+        "median": -0.003583839798239096,
+        "p90": 0.04328258000141413,
+        "max": 0.1020941583898206
+      },
+      "opposingComponentReplicates": 55,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0002345549487508,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.02,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.004236269532679914,
+        "p90": 0.036989646344303836,
+        "max": 0.06430395770130047
+      },
+      "displacementOnly": {
+        "median": -0.006718084986640424,
+        "p90": 0.00671808498664048,
+        "max": 0.0067180849866405054
+      },
+      "combined": {
+        "median": -0.0024917094207026398,
+        "p90": 0.03741294947931496,
+        "max": 0.06245028535509645
+      },
+      "interaction": {
+        "median": -2.780381583040309e-8,
+        "p90": 0.000009483463484950307,
+        "max": 0.00002633259486089709
+      },
+      "actual": {
+        "median": -0.0024917094211465702,
+        "p90": 0.037412949478857996,
+        "max": 0.06245028535557041
+      },
+      "opposingComponentReplicates": 55,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.7048822687254438,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 0,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.0028455469694239053,
+        "p90": 0.07105773577421688,
+        "max": 0.12630460665249768
+      },
+      "displacementOnly": {
+        "median": -9.564786667399652e-17,
+        "p90": 1.6520995152781214e-16,
+        "max": 2.6955307880853565e-16
+      },
+      "combined": {
+        "median": -0.0028428744654536947,
+        "p90": 0.07099098253858649,
+        "max": 0.12618656044603527
+      },
+      "interaction": {
+        "median": 0.0000026725039702540964,
+        "p90": 0.00006675323563052626,
+        "max": 0.00011804620646245964
+      },
+      "actual": {
+        "median": -0.002842874465467096,
+        "p90": 0.07099098253864865,
+        "max": 0.12618656044604284
+      },
+      "opposingComponentReplicates": 47,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.9990627484309256,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 45,
+      "replicates": 99,
+      "crossOnly": {
+        "median": -0.005371377028266909,
+        "p90": 0.08600803474029928,
+        "max": 0.14284841551287572
+      },
+      "displacementOnly": {
+        "median": 0.026872332557641394,
+        "p90": 0.026872332557641588,
+        "max": 0.026872332557641824
+      },
+      "combined": {
+        "median": 0.021465356539644438,
+        "p90": 0.09173537658981816,
+        "max": 0.14331338842554958
+      },
+      "interaction": {
+        "median": 0.000007237085012531952,
+        "p90": 0.00009444979147110386,
+        "max": 0.00011455619024623026
+      },
+      "actual": {
+        "median": 0.021465356539202944,
+        "p90": 0.0917353765893188,
+        "max": 0.14331338842515115
+      },
+      "opposingComponentReplicates": 53,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.6830349558294171,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 90,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.006799563670569615,
+        "p90": 0.08168098564886923,
+        "max": 0.16339938852116667
+      },
+      "displacementOnly": {
+        "median": 8.711588607918112e-17,
+        "p90": 1.5680859494252604e-16,
+        "max": 2.381167552830951e-16
+      },
+      "combined": {
+        "median": 0.006805951337912565,
+        "p90": 0.08175779726312958,
+        "max": 0.16355311261190325
+      },
+      "interaction": {
+        "median": 0.00000638766734287746,
+        "p90": 0.00007681161426023665,
+        "max": 0.00015372409073656146
+      },
+      "actual": {
+        "median": 0.006805951337618606,
+        "p90": 0.08175779726287602,
+        "max": 0.16355311261167924
+      },
+      "opposingComponentReplicates": 41,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 1.0009391350670052,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    },
+    {
+      "targetEigenvalueRatio": 1.5,
+      "contaminationFraction": 0.02,
+      "contaminatedPoints": 53,
+      "displacementMagnitude": 0.04,
+      "directionAngleFromPrincipalDeg": 135,
+      "replicates": 99,
+      "crossOnly": {
+        "median": 0.008345986156511321,
+        "p90": 0.07930476745533518,
+        "max": 0.1360779242426942
+      },
+      "displacementOnly": {
+        "median": -0.026872332557641404,
+        "p90": 0.02687233255764163,
+        "max": 0.02687233255764183
+      },
+      "combined": {
+        "median": -0.0185172963984479,
+        "p90": 0.09503492650556802,
+        "max": 0.14167743160198462
+      },
+      "interaction": {
+        "median": -0.00001674917869010778,
+        "p90": 0.00008388454649401259,
+        "max": 0.00015350166110907407
+      },
+      "actual": {
+        "median": -0.018517296398517815,
+        "p90": 0.09503492650572598,
+        "max": 0.14167743160211654
+      },
+      "opposingComponentReplicates": 55,
+      "combinedVsActualIdentityReplicates": 99,
+      "medianCancellationRatio": 0.540699114526332,
+      "cancellationDefinition": "abs(combined)/(abs(cross-only)+abs(displacement-only))"
+    }
+  ]
+}
