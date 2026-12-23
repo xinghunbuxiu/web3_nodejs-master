@@ -86,6 +86,9 @@ const output={
  configurations:observed.configs
 };
 fs.mkdirSync(path.join(root,"research/ecc-acceptance/results"),{recursive:true});
-const serialized=JSON.stringify(output,null,2)+"\n";\nfs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-029-multiphase-quadrat.json"),serialized);\nfs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-029-multiphase-quadrat.json"),serialized);
+const serialized=JSON.stringify(output,null,2)+"\n";
+fs.mkdirSync(path.join(root,"research/ecc-gallery/data"),{recursive:true});
+fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-029-multiphase-quadrat.json"),serialized);
+fs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-029-multiphase-quadrat.json"),serialized);
 console.log(JSON.stringify(output.summary));
 console.log(JSON.stringify(output.byGrid));
