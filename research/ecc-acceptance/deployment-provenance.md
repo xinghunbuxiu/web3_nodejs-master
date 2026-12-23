@@ -187,3 +187,10 @@ Cloudflare 控制面确认资源上传成功、manifest 对应正确、deploymen
 - Manifest 资源键：`/index.html` → `c474fd25875033292e39961703180766`；`/data/renderer-profile-v1.json` → `c31cc1295a1bee3b2725ab32576fba5e`；`/data/renderer-profile-v2.json` → `c93f380c07fc1e8d94487dfd21fcf436`；`/data/exp-001-source-fixture.json` → `690dd2dc6213fbedac2d93a672f992d3`；`/data/exp-005-public-background-cloud.json` → `32c356e6310eb949a0a1e2acb4049a2d`。
 - Pages 公网端到端探测在当前工具环境返回 HTTP 403（HTML 与 JSON 路径均如此），不能据此判定资源缺失或浏览器运行成功；页面 JS、EXP-016 表格与交互仍需普通浏览器验收。
 - 浏览器实际运行和截图仍需单独验收；API 部署成功不等于浏览器 PASS。
+
+
+## Gallery EXP-017 跨实验 Profile 引用审计部署记录
+
+- 新增固定实验 17，审计 EXP-009 至 EXP-016 的 Profile 引用矩阵。
+- EXP-011 已从硬编码除数改为读取 `renderer-profile-v1.json`；既有数据算法与参数不变。
+- 部署后补录 Deployment ID、资源键和 API 阶段；浏览器运行状态单独记录。
