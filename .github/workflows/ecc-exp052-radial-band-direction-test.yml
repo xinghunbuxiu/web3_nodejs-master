@@ -23,7 +23,7 @@ jobs:
       - run: node scripts/exp052-radial-band-direction-test.mjs
       - name: Assert deterministic acceptance
         run: |
-          node -e "const d=require('./research/ecc-acceptance/results/exp-052-radial-band-direction-test.json'); if(d.source.uniqueCoordinates!==2648||d.anchors.length!==2||d.method.simulations!==499||d.anchors.some(a=>a.observedCells.length!==64||a.observedCells.reduce((s,c)=>s+c.observed,0)!==2648||a.bandSummaries.reduce((s,b)=>s+b.total,0)!==2648)) process.exit(1)"
+          node -e "const fs=require('node:fs'); const p='./research/ecc-acceptance/results/exp-052-radial-band-direction-test.json'; const d=require(p); const g=fs.readFileSync('./research/ecc-gallery/data/exp-052-radial-band-direction-test.json','utf8'); if(d.schema!=='ecc-radial-band-direction-test/v1'||d.source.uniqueCoordinates!==2648||d.source.coordinateOrderUsed!==false||d.anchors.length!==2||d.method.simulations!==499||!d.method.nullModel.includes('rejection-sampled')||d.anchors.some(a=>a.observedCells.length!==64||a.observedCells.reduce((s,c)=>s+c.observed,0)!==2648||a.bandSummaries.reduce((s,b)=>s+b.total,0)!==2648)||g!==fs.readFileSync(p,'utf8')) process.exit(1)"
       - uses: actions/upload-artifact@v4
         with:
           name: exp052-radial-band-direction-test
