@@ -1,6 +1,6 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-23 11:03 UTC  
+> 生成时间：2026-12-23 11:04 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
@@ -8,54 +8,54 @@
 
 - 匹配的 Actions 运行：**56**
 - 成功运行：**47**
-- JSON 文件：**122**
-- 原始记录：**26521**
-- 有效记录：**9552**
+- JSON 文件：**28**
+- 原始记录：**20521**
+- 有效记录：**3552**
 - 跳过记录：**1195**
 
 ## 2. Full-window consensus 实测指标
 
 | 真实共享点数 | 有效记录 | Top-1 | 中位真实排名 |
 |---:|---:|---:|---:|
-| 3 | 2516 | 71.3% | 1.00 |
-| 4 | 2848 | 91.7% | 1.00 |
-| 5 | 2332 | 97.0% | 1.00 |
-| 6 | 1856 | 98.0% | 1.00 |
+| 3 | 1028 | 69.4% | 1.00 |
+| 4 | 1000 | 91.3% | 1.00 |
+| 5 | 892 | 97.5% | 1.00 |
+| 6 | 632 | 98.7% | 1.00 |
 
-- 总体 Top-1：**88.8%**（8484/9552）
+- 总体 Top-1：**87.8%**（3120/3552）
 - 中位真实排名：**1.00**
-- 共享点数不少于 4 的 Top-1：**95.1%**（6691/7036）
-- 错误排名中 score margin 为 0：**954/1068**
+- 共享点数不少于 4 的 Top-1：**95.4%**（2407/2524）
+- 错误排名中 score margin 为 0：**384/432**
 - 同一合成轨迹可能在不同网格、丢失率和连接边界下重复采样；记录数不等于独立轨迹数。
 
 ## 3. 置信度拒绝机制（冻结阈值 0.005）
 
-- 新种子测试记录：**7000**
-- 接受：**4991**；拒绝：**2009**；覆盖率：**71.3%**
-- 接受集 Top-1：**100.0%**（4991/4991）
+- 新种子测试记录：**1000**
+- 接受：**713**；拒绝：**287**；覆盖率：**71.3%**
+- 接受集 Top-1：**100.0%**（713/713）
 | 共享点数 | 测试数 | 接受数 | 接受集 Top-1 |
 |---:|---:|---:|---:|
-| 3 | 1736 | 1127 | 100.0% |
-| 4 | 2156 | 1694 | 100.0% |
-| 5 | 1680 | 1239 | 100.0% |
-| 6 | 1428 | 931 | 100.0% |
+| 3 | 248 | 161 | 100.0% |
+| 4 | 308 | 242 | 100.0% |
+| 5 | 240 | 177 | 100.0% |
+| 6 | 204 | 133 | 100.0% |
 
 ## 4. Actions 运行记录
 
 | Workflow | Run | 结论 | 更新时间 |
 |---|---:|---|---|
-| ECC math validation and experiments | [51313280581](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313280581) | queued | 2026-12-23T10:47:56Z |
 | ECC full-window boundary consensus audit | [51313280607](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313280607) | success | 2026-12-23T10:54:14Z |
 | ECC affine segment distortion audit | [51313280567](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313280567) | success | 2026-12-23T10:54:29Z |
 | ECC boundary discovery with spurious observations | [51313280573](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313280573) | success | 2026-12-23T10:54:34Z |
 | ECC missing boundary observations audit | [51313280664](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313280664) | success | 2026-12-23T10:54:42Z |
 | ECC full-window consensus independent holdout | [51313280582](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313280582) | success | 2026-12-23T10:55:06Z |
+| ECC math validation and experiments | [51313280581](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313280581) | in_progress | 2026-12-23T11:04:09Z |
 | ECC boundary discovery with spurious observations | [51313264708](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313264708) | success | 2026-12-23T10:53:48Z |
 | ECC full-window consensus independent holdout | [51313264730](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313264730) | success | 2026-12-23T10:53:37Z |
 | ECC full-window boundary consensus audit | [51313264755](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313264755) | success | 2026-12-23T10:54:00Z |
 | ECC affine segment distortion audit | [51313264724](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313264724) | success | 2026-12-23T10:53:29Z |
 | ECC missing boundary observations audit | [51313264727](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313264727) | success | 2026-12-23T10:53:25Z |
-| ECC math validation and experiments | [51313264873](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313264873) | queued | 2026-12-23T10:47:51Z |
+| ECC math validation and experiments | [51313264873](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51313264873) | in_progress | 2026-12-23T11:03:27Z |
 | ECC full-window consensus independent holdout | [51312044593](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044593) | success | 2026-12-23T10:52:13Z |
 | ECC boundary discovery with spurious observations | [51312044477](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044477) | success | 2026-12-23T10:52:32Z |
 | ECC full-window boundary consensus audit | [51312044643](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51312044643) | success | 2026-12-23T10:52:22Z |
@@ -119,21 +119,33 @@
 
 ## 7. 采集警告
 
-- JSON parse run=51312044725 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51312044725 name=ecc-source-seven-piece-visualization-51312044725
-- JSON parse run=51310983753 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51310983753 name=ecc-source-seven-piece-visualization-51310983753
-- JSON parse run=51310971663 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51310971663 name=ecc-source-seven-piece-visualization-51310971663
-- JSON parse run=51310916725 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51310916725 name=ecc-source-seven-piece-visualization-51310916725
-- JSON parse run=51309889141 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51309889141 name=ecc-source-seven-piece-visualization-51309889141
-- JSON parse run=51309828348 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51309828348 name=ecc-source-seven-piece-visualization-51309828348
-- JSON parse run=51309774886 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
-- JSON parse run=51309774886 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
-- JSON parse run=51309774886 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
-- Artifact contained no JSON run=51309774886 name=ecc-trajectory-scale-audit-51309774886
-- JSON parse run=51309774886 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=51309774886 name=ecc-source-seven-piece-visualization-51309774886
+- JSON parse run=51313280581 summary.json: Extra data: line 113 column 2 (char 2069)
+- Artifact contained no JSON run=51313280581 name=ecc-source-seven-piece-visualization-51313280581
+- JSON parse run=51313264873 summary.json: Extra data: line 113 column 2 (char 2069)
+- Artifact contained no JSON run=51313264873 name=ecc-source-seven-piece-visualization-51313264873
+- List artifacts run=51312044643: HTTP Error 403: Forbidden
+- List artifacts run=51312044468: HTTP Error 403: Forbidden
+- List artifacts run=51312044620: HTTP Error 403: Forbidden
+- List artifacts run=51312044725: HTTP Error 403: Forbidden
+- List artifacts run=51310983593: HTTP Error 403: Forbidden
+- List artifacts run=51310983684: HTTP Error 403: Forbidden
+- List artifacts run=51310983453: HTTP Error 403: Forbidden
+- List artifacts run=51310983397: HTTP Error 403: Forbidden
+- List artifacts run=51310983672: HTTP Error 403: Forbidden
+- List artifacts run=51310983753: HTTP Error 403: Forbidden
+- List artifacts run=51310971532: HTTP Error 403: Forbidden
+- List artifacts run=51310971527: HTTP Error 403: Forbidden
+- List artifacts run=51310971582: HTTP Error 403: Forbidden
+- List artifacts run=51310971574: HTTP Error 403: Forbidden
+- List artifacts run=51310971524: HTTP Error 403: Forbidden
+- List artifacts run=51310971663: HTTP Error 403: Forbidden
+- List artifacts run=51310917076: HTTP Error 403: Forbidden
+- List artifacts run=51310917116: HTTP Error 403: Forbidden
+- List artifacts run=51310916856: HTTP Error 403: Forbidden
+- List artifacts run=51310916906: HTTP Error 403: Forbidden
+- List artifacts run=51310916860: HTTP Error 403: Forbidden
+- List artifacts run=51310916725: HTTP Error 403: Forbidden
+- List artifacts run=51309889218: HTTP Error 403: Forbidden
+- List artifacts run=51309889091: HTTP Error 403: Forbidden
+- List artifacts run=51309889099: HTTP Error 403: Forbidden
+- List artifacts run=51309889114: HTTP Error 403: Forbidden
