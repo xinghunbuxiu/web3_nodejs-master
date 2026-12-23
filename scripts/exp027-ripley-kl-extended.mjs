@@ -46,7 +46,7 @@ const rows=observed.map((v,b)=>({radius:(b+1)*dr,observedLminusR:v,pilotMean:mea
 const outliers=rows.filter(x=>x.observedLminusR<x.simultaneousLow||x.observedLminusR>x.simultaneousHigh);
 const output={schema:"ecc-ripley-kl-global-result/v1",experiment:"EXP-027",input:{rawRecords:fixture.points.length,uniqueCoordinates:N,duplicateRecords:fixture.points.length-N,profileId:profile.profileId,coordinateDomain:"[0,1]^2",coordinateOrderUsed:false},method:{statistic:"max_r |(L(r)-r - pilot_mean[r])/pilot_sd[r]|",estimator:"K(r)=2/[N(N-1)] * sum_{i<j,dij<=r} 1/[(1-|dx|)(1-|dy|)]; L(r)=sqrt(K(r)/pi)",edgeCorrection:"translation: 1/((1-|dx|)(1-|dy|))",distanceRange:[dr,rMax],radii:bins,pilotSimulations:199,calibrationSimulations:499,pilotSeedBase:"0x27a10000",calibrationSeedBase:"0x27b20000",envelope:"two-sided 95% simultaneous max-standardized-deviation; independent calibration"},summary:{observedMaxStandardizedDeviation:observedT,criticalValue:critical,globalMonteCarloPValue:p,calibrationExceedances:exceed,calibrationCount:499,simultaneousEnvelopeOutlierRadii:outliers.map(x=>x.radius),globalRejectAt05:observedT>critical},rows};
 fs.mkdirSync(path.join(root,"research/ecc-acceptance/results"),{recursive:true});
-fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-027-ripley-kl-global.json"),JSON.stringify(output,null,2)+"\n");
+fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-027-ripley-kl-extended.json"),JSON.stringify(output,null,2)+"\n");
 console.log(JSON.stringify(output.summary));
 
 // EXP-027 extended-range reproduction; deterministic seeds are defined above.
