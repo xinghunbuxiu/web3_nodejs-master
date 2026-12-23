@@ -1,0 +1,135 @@
+{
+  "schema": "ecc-near-threshold-replication/v1",
+  "experiment": "EXP-054",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "selection": {
+    "basedOn": "EXP-053 exploratory screen",
+    "rule": "replicate the two bounds-center configurations with EXP-053 joint p below 0.10",
+    "targets": [
+      {
+        "anchorId": "bounds-center",
+        "B": 5,
+        "S": 32,
+        "exp053P": 0.085
+      },
+      {
+        "anchorId": "bounds-center",
+        "B": 8,
+        "S": 8,
+        "exp053P": 0.09
+      }
+    ]
+  },
+  "method": {
+    "simulationsPerSeed": 4999,
+    "independentSeeds": [
+      "0x54ec1001",
+      "0x54ec2002"
+    ],
+    "replicatesPerConfiguration": 2,
+    "nullModel": "uniform rejection-sampled points in observed bounding rectangle intersected with the fixed observed maximum-radius disk; exactly 2648 points per replicate",
+    "globalStatistic": "maximum absolute standardized residual across all radial-band × angular-sector cells, calibrated against replicate maximum statistics",
+    "fixedSupport": true,
+    "selectionEffect": "Because configurations were selected after viewing EXP-053 results, this is a targeted stability follow-up, not an independent confirmatory test."
+  },
+  "bounds": {
+    "minX": 0.0000926033768728317,
+    "maxX": 1,
+    "minY": 0.00048381094157052477,
+    "maxY": 1
+  },
+  "results": [
+    {
+      "anchorId": "bounds-center",
+      "anchor": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "radialBands": 5,
+      "angularSectors": 32,
+      "exp053JointP": 0.085,
+      "seed": "0x54ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 3.513985,
+      "exceedances": 599,
+      "jointMonteCarloP": 0.12,
+      "monteCarloSE": 0.004596,
+      "approx95CI": [
+        0.110993,
+        0.129007
+      ],
+      "observedCellTotal": 2648
+    },
+    {
+      "anchorId": "bounds-center",
+      "anchor": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "radialBands": 5,
+      "angularSectors": 32,
+      "exp053JointP": 0.085,
+      "seed": "0x54ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 3.533675,
+      "exceedances": 516,
+      "jointMonteCarloP": 0.1034,
+      "monteCarloSE": 0.004306,
+      "approx95CI": [
+        0.09496,
+        0.11184
+      ],
+      "observedCellTotal": 2648
+    },
+    {
+      "anchorId": "bounds-center",
+      "anchor": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "radialBands": 8,
+      "angularSectors": 8,
+      "exp053JointP": 0.09,
+      "seed": "0x54ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.995902,
+      "exceedances": 930,
+      "jointMonteCarloP": 0.1862,
+      "monteCarloSE": 0.005505,
+      "approx95CI": [
+        0.17541,
+        0.19699
+      ],
+      "observedCellTotal": 2648
+    },
+    {
+      "anchorId": "bounds-center",
+      "anchor": [
+        0.5000463016884364,
+        0.5002419054707853
+      ],
+      "radialBands": 8,
+      "angularSectors": 8,
+      "exp053JointP": 0.09,
+      "seed": "0x54ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 2.933117,
+      "exceedances": 1067,
+      "jointMonteCarloP": 0.2136,
+      "monteCarloSE": 0.005796,
+      "approx95CI": [
+        0.20224,
+        0.22496
+      ],
+      "observedCellTotal": 2648
+    }
+  ],
+  "conclusion": "EXP-054 increases Monte Carlo precision and checks seed sensitivity for the two near-threshold EXP-053 settings. Interpret the two p-values as conditional follow-up diagnostics because the settings were selected from the earlier screen; do not treat them as independent discovery evidence."
+}
