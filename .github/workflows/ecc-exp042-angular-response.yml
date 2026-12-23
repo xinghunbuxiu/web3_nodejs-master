@@ -1,0 +1,53 @@
+name: ECC EXP-042 Angular Contamination Response
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp042-pca-contamination-angular-response.mjs'
+      - 'research/ecc-gallery/data/exp-005-public-background-cloud.json'
+      - 'research/ecc-gallery/data/renderer-profile-v1.json'
+      - '.github/workflows/ecc-exp042-angular-response.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp042-angular-response
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute EXP-042
+        run: node scripts/exp042-pca-contamination-angular-response.mjs
+      - name: Assert result invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-042-pca-contamination-angular-response.json','utf8'));
+          const g=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-042-pca-contamination-angular-response.json','utf8'));
+          if(d.experiment!=='EXP-042'||d.input.uniqueCoordinates!==2648||d.rows.length!==216) throw new Error('schema/input mismatch');
+          if(d.method.replicatesPerCondition!==49||d.method.totalReplicates!==10584) throw new Error('replicate mismatch');
+          if(d.method.estimator!=='classical PCA') throw new Error('estimator mismatch');
+          for(const r of d.rows){
+            if(r.estimator!=='classical'||r.directionAngleFromPrincipalDeg<0||r.directionAngleFromPrincipalDeg>=180||r.directionAngleFromPrincipalDeg%15!==0) throw new Error('direction/estimator mismatch');
+            for(const k of ['medianAngleErrorDeg','p90AngleErrorDeg','p95AngleErrorDeg','maxAngleErrorDeg','medianObservedEigenvalueRatio']) if(!Number.isFinite(r[k])) throw new Error('non-finite '+k);
+            if(!(r.medianAngleErrorDeg<=r.p90AngleErrorDeg&&r.p90AngleErrorDeg<=r.p95AngleErrorDeg&&r.p95AngleErrorDeg<=r.maxAngleErrorDeg)) throw new Error('quantile ordering mismatch');
+          }
+          if(JSON.stringify(d)!==JSON.stringify(g)) throw new Error('acceptance/gallery results diverged');
+          console.log('PASS: 2648 points, 216 conditions, 10584 simulations, angular sweep and synchronized outputs');
+          NODE
+      - name: Upload reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp042-pca-contamination-angular-response
+          path: |
+            research/ecc-acceptance/results/exp-042-pca-contamination-angular-response.json
+            research/ecc-gallery/data/exp-042-pca-contamination-angular-response.json
+            research/ecc-acceptance/reports/exp-042-pca-contamination-angular-response.md
+            research/ecc-gallery/reports/exp-042-pca-contamination-angular-response.md
