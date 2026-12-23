@@ -206,3 +206,12 @@
 
 - 自动化执行：`.github/workflows/ecc-profile-regression.yml` 只监听 ECC Gallery、Profile、fixture 与门禁脚本路径；Node 回归脚本 `scripts/profile-regression-gate.mjs` 已在 GitHub Actions Run `51239316215` 实际执行并 PASS（7/7 消费者、7/7 变异拒绝、4 项版本检查）。
 - Gallery 部署：`https://b440ea68.ecc-research-gallery.pages.dev/#exp019`，Cloudflare Deployment `b440ea68-28e0-45c8-adbb-0ae780d6a631`，API 最终阶段 `deploy / success`。
+
+
+## EXP-020 Profile v1/v2 数值语义审计（2026-12-23）
+
+- 以同一份 43 点公开合成轨迹比较 v1“转换后乘除”与 v2“先归一化再乘像素跨度”的浮点运算顺序，共比较 86 个轴值。
+- 最大绝对差 4.547473508864641e-13 px，平均差 3.503140929793982e-14 px，RMS 9.194375241188347e-14 px，P95 2.2737367544323206e-13 px；15/86 个差值非零，均为双精度舍入顺序差。
+- Domain min/max、max+1 外推、半像素阈值、BigInt 除法边界及负 unsigned 输入策略纳入门禁。
+- 结论：v2 是数值精度契约显式化，不改变当前 Profile 的几何投影；不是历史 H5 像素复现证明。
+- 报告：`reports/exp-020-profile-numeric-semantics.md`。浏览器端运行和截图仍需单独验收。
