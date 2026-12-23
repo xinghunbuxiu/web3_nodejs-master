@@ -214,4 +214,4 @@
 - 最大绝对差 4.547473508864641e-13 px，平均差 3.503140929793982e-14 px，RMS 9.194375241188347e-14 px，P95 2.2737367544323206e-13 px；15/86 个差值非零，均为双精度舍入顺序差。
 - Domain min/max、max+1 外推、半像素阈值、BigInt 除法边界及负 unsigned 输入策略纳入门禁。
 - 结论：v2 是数值精度契约显式化，不改变当前 Profile 的几何投影；不是历史 H5 像素复现证明。
-- 报告：`reports/exp-020-profile-numeric-semantics.md`。浏览器端运行和截图仍需单独验收。
+- 报告：`reports/exp-020-profile-numeric-semantics.md`。GitHub Actions Run `51239915145`（Job `158273563751`）实际执行 PASS；浏览器端运行和截图仍需单独验收。Cloudflare Pages 本轮未更新，不能把旧部署页面标记为包含 EXP-020。
