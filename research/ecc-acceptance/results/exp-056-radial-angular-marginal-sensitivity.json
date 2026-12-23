@@ -1,0 +1,208 @@
+{
+  "schema": "ecc-radial-angular-marginal-sensitivity/v1",
+  "experiment": "EXP-056",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "geometry": {
+    "anchorId": "bounds-center",
+    "anchor": [
+      0.5000463016884364,
+      0.5002419054707853
+    ],
+    "maxObservedRadius": 0.6996111167765791,
+    "bounds": {
+      "minX": 0.0000926033768728317,
+      "maxX": 1,
+      "minY": 0.00048381094157052477,
+      "maxY": 1
+    }
+  },
+  "method": {
+    "simulationsPerSeed": 4999,
+    "seeds": [
+      "0x56ec1001",
+      "0x56ec2002"
+    ],
+    "configurations": [
+      {
+        "B": 5,
+        "S": 32,
+        "priorP": 0.085
+      },
+      {
+        "B": 8,
+        "S": 8,
+        "priorP": 0.09
+      }
+    ],
+    "models": [
+      {
+        "id": "preserve-radial-randomize-angle",
+        "description": "Resample observed empirical radii with replacement; draw independent uniform angles; reject samples outside the fixed observed rectangle."
+      },
+      {
+        "id": "preserve-angle-randomize-radius",
+        "description": "Resample observed empirical angles with replacement; draw independent radii from the observed empirical radial distribution; reject samples outside the fixed observed rectangle."
+      }
+    ],
+    "statistic": "Maximum absolute standardized residual across radial-band × angular-sector cells, calibrated against replicate maxima under each marginal-preserving null.",
+    "fixedObservedAnchor": true,
+    "fixedObservedMaxRadius": true,
+    "fixedObservedRectangle": true,
+    "conditioningNote": "Rejection at the fixed rectangle boundary means the corresponding marginal is preserved at proposal level, not exactly after conditioning.",
+    "selectionEffect": "Configurations were selected after EXP-053 results; this is a sensitivity analysis, not an independent confirmatory test."
+  },
+  "results": [
+    {
+      "model": "preserve-radial-randomize-angle",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x56ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 12.846796,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.879596
+    },
+    {
+      "model": "preserve-radial-randomize-angle",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x56ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 12.848389,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.879456
+    },
+    {
+      "model": "preserve-angle-randomize-radius",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x56ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 9.20449,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.895541
+    },
+    {
+      "model": "preserve-angle-randomize-radius",
+      "radialBands": 5,
+      "angularSectors": 32,
+      "priorEXP053P": 0.085,
+      "seed": "0x56ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 9.06308,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.895603
+    },
+    {
+      "model": "preserve-radial-randomize-angle",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x56ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 14.21055,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.879444
+    },
+    {
+      "model": "preserve-radial-randomize-angle",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x56ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 13.968183,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.87935
+    },
+    {
+      "model": "preserve-angle-randomize-radius",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x56ec1001",
+      "simulations": 4999,
+      "maxAbsStandardScore": 10.194453,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.895469
+    },
+    {
+      "model": "preserve-angle-randomize-radius",
+      "radialBands": 8,
+      "angularSectors": 8,
+      "priorEXP053P": 0.09,
+      "seed": "0x56ec2002",
+      "simulations": 4999,
+      "maxAbsStandardScore": 10.116383,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "observedCellTotal": 2648,
+      "proposalAcceptanceRate": 0.895451
+    }
+  ],
+  "conclusion": "Contrast radial-preserving/angular-randomized and angle-preserving/radial-randomized nulls. A difference indicates whether the observed radial or angular marginal is sufficient to explain the cell-count statistic under the stated conditional models; neither null is asserted to be the true generating mechanism."
+}
