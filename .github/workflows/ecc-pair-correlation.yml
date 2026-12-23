@@ -1,0 +1,37 @@
+name: ECC pair-correlation reproducibility
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - "scripts/exp024-pair-correlation.mjs"
+      - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
+      - "research/ecc-gallery/data/renderer-profile-v1.json"
+      - ".github/workflows/ecc-pair-correlation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recompute pair-correlation statistics
+        run: node scripts/exp024-pair-correlation.mjs
+      - name: Assert fixed acceptance summary
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x = JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-024-pair-correlation.json", "utf8"));
+            if (x.input.uniqueCoordinates !== 2648) throw new Error("unique coordinate count mismatch");
+            if (x.method.simulations !== 199) throw new Error("simulation count mismatch");
+            if (x.summary.binsInsidePointwise95Envelope !== 28) throw new Error("pointwise envelope count mismatch");
+            if (Math.abs(x.summary.maxAbsDeviationFromOne - 0.09724371) > 1e-7) throw new Error("g(r) deviation mismatch");
+            console.log("PASS: 2648 unique points, 199 simulations, 28/32 bins inside pointwise envelope.");
+          '
