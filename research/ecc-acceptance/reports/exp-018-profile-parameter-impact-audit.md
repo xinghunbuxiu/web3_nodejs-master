@@ -63,10 +63,10 @@ Profile 参数不是单一绘图函数的局部常量，而是多实验共享的
 ## Gallery 部署记录
 
 - 固定 Pages 项目：`ecc-research-gallery`，未创建新项目。
-- Deployment ID：`c7226e02-8c18-4eba-81f0-0e9f346ec146`。
-- Preview URL：`https://c7226e02.ecc-research-gallery.pages.dev/#exp018`。
-- 分支：`research/ecc-math-validation`；触发提交：`d388732bb1565d533113ac91f80c8d9553b19776`；`commit_dirty=false`。
+- Deployment ID：`a93b6c54-90a3-49d2-9f7f-7a59ad1dc22f`。
+- Preview URL：`https://a93b6c54.ecc-research-gallery.pages.dev/#exp018`。
+- 分支：`research/ecc-math-validation`；触发提交：`ff9bd0f32d914a59750932f4ab4aef56c1433300`；`commit_dirty=false`。
 - Cloudflare API 最终阶段：`deploy / success`。
-- 本次只新增上传 `/index.html`，资源键 `e49001b17fff01ec0c6ae96de3205ace`；v1/v2 Profile 与两个 fixture 复用已有资源。
+- 本次只新增上传 `/index.html`，资源键 `e515b9f3344381fcf3a4605584ff71aa`；v1/v2 Profile 与两个 fixture 复用已有资源。
 - BLAKE3 empty/abc 标准向量通过；check-missing 返回新 index 资源缺失，上传与注册后创建部署成功。
-- 当前工具无法直接访问 pages.dev，因此普通浏览器页面加载、EXP-018 DOM 运行与截图仍未验收。
+- 本部署取代前一版 EXP-018 页面（部署 ID `c7226e02-8c18-4eba-81f0-0e9f346ec146`），修正了 EXP-017 元审计与直接消费者的区分，以及函数源码提取边界。\n- 当前工具无法直接访问 pages.dev，因此普通浏览器页面加载、EXP-018 DOM 运行与截图仍未验收。
