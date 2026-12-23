@@ -1,0 +1,170 @@
+{
+  "schema": "ecc-axis-noise-distribution/v1",
+  "experiment": "EXP-038",
+  "input": {
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "unorderedCoordinatesOnly": true
+  },
+  "method": {
+    "noiseModels": [
+      "uniform independent per-axis [-sqrt(3)*sigma,+sqrt(3)*sigma]",
+      "Gaussian independent per-axis N(0,sigma^2)",
+      "1% sparse isotropic outliers; displacement magnitude sqrt(2)*sigma/sqrt(0.01), random direction"
+    ],
+    "sigmaPerAxis": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.0025
+    ],
+    "replicatesPerCondition": 199,
+    "conditions": 12,
+    "seeded": true,
+    "angleMetric": "undirected principal-axis angular drift modulo 180 degrees",
+    "noClipping": true
+  },
+  "baseline": {
+    "eigenvalueRatio": 1.042498826553464,
+    "principalAxisDeg": 45.13235283711609
+  },
+  "summary": {
+    "maxObservedAngleDeg": 1.2025879403168083,
+    "interpretation": "Matched per-coordinate perturbation variance does not imply matched tail behavior; sparse outliers are deliberately heavy-tailed and are not a model of ordinary measurement noise."
+  },
+  "rows": [
+    {
+      "noise": "uniform",
+      "sigmaPerAxis": 0.0001,
+      "replicates": 199,
+      "medianDeg": 0.008741511607584629,
+      "p90Deg": 0.022500118360937876,
+      "p95Deg": 0.025429284577276643,
+      "maxDeg": 0.03995748762135873,
+      "medianEigenvalueRatio": 1.0424973084645717,
+      "medianRealizedCoordinateRms": 0.00010001386597637388
+    },
+    {
+      "noise": "uniform",
+      "sigmaPerAxis": 0.0005,
+      "replicates": 199,
+      "medianDeg": 0.04690819737307734,
+      "p90Deg": 0.10441799073283824,
+      "p95Deg": 0.11693168088595285,
+      "maxDeg": 0.18945909593094798,
+      "medianEigenvalueRatio": 1.042495888959392,
+      "medianRealizedCoordinateRms": 0.000500093789968494
+    },
+    {
+      "noise": "uniform",
+      "sigmaPerAxis": 0.001,
+      "replicates": 199,
+      "medianDeg": 0.089176259147931,
+      "p90Deg": 0.23752270018646313,
+      "p95Deg": 0.27231097569507806,
+      "maxDeg": 0.539993779429258,
+      "medianEigenvalueRatio": 1.0424872323654022,
+      "medianRealizedCoordinateRms": 0.0009989890511852397
+    },
+    {
+      "noise": "uniform",
+      "sigmaPerAxis": 0.0025,
+      "replicates": 199,
+      "medianDeg": 0.23134624808265075,
+      "p90Deg": 0.5304421175039996,
+      "p95Deg": 0.6529913527654073,
+      "maxDeg": 1.0105782969464792,
+      "medianEigenvalueRatio": 1.0425773478501066,
+      "medianRealizedCoordinateRms": 0.0025002853339488873
+    },
+    {
+      "noise": "gaussian",
+      "sigmaPerAxis": 0.0001,
+      "replicates": 199,
+      "medianDeg": 0.009643981497273366,
+      "p90Deg": 0.021108876057779783,
+      "p95Deg": 0.025085766286876636,
+      "maxDeg": 0.03671765060771324,
+      "medianEigenvalueRatio": 1.0424995594583988,
+      "medianRealizedCoordinateRms": 0.00009992196573845261
+    },
+    {
+      "noise": "gaussian",
+      "sigmaPerAxis": 0.0005,
+      "replicates": 199,
+      "medianDeg": 0.0414772941504554,
+      "p90Deg": 0.10074956491102388,
+      "p95Deg": 0.11087959219687979,
+      "maxDeg": 0.1678979583911679,
+      "medianEigenvalueRatio": 1.042493933333695,
+      "medianRealizedCoordinateRms": 0.0005000590529746553
+    },
+    {
+      "noise": "gaussian",
+      "sigmaPerAxis": 0.001,
+      "replicates": 199,
+      "medianDeg": 0.07416712132458955,
+      "p90Deg": 0.20149523507741296,
+      "p95Deg": 0.2772637370742285,
+      "maxDeg": 0.3275411176156099,
+      "medianEigenvalueRatio": 1.0425321773332399,
+      "medianRealizedCoordinateRms": 0.0010014813820337766
+    },
+    {
+      "noise": "gaussian",
+      "sigmaPerAxis": 0.0025,
+      "replicates": 199,
+      "medianDeg": 0.24494761300619539,
+      "p90Deg": 0.5183893810729273,
+      "p95Deg": 0.6029235725898971,
+      "maxDeg": 1.2025879403168083,
+      "medianEigenvalueRatio": 1.042464901567868,
+      "medianRealizedCoordinateRms": 0.0025035798545911007
+    },
+    {
+      "noise": "sparse-1pct-outliers",
+      "sigmaPerAxis": 0.0001,
+      "replicates": 199,
+      "medianDeg": 0.008456850713024988,
+      "p90Deg": 0.0208899338919866,
+      "p95Deg": 0.024073601652606764,
+      "maxDeg": 0.04314597991423825,
+      "medianEigenvalueRatio": 1.0424976968758861,
+      "medianRealizedCoordinateRms": 0.00009908951063470222
+    },
+    {
+      "noise": "sparse-1pct-outliers",
+      "sigmaPerAxis": 0.0005,
+      "replicates": 199,
+      "medianDeg": 0.05568018911435738,
+      "p90Deg": 0.10757445526633334,
+      "p95Deg": 0.1292978329353883,
+      "maxDeg": 0.18610636791400662,
+      "medianEigenvalueRatio": 1.0425065427339866,
+      "medianRealizedCoordinateRms": 0.0004954475531735114
+    },
+    {
+      "noise": "sparse-1pct-outliers",
+      "sigmaPerAxis": 0.001,
+      "replicates": 199,
+      "medianDeg": 0.08429162574998338,
+      "p90Deg": 0.2297166536914664,
+      "p95Deg": 0.28477069516124964,
+      "maxDeg": 0.33976719216438656,
+      "medianEigenvalueRatio": 1.0424958950915073,
+      "medianRealizedCoordinateRms": 0.0009908951063470229
+    },
+    {
+      "noise": "sparse-1pct-outliers",
+      "sigmaPerAxis": 0.0025,
+      "replicates": 199,
+      "medianDeg": 0.2546259622504992,
+      "p90Deg": 0.5476087722486749,
+      "p95Deg": 0.6331390697788699,
+      "maxDeg": 0.8592727898267501,
+      "medianEigenvalueRatio": 1.042496943977821,
+      "medianRealizedCoordinateRms": 0.0024772377658675566
+    }
+  ]
+}
