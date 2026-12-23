@@ -1,0 +1,39 @@
+name: ECC EXP-047 Public Group Halving Validation
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'scripts/exp047-public-group-halving.mjs'
+      - '.github/workflows/ecc-exp047-public-group-halving.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ecc-exp047-public-group-halving
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compute public group half and coordinate-half counterexample
+        run: node scripts/exp047-public-group-halving.mjs
+      - name: Acceptance assertions
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('research/ecc-acceptance/results/exp-047-public-group-halving.json','utf8'));
+          const c=r.checks;
+          if(!c.generatorOnCurve||!c.groupHalfOnCurve||!c.doubleGroupHalfEqualsGenerator||c.euclideanCoordinateHalfOnCurve) throw new Error('EXP-047 failed');
+          console.log('PASS: valid group half; 2H=G; coordinate-halved point is not on curve');
+          NODE
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp047-public-group-halving
+          path: research/ecc-acceptance/results/exp-047-public-group-halving.json
