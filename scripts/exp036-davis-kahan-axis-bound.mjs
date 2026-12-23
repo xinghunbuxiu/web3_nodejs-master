@@ -56,7 +56,7 @@ const report=`# EXP-036 Davis–Kahan 主轴扰动上界验证
 ## 结果
 | 目标特征值比 | 归一化间隙 | 实际角度 P90 | 理论界 P90 | 覆盖 |
 |---:|---:|---:|---:|:---:|
-${rows.map(r=>`| ${r.targetEigenvalueRatio} | ${r.normalizedGap.toFixed(6)} | ${r.orientationDefined?r.observedAngleP90Deg.toFixed(4)+"°":"—"} | ${r.davisKahanBoundP90Deg.toFixed(4)}° | ${r.coveragePass?"是":"否"} |`).join("\\n")}
+${rows.map(r=>`| ${r.targetEigenvalueRatio} | ${r.normalizedGap.toFixed(6)} | ${r.orientationDefined?r.observedAngleP90Deg.toFixed(4)+"°":"—"} | ${r.davisKahanBoundP90Deg.toFixed(4)}° | ${r.coveragePass?"是":"否"} |`).join("\n")}
 
 ## 解释边界
 该界是针对二维协方差主轴扰动的保守数学界，不是对任何秘密量或 ECC 离散对数的推断。特征值相等时主轴不可识别；90° 平凡界只表达无向二维主轴的最大角距离，不代表方向稳定。
