@@ -10,7 +10,7 @@ on:
       - "scripts/exp029-multiphase-quadrat.mjs"
       - "scripts/exp030-directional-pair-anisotropy.mjs"
       - "scripts/exp031-local-axis-scale-persistence.mjs"
-      - "scripts/exp032-similarity-invariance.mjs"
+      - "scripts/exp032-similarity-invariance.mjs"\n      - "scripts/exp033-anisotropic-scale-response.mjs"
       - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
       - "research/ecc-gallery/data/renderer-profile-v1.json"
       - ".github/workflows/ecc-ripley-kl-extended.yml"
@@ -144,6 +144,29 @@ jobs:
           path: |
             research/ecc-acceptance/results/exp-032-similarity-invariance.json
             research/ecc-gallery/data/exp-032-similarity-invariance.json
+          if-no-files-found: error
+      - name: Recompute EXP-033 anisotropic scale response
+        run: node scripts/exp033-anisotropic-scale-response.mjs
+      - name: Assert EXP-033 response structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-033-anisotropic-scale-response.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-033 unique point count mismatch");
+            if(x.method.sampledUnorderedPairs!==120000 || x.rows.length!==16) throw new Error("EXP-033 sample/scale count mismatch");
+            if(!x.summary.identityPass || !x.summary.anisotropicChangeDetected) throw new Error("EXP-033 identity/sensitivity gate failed");
+            if(x.rows.find(r=>r.stretchX===1.5)?.meanAbsNormalizedDistanceError<=0.01) throw new Error("EXP-033 1.5x response too small");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload EXP-033 reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-033-anisotropic-scale-response-result
+          path: |
+            research/ecc-acceptance/results/exp-033-anisotropic-scale-response.json
+            research/ecc-gallery/data/exp-033-anisotropic-scale-response.json
+            research/ecc-acceptance/reports/exp-033-anisotropic-scale-response.md
+            research/ecc-gallery/reports/exp-033-anisotropic-scale-response.md
           if-no-files-found: error
       - name: Commit reproducible result JSON
         run: |
