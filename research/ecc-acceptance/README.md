@@ -267,4 +267,5 @@
 - 使用 199 组独立均匀点云估计每箱均值/标准差；另用 499 组独立点云校准 95% 最大统计量阈值，避免同一批模拟同时拟合尺度并校准极值。
 - 固定数据为 2,648 个去重公开背景坐标，r∈[0,0.08]、32 箱；仅使用无序空间坐标。
 - 脚本：`scripts/exp025-global-envelope.mjs`；结果：`results/exp-025-global-envelope.json`；报告：`reports/exp-025-global-envelope.md`。
-- 数值结果和全局结论以独立 CI 完成后生成的 JSON 为准；浏览器截图验收和 Cloudflare Pages 部署未执行。
+- 观测最大标准化偏差 T=2.62608；全曲线 95% 临界值=3.30493；独立校准 Monte Carlo p=0.2960（147/499）；同时包络外距离箱 0 个；5% 水平未拒绝均匀独立点云零假设。
+- GitHub Actions PASS：[Run 51299626696](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51299626696)。浏览器截图验收和 Cloudflare Pages 部署未执行。
