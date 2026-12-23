@@ -12,10 +12,15 @@ on:
       - "scripts/exp031-local-axis-scale-persistence.mjs"
       - "scripts/exp032-similarity-invariance.mjs"
       - "scripts/exp033-anisotropic-scale-response.mjs"
+      - "scripts/exp034-principal-axis-noise-sensitivity.mjs"
       - "research/ecc-gallery/data/exp-005-public-background-cloud.json"
       - "research/ecc-gallery/data/renderer-profile-v1.json"
       - ".github/workflows/ecc-ripley-kl-extended.yml"
   workflow_dispatch:
+
+concurrency:
+  group: ecc-ripley-kl-extended-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -167,7 +172,30 @@ jobs:
             research/ecc-acceptance/results/exp-033-anisotropic-scale-response.json
             research/ecc-gallery/data/exp-033-anisotropic-scale-response.json
             research/ecc-acceptance/reports/exp-033-anisotropic-scale-response.md
-            research/ecc-gallery/reports/exp-033-anisotropic-scale-response.md
+            research/ecc-gallery/reports/exp-033-anisotropic-scale-response.md research/ecc-acceptance/results/exp-034-principal-axis-noise-sensitivity.json research/ecc-gallery/data/exp-034-principal-axis-noise-sensitivity.json research/ecc-acceptance/reports/exp-034-principal-axis-noise-sensitivity.md research/ecc-gallery/reports/exp-034-principal-axis-noise-sensitivity.md
+          if-no-files-found: error
+      - name: Recompute EXP-034 principal axis noise sensitivity
+        run: node scripts/exp034-principal-axis-noise-sensitivity.mjs
+      - name: Assert EXP-034 response structure
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const x=JSON.parse(fs.readFileSync("research/ecc-acceptance/results/exp-034-principal-axis-noise-sensitivity.json","utf8"));
+            if(x.input.uniqueCoordinates!==2648) throw new Error("EXP-034 unique point count mismatch");
+            if(x.method.replicatesPerAmplitude!==199 || x.rows.length!==11) throw new Error("EXP-034 replicate/amplitude count mismatch");
+            if(!x.summary.zeroNoisePass || x.rows[0].jitterAmplitude!==0 || x.rows[0].axisDeltaMaxDeg>1e-9) throw new Error("EXP-034 zero-noise identity gate failed");
+            if(x.rows.some(r=>!Number.isFinite(r.axisDeltaP90Deg) || !Number.isFinite(r.eigenvalueRatioMedian))) throw new Error("EXP-034 invalid response values");
+            console.log(JSON.stringify(x.summary));
+          '
+      - name: Upload EXP-034 reproducible result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-034-principal-axis-noise-sensitivity-result
+          path: |
+            research/ecc-acceptance/results/exp-034-principal-axis-noise-sensitivity.json
+            research/ecc-gallery/data/exp-034-principal-axis-noise-sensitivity.json
+            research/ecc-acceptance/reports/exp-034-principal-axis-noise-sensitivity.md
+            research/ecc-gallery/reports/exp-034-principal-axis-noise-sensitivity.md
           if-no-files-found: error
       - name: Commit reproducible result JSON
         run: |
