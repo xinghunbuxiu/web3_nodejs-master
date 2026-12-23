@@ -163,3 +163,12 @@
 - Gallery 新增固定实验 14，运行时检查三个实验是否读取同一 Profile、是否仍有重复硬编码、背景极值是否一致，并复算五种视口参数。
 - 详见 `reports/exp-014-shared-renderer-profile-adoption.md`。浏览器实际运行状态以部署后打开页面为准。
 - 本轮加强运行时断言：逐项检查三个实验的除数/Domain 依赖、EXP-009/010 的像素范围与视口依赖、EXP-012 的像素跨度依赖；增加两种代数表达的逐点映射交叉比较、maxX+1 变异检测和 Profile SHA-256 固定指纹校验。静态源码检查不等同于浏览器运行 PASS。
+
+
+## EXP-016 Renderer Profile 版本迁移与兼容性（2026-12-23）
+
+- 保留 `renderer-profile-v1.json` 原样不变，新增独立 `renderer-profile-v2.json` 与 v2 Schema/Profile ID。
+- v2 新增 projection 精度契约（BigInt 域运算、归一化后转 Number），不改变 v1 已有几何参数。
+- Gallery EXP-016 按 schema 显式分派，v1 复用严格旧校验器，v2 先校验新增字段再复用共同契约；未知 v3 拒绝。
+- 运行时逐点比较同一份 43 点公开合成轨迹在 v1/v2 下的像素映射，并拒绝四类不兼容变异。
+- 浏览器端实际执行未完成前，运行时结果保持 NOT RUN。详见 `reports/exp-016-profile-version-compatibility.md`。
