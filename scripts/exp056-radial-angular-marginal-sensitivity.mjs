@@ -1,3 +1,4 @@
+// EXP-056 runner; deterministic simulation and publication are CI-validated.
 // EXP-056 radial-versus-angular marginal sensitivity; unordered public cloud only.
 import fs from "node:fs";
 import path from "node:path";
