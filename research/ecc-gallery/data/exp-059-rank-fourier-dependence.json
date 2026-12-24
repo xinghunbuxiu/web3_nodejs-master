@@ -1,0 +1,94 @@
+{
+  "schema": "ecc-rank-fourier-dependence/v1",
+  "experiment": "EXP-059",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "test": "rank-based circular-linear Fourier dependence test",
+    "radialVariable": "midrank of distance from fixed bounding-box center, centered at zero",
+    "angularVariable": "polar angle in radians",
+    "harmonics": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "statistic": "maximum over harmonics k=1..8 of 4/N times squared magnitude of the complex cross-moment between centered radial ranks and exp(i*k*theta)",
+    "null": "uniformly permute angular labels across points while holding radial ranks fixed; this preserves both observed marginal samples",
+    "permutationsPerSeed": 4999,
+    "seeds": [
+      "0x59ec1001",
+      "0x59ec2002"
+    ],
+    "pValue": "(1 + number of permuted max-statistics >= observed max-statistic) / (permutations + 1)",
+    "multiplicity": "The maximum over eight harmonics is recomputed in every permutation, controlling the within-test harmonic search.",
+    "selectionEffect": "Harmonic range 1..8 and test were selected as an exploratory follow-up to EXP-057/058; this is not an independent preregistered confirmatory study."
+  },
+  "observedByHarmonic": [
+    {
+      "harmonic": 1,
+      "statistic": 0.64234332
+    },
+    {
+      "harmonic": 2,
+      "statistic": 0.12793209
+    },
+    {
+      "harmonic": 3,
+      "statistic": 0.12580626
+    },
+    {
+      "harmonic": 4,
+      "statistic": 39.10586953
+    },
+    {
+      "harmonic": 5,
+      "statistic": 0.36519877
+    },
+    {
+      "harmonic": 6,
+      "statistic": 0.00748837
+    },
+    {
+      "harmonic": 7,
+      "statistic": 0.09930797
+    },
+    {
+      "harmonic": 8,
+      "statistic": 8.01111748
+    }
+  ],
+  "results": [
+    {
+      "seed": "0x59ec1001",
+      "permutations": 4999,
+      "observedMaxHarmonicStatistic": 39.10586953,
+      "nullMeanMaxStatistic": 0.90243951,
+      "nullSdMaxStatistic": 0.40982703,
+      "nullMaxObserved": 3.74189193,
+      "exceedances": 0,
+      "permutationP": 0.0002
+    },
+    {
+      "seed": "0x59ec2002",
+      "permutations": 4999,
+      "observedMaxHarmonicStatistic": 39.10586953,
+      "nullMeanMaxStatistic": 0.89612484,
+      "nullSdMaxStatistic": 0.41072401,
+      "nullMaxObserved": 3.79582402,
+      "exceedances": 0,
+      "permutationP": 0.0002
+    }
+  ],
+  "conclusion": "The rank-based continuous-radius/circular-angle test detects strong dependence under the fixed-marginal permutation null. Harmonic 4 dominates the observed max statistic. Both seeds yield p=0.0002 (0 exceedances among 4,999 permutations). This is evidence of dependence in the unordered point cloud, not evidence for a unique generating mechanism."
+}
