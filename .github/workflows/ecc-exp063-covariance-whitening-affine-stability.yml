@@ -1,0 +1,30 @@
+name: ECC EXP-063 Covariance Whitening Affine Stability
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  whitening-affine-stability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run EXP-063
+        run: node scripts/exp063-covariance-whitening-affine-stability.mjs
+      - name: Upload reproducible outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp063-covariance-whitening-affine-stability
+          path: |
+            research/ecc-acceptance/results/exp-063-covariance-whitening-affine-stability.json
+            research/ecc-acceptance/reports/exp-063-covariance-whitening-affine-stability.md
+            research/ecc-gallery/data/exp-063-covariance-whitening-affine-stability.json
+            research/ecc-gallery/reports/exp-063-covariance-whitening-affine-stability.md
