@@ -1,0 +1,331 @@
+{
+  "schema": "ecc-radial-angular-resolution-sweep/v1",
+  "experiment": "EXP-058",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "test": "fixed-marginal permutation test across a multi-resolution grid sweep",
+    "statistic": "empirical mutual information in nats; upper-tail permutation test",
+    "permutationsPerSeed": 4999,
+    "seeds": [
+      "0x58ec1001",
+      "0x58ec2002"
+    ],
+    "configurations": [
+      {
+        "B": 4,
+        "S": 16
+      },
+      {
+        "B": 5,
+        "S": 24
+      },
+      {
+        "B": 5,
+        "S": 32
+      },
+      {
+        "B": 6,
+        "S": 32
+      },
+      {
+        "B": 8,
+        "S": 32
+      },
+      {
+        "B": 8,
+        "S": 8
+      }
+    ],
+    "permutation": "Fix radial-bin labels and uniformly permute angular-bin labels across points; both one-dimensional empirical marginals are preserved exactly.",
+    "multiplicity": "For each grid, take the maximum raw p-value across the two independent random seeds as a conservative grid-level p-value, then apply Holm step-down correction across six grids.",
+    "selectionEffect": "The grid sweep follows EXP-057 and is exploratory. Its configuration set was selected after prior analyses; Holm correction controls the six listed comparisons but does not remove all study-wide selection effects."
+  },
+  "gridSummary": [
+    {
+      "radialBands": 4,
+      "angularSectors": 16,
+      "seedPValues": [
+        {
+          "seed": "0x58ec1001",
+          "p": 0.0002
+        },
+        {
+          "seed": "0x58ec2002",
+          "p": 0.0002
+        }
+      ],
+      "conservativeRawP": 0.0002,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 5,
+      "angularSectors": 24,
+      "seedPValues": [
+        {
+          "seed": "0x58ec1001",
+          "p": 0.0002
+        },
+        {
+          "seed": "0x58ec2002",
+          "p": 0.0002
+        }
+      ],
+      "conservativeRawP": 0.0002,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 5,
+      "angularSectors": 32,
+      "seedPValues": [
+        {
+          "seed": "0x58ec1001",
+          "p": 0.0002
+        },
+        {
+          "seed": "0x58ec2002",
+          "p": 0.0002
+        }
+      ],
+      "conservativeRawP": 0.0002,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 6,
+      "angularSectors": 32,
+      "seedPValues": [
+        {
+          "seed": "0x58ec1001",
+          "p": 0.0002
+        },
+        {
+          "seed": "0x58ec2002",
+          "p": 0.0002
+        }
+      ],
+      "conservativeRawP": 0.0002,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 32,
+      "seedPValues": [
+        {
+          "seed": "0x58ec1001",
+          "p": 0.0002
+        },
+        {
+          "seed": "0x58ec2002",
+          "p": 0.0002
+        }
+      ],
+      "conservativeRawP": 0.0002,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 8,
+      "seedPValues": [
+        {
+          "seed": "0x58ec1001",
+          "p": 0.5928
+        },
+        {
+          "seed": "0x58ec2002",
+          "p": 0.587
+        }
+      ],
+      "conservativeRawP": 0.5928,
+      "holmAdjustedP": 0.5928
+    }
+  ],
+  "results": [
+    {
+      "radialBands": 4,
+      "angularSectors": 16,
+      "seed": "0x58ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.08878071,
+      "permutationMeanNats": 0.00854429,
+      "permutationSdNats": 0.0018005,
+      "permutationMaxNats": 0.01565864,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 4,
+      "angularSectors": 16,
+      "seed": "0x58ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.08878071,
+      "permutationMeanNats": 0.00860617,
+      "permutationSdNats": 0.00181519,
+      "permutationMaxNats": 0.01683897,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 5,
+      "angularSectors": 24,
+      "seed": "0x58ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.10179463,
+      "permutationMeanNats": 0.01765407,
+      "permutationSdNats": 0.00260012,
+      "permutationMaxNats": 0.03100758,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 5,
+      "angularSectors": 24,
+      "seed": "0x58ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.10179463,
+      "permutationMeanNats": 0.01768093,
+      "permutationSdNats": 0.00264767,
+      "permutationMaxNats": 0.0283362,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 5,
+      "angularSectors": 32,
+      "seed": "0x58ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.1116236,
+      "permutationMeanNats": 0.0240127,
+      "permutationSdNats": 0.00307378,
+      "permutationMaxNats": 0.03731983,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 5,
+      "angularSectors": 32,
+      "seed": "0x58ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.1116236,
+      "permutationMeanNats": 0.0240562,
+      "permutationSdNats": 0.00308592,
+      "permutationMaxNats": 0.03982671,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 6,
+      "angularSectors": 32,
+      "seed": "0x58ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.1082107,
+      "permutationMeanNats": 0.03023883,
+      "permutationSdNats": 0.00345412,
+      "permutationMaxNats": 0.04413165,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 6,
+      "angularSectors": 32,
+      "seed": "0x58ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.1082107,
+      "permutationMeanNats": 0.03024088,
+      "permutationSdNats": 0.00340141,
+      "permutationMaxNats": 0.04705103,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 32,
+      "seed": "0x58ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.14647042,
+      "permutationMeanNats": 0.04303351,
+      "permutationSdNats": 0.00404223,
+      "permutationMaxNats": 0.05811057,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 32,
+      "seed": "0x58ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.14647042,
+      "permutationMeanNats": 0.04294598,
+      "permutationSdNats": 0.0041096,
+      "permutationMaxNats": 0.06504519,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.0012
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 8,
+      "seed": "0x58ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.0087711,
+      "permutationMeanNats": 0.00934554,
+      "permutationSdNats": 0.00190081,
+      "permutationMaxNats": 0.01900854,
+      "exceedances": 2963,
+      "permutationP": 0.5928,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.5928
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 8,
+      "seed": "0x58ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.0087711,
+      "permutationMeanNats": 0.0093152,
+      "permutationSdNats": 0.00190282,
+      "permutationMaxNats": 0.01730413,
+      "exceedances": 2934,
+      "permutationP": 0.587,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true,
+      "holmAdjustedP": 0.5928
+    }
+  ],
+  "conclusion": "Five of six tested grids (4×16, 5×24, 5×32, 6×32, and 8×32) show radial-angular dependence after Holm correction using conservative seed-level p-values. The coarse 8×8 grid does not. The association is therefore not unique to the single 5×32 configuration, but remains resolution-dependent and exploratory."
+}
