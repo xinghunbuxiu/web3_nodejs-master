@@ -1,0 +1,41 @@
+name: ECC EXP-087 SEC1 Compressed Point Lift Audit
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - .github/workflows/ecc-exp087-sec1-compressed-point-lift-audit.yml
+      - scripts/exp087-sec1-compressed-point-lift-audit.mjs
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+concurrency:
+  group: ecc-exp087-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  exp087:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/exp087-sec1-compressed-point-lift-audit.mjs
+      - name: Commit acceptance records only
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-087-sec1-compressed-point-lift-audit.json research/ecc-acceptance/reports/exp-087-sec1-compressed-point-lift-audit.md
+          git commit -m "Record EXP-087 compressed point lift audit [skip ci]" || echo "No generated changes"
+          git push origin HEAD:research/ecc-math-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecc-exp087-sec1-compressed-point-lift-audit
+          path: |
+            research/ecc-acceptance/results/exp-087-sec1-compressed-point-lift-audit.json
+            research/ecc-acceptance/reports/exp-087-sec1-compressed-point-lift-audit.md
