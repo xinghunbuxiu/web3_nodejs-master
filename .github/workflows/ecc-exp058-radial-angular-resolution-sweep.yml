@@ -1,0 +1,30 @@
+name: ECC EXP-058 Radial Angular Resolution Sweep
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolution-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run multi-resolution fixed-marginal permutation sweep
+        run: node scripts/exp058-radial-angular-resolution-sweep.mjs
+      - name: Upload reproducible outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp058-radial-angular-resolution-sweep
+          path: |
+            research/ecc-acceptance/results/exp-058-radial-angular-resolution-sweep.json
+            research/ecc-acceptance/reports/exp-058-radial-angular-resolution-sweep.md
+            research/ecc-gallery/data/exp-058-radial-angular-resolution-sweep.json
+            research/ecc-gallery/reports/exp-058-radial-angular-resolution-sweep.md
