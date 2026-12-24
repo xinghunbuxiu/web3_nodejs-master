@@ -1,0 +1,107 @@
+{
+  "schema": "ecc-sec1-compressed-point-lift-audit/v1",
+  "experiment": "EXP-087",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "public synthetic compressed SEC1 encodings whose in-field x coordinates produce non-square curve right-hand sides",
+  "fixtureCount": 8,
+  "checks": {
+    "allFixturesHaveCoordinatesInField": true,
+    "guardAcceptsAllWellFormedInFieldEncodings": true,
+    "independentEquationConfirmsNoSquareRoots": true,
+    "nativeVerifierRejectsAllNonLiftablePoints": true,
+    "parserDoesNotYieldValidatedCurvePoints": true,
+    "bothPrefixesCoveredForEveryFixture": true
+  },
+  "results": [
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix": 2,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    },
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix": 3,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    },
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000005",
+      "prefix": 2,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    },
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000005",
+      "prefix": 3,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    },
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "prefix": 2,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    },
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "prefix": 3,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    },
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000009",
+      "prefix": 2,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    },
+    {
+      "x": "0x0000000000000000000000000000000000000000000000000000000000000009",
+      "prefix": 3,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "independentSquareRootExists": false,
+      "error": "invalid point"
+    }
+  ],
+  "note": "The guard checks encoding shape and coordinate range only. Point decompression requires a square root of x^3+7 in the field; this audit uses public synthetic x fixtures only."
+}
