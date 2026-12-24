@@ -1,0 +1,7 @@
+{
+  "schema": "ecc-whitening-contamination-sensitivity/v1",
+  "experiment": "EXP-064",
+  "status": "pending-actions-run",
+  "scope": "unordered public synthetic background point cloud and synthetic contamination only",
+  "results": null
+}
