@@ -1,0 +1,63 @@
+{
+  "schema": "ecc-cross-implementation-audit/v1",
+  "experiment": "EXP-071",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "cross-library public-key and signature validation only; no key recovery",
+  "implementations": [
+    "elliptic",
+    "secp256k1",
+    "ethers"
+  ],
+  "vectors": [
+    {
+      "vector": 1,
+      "compressedPublicKeysMatch": true,
+      "ellipticSignatureVerifiedByNative": true,
+      "ellipticSignatureVerifiedByElliptic": true,
+      "nativeSignatureVerifiedByNative": true,
+      "ethersMessageSignatureVerified": true,
+      "tamperedMessageRejected": true,
+      "ellipticLowS": true,
+      "nativeLowS": true
+    },
+    {
+      "vector": 2,
+      "compressedPublicKeysMatch": true,
+      "ellipticSignatureVerifiedByNative": true,
+      "ellipticSignatureVerifiedByElliptic": true,
+      "nativeSignatureVerifiedByNative": true,
+      "ethersMessageSignatureVerified": true,
+      "tamperedMessageRejected": true,
+      "ellipticLowS": true,
+      "nativeLowS": true
+    },
+    {
+      "vector": 3,
+      "compressedPublicKeysMatch": true,
+      "ellipticSignatureVerifiedByNative": true,
+      "ellipticSignatureVerifiedByElliptic": true,
+      "nativeSignatureVerifiedByNative": true,
+      "ethersMessageSignatureVerified": true,
+      "tamperedMessageRejected": true,
+      "ellipticLowS": true,
+      "nativeLowS": true
+    }
+  ],
+  "invalidPoint": {
+    "nativeInvalidRejected": true,
+    "ellipticInvalidRejected": true,
+    "ethersInvalidRejected": true
+  },
+  "checks": {
+    "compressedPublicKeysMatch": true,
+    "ellipticToNativeCrossVerification": true,
+    "nativeSelfVerification": true,
+    "ellipticSelfVerification": true,
+    "ethersMessageSignatureVerification": true,
+    "tamperedMessageRejected": true,
+    "lowS": true,
+    "invalidPointRejected": true
+  },
+  "note": "Scalars 1, 2, 3 are public toy fixtures only; never production credentials."
+}
