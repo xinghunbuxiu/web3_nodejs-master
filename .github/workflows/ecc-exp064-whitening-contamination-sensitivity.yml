@@ -1,5 +1,13 @@
 name: ECC EXP-064 Whitening Contamination Sensitivity
 on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/ecc-exp064-whitening-contamination-sensitivity.yml
+      - scripts/exp064-whitening-contamination-sensitivity.mjs
+      - research/ecc-gallery/data/exp-005-public-background-cloud.json
+      - research/ecc-gallery/data/renderer-profile-v1.json
   workflow_dispatch:
 permissions:
   contents: write
