@@ -1,0 +1,78 @@
+{
+  "schema": "ecc-secp256k1-public-compressed-point-audit/v1",
+  "experiment": "EXP-078",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "unordered public synthetic finite points; compressed-key parity and decompression consistency only",
+  "implementations": [
+    "secp256k1 public-key conversion",
+    "elliptic compressed-point parser",
+    "independent finite-field square-root verification"
+  ],
+  "fixtureCount": 5,
+  "checks": {
+    "allCompressedPrefixesMatchParity": true,
+    "allIndependentDecompressionsMatch": true,
+    "allEllipticDecompressionsMatch": true,
+    "allNativeConversionRoundTripsMatch": true,
+    "allEncodedLengthsValid": true
+  },
+  "details": [
+    {
+      "fixture": "1",
+      "compressedPrefix": 2,
+      "parity": 0,
+      "fieldSquareRootExists": true,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "2",
+      "compressedPrefix": 2,
+      "parity": 0,
+      "fieldSquareRootExists": true,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "3",
+      "compressedPrefix": 2,
+      "parity": 0,
+      "fieldSquareRootExists": true,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "5",
+      "compressedPrefix": 2,
+      "parity": 0,
+      "fieldSquareRootExists": true,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "7",
+      "compressedPrefix": 2,
+      "parity": 0,
+      "fieldSquareRootExists": true,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    }
+  ],
+  "note": "Small public fixture labels instantiate public test points only. This audit checks forward public-key encoding and decompression consistency; it does not inspect ordered point trajectories or infer secret values."
+}
