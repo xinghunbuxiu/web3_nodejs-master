@@ -1,0 +1,202 @@
+{
+  "schema": "ecc-sec1-canonical-prefix-policy-audit/v1",
+  "experiment": "EXP-085",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "defensive SEC1 public-key prefix policy audit using public synthetic fixtures; parser/native acceptance of non-canonical forms is observational",
+  "policy": "accept only compressed 0x02/0x03 with 33 bytes and uncompressed 0x04 with 65 bytes; reject hybrid, infinity, and reserved forms at the application boundary",
+  "checks": {
+    "allCanonicalControlsAcceptedByGuardAndBothLibraries": true,
+    "allHybridFormsRejectedByStrictGuard": true,
+    "allSpecialFormsRejectedByStrictGuard": true,
+    "canonicalFixtureCoverage": true,
+    "hybridFixtureCoverage": true
+  },
+  "canonicalResults": [
+    {
+      "name": "canonical-compressed-1",
+      "encoding": "compressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "canonical-uncompressed-1",
+      "encoding": "uncompressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "canonical-compressed-2",
+      "encoding": "compressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "canonical-uncompressed-2",
+      "encoding": "uncompressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "canonical-compressed-3",
+      "encoding": "compressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "canonical-uncompressed-3",
+      "encoding": "uncompressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "canonical-compressed-5",
+      "encoding": "compressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "canonical-uncompressed-5",
+      "encoding": "uncompressed",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    }
+  ],
+  "hybridResults": [
+    {
+      "name": "hybrid-correct-parity-1",
+      "encoding": "hybrid",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "hybrid-mismatched-parity-1",
+      "encoding": "hybrid-mismatched-parity",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "error": "Assertion failed"
+    },
+    {
+      "name": "hybrid-correct-parity-2",
+      "encoding": "hybrid",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "hybrid-mismatched-parity-2",
+      "encoding": "hybrid-mismatched-parity",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "error": "Assertion failed"
+    },
+    {
+      "name": "hybrid-correct-parity-3",
+      "encoding": "hybrid",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "hybrid-mismatched-parity-3",
+      "encoding": "hybrid-mismatched-parity",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "error": "Assertion failed"
+    },
+    {
+      "name": "hybrid-correct-parity-5",
+      "encoding": "hybrid",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "error": null
+    },
+    {
+      "name": "hybrid-mismatched-parity-5",
+      "encoding": "hybrid-mismatched-parity",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "error": "Assertion failed"
+    }
+  ],
+  "specialResults": [
+    {
+      "name": "point-at-infinity",
+      "encoding": "infinity",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "error": "Expected public key to be an Uint8Array with length [33, 65]"
+    },
+    {
+      "name": "reserved-prefix",
+      "encoding": "reserved",
+      "guardAccepted": false,
+      "guardReason": "non-canonical-sec1-form",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "error": "Unknown point format"
+    }
+  ],
+  "note": "Hybrid-form parser and native-verifier observations are library-specific. Strict guard rejection is an application canonicalization policy, not a claim that every historical SEC1 consumer behaves identically."
+}
