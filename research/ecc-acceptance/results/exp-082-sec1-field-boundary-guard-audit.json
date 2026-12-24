@@ -1,0 +1,311 @@
+{
+  "schema": "ecc-sec1-field-boundary-guard-audit/v1",
+  "experiment": "EXP-082",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "defensive SEC1 compressed-key guard boundary behavior; no point decoding or secret scalar operations",
+  "fieldPrime": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+  "xBoundaryCases": [
+    {
+      "name": "zero",
+      "x": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expectedAccepted": true
+    },
+    {
+      "name": "one",
+      "x": "0000000000000000000000000000000000000000000000000000000000000001",
+      "expectedAccepted": true
+    },
+    {
+      "name": "p-minus-two",
+      "x": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2d",
+      "expectedAccepted": true
+    },
+    {
+      "name": "p-minus-one",
+      "x": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2e",
+      "expectedAccepted": true
+    },
+    {
+      "name": "p",
+      "x": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+      "expectedAccepted": false
+    },
+    {
+      "name": "p-plus-one",
+      "x": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc30",
+      "expectedAccepted": false
+    },
+    {
+      "name": "max-u256",
+      "x": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedAccepted": false
+    }
+  ],
+  "matrix": [
+    {
+      "name": "zero",
+      "prefix": "0x02",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "zero",
+      "prefix": "0x02",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "zero",
+      "prefix": "0x03",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "zero",
+      "prefix": "0x03",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "one",
+      "prefix": "0x02",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "one",
+      "prefix": "0x02",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "one",
+      "prefix": "0x03",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "one",
+      "prefix": "0x03",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-two",
+      "prefix": "0x02",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-two",
+      "prefix": "0x02",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-two",
+      "prefix": "0x03",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-two",
+      "prefix": "0x03",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-one",
+      "prefix": "0x02",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-one",
+      "prefix": "0x02",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-one",
+      "prefix": "0x03",
+      "container": "Buffer",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p-minus-one",
+      "prefix": "0x03",
+      "container": "Uint8Array",
+      "expectedAccepted": true,
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "name": "p",
+      "prefix": "0x02",
+      "container": "Buffer",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "p",
+      "prefix": "0x02",
+      "container": "Uint8Array",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "p",
+      "prefix": "0x03",
+      "container": "Buffer",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "p",
+      "prefix": "0x03",
+      "container": "Uint8Array",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "p-plus-one",
+      "prefix": "0x02",
+      "container": "Buffer",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "p-plus-one",
+      "prefix": "0x02",
+      "container": "Uint8Array",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "p-plus-one",
+      "prefix": "0x03",
+      "container": "Buffer",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "p-plus-one",
+      "prefix": "0x03",
+      "container": "Uint8Array",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "max-u256",
+      "prefix": "0x02",
+      "container": "Buffer",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "max-u256",
+      "prefix": "0x02",
+      "container": "Uint8Array",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "max-u256",
+      "prefix": "0x03",
+      "container": "Buffer",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    },
+    {
+      "name": "max-u256",
+      "prefix": "0x03",
+      "container": "Uint8Array",
+      "expectedAccepted": false,
+      "accepted": false,
+      "reason": "x-out-of-field"
+    }
+  ],
+  "malformedShape": [
+    {
+      "name": "wrong-prefix-04",
+      "accepted": false,
+      "reason": "prefix",
+      "expectedReason": "prefix"
+    },
+    {
+      "name": "wrong-prefix-05",
+      "accepted": false,
+      "reason": "prefix",
+      "expectedReason": "prefix"
+    },
+    {
+      "name": "short-32-byte",
+      "accepted": false,
+      "reason": "length",
+      "expectedReason": "length"
+    },
+    {
+      "name": "long-34-byte",
+      "accepted": false,
+      "reason": "length",
+      "expectedReason": "length"
+    },
+    {
+      "name": "string-input",
+      "accepted": false,
+      "reason": "type",
+      "expectedReason": "type"
+    }
+  ],
+  "checks": {
+    "allXBoundaryDecisionsMatchStrictLessThanP": true,
+    "bothPrefixesHaveIdenticalFieldBoundaryBehavior": true,
+    "bufferAndUint8ArrayBehaveIdentically": true,
+    "allMalformedShapesRejectedForExpectedReason": true,
+    "boundaryMatrixHasExpectedCoverage": true
+  },
+  "note": "Guard acceptance means only that the SEC1 byte shape and x-field bound are canonical. It does not assert that x lifts to a curve point or that a public-key parser will accept it."
+}
