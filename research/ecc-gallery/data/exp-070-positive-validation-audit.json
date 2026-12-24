@@ -1,0 +1,42 @@
+{
+  "schema": "ecc-positive-validation-audit/v1",
+  "experiment": "EXP-070",
+  "status": "complete",
+  "scope": "positive-path and input-validation audit only; no key recovery",
+  "curve": "secp256k1",
+  "vectors": [
+    {
+      "vector": 1,
+      "publicKeyBytes": 33,
+      "signatureVerified": true,
+      "tamperedMessageRejected": true,
+      "alteredSignatureRejected": true,
+      "lowS": true
+    },
+    {
+      "vector": 2,
+      "publicKeyBytes": 33,
+      "signatureVerified": true,
+      "tamperedMessageRejected": true,
+      "alteredSignatureRejected": true,
+      "lowS": true
+    },
+    {
+      "vector": 3,
+      "publicKeyBytes": 33,
+      "signatureVerified": true,
+      "tamperedMessageRejected": true,
+      "alteredSignatureRejected": true,
+      "lowS": true
+    }
+  ],
+  "invalidPointRejected": true,
+  "checks": {
+    "validPublicKeyAndSignature": true,
+    "alteredMessageRejected": true,
+    "alteredSignatureRejected": true,
+    "canonicalLowS": true,
+    "outOfFieldPointRejected": true
+  },
+  "note": "Private scalars 1, 2, 3 are public toy test fixtures only; never production credentials."
+}
