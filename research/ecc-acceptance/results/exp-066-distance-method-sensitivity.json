@@ -1,7 +1,6 @@
 {
   "schema": "ecc-whitening-distance-method-sensitivity/v1",
   "experiment": "EXP-066",
-  "status": "pending",
   "scope": "unordered public synthetic background point cloud plus explicitly synthetic contamination; no ordered trajectory or secret parameter analysis",
   "source": {
     "fixture": "exp-005-public-background-cloud.json",
@@ -10,20 +9,352 @@
     "coordinateOrderUsed": false
   },
   "method": {
-    "retainedFraction": 0.95,
-    "estimators": [
-      "coordinate-mad",
-      "robust-mahalanobis-one-step",
-      "iterative-mahalanobis"
-    ],
-    "contaminationRates": [
+    "contamination": "deterministic quasi-uniform synthetic outliers at six times the median radius from unit-square center",
+    "rates": [
       0,
       0.0025,
       0.01,
       0.02,
       0.05
     ],
+    "retainedFraction": 0.95,
+    "estimators": {
+      "coordinateMad": "Euclidean distance in coordinate-wise median/MAD standardized space",
+      "robustMahalanobisOneStep": "initialize covariance from closest 90% under coordinate-MAD distance; compute Mahalanobis distances once; refit covariance on closest 95%",
+      "iterativeMahalanobis": "same 90% initialization, then six deterministic Mahalanobis-distance/refit iterations at 95% retention"
+    },
+    "baseline": "each estimator compared only with its own clean-cloud baseline",
+    "statistic": "radial midranks paired with angular Fourier cross-moment, harmonics k=1..8",
     "pValues": false
   },
-  "results": []
+  "cleanBaselines": {
+    "coordinate-mad": {
+      "spectrum": [
+        0.05754919596247181,
+        0.09712430330209307,
+        0.1838438498767007,
+        38.56575913436354,
+        0.16219643750331914,
+        0.038546089402483844,
+        0.0947050058907983,
+        7.861211425891958
+      ],
+      "fitCount": 2515,
+      "covariance": {
+        "xx": 0.07745528495900665,
+        "xy": 0.0005795173615287169,
+        "yy": 0.07727934724297619
+      }
+    },
+    "robust-mahalanobis-one-step": {
+      "spectrum": [
+        0.08095636412061902,
+        0.08996892673579097,
+        0.19209112961341432,
+        38.872155536005856,
+        0.2028220945527804,
+        0.03619673388510612,
+        0.07193287524154032,
+        7.527702985308698
+      ],
+      "fitCount": 2515,
+      "covariance": {
+        "xx": 0.0774320890734697,
+        "xy": 0.0003000691812462748,
+        "yy": 0.07729964940226575
+      }
+    },
+    "iterative-mahalanobis": {
+      "spectrum": [
+        0.11156231355885485,
+        0.19868876053796208,
+        0.16555529593639318,
+        38.4286352736582,
+        0.1995354621373942,
+        0.09216473398291813,
+        0.08068049992963947,
+        7.679362093068157
+      ],
+      "fitCount": 2515,
+      "covariance": {
+        "xx": 0.07756087558817142,
+        "xy": 0.0014224726052679709,
+        "yy": 0.07718821315198907
+      }
+    }
+  },
+  "results": [
+    {
+      "contaminationRate": 0,
+      "method": "coordinate-mad",
+      "retainedFraction": 0.95,
+      "addedPoints": 0,
+      "totalPoints": 2648,
+      "fitCount": 2515,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.56575913436354,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0,
+        "covariance": {
+          "xx": 0.07745528495900665,
+          "xy": 0.0005795173615287169,
+          "yy": 0.07727934724297619
+        }
+      }
+    },
+    {
+      "contaminationRate": 0,
+      "method": "robust-mahalanobis-one-step",
+      "retainedFraction": 0.95,
+      "addedPoints": 0,
+      "totalPoints": 2648,
+      "fitCount": 2515,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.872155536005856,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0,
+        "covariance": {
+          "xx": 0.0774320890734697,
+          "xy": 0.0003000691812462748,
+          "yy": 0.07729964940226575
+        }
+      }
+    },
+    {
+      "contaminationRate": 0,
+      "method": "iterative-mahalanobis",
+      "retainedFraction": 0.95,
+      "addedPoints": 0,
+      "totalPoints": 2648,
+      "fitCount": 2515,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.4286352736582,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0,
+        "covariance": {
+          "xx": 0.07756087558817142,
+          "xy": 0.0014224726052679709,
+          "yy": 0.07718821315198907
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.0025,
+      "method": "coordinate-mad",
+      "retainedFraction": 0.95,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "fitCount": 2522,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 37.7445834035015,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.8211757308620378,
+        "covariance": {
+          "xx": 0.07780611444768439,
+          "xy": 0.0005131444199426295,
+          "yy": 0.07751115240409703
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.0025,
+      "method": "robust-mahalanobis-one-step",
+      "retainedFraction": 0.95,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "fitCount": 2522,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.1646113367599,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.7075441992459588,
+        "covariance": {
+          "xx": 0.0778199160115488,
+          "xy": 0.0002256902849848841,
+          "yy": 0.07749896390577646
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.0025,
+      "method": "iterative-mahalanobis",
+      "retainedFraction": 0.95,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "fitCount": 2522,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 37.73580766285308,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.692827610805125,
+        "covariance": {
+          "xx": 0.07787802242046618,
+          "xy": 0.0016427822945531702,
+          "yy": 0.07745903159412176
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "method": "coordinate-mad",
+      "retainedFraction": 0.95,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "fitCount": 2541,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.77500930099918,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.7907498333643588,
+        "covariance": {
+          "xx": 0.07868533912309195,
+          "xy": 0.001007465352352872,
+          "yy": 0.07824432611077065
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "method": "robust-mahalanobis-one-step",
+      "retainedFraction": 0.95,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "fitCount": 2541,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.64369958730096,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 2.228455948704898,
+        "covariance": {
+          "xx": 0.07872780878412923,
+          "xy": 0.0008574965030080262,
+          "yy": 0.07820039019695918
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "method": "iterative-mahalanobis",
+      "retainedFraction": 0.95,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "fitCount": 2541,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.77711958806611,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.651515685592095,
+        "covariance": {
+          "xx": 0.07866199892570137,
+          "xy": 0.002014474179157209,
+          "yy": 0.07829152792080715
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "method": "coordinate-mad",
+      "retainedFraction": 0.95,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "fitCount": 2567,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.540252793533696,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.025506340829843,
+        "covariance": {
+          "xx": 0.07975709492716593,
+          "xy": 0.0006889466886413707,
+          "yy": 0.07945231686552814
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "method": "robust-mahalanobis-one-step",
+      "retainedFraction": 0.95,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "fitCount": 2567,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.54025279353383,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.331902742472025,
+        "covariance": {
+          "xx": 0.0797570949271659,
+          "xy": 0.0006889466886413706,
+          "yy": 0.07945231686552812
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "method": "iterative-mahalanobis",
+      "retainedFraction": 0.95,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "fitCount": 2567,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.33076134484824,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.09787392880996,
+        "covariance": {
+          "xx": 0.07972759823656098,
+          "xy": 0.001736262484865488,
+          "yy": 0.07949725055917314
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "method": "coordinate-mad",
+      "retainedFraction": 0.95,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "fitCount": 2648,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.013512925696833,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.552246208666705,
+        "covariance": {
+          "xx": 0.08363395892967478,
+          "xy": 0.0017403431721016564,
+          "yy": 0.08365003976474944
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "method": "robust-mahalanobis-one-step",
+      "retainedFraction": 0.95,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "fitCount": 2648,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.013512925696823,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.858642610309033,
+        "covariance": {
+          "xx": 0.08363395892967475,
+          "xy": 0.0017403431721016553,
+          "yy": 0.08365003976474943
+        }
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "method": "iterative-mahalanobis",
+      "retainedFraction": 0.95,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "fitCount": 2648,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.013512925696897,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.415122347961304,
+        "covariance": {
+          "xx": 0.08363395892967473,
+          "xy": 0.001740343172101654,
+          "yy": 0.08365003976474948
+        }
+      }
+    }
+  ],
+  "conclusion": "Descriptive estimator sensitivity on one unordered point cloud. Distance definitions are compared at a common 95% retained fraction and against estimator-matched clean baselines; no estimator is asserted universally optimal.",
+  "status": "complete"
 }
