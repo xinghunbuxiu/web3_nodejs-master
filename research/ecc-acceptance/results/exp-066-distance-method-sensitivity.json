@@ -1,0 +1,29 @@
+{
+  "schema": "ecc-whitening-distance-method-sensitivity/v1",
+  "experiment": "EXP-066",
+  "status": "pending",
+  "scope": "unordered public synthetic background point cloud plus explicitly synthetic contamination; no ordered trajectory or secret parameter analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "retainedFraction": 0.95,
+    "estimators": [
+      "coordinate-mad",
+      "robust-mahalanobis-one-step",
+      "iterative-mahalanobis"
+    ],
+    "contaminationRates": [
+      0,
+      0.0025,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "pValues": false
+  },
+  "results": []
+}
