@@ -1,0 +1,84 @@
+{
+  "schema": "ecc-sec1-api-overload-boundary-audit/v1",
+  "experiment": "EXP-090",
+  "status": "complete",
+  "implementation": "ethers v6 SigningKey.computePublicKey with secp256k1 public fixtures",
+  "scope": "public synthetic SEC1 byte strings only; API dispatch and defensive shape guard; no private-key recovery",
+  "fixtureCount": 6,
+  "checks": {
+    "canonicalCompressedAndUncompressedAccepted": true,
+    "allNonCanonicalLengthsRejectedByGuard": true,
+    "truncated32ByteInputExposesOverload": true,
+    "guardPreventsAmbiguous32ByteDispatch": true,
+    "fixtureMatrixComplete": true
+  },
+  "results": [
+    {
+      "name": "length-31",
+      "length": 31,
+      "prefix": 2,
+      "expected": "reject",
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardedApiAccepted": false,
+      "rawError": "Point of length 31 was invalid. Expected 33 compressed bytes or 65 uncompressed bytes",
+      "guardedError": null
+    },
+    {
+      "name": "length-32-truncated-sec1",
+      "length": 32,
+      "prefix": 2,
+      "expected": "reject",
+      "rawApiAccepted": true,
+      "guardAccepted": false,
+      "guardedApiAccepted": false,
+      "rawError": null,
+      "guardedError": null
+    },
+    {
+      "name": "length-33-compressed",
+      "length": 33,
+      "prefix": 2,
+      "expected": "accept",
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardedApiAccepted": true,
+      "rawError": null,
+      "guardedError": null
+    },
+    {
+      "name": "length-64-truncated-uncompressed",
+      "length": 64,
+      "prefix": 4,
+      "expected": "reject",
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardedApiAccepted": false,
+      "rawError": "bad point: equation left != right",
+      "guardedError": null
+    },
+    {
+      "name": "length-65-uncompressed",
+      "length": 65,
+      "prefix": 4,
+      "expected": "accept",
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardedApiAccepted": true,
+      "rawError": null,
+      "guardedError": null
+    },
+    {
+      "name": "length-66-extra-byte",
+      "length": 66,
+      "prefix": 4,
+      "expected": "reject",
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardedApiAccepted": false,
+      "rawError": "Point of length 66 was invalid. Expected 33 compressed bytes or 65 uncompressed bytes",
+      "guardedError": null
+    }
+  ],
+  "note": "A 32-byte input is not a valid SEC1 public-key encoding, but ethers computePublicKey accepts 32-byte BytesLike as a private-key form. The guard rejects it before dispatch. This is API overload behavior, not SEC1 parser acceptance."
+}
