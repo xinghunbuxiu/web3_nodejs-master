@@ -1,7 +1,114 @@
 {
   "schema": "ecc-whitening-contamination-sensitivity/v1",
   "experiment": "EXP-064",
-  "status": "pending-actions-run",
-  "scope": "unordered public synthetic background point cloud and synthetic contamination only",
-  "results": null
+  "scope": "unordered public synthetic background point cloud plus explicitly synthetic contamination; no ordered trajectory or secret parameter analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "contamination": "deterministic quasi-uniform outliers at six times the median radius from the unit-square center",
+    "rates": [
+      0.0025,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "estimators": [
+      "classical arithmetic-centroid covariance",
+      "robust coordinate median/MAD initialization with central 95% trimming for covariance fit"
+    ],
+    "statistic": "radial midranks paired with angular Fourier cross-moment, harmonics k=1..8",
+    "comparison": "classical estimator versus its own clean classical baseline; robust estimator versus its own clean robust baseline",
+    "pValues": false
+  },
+  "baseline": {
+    "classical": [
+      0.05064932937952704,
+      0.16383383999819148,
+      0.17426028069523977,
+      38.81124624954406,
+      0.16476934883735636,
+      0.06657208755352935,
+      0.07211374245813647,
+      7.579813641892075
+    ],
+    "robust": [
+      0.05754919596247181,
+      0.09712430330209307,
+      0.1838438498767007,
+      38.56575913436354,
+      0.16219643750331914,
+      0.038546089402483844,
+      0.0947050058907983,
+      7.861211425891958
+    ],
+    "robustDominantHarmonic": 4
+  },
+  "results": [
+    {
+      "contaminationRate": 0.0025,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.126148393673226,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.6850978558708363
+      },
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 37.7445834035015,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.8211757308620378
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.88806989954967,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.9231763499943924
+      },
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.77500930099918,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.7907498333643588
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.66401626773186,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.1472299818122025
+      },
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.540252793533696,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.025506340829843
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.005564346555367,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.805681902988695
+      },
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.013512925696833,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.552246208666705
+      }
+    }
+  ],
+  "conclusion": "Descriptive contamination sensitivity only. The robust estimator is a candidate mitigation, not presumed superior; interpret measured deltas and dominant-harmonic changes from the completed run.",
+  "status": "complete"
 }
