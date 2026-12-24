@@ -1351,6 +1351,45 @@ status.textContent=all&&algebra?"PASS · 6 点合法 / 群关系保持":"FAIL";d
 <p class="muted">熵 H=−Σpᵢlog₂pᵢ。JSD 使用完整 m×m 网格分布，单位 bit；基准值对应零偏移网格。</p>
 </div>
 <div class="panel">
+<h3>多尺度实验图</h3>
+<p class="muted">图 1：基准网格下 JSD；图 2：16 种网格起点偏移的平均 JSD；图 3：原始点集与群二分点集的空间熵。</p>
+<div class="comparison-grid">
+<div class="comparison-card">
+<h4>图 1 · 基准 JSD（bit）</h4>
+<svg viewBox="0 0 520 270" role="img" aria-label="基准网格 JSD 柱状图">
+<line x1="55" y1="220" x2="495" y2="220" stroke="#49617f"/><line x1="55" y1="25" x2="55" y2="220" stroke="#49617f"/>
+<g fill="#8fb8ed"><rect x="88" y="196.6" width="58" height="23.4" rx="5"/><rect x="190" y="144.7" width="58" height="75.3" rx="5"/><rect x="292" y="42.6" width="58" height="177.4" rx="5"/><rect x="394" y="22.8" width="58" height="197.2" rx="5"/></g>
+<g fill="#cbd6e7" font-size="12" text-anchor="middle"><text x="117" y="239">4×4</text><text x="219" y="239">8×8</text><text x="321" y="239">16×16</text><text x="423" y="239">32×32</text><text x="117" y="188">0.108</text><text x="219" y="136">0.346</text><text x="321" y="34">0.816</text><text x="423" y="15">0.906</text></g>
+<g stroke="#25334d" stroke-dasharray="3 5"><line x1="55" y1="122.5" x2="495" y2="122.5"/><line x1="55" y1="25" x2="495" y2="25"/></g>
+<text x="12" y="18" fill="#93a4bd" font-size="11">JSD</text>
+</svg>
+</div>
+<div class="comparison-card">
+<h4>图 2 · 网格起点偏移平均 JSD（bit）</h4>
+<svg viewBox="0 0 520 270" role="img" aria-label="网格起点偏移平均 JSD 柱状图">
+<line x1="55" y1="220" x2="495" y2="220" stroke="#49617f"/><line x1="55" y1="25" x2="55" y2="220" stroke="#49617f"/>
+<g fill="#f0ad70"><rect x="88" y="203.2" width="58" height="16.8" rx="5"/><rect x="190" y="131.8" width="58" height="88.2" rx="5"/><rect x="292" y="45.9" width="58" height="174.1" rx="5"/><rect x="394" y="20.2" width="58" height="199.8" rx="5"/></g>
+<g fill="#cbd6e7" font-size="12" text-anchor="middle"><text x="117" y="239">4×4</text><text x="219" y="239">8×8</text><text x="321" y="239">16×16</text><text x="423" y="239">32×32</text><text x="117" y="195">0.078</text><text x="219" y="124">0.410</text><text x="321" y="38">0.812</text><text x="423" y="14">0.932</text></g>
+<text x="12" y="18" fill="#93a4bd" font-size="11">JSD</text>
+</svg>
+</div>
+<div class="comparison-card">
+<h4>图 3 · 空间熵随网格尺度变化（bit）</h4>
+<svg viewBox="0 0 520 270" role="img" aria-label="原始和二分点集空间熵折线图">
+<line x1="55" y1="220" x2="495" y2="220" stroke="#49617f"/><line x1="55" y1="25" x2="55" y2="220" stroke="#49617f"/>
+<g stroke="#25334d" stroke-dasharray="3 5"><line x1="55" y1="122.5" x2="495" y2="122.5"/><line x1="55" y1="25" x2="495" y2="25"/></g>
+<polyline points="100,28.9 220,13.2 340,8.6 460,6.2" fill="none" stroke="#8fb8ed" stroke-width="3"/>
+<polyline points="100,45.4 220,38.1 340,31.8 460,29.8" fill="none" stroke="#f0ad70" stroke-width="3"/>
+<g fill="#8fb8ed"><circle cx="100" cy="28.9" r="5"/><circle cx="220" cy="13.2" r="5"/><circle cx="340" cy="8.6" r="5"/><circle cx="460" cy="6.2" r="5"/></g>
+<g fill="#f0ad70"><circle cx="100" cy="45.4" r="5"/><circle cx="220" cy="38.1" r="5"/><circle cx="340" cy="31.8" r="5"/><circle cx="460" cy="29.8" r="5"/></g>
+<g fill="#cbd6e7" font-size="12" text-anchor="middle"><text x="100" y="239">4×4</text><text x="220" y="239">8×8</text><text x="340" y="239">16×16</text><text x="460" y="239">32×32</text></g>
+<g font-size="11"><text x="70" y="258" fill="#8fb8ed">原始点集</text><text x="180" y="258" fill="#f0ad70">群二分点集</text></g>
+</svg>
+</div>
+</div>
+<div class="callout">注意：这些是统计量图，不是 64 个点的真实空间散点/轨迹图。当前页面尚未绘制逐点坐标，是因为本轮保留的数据只有汇总统计，不能把汇总数值伪装成真实点位。</div>
+</div>
+<div class="panel">
 <h3>网格起点敏感性</h3>
 <div class="table-wrap"><table><thead><tr><th>网格</th><th>16 种偏移平均 JSD</th><th>标准差</th></tr></thead><tbody>
 <tr><td>4×4</td><td>0.078088</td><td>0.026699</td></tr>
