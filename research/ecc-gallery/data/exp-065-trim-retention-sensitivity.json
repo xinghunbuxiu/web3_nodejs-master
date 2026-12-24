@@ -1,7 +1,6 @@
 {
   "schema": "ecc-whitening-trim-retention-sensitivity/v1",
   "experiment": "EXP-065",
-  "status": "pending",
   "scope": "unordered public synthetic background point cloud plus explicitly synthetic contamination; no ordered trajectory or secret parameter analysis",
   "source": {
     "fixture": "exp-005-public-background-cloud.json",
@@ -10,20 +9,525 @@
     "coordinateOrderUsed": false
   },
   "method": {
-    "retainedFractions": [
-      0.9,
-      0.95,
-      0.975,
-      0.99
-    ],
-    "contaminationRates": [
+    "contamination": "deterministic quasi-uniform synthetic outliers at six times the median radius from unit-square center",
+    "rates": [
       0,
       0.0025,
       0.01,
       0.02,
       0.05
     ],
+    "retainedFractions": [
+      0.9,
+      0.95,
+      0.975,
+      0.99
+    ],
+    "robustEstimator": "coordinate median/MAD initialization; sort robust standardized distances with deterministic index tie-break; fit covariance on floor(n*retainedFraction) closest points",
+    "baseline": "each retention fraction compared only with its own clean-cloud robust baseline",
+    "statistic": "radial midranks paired with angular Fourier cross-moment, harmonics k=1..8",
     "pValues": false
   },
-  "results": []
+  "cleanBaselines": {
+    "0.9": {
+      "spectrum": [
+        0.12156783064822232,
+        0.14852780403269303,
+        0.1696611654073471,
+        38.65890658505426,
+        0.2260941225537113,
+        0.031829132925646195,
+        0.09305957851326124,
+        7.702105781448317
+      ],
+      "retainedCount": 2383,
+      "fit": {
+        "xx": 0.07243686615091742,
+        "xy": -0.000254391174603681,
+        "yy": 0.07222025418166218
+      }
+    },
+    "0.95": {
+      "spectrum": [
+        0.05754919596247181,
+        0.09712430330209307,
+        0.1838438498767007,
+        38.56575913436354,
+        0.16219643750331914,
+        0.038546089402483844,
+        0.0947050058907983,
+        7.861211425891958
+      ],
+      "retainedCount": 2515,
+      "fit": {
+        "xx": 0.07745528495900665,
+        "xy": 0.0005795173615287169,
+        "yy": 0.07727934724297619
+      }
+    },
+    "0.975": {
+      "spectrum": [
+        0.06017981375248265,
+        0.10434372476281129,
+        0.1882596805489658,
+        38.76315302167215,
+        0.16517700185520534,
+        0.053005466320325684,
+        0.0876687458815635,
+        7.7582683192618855
+      ],
+      "retainedCount": 2581,
+      "fit": {
+        "xx": 0.08034986264344626,
+        "xy": 0.0008254488562793121,
+        "yy": 0.08013186043458867
+      }
+    },
+    "0.99": {
+      "spectrum": [
+        0.07863140620585954,
+        0.09513890559488389,
+        0.18248067383621108,
+        38.848763411933,
+        0.21193563403794288,
+        0.0392522022782675,
+        0.06313276793937002,
+        7.5112867672616925
+      ],
+      "retainedCount": 2621,
+      "fit": {
+        "xx": 0.08216435228967535,
+        "xy": 0.0009755453681335696,
+        "yy": 0.08214996101780916
+      }
+    }
+  },
+  "results": [
+    {
+      "contaminationRate": 0,
+      "retainedFraction": 0.9,
+      "addedPoints": 0,
+      "totalPoints": 2648,
+      "retainedForFit": 2383,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.65890658505426,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0,
+        "covariance": {
+          "xx": 0.07243686615091742,
+          "xy": -0.000254391174603681,
+          "yy": 0.07222025418166218
+        }
+      },
+      "classical": null
+    },
+    {
+      "contaminationRate": 0,
+      "retainedFraction": 0.95,
+      "addedPoints": 0,
+      "totalPoints": 2648,
+      "retainedForFit": 2515,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.56575913436354,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0,
+        "covariance": {
+          "xx": 0.07745528495900665,
+          "xy": 0.0005795173615287169,
+          "yy": 0.07727934724297619
+        }
+      },
+      "classical": null
+    },
+    {
+      "contaminationRate": 0,
+      "retainedFraction": 0.975,
+      "addedPoints": 0,
+      "totalPoints": 2648,
+      "retainedForFit": 2581,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.76315302167215,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0,
+        "covariance": {
+          "xx": 0.08034986264344626,
+          "xy": 0.0008254488562793121,
+          "yy": 0.08013186043458867
+        }
+      },
+      "classical": null
+    },
+    {
+      "contaminationRate": 0,
+      "retainedFraction": 0.99,
+      "addedPoints": 0,
+      "totalPoints": 2648,
+      "retainedForFit": 2621,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.848763411933,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0,
+        "covariance": {
+          "xx": 0.08216435228967535,
+          "xy": 0.0009755453681335696,
+          "yy": 0.08214996101780916
+        }
+      },
+      "classical": null
+    },
+    {
+      "contaminationRate": 0.0025,
+      "retainedFraction": 0.9,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "retainedForFit": 2389,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 37.702524260954725,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.9563823240995362,
+        "covariance": {
+          "xx": 0.0727049583221149,
+          "xy": -0.0003758364516874387,
+          "yy": 0.07238634608705483
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.126148393673226,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.6850978558708363
+      }
+    },
+    {
+      "contaminationRate": 0.0025,
+      "retainedFraction": 0.95,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "retainedForFit": 2522,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 37.7445834035015,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.8211757308620378,
+        "covariance": {
+          "xx": 0.07780611444768439,
+          "xy": 0.0005131444199426295,
+          "yy": 0.07751115240409703
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.126148393673226,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.6850978558708363
+      }
+    },
+    {
+      "contaminationRate": 0.0025,
+      "retainedFraction": 0.975,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "retainedForFit": 2588,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 37.9675642925416,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.7955887291305501,
+        "covariance": {
+          "xx": 0.08062332179134024,
+          "xy": 0.000751751630156299,
+          "yy": 0.08050210336262327
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.126148393673226,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.6850978558708363
+      }
+    },
+    {
+      "contaminationRate": 0.0025,
+      "retainedFraction": 0.99,
+      "addedPoints": 7,
+      "totalPoints": 2655,
+      "retainedForFit": 2628,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.066840495681824,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.781922916251176,
+        "covariance": {
+          "xx": 0.08252826227679415,
+          "xy": 0.001058819424825,
+          "yy": 0.08251646762571911
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 38.126148393673226,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 0.6850978558708363
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "retainedFraction": 0.9,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "retainedForFit": 2407,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.85267677334482,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.8062298117094429,
+        "covariance": {
+          "xx": 0.0735276200754501,
+          "xy": -0.000120569149034817,
+          "yy": 0.07286908049909369
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.88806989954967,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.9231763499943924
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "retainedFraction": 0.95,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "retainedForFit": 2541,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.77500930099918,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.7907498333643588,
+        "covariance": {
+          "xx": 0.07868533912309195,
+          "xy": 0.001007465352352872,
+          "yy": 0.07824432611077065
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.88806989954967,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.9231763499943924
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "retainedFraction": 0.975,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "retainedForFit": 2608,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.75546282650599,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 2.0076901951661625,
+        "covariance": {
+          "xx": 0.08153040552253515,
+          "xy": 0.0007388987241399337,
+          "yy": 0.08150060212138069
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.88806989954967,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.9231763499943924
+      }
+    },
+    {
+      "contaminationRate": 0.01,
+      "retainedFraction": 0.99,
+      "addedPoints": 27,
+      "totalPoints": 2675,
+      "retainedForFit": 2648,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.81081697851833,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 2.0379464334146675,
+        "covariance": {
+          "xx": 0.08363395892967476,
+          "xy": 0.001740343172101654,
+          "yy": 0.08365003976474947
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 36.88806989954967,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 1.9231763499943924
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "retainedFraction": 0.9,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "retainedForFit": 2432,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.239350703415035,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.419555881639226,
+        "covariance": {
+          "xx": 0.07431312224980624,
+          "xy": -0.000027409269710630198,
+          "yy": 0.07392596937375717
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.66401626773186,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.1472299818122025
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "retainedFraction": 0.95,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "retainedForFit": 2567,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.540252793533696,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.025506340829843,
+        "covariance": {
+          "xx": 0.07975709492716593,
+          "xy": 0.0006889466886413707,
+          "yy": 0.07945231686552814
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.66401626773186,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.1472299818122025
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "retainedFraction": 0.975,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "retainedForFit": 2635,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.659320862739705,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.103832158932448,
+        "covariance": {
+          "xx": 0.08290666339759767,
+          "xy": 0.001307286831507194,
+          "yy": 0.08288365288301754
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.66401626773186,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.1472299818122025
+      }
+    },
+    {
+      "contaminationRate": 0.02,
+      "retainedFraction": 0.99,
+      "addedPoints": 55,
+      "totalPoints": 2703,
+      "retainedForFit": 2675,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.27297281243175,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.5757905995012464,
+        "covariance": {
+          "xx": 0.11102705396616991,
+          "xy": 0.0017194729040149698,
+          "yy": 0.11148128687222307
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 34.66401626773186,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 4.1472299818122025
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "retainedFraction": 0.9,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "retainedForFit": 2509,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 28.84619748846926,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.812709096585,
+        "covariance": {
+          "xx": 0.07718296696829823,
+          "xy": 0.00029587386911317167,
+          "yy": 0.07705729350841783
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.005564346555367,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.805681902988695
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "retainedFraction": 0.95,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "retainedForFit": 2648,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.013512925696833,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.552246208666705,
+        "covariance": {
+          "xx": 0.08363395892967478,
+          "xy": 0.0017403431721016564,
+          "yy": 0.08365003976474944
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.005564346555367,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.805681902988695
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "retainedFraction": 0.975,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "retainedForFit": 2718,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 24.887483622549556,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 13.875669399122597,
+        "covariance": {
+          "xx": 0.13970902020512835,
+          "xy": 0.0011435249309327956,
+          "yy": 0.16831114500232053
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.005564346555367,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.805681902988695
+      }
+    },
+    {
+      "contaminationRate": 0.05,
+      "retainedFraction": 0.99,
+      "addedPoints": 140,
+      "totalPoints": 2788,
+      "retainedForFit": 2760,
+      "robust": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 26.592125052052026,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 12.256638359880974,
+        "covariance": {
+          "xx": 0.17863335156242638,
+          "xy": -0.0031660739538305186,
+          "yy": 0.21255978728352015
+        }
+      },
+      "classical": {
+        "dominantHarmonic": 4,
+        "maxStatistic": 29.005564346555367,
+        "maxAbsSpectrumDeltaVsOwnCleanBaseline": 9.805681902988695
+      }
+    }
+  ],
+  "conclusion": "Descriptive sensitivity analysis. Retention fractions are tuning parameters; compare each estimator only with its matched clean baseline. This does not establish a universally optimal retention fraction or infer any generator.",
+  "status": "complete"
 }
