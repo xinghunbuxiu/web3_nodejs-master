@@ -1,0 +1,30 @@
+name: ECC EXP-062 Anchor Definition Sensitivity
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  anchor-sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run anchor-definition sensitivity analysis
+        run: node scripts/exp062-anchor-definition-sensitivity.mjs
+      - name: Upload reproducible outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp062-anchor-definition-sensitivity
+          path: |
+            research/ecc-acceptance/results/exp-062-anchor-definition-sensitivity.json
+            research/ecc-acceptance/reports/exp-062-anchor-definition-sensitivity.md
+            research/ecc-gallery/data/exp-062-anchor-definition-sensitivity.json
+            research/ecc-gallery/reports/exp-062-anchor-definition-sensitivity.md
