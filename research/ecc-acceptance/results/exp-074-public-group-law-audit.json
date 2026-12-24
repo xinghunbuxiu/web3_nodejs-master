@@ -1,0 +1,89 @@
+{
+  "schema": "ecc-secp256k1-public-group-law-audit/v1",
+  "experiment": "EXP-074",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "forward public-point addition consistency using small public toy fixtures; no secret recovery or ordered trajectory analysis",
+  "implementations": [
+    "elliptic",
+    "secp256k1",
+    "ethers"
+  ],
+  "independentCheck": "standalone affine group-law formula over the secp256k1 field",
+  "cases": [
+    {
+      "operands": [
+        1,
+        1
+      ],
+      "expectedPublicFixture": 2,
+      "ellipticMatchesExpected": true,
+      "secp256k1MatchesExpected": true,
+      "implementationsAgree": true,
+      "independentAffineFormulaMatches": true,
+      "resultOnCurve": true,
+      "ethersAcceptsResult": true
+    },
+    {
+      "operands": [
+        1,
+        2
+      ],
+      "expectedPublicFixture": 3,
+      "ellipticMatchesExpected": true,
+      "secp256k1MatchesExpected": true,
+      "implementationsAgree": true,
+      "independentAffineFormulaMatches": true,
+      "resultOnCurve": true,
+      "ethersAcceptsResult": true
+    },
+    {
+      "operands": [
+        2,
+        2
+      ],
+      "expectedPublicFixture": 4,
+      "ellipticMatchesExpected": true,
+      "secp256k1MatchesExpected": true,
+      "implementationsAgree": true,
+      "independentAffineFormulaMatches": true,
+      "resultOnCurve": true,
+      "ethersAcceptsResult": true
+    },
+    {
+      "operands": [
+        1,
+        3
+      ],
+      "expectedPublicFixture": 4,
+      "ellipticMatchesExpected": true,
+      "secp256k1MatchesExpected": true,
+      "implementationsAgree": true,
+      "independentAffineFormulaMatches": true,
+      "resultOnCurve": true,
+      "ethersAcceptsResult": true
+    },
+    {
+      "operands": [
+        2,
+        3
+      ],
+      "expectedPublicFixture": 5,
+      "ellipticMatchesExpected": true,
+      "secp256k1MatchesExpected": true,
+      "implementationsAgree": true,
+      "independentAffineFormulaMatches": true,
+      "resultOnCurve": true,
+      "ethersAcceptsResult": true
+    }
+  ],
+  "checks": {
+    "ellipticMatchesAllExpected": true,
+    "secp256k1MatchesAllExpected": true,
+    "implementationsAgree": true,
+    "independentAffineFormulaMatches": true,
+    "allResultsOnCurve": true,
+    "ethersAcceptsAllResults": true
+  },
+  "note": "Small integers label public test fixtures only; only public points and their forward addition results are compared."
+}
