@@ -11,14 +11,16 @@ const P = BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffeffff
 const mod = (n, m) => ((n % m) + m) % m;
 const to32 = n => n.toString(16).padStart(64, "0");
 const fromHex = s => BigInt("0x" + s);
+const modPow = (base, exponent, modulus) => { let b=mod(base,modulus), e=exponent, out=1n; while(e>0n){ if(e&1n) out=mod(out*b,modulus); b=mod(b*b,modulus); e>>=1n; } return out; };
+const inverse = n => { const v=mod(n,P); if(v===0n) throw new Error("inverse of zero"); return modPow(v,P-2n,P); };
 const parse = hex => ({ x: fromHex(hex.slice(2, 66)), y: fromHex(hex.slice(66, 130)) });
 const onCurve = ({x,y}) => x < P && y < P && mod(y*y - x*x*x - 7n, P) === 0n;
 const pointHex = n => Buffer.from(secp256k1.publicKeyCreate(Buffer.from(n.toString(16).padStart(64,"0"),"hex"), false)).toString("hex");
 const addAffine = (a,b) => {
   if (a.x === b.x && mod(a.y + b.y,P) === 0n) return null;
   const slope = a.x === b.x
-    ? mod((3n*a.x*a.x) * mod(2n*a.y,P) ** (P-2n),P)
-    : mod((b.y-a.y) * mod(b.x-a.x,P) ** (P-2n),P);
+    ? mod((3n*a.x*a.x) * inverse(2n*a.y),P)
+    : mod((b.y-a.y) * inverse(b.x-a.x),P);
   const x = mod(slope*slope-a.x-b.x,P);
   const y = mod(slope*(a.x-x)-a.y,P);
   return {x,y};
