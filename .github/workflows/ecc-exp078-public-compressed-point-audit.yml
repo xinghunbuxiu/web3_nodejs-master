@@ -1,0 +1,41 @@
+name: ECC EXP-078 Public Compressed Point Audit
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - .github/workflows/ecc-exp078-public-compressed-point-audit.yml
+      - scripts/exp078-public-compressed-point-audit.mjs
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+concurrency:
+  group: ecc-exp078-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  exp078:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/exp078-public-compressed-point-audit.mjs
+      - name: Commit acceptance records only
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-078-public-compressed-point-audit.json research/ecc-acceptance/reports/exp-078-public-compressed-point-audit.md
+          git commit -m "Record EXP-078 public compressed point audit [skip ci]" || echo "No generated changes"
+          git push origin HEAD:research/ecc-math-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecc-exp078-public-compressed-point-audit
+          path: |
+            research/ecc-acceptance/results/exp-078-public-compressed-point-audit.json
+            research/ecc-acceptance/reports/exp-078-public-compressed-point-audit.md
