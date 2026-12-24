@@ -1,0 +1,146 @@
+{
+  "schema": "ecc-sec1-layered-validation-pipeline-audit/v1",
+  "experiment": "EXP-088",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "public synthetic SEC1 compressed encodings; layered input-shape, field-range, point-lift and curve-validation checks",
+  "fixtureCount": 14,
+  "checks": {
+    "validControlsPassGuardNativeAndCurveValidation": true,
+    "nonLiftablePointsPassShapeGuardButFailPointValidation": true,
+    "allMalformedEncodingsRejectedByGuard": true,
+    "nativeVerifierRejectsAllInvalidEncodings": true,
+    "parserNeverMarksInvalidEncodingAsCurvePoint": true,
+    "canonicalRangePrefixAndLengthAreDistinctGuardStages": true,
+    "fixtureCoverageComplete": true
+  },
+  "results": [
+    {
+      "name": "valid-public-control-1",
+      "expected": "valid",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true
+    },
+    {
+      "name": "valid-public-control-2",
+      "expected": "valid",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true
+    },
+    {
+      "name": "valid-public-control-3",
+      "expected": "valid",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true
+    },
+    {
+      "name": "non-liftable-x-0-prefix-2",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "non-liftable-x-0-prefix-3",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "non-liftable-x-5-prefix-2",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "non-liftable-x-5-prefix-3",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "non-liftable-x-7-prefix-2",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "non-liftable-x-7-prefix-3",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "non-liftable-x-9-prefix-2",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "non-liftable-x-9-prefix-3",
+      "expected": "non-liftable",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "out-of-field-x-p",
+      "expected": "range",
+      "guardAccepted": false,
+      "guardReason": "range",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "wrong-prefix",
+      "expected": "prefix",
+      "guardAccepted": false,
+      "guardReason": "prefix",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "short-encoding",
+      "expected": "length",
+      "guardAccepted": false,
+      "guardReason": "length",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    }
+  ],
+  "note": "Guard acceptance is only a preliminary encoding check. A valid public key must also decompress to a curve point; no secret scalar recovery or ordered state data is used."
+}
