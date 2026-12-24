@@ -31,7 +31,7 @@ const malformed=[
  {name:"uncompressed-wrong-length-64",hex:"04"+"11".repeat(63)}
 ];
 function checkNative(hex){try{return secp256k1.publicKeyVerify(Buffer.from(hex,"hex"));}catch{return false;}}
-function checkElliptic(hex){try{return ec.keyFromPublic(hex,"hex").getPublic().validate().result===true;}catch{return false;}}
+function checkElliptic(hex){try{return ec.keyFromPublic(hex,"hex").validate().result===true;}catch{return false;}}
 function hasValidEncodingShape(hex){return (hex.length===66&&(hex.startsWith("02")||hex.startsWith("03")))||(hex.length===130&&hex.startsWith("04"));}
 function checkEthers(hex){try{if(!hasValidEncodingShape(hex))return false;SigningKey.computePublicKey("0x"+hex,hex.length===130);return true;}catch{return false;}}
 const invalid=malformed.map(x=>{const accepted={secp256k1:checkNative(x.hex),elliptic:checkElliptic(x.hex),ethers:checkEthers(x.hex)};return {name:x.name,accepted,rejectedByAll:Object.values(accepted).every(v=>!v),behaviorAgreement:new Set(Object.values(accepted)).size===1};});
