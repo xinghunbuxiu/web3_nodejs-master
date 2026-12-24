@@ -6,7 +6,7 @@ import secp256k1 from "secp256k1";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const ec=new elliptic.ec("secp256k1");
-const P=BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
+const P=BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
 const hex32=n=>n.toString(16).padStart(64,"0");
 const strictSec1CompressedGuard=bytes=>{
   if(!(Buffer.isBuffer(bytes)||bytes instanceof Uint8Array))return {accepted:false,reason:"type"};
