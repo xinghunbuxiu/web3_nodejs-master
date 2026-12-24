@@ -39,11 +39,11 @@ const malformedShape=[
   {name:"short-32-byte",bytes:Buffer.from("02"+hex32(1n).slice(0,62),"hex"),reason:"length"},
   {name:"long-34-byte",bytes:Buffer.from("02"+hex32(1n)+"00","hex"),reason:"length"},
   {name:"string-input",bytes:"02"+hex32(1n),reason:"type"}
-].map(f=>({name,accepted:guard(f.bytes).accepted,reason:guard(f.bytes).reason,expectedReason:f.reason}));
+].map(f=>({name:f.name,accepted:guard(f.bytes).accepted,reason:guard(f.bytes).reason,expectedReason:f.reason}));
 const checks={
   allXBoundaryDecisionsMatchStrictLessThanP:matrix.every(x=>x.accepted===x.expectedAccepted),
   bothPrefixesHaveIdenticalFieldBoundaryBehavior:[2,3].every(prefix=>xCases.every(([name,x,expected])=>matrix.filter(v=>v.prefix==="0x"+prefix.toString(16).padStart(2,"0")&&v.name===name).every(v=>v.accepted===expected))),
-  bufferAndUint8ArrayBehaveIdentically:matrix.every(x=>{const peer=matrix.find(y=>y.name===x.name&&y.prefix===x.prefix&&y.container!=="Buffer");return peer&&peer.accepted===x.accepted&&peer.reason===x.reason;}),
+  bufferAndUint8ArrayBehaveIdentically:matrix.every(x=>{const peer=matrix.find(y=>y.name===x.name&&y.prefix===x.prefix&&y.container!==x.container);return peer&&peer.accepted===x.accepted&&peer.reason===x.reason;}),
   allMalformedShapesRejectedForExpectedReason:malformedShape.every(x=>!x.accepted&&x.reason===x.expectedReason),
   boundaryMatrixHasExpectedCoverage:matrix.length===28&&xCases.length===7
 };
