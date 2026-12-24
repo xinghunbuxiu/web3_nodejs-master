@@ -1,0 +1,237 @@
+{
+  "schema": "ecc-secp256k1-cross-library-sec1-validation/v1",
+  "experiment": "EXP-089",
+  "status": "complete",
+  "curve": "secp256k1",
+  "implementations": [
+    "secp256k1",
+    "elliptic",
+    "ethers"
+  ],
+  "scope": "public synthetic SEC1 encodings only; cross-library parsing and curve-membership validation; no secret recovery",
+  "fixtureCount": 21,
+  "checks": {
+    "allValidCompressedAndUncompressedAcceptedByAllLibraries": true,
+    "allNonLiftableCompressedPointsRejectedByAllLibraries": true,
+    "allMalformedAndOutOfRangeInputsRejectedByNativeAndElliptic": true,
+    "ethersShortInputIsRecognizedAsPrivateKeyOverload": true,
+    "ellipticRejectsExactFieldPrimeEncoding": true,
+    "ellipticParserConstructionNotConfusedWithCurveValidity": true,
+    "compressedAndUncompressedValidCoverage": true,
+    "bothCompressedPrefixesCovered": true,
+    "fixtureMatrixComplete": true
+  },
+  "results": [
+    {
+      "name": "valid-compressed-1",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-uncompressed-1",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-compressed-2",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-uncompressed-2",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-compressed-3",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-uncompressed-3",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-compressed-4",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-uncompressed-4",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-compressed-5",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "valid-uncompressed-5",
+      "expected": "valid",
+      "nativeAccepted": true,
+      "ellipticParsed": true,
+      "ellipticCurveValidated": true,
+      "ethersAccepted": true,
+      "ellipticError": null,
+      "ethersError": null
+    },
+    {
+      "name": "non-liftable-x-0-prefix-2",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Point is not on curve"
+    },
+    {
+      "name": "non-liftable-x-0-prefix-3",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Point is not on curve"
+    },
+    {
+      "name": "non-liftable-x-5-prefix-2",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Cannot find square root"
+    },
+    {
+      "name": "non-liftable-x-5-prefix-3",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Cannot find square root"
+    },
+    {
+      "name": "non-liftable-x-7-prefix-2",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Cannot find square root"
+    },
+    {
+      "name": "non-liftable-x-7-prefix-3",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Cannot find square root"
+    },
+    {
+      "name": "non-liftable-x-9-prefix-2",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Cannot find square root"
+    },
+    {
+      "name": "non-liftable-x-9-prefix-3",
+      "expected": "non-liftable",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Cannot find square root"
+    },
+    {
+      "name": "out-of-field-x-p",
+      "expected": "range",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "invalid point",
+      "ethersError": "Point is not on curve"
+    },
+    {
+      "name": "wrong-prefix",
+      "expected": "format",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": false,
+      "ellipticError": "Unknown point format",
+      "ethersError": "Point of length 33 was invalid. Expected 33 compressed bytes or 65 uncompressed bytes"
+    },
+    {
+      "name": "truncated-compressed",
+      "expected": "format",
+      "nativeAccepted": false,
+      "ellipticParsed": false,
+      "ellipticCurveValidated": false,
+      "ethersAccepted": true,
+      "ellipticError": "Unknown point format",
+      "ethersError": null
+    }
+  ],
+  "note": "Library parser construction is recorded separately from actual curve validation. The exact x=p fixture is rejected by elliptic. ethers accepts the 32-byte truncated input because computePublicKey interprets 32-byte input as a private-key form rather than SEC1 point bytes; this API-overload behavior is recorded separately and must not be misclassified as SEC1 acceptance. Applications should enforce SEC1 length and format before passing untrusted input to overloaded APIs."
+}
