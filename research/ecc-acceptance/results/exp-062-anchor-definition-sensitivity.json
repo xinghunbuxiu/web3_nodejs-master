@@ -1,0 +1,114 @@
+{
+  "schema": "ecc-anchor-definition-sensitivity/v1",
+  "experiment": "EXP-062",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "statistic": "radial midranks paired with continuous polar angle; maximum cross-moment over harmonics k=1..8",
+    "anchorDefinitions": [
+      "axis-aligned bounding-box center",
+      "arithmetic centroid",
+      "coordinate-wise median",
+      "geometric median (Weiszfeld iteration)"
+    ],
+    "comparison": "same points, coordinate system and statistic; only anchor definition changes",
+    "permutationOrPValues": false
+  },
+  "baseline": {
+    "anchor": "bbox_center",
+    "dominantHarmonic": 4,
+    "maxStatistic": 39.105869529
+  },
+  "results": [
+    {
+      "name": "bbox_center",
+      "x": 0.500046301688,
+      "y": 0.500241905471,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.105869529,
+      "harmonics": [
+        0.64234332,
+        0.127932089,
+        0.125806256,
+        39.105869529,
+        0.365198773,
+        0.007488369,
+        0.099307965,
+        8.01111748
+      ],
+      "deltaFromBBox": 0,
+      "relativeDelta": 0
+    },
+    {
+      "name": "arithmetic_centroid",
+      "x": 0.501671258125,
+      "y": 0.490472265882,
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.772072813,
+      "harmonics": [
+        0.056037617,
+        0.093143898,
+        0.177099168,
+        38.772072813,
+        0.18270389,
+        0.014845118,
+        0.076336275,
+        7.377714696
+      ],
+      "deltaFromBBox": -0.333796716,
+      "relativeDelta": -0.008535719
+    },
+    {
+      "name": "coordinate_median",
+      "x": 0.499189959121,
+      "y": 0.488168579962,
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.496956551,
+      "harmonics": [
+        0.006643893,
+        0.106906335,
+        0.167113936,
+        38.496956551,
+        0.125327395,
+        0.027129486,
+        0.094077437,
+        8.092603982
+      ],
+      "deltaFromBBox": -0.608912978,
+      "relativeDelta": -0.015570885
+    },
+    {
+      "name": "geometric_median",
+      "x": 0.503446917016,
+      "y": 0.491239204007,
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.799649036,
+      "harmonics": [
+        0.140467921,
+        0.094002691,
+        0.168602803,
+        38.799649036,
+        0.267640306,
+        0.006608861,
+        0.064827437,
+        7.322548939
+      ],
+      "deltaFromBBox": -0.306220492,
+      "relativeDelta": -0.007830551
+    }
+  ],
+  "summary": {
+    "anchorDefinitions": 4,
+    "distinctDominantHarmonics": [
+      4
+    ],
+    "maxStatisticRange": 0.608912978
+  },
+  "conclusion": "The statistic depends on anchor definition. Anchor choice is a modeling parameter and must be fixed before interpreting or comparing results; this single-cloud descriptive comparison does not identify a generating mechanism."
+}
