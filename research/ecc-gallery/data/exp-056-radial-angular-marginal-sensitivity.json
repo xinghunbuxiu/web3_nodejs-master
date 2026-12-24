@@ -25,6 +25,9 @@
   },
   "method": {
     "simulationsPerSeed": 4999,
+    "pilotSimulationsPerSeed": 4999,
+    "independentCalibrationSimulationsPerSeed": 4999,
+    "totalSimulationsPerCase": 9998,
     "seeds": [
       "0x56ec1001",
       "0x56ec2002"
@@ -51,7 +54,7 @@
         "description": "Resample observed empirical angles with replacement; draw independent radii from the observed empirical radial distribution; reject samples outside the fixed observed rectangle."
       }
     ],
-    "statistic": "Maximum absolute standardized residual across radial-band × angular-sector cells, calibrated against replicate maxima under each marginal-preserving null.",
+    "statistic": "Maximum absolute standardized residual across nonzero-variance cells. Means and standard deviations are estimated on an independent pilot set; tail calibration uses a separate independent simulation set. Cases with observed mismatches in zero-variance cells are marked inconclusive.",
     "fixedObservedAnchor": true,
     "fixedObservedMaxRadius": true,
     "fixedObservedRectangle": true,
@@ -65,8 +68,15 @@
       "angularSectors": 32,
       "priorEXP053P": 0.085,
       "seed": "0x56ec1001",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 12.846796,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 16,
+      "usableCells": 144,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 12.948444,
+      "calibrationMaxSeen": 6.153073,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -74,8 +84,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.879596
+      "pilotAcceptanceRate": 0.87953,
+      "calibrationAcceptanceRate": 0.879457
     },
     {
       "model": "preserve-radial-randomize-angle",
@@ -83,8 +95,15 @@
       "angularSectors": 32,
       "priorEXP053P": 0.085,
       "seed": "0x56ec2002",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 12.848389,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 16,
+      "usableCells": 144,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 12.94645,
+      "calibrationMaxSeen": 5.563618,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -92,8 +111,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.879456
+      "pilotAcceptanceRate": 0.879366,
+      "calibrationAcceptanceRate": 0.879534
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -101,8 +122,15 @@
       "angularSectors": 32,
       "priorEXP053P": 0.085,
       "seed": "0x56ec1001",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 9.20449,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 16,
+      "usableCells": 144,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 9.094742,
+      "calibrationMaxSeen": 7.075171,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -110,8 +138,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.895541
+      "pilotAcceptanceRate": 0.895535,
+      "calibrationAcceptanceRate": 0.895404
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -119,8 +149,15 @@
       "angularSectors": 32,
       "priorEXP053P": 0.085,
       "seed": "0x56ec2002",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 9.06308,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 16,
+      "usableCells": 144,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 9.086839,
+      "calibrationMaxSeen": 6.851913,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -128,8 +165,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.895603
+      "pilotAcceptanceRate": 0.895455,
+      "calibrationAcceptanceRate": 0.895479
     },
     {
       "model": "preserve-radial-randomize-angle",
@@ -137,8 +176,15 @@
       "angularSectors": 8,
       "priorEXP053P": 0.09,
       "seed": "0x56ec1001",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 14.21055,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 0,
+      "usableCells": 64,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 14.529264,
+      "calibrationMaxSeen": 6.860034,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -146,8 +192,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.879444
+      "pilotAcceptanceRate": 0.879506,
+      "calibrationAcceptanceRate": 0.8795
     },
     {
       "model": "preserve-radial-randomize-angle",
@@ -155,8 +203,15 @@
       "angularSectors": 8,
       "priorEXP053P": 0.09,
       "seed": "0x56ec2002",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 13.968183,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 0,
+      "usableCells": 64,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 14.134676,
+      "calibrationMaxSeen": 5.306286,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -164,8 +219,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.87935
+      "pilotAcceptanceRate": 0.87955,
+      "calibrationAcceptanceRate": 0.879532
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -173,8 +230,15 @@
       "angularSectors": 8,
       "priorEXP053P": 0.09,
       "seed": "0x56ec1001",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 10.194453,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 0,
+      "usableCells": 64,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 10.207997,
+      "calibrationMaxSeen": 5.838212,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -182,8 +246,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.895469
+      "pilotAcceptanceRate": 0.895639,
+      "calibrationAcceptanceRate": 0.895462
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -191,8 +257,15 @@
       "angularSectors": 8,
       "priorEXP053P": 0.09,
       "seed": "0x56ec2002",
+      "pilotSimulations": 4999,
+      "calibrationSimulations": 4999,
       "simulations": 4999,
-      "maxAbsStandardScore": 10.116383,
+      "totalSimulations": 9998,
+      "zeroVarianceCells": 0,
+      "usableCells": 64,
+      "observedZeroVarianceMismatches": 0,
+      "maxAbsStandardScore": 10.183033,
+      "calibrationMaxSeen": 4.965544,
       "exceedances": 0,
       "jointMonteCarloP": 0.0002,
       "monteCarloSE": 0.0002,
@@ -200,8 +273,10 @@
         0,
         0.000592
       ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
-      "proposalAcceptanceRate": 0.895451
+      "pilotAcceptanceRate": 0.895706,
+      "calibrationAcceptanceRate": 0.895522
     }
   ],
   "conclusion": "Contrast radial-preserving/angular-randomized and angle-preserving/radial-randomized nulls. A difference indicates whether the observed radial or angular marginal is sufficient to explain the cell-count statistic under the stated conditional models; neither null is asserted to be the true generating mechanism."
