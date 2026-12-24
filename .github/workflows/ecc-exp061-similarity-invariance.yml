@@ -1,0 +1,30 @@
+name: ECC EXP-061 Similarity Invariance Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  similarity-invariance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run similarity invariance audit
+        run: node scripts/exp061-similarity-invariance.mjs
+      - name: Upload reproducible outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp061-similarity-invariance
+          path: |
+            research/ecc-acceptance/results/exp-061-similarity-invariance.json
+            research/ecc-acceptance/reports/exp-061-similarity-invariance.md
+            research/ecc-gallery/data/exp-061-similarity-invariance.json
+            research/ecc-gallery/reports/exp-061-similarity-invariance.md
