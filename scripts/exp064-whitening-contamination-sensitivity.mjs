@@ -1,0 +1,41 @@
+// EXP-064: contamination sensitivity of covariance whitening on an unordered public point cloud.
+import fs from "node:fs"; import path from "node:path"; import {fileURLToPath} from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const fixture=JSON.parse(fs.readFileSync(path.join(root,"research/ecc-gallery/data/exp-005-public-background-cloud.json"),"utf8"));
+const profile=JSON.parse(fs.readFileSync(path.join(root,"research/ecc-gallery/data/renderer-profile-v1.json"),"utf8"));
+if(profile.profileId!=="sketch2-source-semantics-1440x900-v1")throw Error("profile mismatch");
+const div=BigInt(profile.quantization.divisorHex),uniq=new Map();
+for(const p of fixture.points){const x=BigInt(p.x)/div,y=BigInt(p.y)/div;uniq.set(x+","+y,[Number(x)/profile.domain.xMax,Number(y)/profile.domain.yMax]);}
+const base=[...uniq.values()];if(base.length!==2648)throw Error("unique point count mismatch");
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+function covariance(data){const mx=data.reduce((s,p)=>s+p[0],0)/data.length,my=data.reduce((s,p)=>s+p[1],0)/data.length;let xx=0,xy=0,yy=0;for(const [x,y] of data){const a=x-mx,b=y-my;xx+=a*a;xy+=a*b;yy+=b*b;}return {mx,my,xx:xx/data.length,xy:xy/data.length,yy:yy/data.length};}
+function whiten(data,fit){const tr=fit.xx+fit.yy,disc=Math.sqrt((fit.xx-fit.yy)**2+4*fit.xy*fit.xy),l1=(tr+disc)/2,l2=(tr-disc)/2;if(!(l2>1e-16))throw Error("singular covariance");const a=.5*Math.atan2(2*fit.xy,fit.xx-fit.yy),c=Math.cos(a),s=Math.sin(a),i1=1/Math.sqrt(l1),i2=1/Math.sqrt(l2);return data.map(([x,y])=>{const u=c*(x-fit.mx)+s*(y-fit.my),v=-s*(x-fit.mx)+c*(y-fit.my);return [c*u*i1-s*v*i2,s*u*i1+c*v*i2];});}
+function robustFit(data){const mx=median(data.map(p=>p[0])),my=median(data.map(p=>p[1])),sx=1.4826*median(data.map(p=>Math.abs(p[0]-mx)))||1,sy=1.4826*median(data.map(p=>Math.abs(p[1]-my)))||1;const scores=data.map((p,i)=>({i,d:Math.hypot((p[0]-mx)/sx,(p[1]-my)/sy)})).sort((a,b)=>a.d-b.d);const keep=scores.slice(0,Math.floor(data.length*.95)).map(v=>data[v.i]);return covariance(keep);}
+function spectrum(data){const polar=data.map(([x,y])=>({r:Math.hypot(x,y),t:Math.atan2(y,x)})),s=polar.map((p,i)=>({r:p.r,i})).sort((a,b)=>a.r-b.r),rank=new Float64Array(data.length);for(let i=0;i<s.length;){let j=i+1;while(j<s.length&&s[j].r===s[i].r)j++;const v=((i+j-1)/2+.5)/s.length-.5;for(let k=i;k<j;k++)rank[s[k].i]=v;i=j;}const h=[];for(let k=1;k<=8;k++){let c=0,z=0;for(let i=0;i<polar.length;i++){c+=rank[i]*Math.cos(k*polar[i].t);z+=rank[i]*Math.sin(k*polar[i].t);}h.push(4*(c*c+z*z)/polar.length);}return h;}
+const cleanRobust=spectrum(whiten(base,robustFit(base))),cleanClassical=spectrum(whiten(base,covariance(base)));
+function contaminated(rate){const count=Math.ceil(base.length*rate/(1-rate)),radii=base.map(p=>Math.hypot(p[0]-.5,p[1]-.5)).sort((a,b)=>a-b),radius=6*median(radii),out=[];for(let i=0;i<count;i++){const a=(i+.5)*Math.PI*(3-Math.sqrt(5));out.push([.5+radius*Math.cos(a),.5+radius*Math.sin(a)]);}return [...base,...out];}
+const rates=[.0025,.01,.02,.05],rows=rates.map(rate=>{const data=contaminated(rate),classical=spectrum(whiten(data,covariance(data))),robust=spectrum(whiten(data,robustFit(data))),delta=a=>Math.max(...a.map((v,i)=>Math.abs(v-cleanRobust[i])));return {contaminationRate:rate,addedPoints:data.length-base.length,totalPoints:data.length,classical:{dominantHarmonic:classical.indexOf(Math.max(...classical))+1,maxStatistic:Math.max(...classical),maxAbsSpectrumDeltaVsCleanRobust:delta(classical)},robust:{dominantHarmonic:robust.indexOf(Math.max(...robust))+1,maxStatistic:Math.max(...robust),maxAbsSpectrumDeltaVsCleanRobust:delta(robust)}};});
+const result={schema:"ecc-whitening-contamination-sensitivity/v1",experiment:"EXP-064",scope:"unordered public synthetic background point cloud plus explicitly synthetic contamination; no ordered trajectory or secret parameter analysis",source:{fixture:"exp-005-public-background-cloud.json",rawRecords:fixture.points.length,uniqueCoordinates:base.length,coordinateOrderUsed:false},method:{contamination:"deterministic quasi-uniform outliers at six times the median radius from the unit-square center",rates,estimators:["classical arithmetic-centroid covariance","robust coordinate median/MAD initialization with central 95% trimming for covariance fit"],statistic:"radial midranks paired with angular Fourier cross-moment, harmonics k=1..8",comparison:"maximum absolute harmonic-spectrum difference from clean robust-whitened baseline",pValues:false},baseline:{classical:cleanClassical,robust:cleanRobust,robustDominantHarmonic:cleanRobust.indexOf(Math.max(...cleanRobust))+1},results:rows,conclusion:"Descriptive contamination sensitivity only. The robust estimator is a candidate mitigation, not presumed superior; interpret measured deltas and dominant-harmonic changes from the completed run."};
+const report=`# EXP-064 · 协方差白化的离群污染敏感性
+
+## 目的
+检查少量远距离合成离群点是否显著改变白化后的无序点云统计谱，并比较经典协方差与一个明确限定的稳健协方差拟合方案。
+
+## 数据与方法
+- EXP-005 无序公开点云：${fixture.points.length} 条原始记录、${base.length} 个去重坐标。
+- 额外污染点完全由确定性规则合成，比例为 ${rates.map(x=>(x*100).toFixed(2)+"%").join("、")}；位置按准均匀角度分布，半径为原云中位半径的 6 倍。
+- 经典估计器：算术质心与全样本协方差。
+- 稳健估计器：坐标中位数/MAD 初始化，按稳健标准化距离保留中心 95% 点拟合协方差，再对白化后的全体点计算统计量。
+- 比较径向中秩—角度 Fourier 谱 k=1…8 与干净样本稳健白化基线的最大绝对差。不计算 p 值。
+
+## 结果
+本报告的具体数值由脚本运行生成；当前提交为待运行状态，不能把待运行值解释为实验结果。
+
+## 限制
+污染点是人为构造的压力测试，不代表真实采集错误分布。稳健估计器的 95% 截尾比例和污染半径属于预设参数；本实验只比较这组设定。结果不能证明点云生成机制，也不涉及任何秘密参数推断。
+`;
+fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"pending-actions-run"},null,2)+"\n");
+fs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"pending-actions-run"},null,2)+"\n");
+fs.writeFileSync(path.join(root,"research/ecc-acceptance/reports/exp-064-whitening-contamination-sensitivity.md"),report+"\n");
+fs.writeFileSync(path.join(root,"research/ecc-gallery/reports/exp-064-whitening-contamination-sensitivity.md"),report+"\n");
+console.log(JSON.stringify({fixtureRecords:fixture.points.length,unique:base.length,plannedRates:rates,baselineRobustDominantHarmonic:result.baseline.robustDominantHarmonic,outputs:"4 pending result/report files"},null,2));
