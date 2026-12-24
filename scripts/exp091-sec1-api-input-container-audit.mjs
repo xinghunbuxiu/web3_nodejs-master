@@ -42,12 +42,12 @@ const rows=fixtures.map(f=>{
   let rawApiAccepted=false,guardedApiAccepted=false,rawError=null,rawOutput=null,guardedOutput=null;
   try{
     const arg=typeof f.input==="string"?f.input:f.input;
-    SigningKey.computePublicKey(arg,true);
+    rawOutput=SigningKey.computePublicKey(arg,true);
     rawApiAccepted=true;
   }catch(e){rawError=e.message;}
   if(guard.accepted){
     try{
-      SigningKey.computePublicKey("0x"+guard.bytes.toString("hex"),true);
+      guardedOutput=SigningKey.computePublicKey("0x"+guard.bytes.toString("hex"),true);
       guardedApiAccepted=true;
     }catch{}
   }
