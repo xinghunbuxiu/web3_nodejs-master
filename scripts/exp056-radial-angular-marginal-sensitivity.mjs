@@ -77,7 +77,7 @@ function run(model,target,seed){
   if(conclusive){for(let k=0;k<SIMS;k++){const c=cells(sample(calibrationRandom,model,calibrationStats),target.B,target.S);let m=0;for(const j of usable)m=Math.max(m,Math.abs((c[j]-mean[j])/sd[j]));if(m>=observedMax)exceed++;calibrationMaxSeen=Math.max(calibrationMaxSeen,m);}}
   const p=conclusive?(1+exceed)/(SIMS+1):null,se=conclusive?Math.sqrt(p*(1-p)/(SIMS+1)):null;
   return {model,radialBands:target.B,angularSectors:target.S,priorEXP053P:target.priorP,seed:"0x"+seed.toString(16),
-    pilotSimulations:SIMS,calibrationSimulations:SIMS,simulations:SIMS*2,zeroVarianceCells,usableCells:usable.length,observedZeroVarianceMismatches,
+    pilotSimulations:SIMS,calibrationSimulations:SIMS,simulations:SIMS,totalSimulations:SIMS*2,zeroVarianceCells,usableCells:usable.length,observedZeroVarianceMismatches,
     maxAbsStandardScore:observedMax===null?null:Number(observedMax.toFixed(6)),calibrationMaxSeen:Number(calibrationMaxSeen.toFixed(6)),
     exceedances:conclusive?exceed:null,jointMonteCarloP:p===null?null:Number(p.toFixed(6)),monteCarloSE:se===null?null:Number(se.toFixed(6)),
     approx95CI:se===null?null:[Number(Math.max(0,p-1.96*se).toFixed(6)),Number(Math.min(1,p+1.96*se).toFixed(6))],
@@ -94,7 +94,7 @@ const result={
  source:{fixture:"exp-005-public-background-cloud.json",rawRecords:fixture.points.length,uniqueCoordinates:N,profileId:profile.profileId,coordinateOrderUsed:false},
  geometry:{anchorId:"bounds-center",anchor,maxObservedRadius:maxR,bounds},
  method:{
-  pilotSimulationsPerSeed:SIMS,independentCalibrationSimulationsPerSeed:SIMS,totalSimulationsPerCase:SIMS*2,seeds:seeds.map(x=>"0x"+x.toString(16)),
+  simulationsPerSeed:SIMS,pilotSimulationsPerSeed:SIMS,independentCalibrationSimulationsPerSeed:SIMS,totalSimulationsPerCase:SIMS*2,seeds:seeds.map(x=>"0x"+x.toString(16)),
   configurations:targets,models:[
    {id:models[0],description:"Resample observed empirical radii with replacement; draw independent uniform angles; reject samples outside the fixed observed rectangle."},
    {id:models[1],description:"Resample observed empirical angles with replacement; draw independent radii from the observed empirical radial distribution; reject samples outside the fixed observed rectangle."}
@@ -107,7 +107,7 @@ const result={
  results,
  conclusion:"Contrast radial-preserving/angular-randomized and angle-preserving/radial-randomized nulls. A difference indicates whether the observed radial or angular marginal is sufficient to explain the cell-count statistic under the stated conditional models; neither null is asserted to be the true generating mechanism."
 };
-if(results.length!==8||results.some(x=>x.simulations!==SIMS*2||x.pilotSimulations!==SIMS||x.calibrationSimulations!==SIMS||x.observedCellTotal!==N||x.usableCells+x.zeroVarianceCells!==x.radialBands*x.angularSectors||(x.status==="calibrated"&&(!Number.isFinite(x.jointMonteCarloP)||x.jointMonteCarloP<0||x.jointMonteCarloP>1))||(x.status!=="calibrated"&&x.jointMonteCarloP!==null)))throw Error("EXP-056 independent-calibration acceptance failed");
+if(results.length!==8||results.some(x=>x.simulations!==SIMS||x.totalSimulations!==SIMS*2||x.pilotSimulations!==SIMS||x.calibrationSimulations!==SIMS||x.observedCellTotal!==N||x.usableCells+x.zeroVarianceCells!==x.radialBands*x.angularSectors||(x.status==="calibrated"&&(!Number.isFinite(x.jointMonteCarloP)||x.jointMonteCarloP<0||x.jointMonteCarloP>1))||(x.status!=="calibrated"&&x.jointMonteCarloP!==null)))throw Error("EXP-056 independent-calibration acceptance failed");
 const json=JSON.stringify(result,null,2)+"\n";
 for(const file of ["research/ecc-acceptance/results/exp-056-radial-angular-marginal-sensitivity.json","research/ecc-gallery/data/exp-056-radial-angular-marginal-sensitivity.json"]){
  const p=path.join(root,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,json);
@@ -119,7 +119,7 @@ const report=`# EXP-056 · 径向与角度边际敏感性分析
 仅使用 EXP-005 无序公开合成背景点云：原始记录 ${fixture.points.length}，量化去重后 ${N} 点。不读取或使用有序状态序列、秘密标量或秘密索引。
 
 ## 设计
-固定包围盒中心锚点、观测最大半径、观测矩形支持域，以及 EXP-053 的 5×32、8×8 两个配置。每个模型、配置、种子运行 ${SIMS.toLocaleString()} 次。
+固定包围盒中心锚点、观测最大半径、观测矩形支持域，以及 EXP-053 的 5×32、8×8 两个配置。每个模型、配置、种子使用 ${SIMS.toLocaleString()} 次独立 pilot 模拟和 ${SIMS.toLocaleString()} 次独立 calibration 模拟，合计 ${(SIMS*2).toLocaleString()} 次。
 
 ## 两个条件零假设
 1. **保留径向边际、随机化角度**：有放回抽取观测半径，角度独立均匀抽取；矩形外样本拒绝。
