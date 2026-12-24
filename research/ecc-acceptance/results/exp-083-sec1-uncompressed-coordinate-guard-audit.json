@@ -1,0 +1,135 @@
+{
+  "schema": "ecc-sec1-uncompressed-coordinate-guard-audit/v1",
+  "experiment": "EXP-083",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "defensive SEC1 uncompressed public-key byte validation before parser invocation",
+  "encoding": {
+    "length": 65,
+    "prefix": "0x04",
+    "coordinates": "32-byte big-endian x || 32-byte big-endian y",
+    "coordinateRule": "0 <= x,y < p"
+  },
+  "checks": {
+    "allCanonicalUncompressedFixturesPassGuardAndBothLibraries": true,
+    "allMalformedFixturesRejectedByGuard": true,
+    "nativeVerifierRejectsAllMalformedFixtures": true,
+    "xAndYFieldBoundsCheckedIndependently": true,
+    "malformedFixtureCoverage": true
+  },
+  "validResults": [
+    {
+      "name": "public-fixture-1",
+      "guardAccepted": true,
+      "guardReason": null,
+      "expectedGuardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "parsedX": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "parsedY": "483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+    },
+    {
+      "name": "public-fixture-2",
+      "guardAccepted": true,
+      "guardReason": null,
+      "expectedGuardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "parsedX": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "parsedY": "1ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+    },
+    {
+      "name": "public-fixture-3",
+      "guardAccepted": true,
+      "guardReason": null,
+      "expectedGuardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "parsedX": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "parsedY": "388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+    }
+  ],
+  "malformedResults": [
+    {
+      "name": "x-equals-p",
+      "guardAccepted": false,
+      "guardReason": "x-out-of-field",
+      "expectedGuardReason": "x-out-of-field",
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "parsedX": "0",
+      "parsedY": "1"
+    },
+    {
+      "name": "x-equals-p-plus-one",
+      "guardAccepted": false,
+      "guardReason": "x-out-of-field",
+      "expectedGuardReason": "x-out-of-field",
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "parsedX": "1",
+      "parsedY": "1"
+    },
+    {
+      "name": "y-equals-p",
+      "guardAccepted": false,
+      "guardReason": "y-out-of-field",
+      "expectedGuardReason": "y-out-of-field",
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "parsedX": "1",
+      "parsedY": "0"
+    },
+    {
+      "name": "y-equals-p-plus-one",
+      "guardAccepted": false,
+      "guardReason": "y-out-of-field",
+      "expectedGuardReason": "y-out-of-field",
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "parsedX": "1",
+      "parsedY": "1"
+    },
+    {
+      "name": "wrong-prefix",
+      "guardAccepted": false,
+      "guardReason": "prefix",
+      "expectedGuardReason": "prefix",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null
+    },
+    {
+      "name": "short-input",
+      "guardAccepted": false,
+      "guardReason": "length",
+      "expectedGuardReason": "length",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null
+    },
+    {
+      "name": "long-input",
+      "guardAccepted": false,
+      "guardReason": "length",
+      "expectedGuardReason": "length",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null
+    }
+  ],
+  "note": "Guard acceptance establishes only SEC1 shape and coordinate field bounds; it does not establish curve membership. Parser behavior is recorded separately and is not treated as the guard oracle."
+}
