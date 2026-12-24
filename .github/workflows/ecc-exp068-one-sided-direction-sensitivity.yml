@@ -1,0 +1,41 @@
+name: ECC EXP-068 One-Sided Direction Sensitivity
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/ecc-exp068-one-sided-direction-sensitivity.yml
+      - scripts/exp068-one-sided-direction-sensitivity.mjs
+      - research/ecc-gallery/data/exp-005-public-background-cloud.json
+      - research/ecc-gallery/data/renderer-profile-v1.json
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exp068:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run EXP-068
+        run: node scripts/exp068-one-sided-direction-sensitivity.mjs
+      - name: Commit generated results
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-068-one-sided-direction-sensitivity.json research/ecc-gallery/data/exp-068-one-sided-direction-sensitivity.json research/ecc-acceptance/reports/exp-068-one-sided-direction-sensitivity.md research/ecc-gallery/reports/exp-068-one-sided-direction-sensitivity.md
+          git commit -m "Record EXP-068 one-sided direction results [skip ci]" || echo "No generated changes"
+          git push origin HEAD:research/ecc-math-validation
+      - name: Upload acceptance results
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecc-exp068-one-sided-direction-sensitivity
+          path: |
+            research/ecc-acceptance/results/exp-068-one-sided-direction-sensitivity.json
+            research/ecc-gallery/data/exp-068-one-sided-direction-sensitivity.json
+            research/ecc-acceptance/reports/exp-068-one-sided-direction-sensitivity.md
+            research/ecc-gallery/reports/exp-068-one-sided-direction-sensitivity.md
