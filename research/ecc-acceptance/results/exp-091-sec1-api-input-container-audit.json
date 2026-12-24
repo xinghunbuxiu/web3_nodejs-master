@@ -1,0 +1,151 @@
+{
+  "schema": "ecc-sec1-api-input-container-audit/v1",
+  "experiment": "EXP-091",
+  "status": "complete",
+  "implementation": "ethers v6 SigningKey.computePublicKey; secp256k1 public synthetic fixtures",
+  "scope": "public synthetic SEC1 encodings; container normalization and strict input guard only",
+  "fixtureCount": 12,
+  "checks": {
+    "allCanonicalContainersAccepted": true,
+    "canonicalContainersProduceIdenticalPublicKey": true,
+    "malformedHexRejectedBeforeApi": true,
+    "unsupportedContainersRejected": true,
+    "truncatedTypedArrayRejectedBeforeDispatch": true,
+    "fixtureMatrixComplete": true
+  },
+  "results": [
+    {
+      "name": "compressed-hex",
+      "inputType": "hex-string",
+      "expected": true,
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "guardedApiAccepted": true,
+      "outputsMatch": true,
+      "rawError": null
+    },
+    {
+      "name": "compressed-buffer",
+      "inputType": "buffer",
+      "expected": true,
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "guardedApiAccepted": true,
+      "outputsMatch": true,
+      "rawError": null
+    },
+    {
+      "name": "compressed-uint8array",
+      "inputType": "uint8array",
+      "expected": true,
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "guardedApiAccepted": true,
+      "outputsMatch": true,
+      "rawError": null
+    },
+    {
+      "name": "uncompressed-hex",
+      "inputType": "hex-string",
+      "expected": true,
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "guardedApiAccepted": true,
+      "outputsMatch": true,
+      "rawError": null
+    },
+    {
+      "name": "uncompressed-buffer",
+      "inputType": "buffer",
+      "expected": true,
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "guardedApiAccepted": true,
+      "outputsMatch": true,
+      "rawError": null
+    },
+    {
+      "name": "uncompressed-uint8array",
+      "inputType": "uint8array",
+      "expected": true,
+      "rawApiAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "guardedApiAccepted": true,
+      "outputsMatch": true,
+      "rawError": null
+    },
+    {
+      "name": "hex-without-prefix",
+      "inputType": "hex-string",
+      "expected": false,
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "unsupported-or-malformed-container",
+      "guardedApiAccepted": false,
+      "outputsMatch": false,
+      "rawError": "invalid BytesLike value (argument=\"key\", value=\"0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\", code=INVALID_ARGUMENT, version=6.13.5)"
+    },
+    {
+      "name": "odd-length-hex",
+      "inputType": "hex-string",
+      "expected": false,
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "unsupported-or-malformed-container",
+      "guardedApiAccepted": false,
+      "outputsMatch": false,
+      "rawError": "invalid BytesLike value (argument=\"key\", value=\"0x0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179\", code=INVALID_ARGUMENT, version=6.13.5)"
+    },
+    {
+      "name": "invalid-hex-character",
+      "inputType": "hex-string",
+      "expected": false,
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "unsupported-or-malformed-container",
+      "guardedApiAccepted": false,
+      "outputsMatch": false,
+      "rawError": "invalid BytesLike value (argument=\"key\", value=\"0x0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817zz\", code=INVALID_ARGUMENT, version=6.13.5)"
+    },
+    {
+      "name": "data-view",
+      "inputType": "data-view",
+      "expected": false,
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "unsupported-or-malformed-container",
+      "guardedApiAccepted": false,
+      "outputsMatch": false,
+      "rawError": "invalid BytesLike value (argument=\"key\", value={  }, code=INVALID_ARGUMENT, version=6.13.5)"
+    },
+    {
+      "name": "number-array",
+      "inputType": "array",
+      "expected": false,
+      "rawApiAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "unsupported-or-malformed-container",
+      "guardedApiAccepted": false,
+      "outputsMatch": false,
+      "rawError": "invalid BytesLike value (argument=\"key\", value=[ 2, 121, 190, 102, 126, 249, 220, 187, 172, 85, 160, 98, 149, 206, 135, 11, 7, 2, 155, 252, 219, 45, 206, 40, 217, 89, 242, 129, 91, 22, 248, 23, 152 ], code=INVALID_ARGUMENT, version=6.13.5)"
+    },
+    {
+      "name": "truncated-32-byte-uint8array",
+      "inputType": "uint8array",
+      "expected": false,
+      "rawApiAccepted": true,
+      "guardAccepted": false,
+      "guardReason": "noncanonical-sec1-shape",
+      "guardedApiAccepted": false,
+      "outputsMatch": false,
+      "rawError": null
+    }
+  ],
+  "note": "Buffer, Uint8Array and prefixed hex are normalized to the same SEC1 byte sequence. DataView, arrays, malformed hex and noncanonical lengths are rejected before API dispatch. Acceptance is input-shape validation, not proof of curve membership."
+}
