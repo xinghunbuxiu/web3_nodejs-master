@@ -1,0 +1,2294 @@
+{
+  "schema": "ecc-secp256k1-public-group-invariants/v1",
+  "experiment": "EXP-075",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "unordered public synthetic point fixtures; forward group-law invariants only; no secret recovery or ordered trajectory analysis",
+  "implementations": [
+    "elliptic",
+    "secp256k1 public point fixtures",
+    "independent affine arithmetic"
+  ],
+  "fixtureCount": 6,
+  "pairCases": 36,
+  "tripleCases": 216,
+  "inverseCases": 6,
+  "checks": {
+    "allPairCommutativity": true,
+    "allPairImplementationsAgree": true,
+    "allPairResultsOnCurve": true,
+    "allTripleAssociativity": true,
+    "ellipticAssociativityAgrees": true,
+    "allTripleResultsOnCurve": true,
+    "allInversePairsCancel": true,
+    "allNegationsOnCurve": true,
+    "bothIdentityLaws": true
+  },
+  "details": {
+    "pairCommutativity": [
+      {
+        "left": 1,
+        "right": 1,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 3,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 5,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 7,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 11,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 1,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 2,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 5,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 7,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 11,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 1,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 2,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 3,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 5,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 7,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 11,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 1,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 2,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 3,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 5,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 7,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 11,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 1,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 2,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 3,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 5,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 7,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 11,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 11,
+        "right": 1,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 11,
+        "right": 2,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 11,
+        "right": 3,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 11,
+        "right": 5,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 11,
+        "right": 7,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      },
+      {
+        "left": 11,
+        "right": 11,
+        "commutative": true,
+        "ellipticMatchesIndependent": true,
+        "resultOnCurve": true
+      }
+    ],
+    "tripleAssociativity": [
+      {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 11,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 11,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 11,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 11,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 11,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 1,
+        "b": 11,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 11,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 11,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 11,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 11,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 11,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 2,
+        "b": 11,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 2,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 11,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 11,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 11,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 11,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 11,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 3,
+        "b": 11,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 1,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 2,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 3,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 5,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 7,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 7,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 7,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 7,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 7,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 7,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 5,
+        "b": 11,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 1,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 2,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 2,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 2,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 2,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 2,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 2,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 3,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 3,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 3,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 3,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 3,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 3,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 5,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 5,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 5,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 5,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 5,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 5,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 7,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 7,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 7,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 7,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 7,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 7,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 11,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 11,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 11,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 11,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 11,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 7,
+        "b": 11,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 1,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 1,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 1,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 1,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 1,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 1,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 2,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 2,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 2,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 2,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 2,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 2,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 3,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 3,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 3,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 3,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 3,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 3,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 5,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 5,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 5,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 5,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 5,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 5,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 7,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 7,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 7,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 7,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 7,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 7,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 11,
+        "c": 1,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 11,
+        "c": 2,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 11,
+        "c": 3,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 11,
+        "c": 5,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 11,
+        "c": 7,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      },
+      {
+        "a": 11,
+        "b": 11,
+        "c": 11,
+        "associative": true,
+        "ellipticAssociative": true,
+        "independentMatchesElliptic": true,
+        "resultOnCurve": true
+      }
+    ],
+    "inverses": [
+      {
+        "point": 1,
+        "inverseCancelsToInfinity": true,
+        "negationOnCurve": true
+      },
+      {
+        "point": 2,
+        "inverseCancelsToInfinity": true,
+        "negationOnCurve": true
+      },
+      {
+        "point": 3,
+        "inverseCancelsToInfinity": true,
+        "negationOnCurve": true
+      },
+      {
+        "point": 5,
+        "inverseCancelsToInfinity": true,
+        "negationOnCurve": true
+      },
+      {
+        "point": 7,
+        "inverseCancelsToInfinity": true,
+        "negationOnCurve": true
+      },
+      {
+        "point": 11,
+        "inverseCancelsToInfinity": true,
+        "negationOnCurve": true
+      }
+    ],
+    "identities": [
+      {
+        "point": 1,
+        "leftIdentity": true,
+        "rightIdentity": true
+      },
+      {
+        "point": 2,
+        "leftIdentity": true,
+        "rightIdentity": true
+      },
+      {
+        "point": 3,
+        "leftIdentity": true,
+        "rightIdentity": true
+      },
+      {
+        "point": 5,
+        "leftIdentity": true,
+        "rightIdentity": true
+      },
+      {
+        "point": 7,
+        "leftIdentity": true,
+        "rightIdentity": true
+      },
+      {
+        "point": 11,
+        "leftIdentity": true,
+        "rightIdentity": true
+      }
+    ]
+  },
+  "note": "Small fixture labels are used only to instantiate public test points; this audit evaluates algebraic invariants on public points and does not infer any hidden scalar."
+}
