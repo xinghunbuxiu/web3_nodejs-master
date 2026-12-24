@@ -1,0 +1,185 @@
+{
+  "schema": "ecc-covariance-whitening-affine-stability/v1",
+  "experiment": "EXP-063",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory or secret parameter analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "normalization": "center by arithmetic centroid and apply symmetric inverse-square-root covariance whitening",
+    "statistic": "radial midranks and angular Fourier cross-moment harmonics k=1..8 on whitened points",
+    "tolerance": 1e-8,
+    "transforms": [
+      "baseline",
+      "translation",
+      "rotation_37deg",
+      "uniform_scale_3",
+      "anisotropic_x2",
+      "anisotropic_y0_5",
+      "shear_x_from_y",
+      "affine_mix"
+    ],
+    "permutationOrPValues": false
+  },
+  "baseline": {
+    "dominantHarmonic": 4,
+    "harmonics": [
+      0.050649329,
+      0.16383384,
+      0.174260281,
+      38.81124625,
+      0.164769349,
+      0.066572088,
+      0.072113742,
+      7.579813642
+    ]
+  },
+  "results": [
+    {
+      "transform": "baseline",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 0,
+      "pass": true
+    },
+    {
+      "transform": "translation",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 2.007283e-12,
+      "pass": true
+    },
+    {
+      "transform": "rotation_37deg",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 3.241851e-13,
+      "pass": true
+    },
+    {
+      "transform": "uniform_scale_3",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 4.041212e-13,
+      "pass": true
+    },
+    {
+      "transform": "anisotropic_x2",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 4.263256e-14,
+      "pass": true
+    },
+    {
+      "transform": "anisotropic_y0_5",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 4.263256e-14,
+      "pass": true
+    },
+    {
+      "transform": "shear_x_from_y",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 4.103384e-13,
+      "pass": true
+    },
+    {
+      "transform": "affine_mix",
+      "harmonics": [
+        0.050649329,
+        0.16383384,
+        0.174260281,
+        38.81124625,
+        0.164769349,
+        0.066572088,
+        0.072113742,
+        7.579813642
+      ],
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.81124625,
+      "maxAbsDifference": 2.078338e-13,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "tests": 8,
+    "passed": 8,
+    "maxAbsDifference": 2.007283e-12
+  },
+  "conclusion": "For this finite cloud, covariance whitening makes the tested radial-rank/angular harmonic spectrum numerically stable across the listed nonsingular affine transformations, up to orthogonal ambiguity. This is a normalization property, not evidence of a unique generating process."
+}
