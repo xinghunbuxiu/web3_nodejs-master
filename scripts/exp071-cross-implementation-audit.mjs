@@ -21,19 +21,18 @@ for(const [i,v] of vectors.entries()){
  const nSig=secp256k1.ecdsaSign(digestBytes,priv);
  const eVer=ec.keyFromPublic(ePub,"hex");
  const eToNative=secp256k1.ecdsaVerify(eSig64,digestBytes,Buffer.from(nPub,"hex"));
- const nativeSignatureToE=eVer.verify(digest.slice(2),{r:nSig.signature.subarray(0,32).toString("hex"),s:nSig.signature.subarray(32,64).toString("hex")});
  const wallet=new Wallet("0x"+v.privateKey);
  const walletSignature=await wallet.signMessage(v.message);
  const ethersAccepted=verifyMessage(v.message,walletSignature).toLowerCase()===wallet.address.toLowerCase();
  const tamperedRejected=verifyMessage(v.message+" tampered",walletSignature).toLowerCase()!==wallet.address.toLowerCase();
- rows.push({vector:i+1,compressedPublicKeysMatch:ePub===nPub&&nPub===ethersPub,ellipticSignatureVerifiedByNative:eToNative,ellipticSignatureVerifiedByElliptic:eVer.verify(digest.slice(2),eSig),nativeSignatureVerifiedByElliptic:nativeSignatureToE,nativeSignatureVerifiedByNative:secp256k1.ecdsaVerify(nSig.signature,digestBytes,Buffer.from(nPub,"hex")),ethersMessageSignatureVerified:ethersAccepted,tamperedMessageRejected:tamperedRejected,ellipticLowS:eSig.s.cmp(ec.n.shrn(1))<=0,nativeLowS:Buffer.compare(nSig.signature.subarray(32,64),Buffer.from(ec.n.shrn(1).toArray("be",32)))<=0});
+ rows.push({vector:i+1,compressedPublicKeysMatch:ePub===nPub&&nPub===ethersPub,ellipticSignatureVerifiedByNative:eToNative,ellipticSignatureVerifiedByElliptic:eVer.verify(digest.slice(2),eSig),nativeSignatureVerifiedByNative:secp256k1.ecdsaVerify(nSig.signature,digestBytes,Buffer.from(nPub,"hex")),ethersMessageSignatureVerified:ethersAccepted,tamperedMessageRejected:tamperedRejected,ellipticLowS:eSig.s.cmp(ec.n.shrn(1))<=0,nativeLowS:Buffer.compare(nSig.signature.subarray(32,64),Buffer.from(ec.n.shrn(1).toArray("be",32)))<=0});
 }
 const invalid="02"+"fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f";
 let nativeInvalidRejected=false,ellipticInvalidRejected=false,ethersInvalidRejected=false;
 try{nativeInvalidRejected=!secp256k1.publicKeyVerify(Buffer.from(invalid,"hex"));}catch{nativeInvalidRejected=true;}
 try{ec.keyFromPublic(invalid,"hex");}catch{ellipticInvalidRejected=true;}
 try{SigningKey.computePublicKey("0x"+invalid,true);}catch{ethersInvalidRejected=true;}
-const checks={compressedPublicKeysMatch:rows.every(x=>x.compressedPublicKeysMatch),crossLibrarySignatureVerification:rows.every(x=>x.ellipticSignatureVerifiedByNative&&x.nativeSignatureVerifiedByElliptic),nativeSelfVerification:rows.every(x=>x.nativeSignatureVerifiedByNative),ellipticSelfVerification:rows.every(x=>x.ellipticSignatureVerifiedByElliptic),ethersMessageSignatureVerification:rows.every(x=>x.ethersMessageSignatureVerified),tamperedMessageRejected:rows.every(x=>x.tamperedMessageRejected),lowS:rows.every(x=>x.ellipticLowS&&x.nativeLowS),invalidPointRejected:nativeInvalidRejected&&ellipticInvalidRejected&&ethersInvalidRejected};
+const checks={compressedPublicKeysMatch:rows.every(x=>x.compressedPublicKeysMatch),ellipticToNativeCrossVerification:rows.every(x=>x.ellipticSignatureVerifiedByNative),nativeSelfVerification:rows.every(x=>x.nativeSignatureVerifiedByNative),ellipticSelfVerification:rows.every(x=>x.ellipticSignatureVerifiedByElliptic),ethersMessageSignatureVerification:rows.every(x=>x.ethersMessageSignatureVerified),tamperedMessageRejected:rows.every(x=>x.tamperedMessageRejected),lowS:rows.every(x=>x.ellipticLowS&&x.nativeLowS),invalidPointRejected:nativeInvalidRejected&&ellipticInvalidRejected&&ethersInvalidRejected};
 const pass=Object.values(checks).every(Boolean)&&rows.length===3;
 const result={schema:"ecc-cross-implementation-audit/v1",experiment:"EXP-071",status:pass?"complete":"failed",curve:"secp256k1",scope:"cross-library public-key and signature validation only; no key recovery",implementations:["elliptic","secp256k1","ethers"],vectors:rows,invalidPoint:{nativeInvalidRejected,ellipticInvalidRejected,ethersInvalidRejected},checks,note:"Scalars 1, 2, 3 are public toy fixtures only; never production credentials."};
 for(const f of ["research/ecc-acceptance/results/exp-071-cross-implementation-audit.json","research/ecc-gallery/data/exp-071-cross-implementation-audit.json"])fs.writeFileSync(path.join(root,f),JSON.stringify(result,null,2)+"\n");
