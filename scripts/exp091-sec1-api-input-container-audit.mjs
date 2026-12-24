@@ -39,7 +39,7 @@ const fixtures=[
 ];
 const rows=fixtures.map(f=>{
   const guard=strictGuard(f.input);
-  let rawApiAccepted=false,guardedApiAccepted=false,rawError=null;
+  let rawApiAccepted=false,guardedApiAccepted=false,rawError=null,rawOutput=null,guardedOutput=null;
   try{
     const arg=typeof f.input==="string"?f.input:f.input;
     SigningKey.computePublicKey(arg,true);
@@ -51,12 +51,12 @@ const rows=fixtures.map(f=>{
       guardedApiAccepted=true;
     }catch{}
   }
-  return {name:f.name,inputType:typeof f.input==="string"?"hex-string":Buffer.isBuffer(f.input)?"buffer":f.input instanceof Uint8Array?"uint8array":f.input instanceof DataView?"data-view":"array",expected:f.expected,rawApiAccepted,guardAccepted:guard.accepted,guardReason:guard.reason,guardedApiAccepted,rawError};
+  return {name:f.name,inputType:typeof f.input==="string"?"hex-string":Buffer.isBuffer(f.input)?"buffer":f.input instanceof Uint8Array?"uint8array":f.input instanceof DataView?"data-view":"array",expected:f.expected,rawApiAccepted,guardAccepted:guard.accepted,guardReason:guard.reason,guardedApiAccepted,outputsMatch:rawOutput!==null&&guardedOutput!==null&&rawOutput.toLowerCase()===guardedOutput.toLowerCase(),rawError};
 });
 const valid=rows.filter(x=>x.expected),invalid=rows.filter(x=>!x.expected);
 const checks={
   allCanonicalContainersAccepted:valid.length===6&&valid.every(x=>x.guardAccepted&&x.guardedApiAccepted),
-  canonicalContainersProduceIdenticalPublicKey:valid.every(x=>x.rawApiAccepted),
+  canonicalContainersProduceIdenticalPublicKey:valid.every(x=>x.rawApiAccepted&&x.outputsMatch),
   malformedHexRejectedBeforeApi:rows.filter(x=>x.name.includes("hex-")||x.name==="hex-without-prefix").every(x=>!x.guardAccepted&&!x.guardedApiAccepted),
   unsupportedContainersRejected:rows.filter(x=>["data-view","number-array"].includes(x.name)).every(x=>!x.guardAccepted&&!x.guardedApiAccepted),
   truncatedTypedArrayRejectedBeforeDispatch:rows.find(x=>x.name==="truncated-32-byte-uint8array")?.guardAccepted===false,
