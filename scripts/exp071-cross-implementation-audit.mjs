@@ -21,7 +21,6 @@ for(const [i,v] of vectors.entries()){
  const nSig=secp256k1.ecdsaSign(digestBytes,priv);
  const eVer=ec.keyFromPublic(ePub,"hex");
  const eToNative=secp256k1.ecdsaVerify(eSig64,digestBytes,Buffer.from(nPub,"hex"));
- const nativeToE=eVer.verify(digest.slice(2),{r:ec.keyFromPrivate(v.privateKey,"hex").getPrivate().constructor(eSig.r),s:ec.keyFromPrivate(v.privateKey,"hex").getPrivate().constructor(eSig.s)});
  const nativeSignatureToE=eVer.verify(digest.slice(2),{r:eKey.getPrivate().constructor(nSig.signature.subarray(0,32).toString("hex"),16),s:eKey.getPrivate().constructor(nSig.signature.subarray(32,64).toString("hex"),16)});
  const wallet=new Wallet("0x"+v.privateKey);
  const walletSignature=await wallet.signMessage(v.message);
