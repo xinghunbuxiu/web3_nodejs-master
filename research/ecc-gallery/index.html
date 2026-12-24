@@ -100,6 +100,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp095"><span class="num">95</span><span><strong>坐标度量选择与轨迹观感</strong><small>欧氏距离 / 环面距离 / 有限域最短差</small></span></button>
 <button class="nav" data-id="exp096"><span class="num">96</span><span><strong>群映射方向场与位移分布</strong><small>8 个公开点 / 单次二分 / 环面位移向量</small></span></button>
 <button class="nav" data-id="exp097"><span class="num">97</span><span><strong>方向场的坐标变换稳定性</strong><small>平移 / 旋转 / 镜像 / 缩放 / 剪切</small></span></button>
+<button class="nav" data-id="exp098"><span class="num">98</span><span><strong>群二分的有限集加法关系保持</strong><small>关系计数 / 点集双射 / 反倍验证</small></span></button>
 </div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
@@ -1290,6 +1291,39 @@ status.textContent=all&&algebra?"PASS · 6 点合法 / 群关系保持":"FAIL";d
 <li>本实验是固定小样本的坐标敏感性测试，不能据此推断整个群的方向分布。</li>
 </ul>
 <div class="tag">Python 独立有限域计算：PASS（8/8）</div><div class="tag">连续二分轨迹：未生成</div>
+</div>
+</section>
+<section class="experiment" id="exp098">
+<div class="panel">
+<h3>实验 98 · 群二分的有限集加法关系保持</h3>
+<p>取 12 个确定性公开点 S={kG | k∈{1,2,3,5,7,11,13,17,19,23,29,31}}。对每个点只施加一次群二分 D(P)=[(n+1)/2]P，得到映射点集 T=D(S)。比较 S 与 T 的有限集加法关系统计，不构造连续二分序列。</p>
+<div class="callout">理论预期：D 是 secp256k1 群自同构，故 D(A+B)=D(A)+D(B)，且 D 为双射。因此 S 中满足 A+B∈S 的关系，与 T 中对应关系一一对应。此实验检验有限样本实现是否符合该定理。</div>
+</div>
+<div class="panel">
+<h3>实测关系计数</h3>
+<table><thead><tr><th>指标</th><th>原始集合 S</th><th>二分集合 T</th><th>是否一致</th></tr></thead><tbody>
+<tr><td>点集大小</td><td>12</td><td>12</td><td>是</td></tr>
+<tr><td>两两不同点之和仍落在集合内（无序对）</td><td>6</td><td>6</td><td>是</td></tr>
+<tr><td>有序加法关系 a+b∈集合（允许重复）</td><td>13</td><td>13</td><td>是</td></tr>
+<tr><td>不同无序点对和的数量</td><td>38</td><td>38</td><td>是</td></tr>
+<tr><td>点对和碰撞超额数</td><td>28</td><td>28</td><td>是</td></tr>
+</tbody></table>
+</div>
+<div class="panel">
+<h3>实现校验</h3>
+<ul>
+<li>输入点曲线成员资格：12/12 PASS。</li>
+<li>映射点曲线成员资格：12/12 PASS。</li>
+<li>反倍验证 2D(P)=P：12/12 PASS。</li>
+<li>输入集合与映射集合均无重复点；点集基数保持 12。</li>
+</ul>
+<div class="tag">Python 独立 secp256k1 有限域实现：PASS</div>
+<div class="tag">有限集关系计数：一致</div>
+</div>
+<div class="panel">
+<h3>结论与边界</h3>
+<p>本次 12 点样本中，群二分前后的加法关系计数完全一致，与群自同构定理相符。更重要的是，这不是“点的坐标看起来相似”，而是由群运算定义保证的代数关系保持。</p>
+<p>该结果不能说明仿射距离、方向、协方差等几何量保持不变；也不能从这些计数反推出未知标量。实验只验证已知公开点集合上的单次映射及其有限关系统计。</p>
 </div>
 </section>
 </body></html>
