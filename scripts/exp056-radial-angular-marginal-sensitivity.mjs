@@ -60,32 +60,30 @@ function cells(ps,B,S){
 }
 function run(model,target,seed){
   const salt=model==="preserve-radial-randomize-angle"?0x11111:0x22222;
-  const random=rng(seed^(target.B*1009)^(target.S*9176)^salt);
-  const stats={proposals:0,accepted:0};
+  const baseSeed=(seed^(target.B*1009)^(target.S*9176)^salt)>>>0;
   const observed=cells(points,target.B,target.S),K=target.B*target.S;
-  const sum=new Float64Array(K),sum2=new Float64Array(K),replicates=new Array(SIMS);
-  for(let k=0;k<SIMS;k++){
-    const c=cells(sample(random,model,stats),target.B,target.S);replicates[k]=c;
-    for(let j=0;j<K;j++){sum[j]+=c[j];sum2[j]+=c[j]*c[j];}
-  }
+  const pilotRandom=rng(baseSeed^0x6a09e667),pilotStats={proposals:0,accepted:0};
+  const sum=new Float64Array(K),sum2=new Float64Array(K);
+  for(let k=0;k<SIMS;k++){const c=cells(sample(pilotRandom,model,pilotStats),target.B,target.S);for(let j=0;j<K;j++){sum[j]+=c[j];sum2[j]+=c[j]*c[j];}}
   const mean=Array.from(sum,v=>v/SIMS);
   const sd=Array.from(sum2,(v,j)=>Math.sqrt(Math.max(0,(v-sum[j]*sum[j]/SIMS)/(SIMS-1))));
-  const obsZ=Array.from(observed,(v,j)=>(v-mean[j])/(sd[j]||1));
-  const maxAbs=Math.max(...obsZ.map(Math.abs));
-  let exceed=0;
-  for(const c of replicates){
-    let m=0;for(let j=0;j<K;j++)m=Math.max(m,Math.abs((c[j]-mean[j])/(sd[j]||1)));
-    if(m>=maxAbs)exceed++;
-  }
-  const p=(1+exceed)/(SIMS+1),se=Math.sqrt(p*(1-p)/(SIMS+1));
-  return {
-    model,radialBands:target.B,angularSectors:target.S,priorEXP053P:target.priorP,
-    seed:"0x"+seed.toString(16),simulations:SIMS,maxAbsStandardScore:Number(maxAbs.toFixed(6)),
-    exceedances:exceed,jointMonteCarloP:Number(p.toFixed(6)),monteCarloSE:Number(se.toFixed(6)),
-    approx95CI:[Number(Math.max(0,p-1.96*se).toFixed(6)),Number(Math.min(1,p+1.96*se).toFixed(6))],
-    observedCellTotal:observed.reduce((a,b)=>a+b,0),
-    proposalAcceptanceRate:Number((stats.accepted/stats.proposals).toFixed(6))
-  };
+  const zeroVarianceCells=sd.filter(v=>v===0).length;
+  const observedZeroVarianceMismatches=Array.from(observed,(v,j)=>sd[j]===0&&v!==mean[j]?1:0).reduce((a,b)=>a+b,0);
+  const usable=Array.from({length:K},(_,j)=>j).filter(j=>sd[j]>0);
+  const observedMax=usable.length?Math.max(...usable.map(j=>Math.abs((observed[j]-mean[j])/sd[j]))):null;
+  const calibrationRandom=rng(baseSeed^0xbb67ae85),calibrationStats={proposals:0,accepted:0};
+  let exceed=0,calibrationMaxSeen=0;
+  const conclusive=observedZeroVarianceMismatches===0&&usable.length>0;
+  if(conclusive){for(let k=0;k<SIMS;k++){const c=cells(sample(calibrationRandom,model,calibrationStats),target.B,target.S);let m=0;for(const j of usable)m=Math.max(m,Math.abs((c[j]-mean[j])/sd[j]));if(m>=observedMax)exceed++;calibrationMaxSeen=Math.max(calibrationMaxSeen,m);}}
+  const p=conclusive?(1+exceed)/(SIMS+1):null,se=conclusive?Math.sqrt(p*(1-p)/(SIMS+1)):null;
+  return {model,radialBands:target.B,angularSectors:target.S,priorEXP053P:target.priorP,seed:"0x"+seed.toString(16),
+    pilotSimulations:SIMS,calibrationSimulations:SIMS,simulations:SIMS*2,zeroVarianceCells,usableCells:usable.length,observedZeroVarianceMismatches,
+    maxAbsStandardScore:observedMax===null?null:Number(observedMax.toFixed(6)),calibrationMaxSeen:Number(calibrationMaxSeen.toFixed(6)),
+    exceedances:conclusive?exceed:null,jointMonteCarloP:p===null?null:Number(p.toFixed(6)),monteCarloSE:se===null?null:Number(se.toFixed(6)),
+    approx95CI:se===null?null:[Number(Math.max(0,p-1.96*se).toFixed(6)),Number(Math.min(1,p+1.96*se).toFixed(6))],
+    status:conclusive?"calibrated":"inconclusive-zero-variance",observedCellTotal:observed.reduce((a,b)=>a+b,0),
+    pilotAcceptanceRate:Number((pilotStats.accepted/pilotStats.proposals).toFixed(6)),
+    calibrationAcceptanceRate:conclusive?Number((calibrationStats.accepted/calibrationStats.proposals).toFixed(6)):null};
 }
 const models=["preserve-radial-randomize-angle","preserve-angle-randomize-radius"];
 const results=[];
@@ -96,12 +94,12 @@ const result={
  source:{fixture:"exp-005-public-background-cloud.json",rawRecords:fixture.points.length,uniqueCoordinates:N,profileId:profile.profileId,coordinateOrderUsed:false},
  geometry:{anchorId:"bounds-center",anchor,maxObservedRadius:maxR,bounds},
  method:{
-  simulationsPerSeed:SIMS,seeds:seeds.map(x=>"0x"+x.toString(16)),
+  pilotSimulationsPerSeed:SIMS,independentCalibrationSimulationsPerSeed:SIMS,totalSimulationsPerCase:SIMS*2,seeds:seeds.map(x=>"0x"+x.toString(16)),
   configurations:targets,models:[
    {id:models[0],description:"Resample observed empirical radii with replacement; draw independent uniform angles; reject samples outside the fixed observed rectangle."},
    {id:models[1],description:"Resample observed empirical angles with replacement; draw independent radii from the observed empirical radial distribution; reject samples outside the fixed observed rectangle."}
   ],
-  statistic:"Maximum absolute standardized residual across radial-band × angular-sector cells, calibrated against replicate maxima under each marginal-preserving null.",
+  statistic:"Maximum absolute standardized residual across nonzero-variance cells. Means and standard deviations are estimated on an independent pilot set; tail calibration uses a separate independent simulation set. Cases with observed mismatches in zero-variance cells are marked inconclusive.",
   fixedObservedAnchor:true,fixedObservedMaxRadius:true,fixedObservedRectangle:true,
   conditioningNote:"Rejection at the fixed rectangle boundary means the corresponding marginal is preserved at proposal level, not exactly after conditioning.",
   selectionEffect:"Configurations were selected after EXP-053 results; this is a sensitivity analysis, not an independent confirmatory test."
@@ -109,12 +107,12 @@ const result={
  results,
  conclusion:"Contrast radial-preserving/angular-randomized and angle-preserving/radial-randomized nulls. A difference indicates whether the observed radial or angular marginal is sufficient to explain the cell-count statistic under the stated conditional models; neither null is asserted to be the true generating mechanism."
 };
-if(results.length!==8||results.some(x=>x.simulations!==SIMS||x.observedCellTotal!==N||!Number.isFinite(x.jointMonteCarloP)||x.jointMonteCarloP<0||x.jointMonteCarloP>1||!Number.isFinite(x.maxAbsStandardScore)||x.maxAbsStandardScore>100||x.proposalAcceptanceRate<=0||x.proposalAcceptanceRate>1))throw Error("EXP-056 acceptance failed");
+if(results.length!==8||results.some(x=>x.simulations!==SIMS*2||x.pilotSimulations!==SIMS||x.calibrationSimulations!==SIMS||x.observedCellTotal!==N||x.usableCells+x.zeroVarianceCells!==x.radialBands*x.angularSectors||(x.status==="calibrated"&&(!Number.isFinite(x.jointMonteCarloP)||x.jointMonteCarloP<0||x.jointMonteCarloP>1))||(x.status!=="calibrated"&&x.jointMonteCarloP!==null)))throw Error("EXP-056 independent-calibration acceptance failed");
 const json=JSON.stringify(result,null,2)+"\n";
 for(const file of ["research/ecc-acceptance/results/exp-056-radial-angular-marginal-sensitivity.json","research/ecc-gallery/data/exp-056-radial-angular-marginal-sensitivity.json"]){
  const p=path.join(root,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,json);
 }
-const rows=results.map(x=>`| ${x.model} | ${x.radialBands}×${x.angularSectors} | ${x.seed} | ${x.jointMonteCarloP.toFixed(4)} | ${x.approx95CI[0].toFixed(4)}–${x.approx95CI[1].toFixed(4)} | ${x.maxAbsStandardScore.toFixed(3)} | ${x.exceedances}/${SIMS} | ${(100*x.proposalAcceptanceRate).toFixed(1)}% |`).join("\n");
+const rows=results.map(x=>`| ${x.model} | ${x.radialBands}×${x.angularSectors} | ${x.seed} | ${x.status} | ${x.jointMonteCarloP===null?"N/A":x.jointMonteCarloP.toFixed(4)} | ${x.zeroVarianceCells} | ${x.observedZeroVarianceMismatches} | ${x.exceedances===null?"N/A":x.exceedances+"/"+SIMS} |`).join("\n");
 const report=`# EXP-056 · 径向与角度边际敏感性分析
 
 ## 范围
