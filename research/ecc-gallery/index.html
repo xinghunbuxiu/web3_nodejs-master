@@ -81,7 +81,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp063"><span class="num">63</span><span><strong>协方差白化稳定性</strong><small>仿射变换对照</small></span></button>
 <button class="nav" data-id="exp064"><span class="num">64</span><span><strong>白化与离群污染敏感性</strong><small>经典 / 稳健协方差估计</small></span></button>
 <button class="nav" data-id="exp065"><span class="num">65</span><span><strong>稳健白化保留比例敏感性</strong><small>90% / 95% / 97.5% / 99% 保留</small></span></button>
-<button class="nav" data-id="exp066"><span class="num">66</span><span><strong>稳健协方差距离方法敏感性</strong><small>坐标 MAD / 单步与迭代 Mahalanobis</small></span></button>
+<button class="nav" data-id="exp066"><span class="num">66</span><span><strong>稳健协方差距离方法敏感性</strong><small>坐标 MAD / 单步与迭代 Mahalanobis</small></span></button>\n<button class="nav" data-id="exp067"><span class="num">67</span><span><strong>合成污染几何形态敏感性</strong><small>分散 / 单侧 / 边界 / 环状</small></span></button>
 
 </div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
@@ -1001,4 +1001,9 @@ async function drawExp046(){const s=document.getElementById("exp046Summary"),t=d
 
 table>';document.getElementById("exp064Table").innerHTML=t;}catch(e){status.textContent="PENDING";summary.textContent="尚无已完成结果："+e.message;}})();
 </script>
-</body></html>
+
+<section class="experiment" id="exp067"><div class="panel"><h3>EXP-067 · 合成污染几何形态敏感性</h3><p class="muted">固定保留比例 95%，比较分散、单侧聚集、边界带、环状四种合成污染形态，四档污染率与三种稳健距离估计器。</p><div class="grid"><div class="metric"><b id="exp067Status">PENDING</b><span>运行状态</span></div><div class="metric"><b>4</b><span>污染形态</span></div><div class="metric"><b>4</b><span>污染比例</span></div><div class="metric"><b>48</b><span>组合数量</span></div></div><div id="exp067Summary" class="callout">等待自动运行并回写结果。</div><div id="exp067Table" class="table-wrap"></div><p class="muted">污染点均为确定性合成压力测试，不代表真实测量误差分布；本实验不计算 p 值。<a href="./reports/exp-067-contamination-geometry-sensitivity.md">实验报告</a>；<a href="./data/exp-067-contamination-geometry-sensitivity.json">结果 JSON</a>；<a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/workflows/ecc-exp067-contamination-geometry-sensitivity.yml">GitHub Actions</a>。</p></div></section>
+<script>
+(async()=>{const status=document.getElementById("exp067Status"),summary=document.getElementById("exp067Summary");try{const r=await fetch("./data/exp-067-contamination-geometry-sensitivity.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.schema!=="ecc-whitening-contamination-geometry-sensitivity/v1"||d.experiment!=="EXP-067"||d.source.uniqueCoordinates!==2648||d.source.coordinateOrderUsed!==false||d.results.length!==48||d.method.pValues!==false)throw Error("schema/acceptance mismatch");if(d.status!=="complete")throw Error("workflow result pending");status.textContent="PASS";summary.textContent="48 组污染形态 × 污染率 × 估计器组合已完成。表中为相对各自干净基线的最大谱差。";let t='<table><thead><tr><th>形态</th><th>污染率</th><th>估计器</th><th>新增点</th><th>最大谱差</th><th>主导 k</th></tr></thead><tbody>';for(const x of d.results)t+='<tr><td>'+x.shape+'</td><td>'+(100*x.contaminationRate).toFixed(2)+'%</td><td>'+x.method+'</td><td>'+x.addedPoints+'</td><td>'+x.robust.maxAbsSpectrumDeltaVsOwnCleanBaseline.toFixed(6)+'</td><td>'+x.robust.dominantHarmonic+'</td></tr>';t+='</tbody></table>';document.getElementById("exp067Table").innerHTML=t;}catch(e){status.textContent="PENDING";summary.textContent="尚无已完成结果："+e.message;}})();
+</script>
+\n</body></html>
