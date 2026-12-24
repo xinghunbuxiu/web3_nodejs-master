@@ -1,0 +1,83 @@
+{
+  "schema": "ecc-sec1-guard-input-container-audit/v1",
+  "experiment": "EXP-086",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "defensive input-container and typed-array-view handling for a public SEC1 compressed point",
+  "fixtureCount": 8,
+  "checks": {
+    "allExpectedContainerDecisionsMatch": true,
+    "allSupportedViewsAcceptedByNativeAndGuard": true,
+    "allUint8ArrayInputsRemainUnchanged": true,
+    "offsetViewUsesOnlyItsVisibleBytes": true,
+    "unsupportedContainersRejected": true,
+    "malformedLengthRejected": true
+  },
+  "results": [
+    {
+      "name": "buffer",
+      "expectedAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "inputUnchanged": true
+    },
+    {
+      "name": "plain-uint8array",
+      "expectedAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "inputUnchanged": true
+    },
+    {
+      "name": "offset-uint8array-view",
+      "expectedAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "inputUnchanged": true
+    },
+    {
+      "name": "subarray-view",
+      "expectedAccepted": true,
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "inputUnchanged": true
+    },
+    {
+      "name": "dataview",
+      "expectedAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "type",
+      "nativeAccepted": false,
+      "inputUnchanged": null
+    },
+    {
+      "name": "plain-number-array",
+      "expectedAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "type",
+      "nativeAccepted": false,
+      "inputUnchanged": null
+    },
+    {
+      "name": "arraybuffer",
+      "expectedAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "type",
+      "nativeAccepted": false,
+      "inputUnchanged": null
+    },
+    {
+      "name": "short-uint8array",
+      "expectedAccepted": false,
+      "guardAccepted": false,
+      "guardReason": "length",
+      "nativeAccepted": false,
+      "inputUnchanged": true
+    }
+  ],
+  "note": "Only public synthetic encoding bytes are tested. This checks input representation and immutability, not secret values or ordered point data."
+}
