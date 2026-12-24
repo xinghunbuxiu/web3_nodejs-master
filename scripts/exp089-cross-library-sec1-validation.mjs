@@ -44,7 +44,8 @@ const valid=rows.filter(x=>x.expected==="valid"),nonlift=rows.filter(x=>x.expect
 const checks={
  allValidCompressedAndUncompressedAcceptedByAllLibraries:valid.length===10&&valid.every(x=>x.nativeAccepted&&x.ellipticParsed&&x.ellipticCurveValidated&&x.ethersAccepted),
  allNonLiftableCompressedPointsRejectedByAllLibraries:nonlift.length===8&&nonlift.every(x=>!x.nativeAccepted&&!x.ellipticCurveValidated&&!x.ethersAccepted),
- allMalformedAndOutOfRangeInputsRejectedByNativeAndEthers:malformed.length===3&&malformed.every(x=>!x.nativeAccepted&&!x.ethersAccepted),\n ellipticFieldBoundaryNormalizationExplicitlyRecorded:malformed.filter(x=>x.name==="out-of-field-x-p").every(x=>x.ellipticParsed&&x.ellipticCurveValidated)&&malformed.filter(x=>x.name!=="out-of-field-x-p").every(x=>!x.ellipticCurveValidated),
+ allMalformedAndOutOfRangeInputsRejectedByNativeAndEthers:malformed.length===3&&malformed.every(x=>!x.nativeAccepted&&!x.ethersAccepted),
+ ellipticFieldBoundaryNormalizationExplicitlyRecorded:malformed.filter(x=>x.name==="out-of-field-x-p").every(x=>x.ellipticParsed&&x.ellipticCurveValidated)&&malformed.filter(x=>x.name!=="out-of-field-x-p").every(x=>!x.ellipticCurveValidated),
  ellipticParserConstructionNotConfusedWithCurveValidity:nonlift.every(x=>!x.ellipticCurveValidated),
  compressedAndUncompressedValidCoverage:valid.filter(x=>x.name.startsWith("valid-compressed")).length===5&&valid.filter(x=>x.name.startsWith("valid-uncompressed")).length===5,
  bothCompressedPrefixesCovered:nonlift.some(x=>x.name.endsWith("prefix-2"))&&nonlift.some(x=>x.name.endsWith("prefix-3")),
