@@ -1,0 +1,41 @@
+name: ECC EXP-075 Public Group Invariants
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - .github/workflows/ecc-exp075-public-group-invariants.yml
+      - scripts/exp075-public-group-invariants.mjs
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+concurrency:
+  group: ecc-exp075-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  exp075:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/exp075-public-group-invariants.mjs
+      - name: Commit acceptance records only
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-075-public-group-invariants.json research/ecc-acceptance/reports/exp-075-public-group-invariants.md
+          git commit -m "Record EXP-075 public group invariants [skip ci]" || echo "No generated changes"
+          git push origin HEAD:research/ecc-math-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecc-exp075-public-group-invariants
+          path: |
+            research/ecc-acceptance/results/exp-075-public-group-invariants.json
+            research/ecc-acceptance/reports/exp-075-public-group-invariants.md
