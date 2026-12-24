@@ -1,0 +1,157 @@
+{
+  "schema": "ecc-secp256k1-public-exceptional-group-cases/v1",
+  "experiment": "EXP-076",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "unordered public synthetic point fixtures; identity, inverse cancellation, doubling and infinity representation; forward public group operations only",
+  "implementations": [
+    "elliptic",
+    "secp256k1 public point fixtures",
+    "independent affine arithmetic"
+  ],
+  "fixtureCount": 5,
+  "identityCases": 5,
+  "inverseCases": 5,
+  "doublingCases": 5,
+  "infinityModel": {
+    "ellipticConstructsInfinity": true,
+    "ellipticIdentityPlusIdentity": true,
+    "ellipticInfinityIsNotAffinePoint": true,
+    "nativeSecp256k1InfinityEncoding": "not applicable: public-key parse/serialize APIs encode finite public keys; point-at-infinity is an internal group identity, not a valid serialized public key"
+  },
+  "checks": {
+    "allIdentityLaws": true,
+    "allInversePairsReachInfinity": true,
+    "allDoublingMatchesIndependentFormula": true,
+    "infinityRepresentationConsistent": true
+  },
+  "details": {
+    "identity": [
+      {
+        "fixture": 1,
+        "libraryLeftIdentity": true,
+        "libraryRightIdentity": true,
+        "independentLeftIdentity": true,
+        "independentRightIdentity": true
+      },
+      {
+        "fixture": 2,
+        "libraryLeftIdentity": true,
+        "libraryRightIdentity": true,
+        "independentLeftIdentity": true,
+        "independentRightIdentity": true
+      },
+      {
+        "fixture": 3,
+        "libraryLeftIdentity": true,
+        "libraryRightIdentity": true,
+        "independentLeftIdentity": true,
+        "independentRightIdentity": true
+      },
+      {
+        "fixture": 5,
+        "libraryLeftIdentity": true,
+        "libraryRightIdentity": true,
+        "independentLeftIdentity": true,
+        "independentRightIdentity": true
+      },
+      {
+        "fixture": 7,
+        "libraryLeftIdentity": true,
+        "libraryRightIdentity": true,
+        "independentLeftIdentity": true,
+        "independentRightIdentity": true
+      }
+    ],
+    "inverse": [
+      {
+        "fixture": 1,
+        "sameX": true,
+        "oppositeY": true,
+        "independentABInfinity": true,
+        "independentBAInfinity": true,
+        "ellipticABInfinity": true,
+        "ellipticBAInfinity": true,
+        "bothOnCurve": true
+      },
+      {
+        "fixture": 2,
+        "sameX": true,
+        "oppositeY": true,
+        "independentABInfinity": true,
+        "independentBAInfinity": true,
+        "ellipticABInfinity": true,
+        "ellipticBAInfinity": true,
+        "bothOnCurve": true
+      },
+      {
+        "fixture": 3,
+        "sameX": true,
+        "oppositeY": true,
+        "independentABInfinity": true,
+        "independentBAInfinity": true,
+        "ellipticABInfinity": true,
+        "ellipticBAInfinity": true,
+        "bothOnCurve": true
+      },
+      {
+        "fixture": 5,
+        "sameX": true,
+        "oppositeY": true,
+        "independentABInfinity": true,
+        "independentBAInfinity": true,
+        "ellipticABInfinity": true,
+        "ellipticBAInfinity": true,
+        "bothOnCurve": true
+      },
+      {
+        "fixture": 7,
+        "sameX": true,
+        "oppositeY": true,
+        "independentABInfinity": true,
+        "independentBAInfinity": true,
+        "ellipticABInfinity": true,
+        "ellipticBAInfinity": true,
+        "bothOnCurve": true
+      }
+    ],
+    "doubling": [
+      {
+        "fixture": 1,
+        "independentResultOnCurve": true,
+        "ellipticResultOnCurve": true,
+        "implementationsAgree": true,
+        "doublingIsNotInfinity": true
+      },
+      {
+        "fixture": 2,
+        "independentResultOnCurve": true,
+        "ellipticResultOnCurve": true,
+        "implementationsAgree": true,
+        "doublingIsNotInfinity": true
+      },
+      {
+        "fixture": 3,
+        "independentResultOnCurve": true,
+        "ellipticResultOnCurve": true,
+        "implementationsAgree": true,
+        "doublingIsNotInfinity": true
+      },
+      {
+        "fixture": 5,
+        "independentResultOnCurve": true,
+        "ellipticResultOnCurve": true,
+        "implementationsAgree": true,
+        "doublingIsNotInfinity": true
+      },
+      {
+        "fixture": 7,
+        "independentResultOnCurve": true,
+        "ellipticResultOnCurve": true,
+        "implementationsAgree": true,
+        "doublingIsNotInfinity": true
+      }
+    ]
+  },
+  "note": "Finite public fixtures test selected exceptional group-operation branches. The native secp256k1 public-key encoding API is intentionally not treated as an infinity-point serializer; infinity is the internal group identity, not a valid encoded public key."
+}
