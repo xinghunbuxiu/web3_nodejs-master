@@ -101,6 +101,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp096"><span class="num">96</span><span><strong>群映射方向场与位移分布</strong><small>8 个公开点 / 单次二分 / 环面位移向量</small></span></button>
 <button class="nav" data-id="exp097"><span class="num">97</span><span><strong>方向场的坐标变换稳定性</strong><small>平移 / 旋转 / 镜像 / 缩放 / 剪切</small></span></button>
 <button class="nav" data-id="exp098"><span class="num">98</span><span><strong>群二分的有限集加法关系保持</strong><small>关系计数 / 点集双射 / 反倍验证</small></span></button>
+<button class="nav" data-id="exp125"><span class="num">125</span><span><strong>群二分的多尺度网格分布</strong><small>64 个非连续标量 / 网格熵 / JSD / 起点敏感性</small></span></button>
 </div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
@@ -1324,6 +1325,50 @@ status.textContent=all&&algebra?"PASS · 6 点合法 / 群关系保持":"FAIL";d
 <h3>结论与边界</h3>
 <p>本次 12 点样本中，群二分前后的加法关系计数完全一致，与群自同构定理相符。更重要的是，这不是“点的坐标看起来相似”，而是由群运算定义保证的代数关系保持。</p>
 <p>该结果不能说明仿射距离、方向、协方差等几何量保持不变；也不能从这些计数反推出未知标量。实验只验证已知公开点集合上的单次映射及其有限关系统计。</p>
+</div>
+</section>
+
+<section class="experiment" id="exp125">
+<div class="panel">
+<h3>实验 125 · 群二分的多尺度网格分布</h3>
+<p>对 64 个固定、互不重复的公开标量分别计算原始点 P=[k]G 和单次群二分点 H=[k·2⁻¹ mod n]G。将归一化仿射坐标 (x/p,y/p) 映射到周期单位方形，在不同网格尺度比较占用格数、Shannon 熵和 Jensen–Shannon 散度。</p>
+<div class="grid">
+<div class="metric"><b>64 / 64</b><span>验证 2H=P 成功</span></div>
+<div class="metric"><b>4</b><span>网格分辨率</span></div>
+<div class="metric"><b>16</b><span>网格起点偏移组合 / 每尺度</span></div>
+<div class="metric"><b>20261224</b><span>Python 随机种子</span></div>
+</div>
+<div class="callout">数据口径：Python 独立 secp256k1 仿射群运算；随机种子 20261224，从 [1, 1,000,000] 抽取 64 个互异标量。网格偏移为 x、y 各取 0、0.25、0.5、0.75 个格宽。所有距离和熵统计均在归一化仿射坐标空间进行，不是群上的距离。</div>
+</div>
+<div class="panel">
+<h3>多尺度统计结果</h3>
+<div class="table-wrap"><table><thead><tr><th>网格</th><th>原始占用格</th><th>二分后占用格</th><th>原始熵 bit</th><th>二分后熵 bit</th><th>基准 JSD bit</th></tr></thead><tbody>
+<tr><td>4×4</td><td>16</td><td>15</td><td>3.912142</td><td>3.747328</td><td>0.107597</td></tr>
+<tr><td>8×8</td><td>45</td><td>43</td><td>5.382660</td><td>5.308365</td><td>0.346494</td></tr>
+<tr><td>16×16</td><td>59</td><td>55</td><td>5.843750</td><td>5.706955</td><td>0.816330</td></tr>
+<tr><td>32×32</td><td>63</td><td>61</td><td>5.968750</td><td>5.906250</td><td>0.906250</td></tr>
+</tbody></table></div>
+<p class="muted">熵 H=−Σpᵢlog₂pᵢ。JSD 使用完整 m×m 网格分布，单位 bit；基准值对应零偏移网格。</p>
+</div>
+<div class="panel">
+<h3>网格起点敏感性</h3>
+<div class="table-wrap"><table><thead><tr><th>网格</th><th>16 种偏移平均 JSD</th><th>标准差</th></tr></thead><tbody>
+<tr><td>4×4</td><td>0.078088</td><td>0.026699</td></tr>
+<tr><td>8×8</td><td>0.410089</td><td>0.044690</td></tr>
+<tr><td>16×16</td><td>0.812184</td><td>0.032393</td></tr>
+<tr><td>32×32</td><td>0.931641</td><td>0.016457</td></tr>
+</tbody></table></div>
+<div class="callout">在这组样本中，网格越细，原始点集与二分点集的占用分布差异越大；改变网格起点后，趋势仍存在。但 64 点样本在细网格下高度稀疏，不能将该现象外推为整条曲线的规律。</div>
+</div>
+<div class="panel">
+<h3>解释与限制</h3>
+<ul>
+<li>这是一组有限样本的坐标空间统计，不是连续二分轨迹，也不是私钥恢复实验。</li>
+<li>群二分是群自同构，但不是仿射平面上的线性缩放；网格熵和 JSD 不具有群不变量地位。</li>
+<li>当前还没有完成均匀随机曲线点基线、多批次重复抽样和置信区间，因此不能判定该差异是否超出普通有限样本效应。</li>
+<li>本实验不提供降低 ECDLP 难度的证据。</li>
+</ul>
+<div class="tag">Python 实测：64/64 PASS</div><div class="tag">多尺度统计：完成</div><div class="tag">随机基线：待测</div>
 </div>
 </section>
 </body></html>
