@@ -1,0 +1,29 @@
+{
+  "schema": "ecc-whitening-trim-retention-sensitivity/v1",
+  "experiment": "EXP-065",
+  "status": "pending",
+  "scope": "unordered public synthetic background point cloud plus explicitly synthetic contamination; no ordered trajectory or secret parameter analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "retainedFractions": [
+      0.9,
+      0.95,
+      0.975,
+      0.99
+    ],
+    "contaminationRates": [
+      0,
+      0.0025,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "pValues": false
+  },
+  "results": []
+}
