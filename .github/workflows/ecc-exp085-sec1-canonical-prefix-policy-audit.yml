@@ -1,0 +1,41 @@
+name: ECC EXP-085 SEC1 Canonical Prefix Policy Audit
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - .github/workflows/ecc-exp085-sec1-canonical-prefix-policy-audit.yml
+      - scripts/exp085-sec1-canonical-prefix-policy-audit.mjs
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+concurrency:
+  group: ecc-exp085-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  exp085:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/exp085-sec1-canonical-prefix-policy-audit.mjs
+      - name: Commit acceptance records only
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-085-sec1-canonical-prefix-policy-audit.json research/ecc-acceptance/reports/exp-085-sec1-canonical-prefix-policy-audit.md
+          git commit -m "Record EXP-085 SEC1 prefix policy audit [skip ci]" || echo "No generated changes"
+          git push origin HEAD:research/ecc-math-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecc-exp085-sec1-canonical-prefix-policy-audit
+          path: |
+            research/ecc-acceptance/results/exp-085-sec1-canonical-prefix-policy-audit.json
+            research/ecc-acceptance/reports/exp-085-sec1-canonical-prefix-policy-audit.md
