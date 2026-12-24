@@ -34,7 +34,7 @@ const report=`# EXP-064 · 协方差白化的离群污染敏感性
 ## 限制
 污染点是人为构造的压力测试，不代表真实采集错误分布。稳健估计器的 95% 截尾比例和污染半径属于预设参数；本实验只比较这组设定。结果不能证明点云生成机制，也不涉及任何秘密参数推断。
 `;
-fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"pending-actions-run"},null,2)+"\n");
+fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"complete"},null,2)+"\n");
 fs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"pending-actions-run"},null,2)+"\n");
 fs.writeFileSync(path.join(root,"research/ecc-acceptance/reports/exp-064-whitening-contamination-sensitivity.md"),report+"\n");
 fs.writeFileSync(path.join(root,"research/ecc-gallery/reports/exp-064-whitening-contamination-sensitivity.md"),report+"\n");
