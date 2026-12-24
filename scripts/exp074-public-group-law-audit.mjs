@@ -31,7 +31,7 @@ for (const [a,b,sum] of cases) {
   const ah=pointHex(BigInt(a)), bh=pointHex(BigInt(b)), expected=pointHex(BigInt(sum));
   const ea=ec.keyFromPublic(ah,"hex").getPublic();
   const eb=ec.keyFromPublic(bh,"hex").getPublic();
-  const ellipticHex=ea.add(eb).encode("hex",false).slice(2);
+  const ellipticHex=ea.add(eb).encode("hex",false);
   const native=Buffer.from(secp256k1.publicKeyCombine([Buffer.from(ah,"hex"),Buffer.from(bh,"hex")],false)).toString("hex");
   const parsed=parse(expected);
   const independent=addAffine(parse(ah),parse(bh));
