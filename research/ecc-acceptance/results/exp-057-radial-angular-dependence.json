@@ -1,0 +1,113 @@
+{
+  "schema": "ecc-radial-angular-dependence/v1",
+  "experiment": "EXP-057",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "geometry": {
+    "anchorId": "bounds-center",
+    "anchor": [
+      0.5000463016884364,
+      0.5002419054707853
+    ],
+    "maxObservedRadius": 0.6996111167765791
+  },
+  "method": {
+    "test": "permutation test of binned radial-angular independence",
+    "statistic": "empirical mutual information in nats; upper-tail test",
+    "permutationsPerSeed": 4999,
+    "seeds": [
+      "0x57ec1001",
+      "0x57ec2002"
+    ],
+    "configurations": [
+      {
+        "B": 5,
+        "S": 32
+      },
+      {
+        "B": 8,
+        "S": 8
+      }
+    ],
+    "permutation": "Hold each point's radial bin fixed and uniformly permute the observed angular-bin labels across points. This preserves both empirical one-dimensional marginals exactly and destroys pointwise radial-angular pairing.",
+    "pValue": "(1 + exceedances) / (permutations + 1)",
+    "selectionEffect": "The 5×32 and 8×8 grids were selected in earlier EXP-053 analyses; this is exploratory sensitivity analysis, not an independent pre-registered confirmatory test."
+  },
+  "results": [
+    {
+      "radialBands": 5,
+      "angularSectors": 32,
+      "seed": "0x57ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.1116236,
+      "permutationMeanNats": 0.02408921,
+      "permutationSdNats": 0.00300449,
+      "permutationMaxNats": 0.03654917,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "likelihoodRatioG2": 591.158586,
+      "cramersV": 0.236245,
+      "occupiedCells": 144,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true
+    },
+    {
+      "radialBands": 5,
+      "angularSectors": 32,
+      "seed": "0x57ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.1116236,
+      "permutationMeanNats": 0.02407355,
+      "permutationSdNats": 0.00306153,
+      "permutationMaxNats": 0.03738552,
+      "exceedances": 0,
+      "permutationP": 0.0002,
+      "likelihoodRatioG2": 591.158586,
+      "cramersV": 0.236245,
+      "occupiedCells": 144,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 8,
+      "seed": "0x57ec1001",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.0087711,
+      "permutationMeanNats": 0.00932251,
+      "permutationSdNats": 0.0019057,
+      "permutationMaxNats": 0.01768256,
+      "exceedances": 2961,
+      "permutationP": 0.5924,
+      "likelihoodRatioG2": 46.451745,
+      "cramersV": 0.05006,
+      "occupiedCells": 64,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true
+    },
+    {
+      "radialBands": 8,
+      "angularSectors": 8,
+      "seed": "0x57ec2002",
+      "permutations": 4999,
+      "observedMutualInformationNats": 0.0087711,
+      "permutationMeanNats": 0.00933611,
+      "permutationSdNats": 0.00188071,
+      "permutationMaxNats": 0.01853517,
+      "exceedances": 2991,
+      "permutationP": 0.5984,
+      "likelihoodRatioG2": 46.451745,
+      "cramersV": 0.05006,
+      "occupiedCells": 64,
+      "radialMarginalPreserved": true,
+      "angularMarginalPreserved": true
+    }
+  ],
+  "conclusion": "At 5×32 resolution, radial-band and angular-sector labels show strong dependence under the fixed-marginal permutation null. At 8×8 resolution, the observed mutual information is consistent with the permutation null. Coarse binning therefore masks the association detected at finer angular resolution; this does not identify a unique geometric generating mechanism."
+}
