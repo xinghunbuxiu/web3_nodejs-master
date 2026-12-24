@@ -1,0 +1,38 @@
+name: ECC EXP-069 Cloud Rotation External Contamination
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - .github/workflows/ecc-exp069-cloud-rotation-external-contamination.yml
+      - scripts/exp069-cloud-rotation-external-contamination.mjs
+      - research/ecc-gallery/data/exp-005-public-background-cloud.json
+      - research/ecc-gallery/data/renderer-profile-v1.json
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exp069:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/exp069-cloud-rotation-external-contamination.mjs
+      - name: Commit generated results
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-069-cloud-rotation-external-contamination.json research/ecc-gallery/data/exp-069-cloud-rotation-external-contamination.json research/ecc-acceptance/reports/exp-069-cloud-rotation-external-contamination.md research/ecc-gallery/reports/exp-069-cloud-rotation-external-contamination.md
+          git commit -m "Record EXP-069 rotation frame results [skip ci]" || echo "No generated changes"
+          git push origin HEAD:research/ecc-math-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecc-exp069-cloud-rotation-external-contamination
+          path: |
+            research/ecc-acceptance/results/exp-069-cloud-rotation-external-contamination.json
+            research/ecc-gallery/data/exp-069-cloud-rotation-external-contamination.json
+            research/ecc-acceptance/reports/exp-069-cloud-rotation-external-contamination.md
+            research/ecc-gallery/reports/exp-069-cloud-rotation-external-contamination.md
