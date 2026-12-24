@@ -1,0 +1,190 @@
+{
+  "schema": "ecc-secp256k1-coordinate-boundary-audit/v1",
+  "experiment": "EXP-073",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "public affine-point coordinate bounds and curve-membership validation only",
+  "fieldPrime": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+  "implementations": [
+    "secp256k1",
+    "elliptic",
+    "ethers"
+  ],
+  "validPoints": [
+    {
+      "name": "generator-multiple-1",
+      "expectedValid": true,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": true,
+      "accepted": {
+        "secp256k1": true,
+        "elliptic": true,
+        "ethers": true
+      },
+      "acceptedByAll": true,
+      "rejectedByAll": false,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "public-point-negation-1",
+      "expectedValid": true,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": true,
+      "accepted": {
+        "secp256k1": true,
+        "elliptic": true,
+        "ethers": true
+      },
+      "acceptedByAll": true,
+      "rejectedByAll": false,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "generator-multiple-2",
+      "expectedValid": true,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": true,
+      "accepted": {
+        "secp256k1": true,
+        "elliptic": true,
+        "ethers": true
+      },
+      "acceptedByAll": true,
+      "rejectedByAll": false,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "public-point-negation-2",
+      "expectedValid": true,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": true,
+      "accepted": {
+        "secp256k1": true,
+        "elliptic": true,
+        "ethers": true
+      },
+      "acceptedByAll": true,
+      "rejectedByAll": false,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "generator-multiple-3",
+      "expectedValid": true,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": true,
+      "accepted": {
+        "secp256k1": true,
+        "elliptic": true,
+        "ethers": true
+      },
+      "acceptedByAll": true,
+      "rejectedByAll": false,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "public-point-negation-3",
+      "expectedValid": true,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": true,
+      "accepted": {
+        "secp256k1": true,
+        "elliptic": true,
+        "ethers": true
+      },
+      "acceptedByAll": true,
+      "rejectedByAll": false,
+      "behaviorAgreement": true
+    }
+  ],
+  "invalidPoints": [
+    {
+      "name": "x-equals-field-prime",
+      "expectedValid": false,
+      "xInField": false,
+      "yInField": true,
+      "curveEquationValid": false,
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "acceptedByAll": false,
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "y-equals-field-prime",
+      "expectedValid": false,
+      "xInField": true,
+      "yInField": false,
+      "curveEquationValid": false,
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "acceptedByAll": false,
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "off-curve-zero-zero",
+      "expectedValid": false,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": false,
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "acceptedByAll": false,
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "off-curve-y-incremented",
+      "expectedValid": false,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": false,
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "acceptedByAll": false,
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "off-curve-near-boundary",
+      "expectedValid": false,
+      "xInField": true,
+      "yInField": true,
+      "curveEquationValid": false,
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "acceptedByAll": false,
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    }
+  ],
+  "checks": {
+    "validPointsSatisfyCurveEquation": true,
+    "validPointsAcceptedByAll": true,
+    "invalidPointsFailCurveEquation": true,
+    "invalidPointsRejectedByAll": true,
+    "implementationAgreement": true
+  },
+  "note": "Scalars 1, 2, 3 are used only as public toy fixtures to derive public curve points; no secret recovery or ordered trajectory analysis."
+}
