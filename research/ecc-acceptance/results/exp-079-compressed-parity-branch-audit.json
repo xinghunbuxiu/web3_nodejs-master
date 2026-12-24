@@ -1,0 +1,134 @@
+{
+  "schema": "ecc-secp256k1-compressed-parity-branch-audit/v1",
+  "experiment": "EXP-079",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "unordered public synthetic finite points and their public negations; SEC1 compressed parity branch coverage only",
+  "fixtureCount": 10,
+  "parityCoverage": {
+    "even": 5,
+    "odd": 5
+  },
+  "checks": {
+    "bothYParitiesCovered": true,
+    "evenParityUsesPrefix02": true,
+    "oddParityUsesPrefix03": true,
+    "allIndependentDecompressionsMatch": true,
+    "allEllipticDecompressionsMatch": true,
+    "allNativeRoundTripsMatch": true,
+    "allEncodedLengthsValid": true
+  },
+  "details": [
+    {
+      "fixture": "1",
+      "variant": "positive",
+      "compressedPrefix": 2,
+      "yParity": 0,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "1",
+      "variant": "negated",
+      "compressedPrefix": 3,
+      "yParity": 1,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "2",
+      "variant": "positive",
+      "compressedPrefix": 2,
+      "yParity": 0,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "2",
+      "variant": "negated",
+      "compressedPrefix": 3,
+      "yParity": 1,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "3",
+      "variant": "positive",
+      "compressedPrefix": 2,
+      "yParity": 0,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "3",
+      "variant": "negated",
+      "compressedPrefix": 3,
+      "yParity": 1,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "5",
+      "variant": "positive",
+      "compressedPrefix": 2,
+      "yParity": 0,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "5",
+      "variant": "negated",
+      "compressedPrefix": 3,
+      "yParity": 1,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "7",
+      "variant": "positive",
+      "compressedPrefix": 2,
+      "yParity": 0,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    },
+    {
+      "fixture": "7",
+      "variant": "negated",
+      "compressedPrefix": 3,
+      "yParity": 1,
+      "independentDecompressionMatches": true,
+      "ellipticDecompressionMatches": true,
+      "nativeRoundTripMatches": true,
+      "compressedLength": 33,
+      "uncompressedLength": 65
+    }
+  ],
+  "note": "Public synthetic fixtures exercise both SEC1 y-parity branches. This is a forward encoding/decompression test only; it does not inspect ordered point trajectories or infer secret values."
+}
