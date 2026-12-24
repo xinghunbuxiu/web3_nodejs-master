@@ -59,8 +59,7 @@
     "fixedObservedMaxRadius": true,
     "fixedObservedRectangle": true,
     "conditioningNote": "Rejection at the fixed rectangle boundary means the corresponding marginal is preserved at proposal level, not exactly after conditioning.",
-    "selectionEffect": "Configurations were selected after EXP-053 results; this is a sensitivity analysis, not an independent confirmatory test.",
-    "status": "awaiting-independent-calibration-run"
+    "selectionEffect": "Configurations were selected after EXP-053 results; this is a sensitivity analysis, not an independent confirmatory test."
   },
   "results": [
     {
@@ -76,16 +75,19 @@
       "zeroVarianceCells": 16,
       "usableCells": 144,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 12.948444,
+      "calibrationMaxSeen": 6.153073,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.87953,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.879457
     },
     {
       "model": "preserve-radial-randomize-angle",
@@ -100,16 +102,19 @@
       "zeroVarianceCells": 16,
       "usableCells": 144,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 12.94645,
+      "calibrationMaxSeen": 5.563618,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.879366,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.879534
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -124,16 +129,19 @@
       "zeroVarianceCells": 16,
       "usableCells": 144,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 9.094742,
+      "calibrationMaxSeen": 7.075171,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.895535,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.895404
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -148,16 +156,19 @@
       "zeroVarianceCells": 16,
       "usableCells": 144,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 9.086839,
+      "calibrationMaxSeen": 6.851913,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.895455,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.895479
     },
     {
       "model": "preserve-radial-randomize-angle",
@@ -172,16 +183,19 @@
       "zeroVarianceCells": 0,
       "usableCells": 64,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 14.529264,
+      "calibrationMaxSeen": 6.860034,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.879506,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.8795
     },
     {
       "model": "preserve-radial-randomize-angle",
@@ -196,16 +210,19 @@
       "zeroVarianceCells": 0,
       "usableCells": 64,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 14.134676,
+      "calibrationMaxSeen": 5.306286,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.87955,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.879532
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -220,16 +237,19 @@
       "zeroVarianceCells": 0,
       "usableCells": 64,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 10.207997,
+      "calibrationMaxSeen": 5.838212,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.895639,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.895462
     },
     {
       "model": "preserve-angle-randomize-radius",
@@ -244,17 +264,20 @@
       "zeroVarianceCells": 0,
       "usableCells": 64,
       "observedZeroVarianceMismatches": 0,
-      "maxAbsStandardScore": null,
-      "calibrationMaxSeen": null,
-      "exceedances": null,
-      "jointMonteCarloP": null,
-      "monteCarloSE": null,
-      "approx95CI": null,
-      "status": "pending-rerun",
+      "maxAbsStandardScore": 10.183033,
+      "calibrationMaxSeen": 4.965544,
+      "exceedances": 0,
+      "jointMonteCarloP": 0.0002,
+      "monteCarloSE": 0.0002,
+      "approx95CI": [
+        0,
+        0.000592
+      ],
+      "status": "calibrated",
       "observedCellTotal": 2648,
       "pilotAcceptanceRate": 0.895706,
-      "calibrationAcceptanceRate": null
+      "calibrationAcceptanceRate": 0.895522
     }
   ],
-  "conclusion": "INVALIDATED: previous EXP-056 values were generated by the superseded calibration procedure. No revised independent-calibration result is available yet."
+  "conclusion": "Both conditional marginal models yield unusually large maximum cell residuals under the selected configurations. This indicates neither one-dimensional marginal alone explains the observed cell-count structure under these specified models. It does not establish a unique generating mechanism."
 }
