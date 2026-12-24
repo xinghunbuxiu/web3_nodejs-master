@@ -1,0 +1,265 @@
+{
+  "schema": "ecc-geometry-sensitivity/v1",
+  "experiment": "EXP-060",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "test": "descriptive sensitivity analysis of rank-radius / circular-angle Fourier statistics",
+    "anchorBaseline": "fixed bounding-box center",
+    "anchorPerturbations": "independent x/y shifts of ±2% of the corresponding bounding-box span and joint shifts",
+    "affinePerturbations": "axis-specific scale factors 0.5, 0.75, 1.25, 1.5, 2.0; no refitting of coordinates to any target",
+    "statistic": "maximum over harmonics k=1..8 of 4/N times squared complex cross-moment; report dominant harmonic and k=4 share",
+    "inference": "descriptive only; no p-values, no treating transforms as independent samples",
+    "selectionEffect": "exploratory sensitivity grid selected after EXP-059; not confirmatory"
+  },
+  "baseline": {
+    "condition": "baseline",
+    "anchor": [
+      0.5000463,
+      0.50024191
+    ],
+    "xScale": 1,
+    "yScale": 1,
+    "dominantHarmonic": 4,
+    "maxStatistic": 39.10586953,
+    "k4Statistic": 39.10586953,
+    "k4Share": 1
+  },
+  "conditions": [
+    {
+      "condition": "baseline",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.10586953,
+      "k4Statistic": 39.10586953,
+      "k4Share": 1
+    },
+    {
+      "condition": "anchor_x_plus_2pct",
+      "anchor": [
+        0.52004445,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.52068327,
+      "k4Statistic": 38.52068327,
+      "k4Share": 1
+    },
+    {
+      "condition": "anchor_x_minus_2pct",
+      "anchor": [
+        0.48004815,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 40.20231299,
+      "k4Statistic": 40.20231299,
+      "k4Share": 1
+    },
+    {
+      "condition": "anchor_y_plus_2pct",
+      "anchor": [
+        0.5000463,
+        0.52023223
+      ],
+      "xScale": 1,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 37.81873897,
+      "k4Statistic": 37.81873897,
+      "k4Share": 1
+    },
+    {
+      "condition": "anchor_y_minus_2pct",
+      "anchor": [
+        0.5000463,
+        0.48025158
+      ],
+      "xScale": 1,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.80889886,
+      "k4Statistic": 38.80889886,
+      "k4Share": 1
+    },
+    {
+      "condition": "anchor_xy_plus_2pct",
+      "anchor": [
+        0.52004445,
+        0.52023223
+      ],
+      "xScale": 1,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 35.92958814,
+      "k4Statistic": 35.92958814,
+      "k4Share": 1
+    },
+    {
+      "condition": "anchor_xy_minus_2pct",
+      "anchor": [
+        0.48004815,
+        0.48025158
+      ],
+      "xScale": 1,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 38.36333664,
+      "k4Statistic": 38.36333664,
+      "k4Share": 1
+    },
+    {
+      "condition": "anisotropic_0.5x_1y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 0.5,
+      "yScale": 1,
+      "dominantHarmonic": 2,
+      "maxStatistic": 92.50780098,
+      "k4Statistic": 7.09828334,
+      "k4Share": 0.07673173
+    },
+    {
+      "condition": "anisotropic_0.75x_1y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 0.75,
+      "yScale": 1,
+      "dominantHarmonic": 2,
+      "maxStatistic": 30.62391668,
+      "k4Statistic": 16.40197966,
+      "k4Share": 0.53559379
+    },
+    {
+      "condition": "anisotropic_1.25x_1y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1.25,
+      "yScale": 1,
+      "dominantHarmonic": 4,
+      "maxStatistic": 24.1775834,
+      "k4Statistic": 24.1775834,
+      "k4Share": 1
+    },
+    {
+      "condition": "anisotropic_1.5x_1y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1.5,
+      "yScale": 1,
+      "dominantHarmonic": 2,
+      "maxStatistic": 42.47972545,
+      "k4Statistic": 5.56016581,
+      "k4Share": 0.13088987
+    },
+    {
+      "condition": "anisotropic_2x_1y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 2,
+      "yScale": 1,
+      "dominantHarmonic": 2,
+      "maxStatistic": 81.85477356,
+      "k4Statistic": 6.11738574,
+      "k4Share": 0.07473462
+    },
+    {
+      "condition": "anisotropic_1x_0.5y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 0.5,
+      "dominantHarmonic": 2,
+      "maxStatistic": 81.85477356,
+      "k4Statistic": 6.11738574,
+      "k4Share": 0.07473462
+    },
+    {
+      "condition": "anisotropic_1x_0.75y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 0.75,
+      "dominantHarmonic": 2,
+      "maxStatistic": 24.126785,
+      "k4Statistic": 16.99828641,
+      "k4Share": 0.70454005
+    },
+    {
+      "condition": "anisotropic_1x_1.25y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 1.25,
+      "dominantHarmonic": 4,
+      "maxStatistic": 23.71856004,
+      "k4Statistic": 23.71856004,
+      "k4Share": 1
+    },
+    {
+      "condition": "anisotropic_1x_1.5y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 1.5,
+      "dominantHarmonic": 2,
+      "maxStatistic": 50.85143314,
+      "k4Statistic": 5.12419419,
+      "k4Share": 0.10076794
+    },
+    {
+      "condition": "anisotropic_1x_2y",
+      "anchor": [
+        0.5000463,
+        0.50024191
+      ],
+      "xScale": 1,
+      "yScale": 2,
+      "dominantHarmonic": 2,
+      "maxStatistic": 92.50780098,
+      "k4Statistic": 7.09828334,
+      "k4Share": 0.07673173
+    }
+  ],
+  "summary": {
+    "anchorShiftConditions": 6,
+    "anchorShiftDominantK4": 6,
+    "anisotropicConditions": 10,
+    "anisotropicDominantK4": 2,
+    "anisotropicDominantK2": 8
+  },
+  "conclusion": "The dominant k=4 component remains dominant under the six small anchor shifts tested, while moderate anisotropic scaling often changes the dominant component to k=2. The observed harmonic structure is therefore locally stable to small anchor displacement but sensitive to aspect-ratio distortion; it should not be treated as an invariant geometric property."
+}
