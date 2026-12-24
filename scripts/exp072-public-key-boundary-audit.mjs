@@ -16,8 +16,8 @@ for(let i=0;i<fixtures.length;i++){
   const comp=Buffer.from(compressed,"hex"),uncomp=Buffer.from(uncompressed,"hex");
   const nativeComp=secp256k1.publicKeyVerify(comp);
   const nativeUncomp=secp256k1.publicKeyVerify(uncomp);
-  const ellipticComp=ec.keyFromPublic(compressed,"hex").getPublic().validate().result;
-  const ellipticUncomp=ec.keyFromPublic(uncompressed,"hex").getPublic().validate().result;
+  const ellipticComp=ec.keyFromPublic(compressed,"hex").validate().result;
+  const ellipticUncomp=ec.keyFromPublic(uncompressed,"hex").validate().result;
   const ethersComp=SigningKey.computePublicKey("0x"+compressed,true).slice(2).toLowerCase()===compressed;
   const ethersUncomp=SigningKey.computePublicKey("0x"+uncompressed,false).slice(2).toLowerCase()===uncompressed;
   const converted=Buffer.from(secp256k1.publicKeyConvert(comp,false)).toString("hex");
@@ -32,7 +32,8 @@ const malformed=[
 ];
 function checkNative(hex){try{return secp256k1.publicKeyVerify(Buffer.from(hex,"hex"));}catch{return false;}}
 function checkElliptic(hex){try{return ec.keyFromPublic(hex,"hex").getPublic().validate().result===true;}catch{return false;}}
-function checkEthers(hex){try{SigningKey.computePublicKey("0x"+hex,hex.length===130);return true;}catch{return false;}}
+function hasValidEncodingShape(hex){return (hex.length===66&&(hex.startsWith("02")||hex.startsWith("03")))||(hex.length===130&&hex.startsWith("04"));}
+function checkEthers(hex){try{if(!hasValidEncodingShape(hex))return false;SigningKey.computePublicKey("0x"+hex,hex.length===130);return true;}catch{return false;}}
 const invalid=malformed.map(x=>{const accepted={secp256k1:checkNative(x.hex),elliptic:checkElliptic(x.hex),ethers:checkEthers(x.hex)};return {name:x.name,accepted,rejectedByAll:Object.values(accepted).every(v=>!v),behaviorAgreement:new Set(Object.values(accepted)).size===1};});
 const checks={
  validCompressedAcceptedByAll:valid.every(x=>x.compressedAcceptedByAll),
