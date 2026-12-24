@@ -8,6 +8,9 @@ on:
       - package.json
       - package-lock.json
   workflow_dispatch:
+concurrency:
+  group: ecc-exp072-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
