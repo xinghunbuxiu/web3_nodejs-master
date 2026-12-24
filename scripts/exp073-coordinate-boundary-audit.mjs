@@ -52,8 +52,8 @@ function inspect(name, hex, expectedValid) {
 const fixtures = ["1", "2", "3"].map(v => v.padStart(64, "0"));
 const valid = [];
 for (let i = 0; i < fixtures.length; i++) {
-  const compressed = secp256k1.publicKeyCreate(Buffer.from(fixtures[i], "hex"), true);
-  const uncompressed = secp256k1.publicKeyCreate(Buffer.from(fixtures[i], "hex"), false);
+  const compressed = Buffer.from(secp256k1.publicKeyCreate(Buffer.from(fixtures[i], "hex"), true));
+  const uncompressed = Buffer.from(secp256k1.publicKeyCreate(Buffer.from(fixtures[i], "hex"), false));
   const hex = uncompressed.toString("hex");
   const { x, y } = parsePoint(hex);
   valid.push(inspect("generator-multiple-" + (i + 1), hex, true));
@@ -62,7 +62,7 @@ for (let i = 0; i < fixtures.length; i++) {
   if (!checkNative(compressed.toString("hex"))) throw new Error("Compressed fixture rejected");
 }
 
-const base = secp256k1.publicKeyCreate(Buffer.from(fixtures[0], "hex"), false).toString("hex");
+const base = Buffer.from(secp256k1.publicKeyCreate(Buffer.from(fixtures[0], "hex"), false)).toString("hex");
 const { x, y } = parsePoint(base);
 const invalidHex = [
   ["x-equals-field-prime", "04" + to32(P) + to32(y)],
