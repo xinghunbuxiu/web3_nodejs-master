@@ -1,0 +1,102 @@
+{
+  "schema": "ecc-sec1-compressed-canonical-guard-audit/v2",
+  "experiment": "EXP-081",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "defensive validation of original SEC1 compressed public-key bytes before parser invocation",
+  "fixtures": {
+    "canonicalPublicFixtures": 3,
+    "malformedFixtures": 5
+  },
+  "checks": {
+    "allCanonicalPublicFixturesPassGuardAndBothLibraries": true,
+    "allMalformedFixturesRejectedByGuard": true,
+    "noncanonicalPPlusOneRejectedBeforeParser": true,
+    "guardDoesNotRejectCanonicalControls": true,
+    "nativeVerifierRejectsAllMalformedFixtures": true,
+    "bufferAndUint8ArrayInputsSupported": true
+  },
+  "validResults": [
+    {
+      "name": "public-fixture-1",
+      "byteType": "Uint8Array",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true
+    },
+    {
+      "name": "public-fixture-2",
+      "byteType": "Uint8Array",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true
+    },
+    {
+      "name": "public-fixture-3",
+      "byteType": "Uint8Array",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true
+    }
+  ],
+  "malformedResults": [
+    {
+      "name": "x-equals-p",
+      "expectedGuardReason": "x-out-of-field",
+      "guardAccepted": false,
+      "guardReason": "x-out-of-field",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "x-equals-p-plus-one",
+      "expectedGuardReason": "x-out-of-field",
+      "guardAccepted": false,
+      "guardReason": "x-out-of-field",
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": true
+    },
+    {
+      "name": "wrong-prefix",
+      "expectedGuardReason": "prefix",
+      "guardAccepted": false,
+      "guardReason": "prefix",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "short-input",
+      "expectedGuardReason": "length",
+      "guardAccepted": false,
+      "guardReason": "length",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    },
+    {
+      "name": "long-input",
+      "expectedGuardReason": "length",
+      "guardAccepted": false,
+      "guardReason": "length",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false
+    }
+  ],
+  "guardContract": [
+    "accept Buffer or Uint8Array",
+    "exactly 33 bytes",
+    "prefix is 0x02 or 0x03",
+    "original encoded x is strictly less than p"
+  ],
+  "note": "Public synthetic fixtures only. This validates an input-validation guard; it does not recover or analyze secret scalars."
+}
