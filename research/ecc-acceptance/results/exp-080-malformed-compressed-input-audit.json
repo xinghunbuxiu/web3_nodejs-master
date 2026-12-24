@@ -1,0 +1,124 @@
+{
+  "schema": "ecc-secp256k1-malformed-compressed-input-audit/v3",
+  "experiment": "EXP-080",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "defensive public SEC1 compressed-key canonical-encoding and parser behavior audit",
+  "implementations": [
+    "secp256k1 publicKeyVerify",
+    "elliptic public point parser and point.validate"
+  ],
+  "fixtureCount": 7,
+  "nonResidueX": "0000000000000000000000000000000000000000000000000000000000000000",
+  "checks": {
+    "nativeVerifierRejectsAllFixtures": true,
+    "ellipticRejectsXEqualFieldPrime": true,
+    "ellipticAcceptsAndReducesXAboveFieldPrime": true,
+    "reducedPointMatchesCanonicalXOne": true,
+    "nonResidueRejected": true,
+    "wrongPrefixesAndLengthsRejected": true
+  },
+  "findings": [
+    {
+      "id": "noncanonical-x-reduction",
+      "severity": "compatibility-and-validation-risk",
+      "description": "elliptic accepts encoded x=p+1, reduces it to x=1, and materializes a curve-valid point; native verifier rejects the original encoding.",
+      "implication": "Applications requiring canonical SEC1 input should validate original encoded x < p before relying on parser success or point.validate().",
+      "scopeLimit": "This fixture demonstrates parser normalization only; it does not establish an exploitable application vulnerability."
+    }
+  ],
+  "cases": [
+    {
+      "name": "wrong-prefix-04",
+      "inputLength": 33,
+      "inputX": "0000000000000000000000000000000000000000000000000000000000000001",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null,
+      "xWasCanonical": true,
+      "parserError": "Unknown point format",
+      "validationError": null
+    },
+    {
+      "name": "wrong-prefix-05",
+      "inputLength": 33,
+      "inputX": "0000000000000000000000000000000000000000000000000000000000000001",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null,
+      "xWasCanonical": true,
+      "parserError": "Unknown point format",
+      "validationError": null
+    },
+    {
+      "name": "x-equals-field-prime",
+      "inputLength": 33,
+      "inputX": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null,
+      "xWasCanonical": false,
+      "parserError": "invalid point",
+      "validationError": null
+    },
+    {
+      "name": "x-above-field-prime",
+      "inputLength": 33,
+      "inputX": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc30",
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "parsedX": "0000000000000000000000000000000000000000000000000000000000000001",
+      "parsedY": "bde70df51939b94c9c24979fa7dd04ebd9b3572da7802290438af2a681895441",
+      "xWasCanonical": false,
+      "parserError": null,
+      "validationError": null
+    },
+    {
+      "name": "x-with-nonresidue-rhs",
+      "inputLength": 33,
+      "inputX": "0000000000000000000000000000000000000000000000000000000000000000",
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null,
+      "xWasCanonical": true,
+      "parserError": "invalid point",
+      "validationError": null
+    },
+    {
+      "name": "short-32-byte-input",
+      "inputLength": 32,
+      "inputX": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null,
+      "xWasCanonical": false,
+      "parserError": "Unknown point format",
+      "validationError": null
+    },
+    {
+      "name": "long-34-byte-input",
+      "inputLength": 34,
+      "inputX": null,
+      "nativeAccepted": false,
+      "parserConstructed": false,
+      "curveValidated": false,
+      "parsedX": null,
+      "parsedY": null,
+      "xWasCanonical": false,
+      "parserError": "Unknown point format",
+      "validationError": null
+    }
+  ],
+  "note": "A valid normalized curve point does not imply the original byte encoding was canonical. Public malformed inputs only."
+}
