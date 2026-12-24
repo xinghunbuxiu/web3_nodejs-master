@@ -1,0 +1,117 @@
+{
+  "schema": "ecc-similarity-invariance/v1",
+  "experiment": "EXP-061",
+  "scope": "unordered public synthetic background point cloud only; no ordered trajectory, secret scalar, or recovery analysis",
+  "source": {
+    "fixture": "exp-005-public-background-cloud.json",
+    "rawRecords": 2753,
+    "uniqueCoordinates": 2648,
+    "profileId": "sketch2-source-semantics-1440x900-v1",
+    "coordinateOrderUsed": false
+  },
+  "method": {
+    "anchor": "fixed bounding-box center, transformed together with coordinates",
+    "statistic": "radial midranks paired with continuous polar angle; maximum cross-moment over harmonics k=1..8",
+    "invarianceCriterion": "all eight harmonic statistics agree within absolute tolerance 1e-9",
+    "note": "rotation is applied about the anchor; the anchor is not recomputed from the transformed axis-aligned bounding box"
+  },
+  "baseline": {
+    "anchor": [
+      0.5000463016884364,
+      0.5002419054707853
+    ],
+    "dominantHarmonic": 4,
+    "maxStatistic": 39.105869529,
+    "harmonics": [
+      0.64234332,
+      0.127932089,
+      0.125806256,
+      39.105869529,
+      0.365198773,
+      0.007488369,
+      0.099307965,
+      8.01111748
+    ]
+  },
+  "transforms": [
+    {
+      "transform": "translation_x_plus_17.25_y_minus_9.5",
+      "expectedInvariant": true,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.105869529,
+      "relativeMaxDifference": -7.268e-16,
+      "maxHarmonicAbsoluteDifference": 2.522e-13,
+      "pass": true
+    },
+    {
+      "transform": "rotation_37_degrees_about_anchor",
+      "expectedInvariant": true,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.105869529,
+      "relativeMaxDifference": 1.454e-15,
+      "maxHarmonicAbsoluteDifference": 5.684e-14,
+      "pass": true
+    },
+    {
+      "transform": "uniform_scale_0.25",
+      "expectedInvariant": true,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.105869529,
+      "relativeMaxDifference": 1.09e-15,
+      "maxHarmonicAbsoluteDifference": 4.263e-14,
+      "pass": true
+    },
+    {
+      "transform": "uniform_scale_4",
+      "expectedInvariant": true,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.105869529,
+      "relativeMaxDifference": 0,
+      "maxHarmonicAbsoluteDifference": 1.954e-14,
+      "pass": true
+    },
+    {
+      "transform": "reflect_x",
+      "expectedInvariant": true,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.105869529,
+      "relativeMaxDifference": -3.634e-16,
+      "maxHarmonicAbsoluteDifference": 1.421e-14,
+      "pass": true
+    },
+    {
+      "transform": "reflect_y",
+      "expectedInvariant": true,
+      "dominantHarmonic": 4,
+      "maxStatistic": 39.105869529,
+      "relativeMaxDifference": 0,
+      "maxHarmonicAbsoluteDifference": 1.776e-15,
+      "pass": true
+    },
+    {
+      "transform": "anisotropic_scale_x2",
+      "expectedInvariant": false,
+      "dominantHarmonic": 2,
+      "maxStatistic": 81.854773562,
+      "relativeMaxDifference": 1.093158,
+      "maxHarmonicAbsoluteDifference": 81.73,
+      "pass": true
+    },
+    {
+      "transform": "anisotropic_scale_y2",
+      "expectedInvariant": false,
+      "dominantHarmonic": 2,
+      "maxStatistic": 92.507800975,
+      "relativeMaxDifference": 1.365573,
+      "maxHarmonicAbsoluteDifference": 92.38,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "similarityAndReflectionTests": 6,
+    "passed": 6,
+    "anisotropicTests": 2,
+    "anisotropicDominantK2": 2
+  },
+  "conclusion": "The statistic is numerically invariant under the tested translations, rotations about the transported anchor, uniform scales, and axis reflections. It is not invariant under anisotropic scaling, which changes the dominant harmonic from k=4 to k=2."
+}
