@@ -1,0 +1,40 @@
+name: ECC EXP-071 Cross Implementation Audit
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - .github/workflows/ecc-exp071-cross-implementation-audit.yml
+      - scripts/exp071-cross-implementation-audit.mjs
+      - package.json
+      - package-lock.json
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exp071:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/exp071-cross-implementation-audit.mjs
+      - name: Commit generated acceptance and gallery data
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add research/ecc-acceptance/results/exp-071-cross-implementation-audit.json research/ecc-gallery/data/exp-071-cross-implementation-audit.json research/ecc-acceptance/reports/exp-071-cross-implementation-audit.md research/ecc-gallery/reports/exp-071-cross-implementation-audit.md
+          git commit -m "Record EXP-071 cross implementation audit [skip ci]" || echo "No generated changes"
+          git push origin HEAD:research/ecc-math-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecc-exp071-cross-implementation-audit
+          path: |
+            research/ecc-acceptance/results/exp-071-cross-implementation-audit.json
+            research/ecc-gallery/data/exp-071-cross-implementation-audit.json
+            research/ecc-acceptance/reports/exp-071-cross-implementation-audit.md
+            research/ecc-gallery/reports/exp-071-cross-implementation-audit.md
