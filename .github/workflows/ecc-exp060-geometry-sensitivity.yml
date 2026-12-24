@@ -1,0 +1,30 @@
+name: ECC EXP-060 Geometry Sensitivity
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  geometry-sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run geometry sensitivity diagnostics
+        run: node scripts/exp060-geometry-sensitivity.mjs
+      - name: Upload reproducible outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp060-geometry-sensitivity
+          path: |
+            research/ecc-acceptance/results/exp-060-geometry-sensitivity.json
+            research/ecc-acceptance/reports/exp-060-geometry-sensitivity.md
+            research/ecc-gallery/data/exp-060-geometry-sensitivity.json
+            research/ecc-gallery/reports/exp-060-geometry-sensitivity.md
