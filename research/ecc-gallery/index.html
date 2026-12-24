@@ -1055,6 +1055,19 @@ async function drawExp046(){const s=document.getElementById("exp046Summary"),t=d
  const ok=valid(H)&&valid(Q)&&check&&check.x===Q.x&&check.y===Q.y;
  document.getElementById("exp091Check").textContent=ok?"PASS":"FAIL";document.getElementById("exp091Curve").textContent=valid(H)&&valid(Q)?"PASS":"FAIL";
  document.getElementById("exp091Status").textContent=ok?"PASS · 2H=Q":"FAIL";document.getElementById("exp091Summary").textContent=ok?"通过：H、Q 均满足 secp256k1 曲线方程，且真实群加法 H+H 精确等于 Q。":"校验失败：请检查有限域点运算。";
+})();
+</script>
+<script>
+(()=>{
+ const p=BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
+ const n=BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
+ const G={x:BigInt("0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"),y:BigInt("0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8")};
+ const mod=(a,m)=>((a%m)+m)%m;
+ function inv(a,m){let [t,nt,r,nr]=[0n,1n,m,mod(a,m)];while(nr){let q=r/nr;[t,nt]=[nt,t-q*nt];[r,nr]=[nr,r-q*nr]}if(r!==1n)throw Error("inverse");return mod(t,m)}
+ function add(A,B){if(!A)return B;if(!B)return A;if(A.x===B.x&&mod(A.y+B.y,p)===0n)return null;let slope;if(A.x===B.x&&A.y===B.y){if(A.y===0n)return null;slope=mod(3n*A.x*A.x*inv(2n*A.y,p),p)}else slope=mod((B.y-A.y)*inv(B.x-A.x,p),p);const x=mod(slope*slope-A.x-B.x,p),y=mod(slope*(A.x-x)-A.y,p);return{x,y}}
+ function mul(k,P){let R=null,A=P;while(k>0n){if(k&1n)R=add(R,A);A=add(A,A);k>>=1n}return R}
+ const valid=P=>!!P&&mod(P.y*P.y-P.x*P.x*P.x-7n,p)===0n;
+ const Q=G;
  let seed=20261224n;const next=()=>{seed=(seed*6364136223846793005n+1442695040888963407n)%n;return seed||1n};
  const cloud=[];for(let i=0;i<42;i++){const P=mul(next(),G);if(valid(P))cloud.push(P)}cloud.push(Q);
  for(let i=cloud.length-1;i>0;i--){seed=(seed*6364136223846793005n+1442695040888963407n)%n;const j=Number(seed%BigInt(i+1));[cloud[i],cloud[j]]=[cloud[j],cloud[i]]}
