@@ -20,7 +20,7 @@ jobs:
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add research/ecc-acceptance/results/exp-064-whitening-contamination-sensitivity.json research/ecc-gallery/data/exp-064-whitening-contamination-sensitivity.json research/ecc-acceptance/reports/exp-064-whitening-contamination-sensitivity.md research/ecc-gallery/reports/exp-064-whitening-contamination-sensitivity.md
-          git commit -m "Record EXP-064 contamination sensitivity results" || echo "No generated changes"
+          git commit -m "Record EXP-064 contamination sensitivity results [skip ci]" || echo "No generated changes"
           git push origin HEAD:research/ecc-math-validation
       - name: Upload acceptance results
         uses: actions/upload-artifact@v4

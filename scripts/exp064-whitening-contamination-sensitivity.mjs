@@ -16,26 +16,25 @@ const cleanRobust=spectrum(whiten(base,robustFit(base))),cleanClassical=spectrum
 function contaminated(rate){const count=Math.ceil(base.length*rate/(1-rate)),radii=base.map(p=>Math.hypot(p[0]-.5,p[1]-.5)).sort((a,b)=>a-b),radius=6*median(radii),out=[];for(let i=0;i<count;i++){const a=(i+.5)*Math.PI*(3-Math.sqrt(5));out.push([.5+radius*Math.cos(a),.5+radius*Math.sin(a)]);}return [...base,...out];}
 const rates=[.0025,.01,.02,.05],rows=rates.map(rate=>{const data=contaminated(rate),classical=spectrum(whiten(data,covariance(data))),robust=spectrum(whiten(data,robustFit(data))),delta=a=>Math.max(...a.map((v,i)=>Math.abs(v-cleanRobust[i])));return {contaminationRate:rate,addedPoints:data.length-base.length,totalPoints:data.length,classical:{dominantHarmonic:classical.indexOf(Math.max(...classical))+1,maxStatistic:Math.max(...classical),maxAbsSpectrumDeltaVsCleanRobust:delta(classical)},robust:{dominantHarmonic:robust.indexOf(Math.max(...robust))+1,maxStatistic:Math.max(...robust),maxAbsSpectrumDeltaVsCleanRobust:delta(robust)}};});
 const result={schema:"ecc-whitening-contamination-sensitivity/v1",experiment:"EXP-064",scope:"unordered public synthetic background point cloud plus explicitly synthetic contamination; no ordered trajectory or secret parameter analysis",source:{fixture:"exp-005-public-background-cloud.json",rawRecords:fixture.points.length,uniqueCoordinates:base.length,coordinateOrderUsed:false},method:{contamination:"deterministic quasi-uniform outliers at six times the median radius from the unit-square center",rates,estimators:["classical arithmetic-centroid covariance","robust coordinate median/MAD initialization with central 95% trimming for covariance fit"],statistic:"radial midranks paired with angular Fourier cross-moment, harmonics k=1..8",comparison:"maximum absolute harmonic-spectrum difference from clean robust-whitened baseline",pValues:false},baseline:{classical:cleanClassical,robust:cleanRobust,robustDominantHarmonic:cleanRobust.indexOf(Math.max(...cleanRobust))+1},results:rows,conclusion:"Descriptive contamination sensitivity only. The robust estimator is a candidate mitigation, not presumed superior; interpret measured deltas and dominant-harmonic changes from the completed run."};
+const table=rows.map(x=>`| ${(100*x.contaminationRate).toFixed(2)}% | ${x.addedPoints} | ${x.classical.maxAbsSpectrumDeltaVsCleanRobust.toFixed(6)} | ${x.robust.maxAbsSpectrumDeltaVsCleanRobust.toFixed(6)} | ${x.classical.dominantHarmonic} | ${x.robust.dominantHarmonic} |`).join("\\n");
 const report=`# EXP-064 · 协方差白化的离群污染敏感性
 
-## 目的
-检查少量远距离合成离群点是否显著改变白化后的无序点云统计谱，并比较经典协方差与一个明确限定的稳健协方差拟合方案。
-
-## 数据与方法
+## 目的与方法
 - EXP-005 无序公开点云：${fixture.points.length} 条原始记录、${base.length} 个去重坐标。
-- 额外污染点完全由确定性规则合成，比例为 ${rates.map(x=>(x*100).toFixed(2)+"%").join("、")}；位置按准均匀角度分布，半径为原云中位半径的 6 倍。
-- 经典估计器：算术质心与全样本协方差。
-- 稳健估计器：坐标中位数/MAD 初始化，按稳健标准化距离保留中心 95% 点拟合协方差，再对白化后的全体点计算统计量。
-- 比较径向中秩—角度 Fourier 谱 k=1…8 与干净样本稳健白化基线的最大绝对差。不计算 p 值。
+- 添加确定性合成离群点，污染比例为 ${rates.map(x=>(x*100).toFixed(2)+"%").join("、")}，半径为原云中位半径的 6 倍。
+- 对照经典全样本协方差与坐标中位数/MAD 初始化、中心 95% 截尾的稳健协方差拟合。
+- 统计径向中秩—角度 Fourier 谱 k=1…8；表中为相对干净样本稳健白化基线的最大绝对谱差。不计算 p 值。
 
 ## 结果
-本报告的具体数值由脚本运行生成；当前提交为待运行状态，不能把待运行值解释为实验结果。
+| 污染率 | 新增点 | 经典谱最大差 | 稳健谱最大差 | 经典主导 k | 稳健主导 k |
+|---:|---:|---:|---:|---:|---:|
+${table}
 
-## 限制
-污染点是人为构造的压力测试，不代表真实采集错误分布。稳健估计器的 95% 截尾比例和污染半径属于预设参数；本实验只比较这组设定。结果不能证明点云生成机制，也不涉及任何秘密参数推断。
+## 解释边界
+污染点是人为构造的压力测试，不代表真实采集错误分布。95% 截尾比例和污染半径是预设参数；结果只适用于当前点云和本组设定。稳健估计器不预设优胜，结果也不证明生成机制。
 `;
 fs.writeFileSync(path.join(root,"research/ecc-acceptance/results/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"complete"},null,2)+"\n");
-fs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"pending-actions-run"},null,2)+"\n");
+fs.writeFileSync(path.join(root,"research/ecc-gallery/data/exp-064-whitening-contamination-sensitivity.json"),JSON.stringify({...result,status:"complete"},null,2)+"\n");
 fs.writeFileSync(path.join(root,"research/ecc-acceptance/reports/exp-064-whitening-contamination-sensitivity.md"),report+"\n");
 fs.writeFileSync(path.join(root,"research/ecc-gallery/reports/exp-064-whitening-contamination-sensitivity.md"),report+"\n");
 console.log(JSON.stringify({fixtureRecords:fixture.points.length,unique:base.length,plannedRates:rates,baselineRobustDominantHarmonic:result.baseline.robustDominantHarmonic,outputs:"4 pending result/report files"},null,2));
