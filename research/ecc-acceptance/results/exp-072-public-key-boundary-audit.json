@@ -1,0 +1,101 @@
+{
+  "schema": "ecc-public-key-boundary-audit/v1",
+  "experiment": "EXP-072",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "public-key encoding and malformed-input validation only; no secret recovery",
+  "implementations": [
+    "elliptic",
+    "secp256k1",
+    "ethers"
+  ],
+  "validVectors": [
+    {
+      "vector": 1,
+      "compressedLength": 33,
+      "uncompressedLength": 65,
+      "compressedAcceptedByAll": true,
+      "uncompressedAcceptedByAll": true,
+      "conversionMatches": true,
+      "compressedAndUncompressedRepresentSameKey": true
+    },
+    {
+      "vector": 2,
+      "compressedLength": 33,
+      "uncompressedLength": 65,
+      "compressedAcceptedByAll": true,
+      "uncompressedAcceptedByAll": true,
+      "conversionMatches": true,
+      "compressedAndUncompressedRepresentSameKey": true
+    },
+    {
+      "vector": 3,
+      "compressedLength": 33,
+      "uncompressedLength": 65,
+      "compressedAcceptedByAll": true,
+      "uncompressedAcceptedByAll": true,
+      "conversionMatches": true,
+      "compressedAndUncompressedRepresentSameKey": true
+    }
+  ],
+  "malformedVectors": [
+    {
+      "name": "wrong-length-32",
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "wrong-prefix-05",
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "uncompressed-prefix-wrong-length",
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "compressed-x-out-of-field",
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    },
+    {
+      "name": "uncompressed-wrong-length-64",
+      "accepted": {
+        "secp256k1": false,
+        "elliptic": false,
+        "ethers": false
+      },
+      "rejectedByAll": true,
+      "behaviorAgreement": true
+    }
+  ],
+  "checks": {
+    "validCompressedAcceptedByAll": true,
+    "validUncompressedAcceptedByAll": true,
+    "compressionConversionRoundTrip": true,
+    "malformedInputsRejectedByAll": true,
+    "malformedInputBehaviorAgreement": true
+  },
+  "note": "Private scalars 1, 2, 3 are public toy fixtures used only to derive public points."
+}
