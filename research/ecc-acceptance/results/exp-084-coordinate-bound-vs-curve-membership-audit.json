@@ -1,0 +1,77 @@
+{
+  "schema": "ecc-sec1-coordinate-bound-vs-curve-membership-audit/v1",
+  "experiment": "EXP-084",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "separate SEC1 coordinate range validation from elliptic-curve membership validation using public test fixtures only",
+  "checks": {
+    "allCoordinateBoundsAcceptedByGuard": true,
+    "validControlsAcceptedAndCurveValidated": true,
+    "offCurveInputsRejectedByNative": true,
+    "offCurveInputsFailCurveValidation": true,
+    "guardAcceptanceDoesNotImplyCurveMembership": true
+  },
+  "results": [
+    {
+      "name": "valid-public-1",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "independentCurveEquation": true,
+      "expectedCurve": true
+    },
+    {
+      "name": "valid-public-2",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": true,
+      "parserConstructed": true,
+      "curveValidated": true,
+      "independentCurveEquation": true,
+      "expectedCurve": true
+    },
+    {
+      "name": "in-field-off-curve-1-1",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "independentCurveEquation": false,
+      "expectedCurve": false
+    },
+    {
+      "name": "in-field-off-curve-2-3",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "independentCurveEquation": false,
+      "expectedCurve": false
+    },
+    {
+      "name": "in-field-off-curve-0-0",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "independentCurveEquation": false,
+      "expectedCurve": false
+    },
+    {
+      "name": "in-field-off-curve-1-2",
+      "guardAccepted": true,
+      "guardReason": null,
+      "nativeAccepted": false,
+      "parserConstructed": true,
+      "curveValidated": false,
+      "independentCurveEquation": false,
+      "expectedCurve": false
+    }
+  ],
+  "note": "This experiment establishes a validation-layer distinction only. It does not analyze secret scalars or infer hidden values."
+}
