@@ -1,0 +1,30 @@
+name: ECC EXP-059 Rank Fourier Dependence
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rank-fourier-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run rank Fourier permutation test
+        run: node scripts/exp059-rank-fourier-dependence.mjs
+      - name: Upload reproducible outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp059-rank-fourier-dependence
+          path: |
+            research/ecc-acceptance/results/exp-059-rank-fourier-dependence.json
+            research/ecc-acceptance/reports/exp-059-rank-fourier-dependence.md
+            research/ecc-gallery/data/exp-059-rank-fourier-dependence.json
+            research/ecc-gallery/reports/exp-059-rank-fourier-dependence.md
