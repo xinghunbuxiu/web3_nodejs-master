@@ -1,0 +1,2238 @@
+{
+  "schema": "ecc-secp256k1-public-scalar-algebra-audit/v1",
+  "experiment": "EXP-077",
+  "status": "complete",
+  "curve": "secp256k1",
+  "scope": "unordered public synthetic point fixtures and small public test coefficients; forward scalar/group algebra only",
+  "implementations": [
+    "elliptic repeated addition",
+    "independent affine double-and-add",
+    "secp256k1 public point fixtures"
+  ],
+  "fixtureCount": 5,
+  "coefficientSet": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "5"
+  ],
+  "repeatedMultiplicationCases": 25,
+  "distributivityCases": 125,
+  "scalarAdditionCases": 125,
+  "checks": {
+    "allRepeatedMultiplicationMatchesLibrary": true,
+    "allScalarDistributivityCases": true,
+    "allScalarAdditionCases": true,
+    "allLibraryPointAdditionsAgree": true
+  },
+  "details": {
+    "repeatedMultiplication": [
+      {
+        "point": 1,
+        "coefficient": "0",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 1,
+        "coefficient": "1",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 1,
+        "coefficient": "2",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 1,
+        "coefficient": "3",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 1,
+        "coefficient": "5",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 2,
+        "coefficient": "0",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 2,
+        "coefficient": "1",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 2,
+        "coefficient": "2",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 2,
+        "coefficient": "3",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 2,
+        "coefficient": "5",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 3,
+        "coefficient": "0",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 3,
+        "coefficient": "1",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 3,
+        "coefficient": "2",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 3,
+        "coefficient": "3",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 3,
+        "coefficient": "5",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 5,
+        "coefficient": "0",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 5,
+        "coefficient": "1",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 5,
+        "coefficient": "2",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 5,
+        "coefficient": "3",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 5,
+        "coefficient": "5",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 7,
+        "coefficient": "0",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 7,
+        "coefficient": "1",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 7,
+        "coefficient": "2",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 7,
+        "coefficient": "3",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      },
+      {
+        "point": 7,
+        "coefficient": "5",
+        "independentOnCurve": true,
+        "libraryMatchesIndependent": true,
+        "zeroIsInfinity": true,
+        "oneIsOriginal": true
+      }
+    ],
+    "distributivity": [
+      {
+        "left": 1,
+        "right": 1,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 1,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 1,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 1,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 1,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 3,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 3,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 3,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 3,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 3,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 5,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 5,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 5,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 5,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 5,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 7,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 7,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 7,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 7,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 1,
+        "right": 7,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 1,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 1,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 1,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 1,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 1,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 2,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 2,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 2,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 2,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 2,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 5,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 5,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 5,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 5,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 5,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 7,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 7,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 7,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 7,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 2,
+        "right": 7,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 1,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 1,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 1,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 1,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 1,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 2,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 2,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 2,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 2,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 2,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 3,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 3,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 3,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 3,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 3,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 5,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 5,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 5,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 5,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 5,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 7,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 7,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 7,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 7,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 3,
+        "right": 7,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 1,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 1,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 1,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 1,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 1,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 2,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 2,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 2,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 2,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 2,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 3,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 3,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 3,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 3,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 3,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 5,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 5,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 5,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 5,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 5,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 7,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 7,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 7,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 7,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 5,
+        "right": 7,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 1,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 1,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 1,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 1,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 1,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 2,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 2,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 2,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 2,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 2,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 3,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 3,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 3,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 3,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 3,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 5,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 5,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 5,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 5,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 5,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 7,
+        "coefficient": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 7,
+        "coefficient": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 7,
+        "coefficient": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 7,
+        "coefficient": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "left": 7,
+        "right": 7,
+        "coefficient": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      }
+    ],
+    "scalarAddition": [
+      {
+        "point": 1,
+        "m": "0",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "0",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "0",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "0",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "0",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "1",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "1",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "1",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "1",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "1",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "2",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "2",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "2",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "2",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "2",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "3",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "3",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "3",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "3",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "3",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "5",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "5",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "5",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "5",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 1,
+        "m": "5",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "0",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "0",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "0",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "0",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "0",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "1",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "1",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "1",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "1",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "1",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "2",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "2",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "2",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "2",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "2",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "3",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "3",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "3",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "3",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "3",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "5",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "5",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "5",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "5",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 2,
+        "m": "5",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "0",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "0",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "0",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "0",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "0",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "1",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "1",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "1",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "1",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "1",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "2",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "2",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "2",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "2",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "2",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "3",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "3",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "3",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "3",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "3",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "5",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "5",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "5",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "5",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 3,
+        "m": "5",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "0",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "0",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "0",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "0",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "0",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "1",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "1",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "1",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "1",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "1",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "2",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "2",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "2",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "2",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "2",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "3",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "3",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "3",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "3",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "3",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "5",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "5",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "5",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "5",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 5,
+        "m": "5",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "0",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "0",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "0",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "0",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "0",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "1",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "1",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "1",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "1",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "1",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "2",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "2",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "2",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "2",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "2",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "3",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "3",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "3",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "3",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "3",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "5",
+        "n": "0",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "5",
+        "n": "1",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "5",
+        "n": "2",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "5",
+        "n": "3",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      },
+      {
+        "point": 7,
+        "m": "5",
+        "n": "5",
+        "equal": true,
+        "lhsOnCurve": true,
+        "rhsOnCurve": true
+      }
+    ]
+  },
+  "note": "Coefficients are small public test parameters, not recovered or inferred secrets. This finite fixture audit validates forward algebraic consistency only; it does not analyze ordered point trajectories or attempt secret recovery."
+}
