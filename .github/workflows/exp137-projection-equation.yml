@@ -1,0 +1,40 @@
+name: EXP-137 Exact projection equation
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - research/ecc-gallery/scripts/exp137_projection_equation.py
+      - .github/workflows/exp137-projection-equation.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exp137-projection-equation
+  cancel-in-progress: false
+jobs:
+  calculate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Derive and verify exact projection equation
+        run: python research/ecc-gallery/scripts/exp137_projection_equation.py
+      - name: Commit generated data, report and gallery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ecc-gallery/index.html research/ecc-gallery/data/exp-137-projection-equation.json research/ecc-gallery/reports/exp-137-projection-equation.md
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+          else
+            git commit -m "test(research): publish EXP-137 exact projection equation"
+            git push origin HEAD:research/ecc-math-validation
+          fi
