@@ -26,10 +26,10 @@ summary={"point_count":len(rows),"exact_identity_passed":len(rows),"failure_coun
          "t_distinct_count":unique,"t_min":str(min(ts)),"t_max":str(max(ts)),
          "t_min_hex":"0x"+format(min(ts),"x"),"t_max_hex":"0x"+format(max(ts),"x"),
          "t_bit_length_min":min(v.bit_length() for v in ts),"t_bit_length_max":max(v.bit_length() for v in ts),
-         "curve":"y^2 = x^3 + 7 - t*p, where t=floor((x^3+7)/p) for canonical representatives"}
+         "curve":"y^2 = x^3 + 7 - t*p, where t=(x^3+7-y^2)/p; t is an integer quotient, not generally floor((x^3+7)/p)",\n         "quotient_decomposition":"t=floor((x^3+7)/p)-floor(y^2/p), because x^3+7 and y^2 have the same residue modulo p"}
 result={"schema":"ecc-exp137-projection-equation/v1","field_prime":"0x"+format(p,"064x"),
         "normalization":"U=x/(p-1), V=y/(p-1)","projected_equation":"V^2=(p-1)*U^3+(7-t*p)/(p-1)^2",
-        "integer_quotient_definition":"t=(x^3+7-y^2)/p; integer and point-specific",
+        "integer_quotient_definition":"t=(x^3+7-y^2)/p; integer and point-specific",\n        "quotient_decomposition":"t=floor((x^3+7)/p)-floor(y^2/p)",
         "derivation":"y^2=x^3+7-t*p; substitute x=(p-1)U and y=(p-1)V",
         "summary":summary,"points":rows}
 DATA_OUT.write_text(json.dumps(result,separators=(",",":"))+"\n",encoding="utf-8")
@@ -39,7 +39,7 @@ md=["# EXP-137 — 投影坐标的精确方程","",
 "- 规范代表元：0≤x,y≤p−1；定义整数商 t=(x³+7−y²)/p。",
 "- 投影：U=x/(p−1)，V=y/(p−1)。",
 "- 精确投影关系：V²=(p−1)U³+(7−tp)/(p−1)²。",
-"- 该式对每个点精确成立，但 t 是点相关整数，不是一个对所有点相同的常数。",
+"- 该式对每个点精确成立，但 t 是点相关整数，不是一个对所有点相同的常数。",\n"- 商分解：t=floor((x³+7)/p)−floor(y²/p)，因为两者模 p 同余；不能误把 t 单独写成 floor((x³+7)/p)。",
 "",
 "## 逐点验证摘要","",
 f"- 真实点数：{len(rows)}",
