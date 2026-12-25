@@ -1802,7 +1802,7 @@ init();})();
 </section>
 <script id="EXP146_RENDERER">
 (()=>{const svg=document.getElementById("exp146-svg"),status=document.getElementById("exp146-status"),cyclesBox=document.getElementById("exp146-cycles"),zoomBox=document.getElementById("exp146-controls");if(!svg||!status||!cyclesBox||!zoomBox)return;
-const ns="http://www.w3.org/2000/svg";let cycles=[],edges=[],selected=0,zoom=1;
+const ns="http://www.w3.org/2000/svg";let cycles=[],edges=[],edgeMap=new Map(),selected=0,zoom=1;
 const el=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};
 function draw(){svg.replaceChildren();const pad=40,size=920,center=500;
 for(let i=0;i<=10;i++){const q=pad+i*size/10;el("line",{x1:q,y1:pad,x2:q,y2:960,stroke:"#fff","stroke-opacity":".07"});el("line",{x1:pad,y1:q,x2:960,y2:q,stroke:"#fff","stroke-opacity":".07"});}
@@ -1813,7 +1813,7 @@ for(let j=0;j<pts.length-1;j++){const e=edgeMap.get(c.cycle_sample+":"+j);if(!e)
 pts.forEach((p,j)=>el("circle",{cx:sx(p),cy:sy(p),r:j===0?4.1:2.1,fill:j===0?"#fff":"#d9e5f4","fill-opacity":j===0?1:.72}));
 });
 status.textContent="已绘制 "+(selected?"周期 "+selected:"全部 32 个周期")+"；每个周期 64 个真实点、63 条有向转移边；缩放 "+zoom+"×。边色编码 q 符号，线宽编码 |q|/p³ 数量级。";}
-async function init(){try{const [a,b]=await Promise.all([fetch("./data/exp-144-cycle-window-visualization.json",{cache:"no-store"}),fetch("./data/exp-145-quotient-plane-map.json",{cache:"no-store"})]);if(!a.ok||!b.ok)throw Error("数据 HTTP 加载失败");const d=await a.json(),q=await b.json();if(d.cycles.length!==32||q.transition_count!==2016||q.points.length!==2016)throw Error("数据规模校验失败");const D=BigInt(d.field_prime)-1n;cycles=d.cycles.map(c=>({...c,points:c.points.map(p=>({step:p.step,u:Number(BigInt(p.x)*1000000n/D)/1000000,v:Number(BigInt(p.y)*1000000n/D)/1000000}))}));edges=q.points;const edgeMap=new Map(edges.map(e=>[e.cycle+":"+e.step,e]));
+async function init(){try{const [a,b]=await Promise.all([fetch("./data/exp-144-cycle-window-visualization.json",{cache:"no-store"}),fetch("./data/exp-145-quotient-plane-map.json",{cache:"no-store"})]);if(!a.ok||!b.ok)throw Error("数据 HTTP 加载失败");const d=await a.json(),q=await b.json();if(d.cycles.length!==32||q.transition_count!==2016||q.points.length!==2016)throw Error("数据规模校验失败");const D=BigInt(d.field_prime)-1n;cycles=d.cycles.map(c=>({...c,points:c.points.map(p=>({step:p.step,u:Number(BigInt(p.x)*1000000n/D)/1000000,v:Number(BigInt(p.y)*1000000n/D)/1000000}))}));edges=q.points;edgeMap=new Map(edges.map(e=>[e.cycle+":"+e.step,e]));
 const all=document.createElement("button");all.textContent="全部 32 个周期";all.className="active";all.onclick=()=>{selected=0;cyclesBox.querySelectorAll("button").forEach(x=>x.classList.remove("active"));all.classList.add("active");draw();};cyclesBox.appendChild(all);
 for(let i=1;i<=32;i++){const btn=document.createElement("button");btn.textContent="周期 "+String(i).padStart(2,"0");btn.onclick=()=>{selected=i;cyclesBox.querySelectorAll("button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");draw();};cyclesBox.appendChild(btn);}
 zoomBox.querySelectorAll("button[data-zoom]").forEach(btn=>btn.addEventListener("click",()=>{zoom=Number(btn.dataset.zoom);zoomBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===btn));draw();}));
