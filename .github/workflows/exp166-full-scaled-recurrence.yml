@@ -1,0 +1,38 @@
+name: EXP-166 Full scaled-coordinate recurrence holdout
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths: [.github/workflows/exp166-full-scaled-recurrence.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recurrence-holdout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fit normalized-coordinate maps and test unseen orbits
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),p=(1n<<256n)-(1n<<32n)-977n;
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          const inv=(a,m)=>pow(a,m-2n,m);
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);return{x:mod(s*s-P.x-Q.x,p),y:mod(s*(P.x-mod(s*s-P.x-Q.x,p))-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,A=mod(x2*x2-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const norm=x=>Number(x)/Number(p),scalars=[1,3,5,7,9,11,15,17,19,21,23,25,29,33,43,45],train=scalars.slice(0,12),test=scalars.slice(12),rows={train:[],test:[]};
+          for(const k of scalars){let P=mul(BigInt(k),G),x=P.x,x1=nextX(x),bucket=train.includes(k)?'train':'test';for(let i=0;i<30000;i++){let x2=nextX(x1);rows[bucket].push({a:norm(x),b:norm(x1),y:norm(x2)});x=x1;x1=x2;}}
+          const feats=r=>[1,r.a,r.b,r.a*r.a,r.a*r.b,r.b*r.b];
+          function solve(A,b){let n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let q=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[q][c]))q=r;[M[c],M[q]]=[M[q],M[c]];let d=M[c][c];if(Math.abs(d)<1e-18)throw Error('singular');for(let j=c;j<=n;j++)M[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){let f=M[r][c];for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j];}}return M.map(r=>r[n]);}
+          function fit(data,dim){let A=Array.from({length:dim},()=>Array(dim).fill(0)),b=Array(dim).fill(0);for(let r of data){let f=feats(r).slice(0,dim);for(let i=0;i<dim;i++){b[i]+=f[i]*r.y;for(let j=0;j<dim;j++)A[i][j]+=f[i]*f[j];}}return solve(A,b);}
+          function score(data,beta,dim){let mean=data.reduce((s,r)=>s+r.y,0)/data.length,sse=0,sst=0,ae=0;for(let r of data){let pred=feats(r).slice(0,dim).reduce((s,v,i)=>s+v*beta[i],0),e=pred-r.y;sse+=e*e;sst+=(r.y-mean)**2;ae+=Math.abs(e);}return{r2:1-sse/sst,mae:ae/data.length};}
+          let linear=fit(rows.train,3),quadratic=fit(rows.train,6);
+          const result={experiment:'EXP-166',trainOrbits:train,testOrbits:test,trainCount:rows.train.length,testCount:rows.test.length,target:'normalized x_(i+2)/p',inputs:['normalized x_i/p','normalized x_(i+1)/p'],linear:{coefficients:linear,train:score(rows.train,linear,3),unseenOrbits:score(rows.test,linear,3)},quadratic:{coefficients:quadratic,train:score(rows.train,quadratic,6),unseenOrbits:score(rows.test,quadratic,6)},note:'Full normalized coordinates retain coarse cell and within-cell location. Finite-sample low-degree regression only; not a proof about all possible formulas.'};
+          fs.writeFileSync('exp166-full-scaled-recurrence.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-166\n\n'+JSON.stringify(result,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp166-full-scaled-recurrence
+          path: exp166-full-scaled-recurrence.json
