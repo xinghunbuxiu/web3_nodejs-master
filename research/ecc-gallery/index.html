@@ -2048,4 +2048,16 @@ init();})();
 </div></section>
 <script id="EXP158_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp158";b.innerHTML='<span class="num">158</span><span><strong>缩小坐标精确方程</strong><small>真实点 / 模商提升</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp158");document.getElementById("pageTitle").textContent="实验 158 · 缩小坐标精确方程";});if(location.hash==="#exp158"&&typeof show==="function")show("exp158");})();</script>
 
+
+<section class="experiment" id="exp159"><div class="panel">
+<h2>实验 159 · 模商的反向同余表示</h2>
+<p>EXP-158 的整数关系可改写为 <code>q·p ≡ A (mod B)</code>，其中 A=x⁴−56x，B=4(x³+7)。由于有效横坐标上 p 与 B 互素，q 可由模 B 的逆元同余类确定。</p>
+<div class="formula">q ≡ A · p⁻¹ (mod B)</div>
+<p>再利用 <code>0 ≤ x′ &lt; p</code>，q 必须落在区间 <code>(A−B(p−1))/p ≤ q ≤ A/p</code>。该区间长度小于 B，因此同余类在区间内恰有一个代表元。</p>
+<div class="formula">x′ = (A − qp) / B</div>
+<div class="callout">结果：得到第二套精确公式，但模数变成依赖 x 的 B(x)。它没有消除模逆，也没有把二维投影变成普通平滑曲线。</div>
+<p><a href="./data/exp-159-reverse-quotient-congruence.json">EXP-159 数据</a> · <a href="./reports/exp-159-reverse-quotient-congruence.md">完整推导</a> · <a href="#exp158">返回 EXP-158</a></p>
+</div></section>
+<script id="EXP159_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp159";b.innerHTML='<span class="num">159</span><span><strong>模商反向同余表示</strong><small>变量模数 / 唯一代表元</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp159");document.getElementById("pageTitle").textContent="实验 159 · 模商反向同余表示";});if(location.hash==="#exp159"&&typeof show==="function")show("exp159");})();</script>
+
 </body></html>
