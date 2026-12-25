@@ -32,7 +32,7 @@ jobs:
           function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
           function nextX(x){const x2=x*x%p,x3=x2*x%p,x4=x2*x2%p,A=mod(x4-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
           const cfg=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-163-expanded-orbit-collision.json','utf8'));
-          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17D448A68554199C47D08FFB10D4B8')};
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
           const cell=(x,t)=>x*(1n<<BigInt(t))/p;
           const fmt=(x)=>x.toString();
           const dec=(a,b,d=18)=>Number(a*10n**BigInt(d)/b)/10**d;
