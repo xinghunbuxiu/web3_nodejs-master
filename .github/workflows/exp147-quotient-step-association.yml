@@ -1,4 +1,4 @@
-name: EXP-147 quotient and projected-step association
+name: EXP-147 quotient and projected-step association (validated)
 on:
   push:
     branches:
