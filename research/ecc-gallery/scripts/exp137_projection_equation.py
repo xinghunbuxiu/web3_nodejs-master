@@ -79,10 +79,17 @@ section=f"""
 <div class="panel"><h3>这个方程意味着什么</h3><ul><li>这是投影平面的精确关系，所有系数和整数商均可计算。</li><li>t 随点变化，所以 1,024 个投影点不是由一条固定常数项的普通实数椭圆曲线统一描述。</li><li>若把 t 丢掉、平均或当成常数，会破坏精确等价关系；只能作为近似统计模型，必须另行验证。</li><li>计算全程使用大整数恒等式，不用浮点数判断方程是否成立。</li></ul></div>
 </section>
 """
-if newnav not in INDEX.read_text(encoding="utf-8"):
-    page=INDEX.read_text(encoding="utf-8")
+page=INDEX.read_text(encoding="utf-8")
+if newnav not in page:
     if nav not in page: raise SystemExit("EXP-136 navigation item missing")
     page=page.replace(nav,nav+newnav,1)
-    page=page.replace("</body></html>",section+"\n</body></html>")
-    INDEX.write_text(page,encoding="utf-8")
+start=page.find('<section class="experiment" id="exp137">')
+if start >= 0:
+    end=page.find("</section>",start)
+    if end < 0: raise SystemExit("EXP-137 section closing tag missing")
+    end += len("</section>")
+    page=page[:start]+section.strip()+page[end:]
+else:
+    page=page.replace("</body></html>",section+"\\n</body></html>")
+INDEX.write_text(page,encoding="utf-8")
 print(json.dumps({"summary":summary,"sample":sample},ensure_ascii=False))
