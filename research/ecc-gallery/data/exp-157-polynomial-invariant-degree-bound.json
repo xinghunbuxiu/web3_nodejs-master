@@ -1,0 +1,30 @@
+{
+  "experiment": "EXP-157",
+  "title": "Degree lower bound for polynomial invariants on the full secp256k1 x-coordinate set",
+  "curve": "secp256k1",
+  "fieldPrime": "2^256 - 2^32 - 977",
+  "groupOrderHex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141",
+  "groupOrder": "115792089237316195423570985008687907852837564279074904382605163141518161494337",
+  "nonzeroXCoordinateClasses": "57896044618658097711785492504343953926418782139537452191302581570759080747168",
+  "map": "f(x)=(x^4-56x)/(4(x^3+7)) mod p",
+  "numeratorDegree": 4,
+  "denominatorDegree": 3,
+  "polynomialDegreeUpperBoundForClearedDifference": "4d",
+  "theorem": "If P in F_p[x] is nonconstant of degree d and P(f(x))=P(x) for every nonzero curve x-coordinate, then d >= ceil(N_X/4) = ceil((n-1)/8).",
+  "minimumDegree": "14474011154664524427946373126085988481604695534884363047825645392689770186792",
+  "minimumDegreeHex": "1fffffffffffffffffffffffffffffffd755db9cd5e9140777fa4bd19a06c828",
+  "minimumDegreeBits": 253,
+  "minimumDegreeDecimalDigits": 77,
+  "proof": "Clear denominators: Q=B^d(P(A/B)-P) has degree at most 4d. If 4d<N_X, Q vanishes at N_X distinct valid x-coordinates and is identically zero. Then P∘f=P in F_p(x), which EXP-156 proves forces P constant. Contradiction.",
+  "denominatorNonzeroOnCurveXSet": "B(x)=0 implies x^3=-7 and y^2=0, a nontrivial 2-torsion point; impossible because the curve group has odd prime order.",
+  "orbitCount": 32,
+  "excludes": "All nonconstant univariate polynomial invariants of degree below the exact lower bound.",
+  "doesNotExclude": [
+    "polynomials at or above the bound",
+    "piecewise or lookup representations",
+    "multivariate/stateful algorithms",
+    "other computational models"
+  ],
+  "securityScope": "Public x-coordinate orbit classification only; no private-key recovery or ECDLP result.",
+  "validation": "Exact BigInt arithmetic in GitHub Actions."
+}
