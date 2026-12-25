@@ -54,7 +54,7 @@ jobs:
             ['77 decimal digits', lower.toString().length === d.minimumDegreeDecimalDigits && d.minimumDegreeDecimalDigits === 77],
             ['degree bound theorem in report', report.includes('\\deg Q\\le4d') && report.includes('\\left\\lceil\\frac{N_X}{4}\\right\\rceil')],
             ['EXP-157 page section and data link', index.includes('id="exp157"') && index.includes('./data/exp-157-polynomial-invariant-degree-bound.json')],
-            ['EXP-157 navigation anchor', index.includes('data-id="exp157"') && index.includes('location.hash==="#exp157"')]
+            ['EXP-157 navigation anchor', index.includes('b.dataset.id="exp157"') && index.includes('location.hash==="#exp157"')]
           ];
 
           for (const [name, ok] of checks) {
