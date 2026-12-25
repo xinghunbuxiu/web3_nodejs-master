@@ -102,7 +102,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp097"><span class="num">97</span><span><strong>方向场的坐标变换稳定性</strong><small>平移 / 旋转 / 镜像 / 缩放 / 剪切</small></span></button>
 <button class="nav" data-id="exp098"><span class="num">98</span><span><strong>群二分的有限集加法关系保持</strong><small>关系计数 / 点集双射 / 反倍验证</small></span></button>
 <button class="nav" data-id="exp126"><span class="num">126</span><span><strong>64 个真实 ECC 点空间分布</strong><small>原始点 / 群二分点 / 64 组对应关系</small></span></button><button class="nav" data-id="exp125"><span class="num">125</span><span><strong>群二分的多尺度网格分布</strong><small>64 个非连续标量 / 网格熵 / JSD / 起点敏感性</small></span></button>
-<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button><button class="nav" data-id="exp138"><span class="num">138</span><span><strong>投影点云的几何检验</strong><small>网格占用 / 相关性 / 曲线拟合</small></span></button></div></aside>
+<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button><button class="nav" data-id="exp138"><span class="num">138</span><span><strong>投影点云的几何检验</strong><small>网格占用 / 相关性 / 曲线拟合</small></span></button><button class="nav" data-id="exp139"><span class="num">139</span><span><strong>按标量顺序连接的轨迹检验</strong><small>相邻距离 / 随机排列对照 / 交叉</small></span></button></div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
 <div class="metric"><b>43</b><span>comb 中间状态（合成输入）</span></div><div class="metric"><b>7</b><span>重叠分段，每段 7 点</span></div><div class="metric"><b>6</b><span>相邻段共享边界</span></div><div class="metric"><b>NOT RUN</b><span>浏览器截图验收状态</span></div></div>
@@ -1585,6 +1585,24 @@ init();})();
 </tbody></table></div>
 <p>原始方程仍是 y² ≡ x³ + 7 (mod p)。拟合 R² 很低，只能说明这些低次单值曲线不能解释点云，不代表不存在其他隐式关系。</p>
 <p class="muted"><a href="./data/exp-138-projection-geometry.json">完整统计 JSON</a> · <a href="./reports/exp-138-projection-geometry.md">研究报告</a> · <a href="#exp136">返回真实点云图</a></p>
+</div></section>
+
+
+<section class="experiment" id="exp139">
+<div class="panel">
+<h2>实验 139 · 按 k 顺序连接后，是否形成连续轨迹？</h2>
+<p>把 G、2G、…、1024G 按 k 顺序连起来，得到的是跨越平面的长折线，不是平滑椭圆弧。</p>
+<div class="grid">
+<div class="metric"><b>0.5293</b><span>k 顺序平均相邻距离</span></div>
+<div class="metric"><b>0.5269</b><span>随机排列平均相邻距离</span></div>
+<div class="metric"><b>62.9%</b><span>随机排列中的百分位</span></div>
+<div class="metric"><b>122,390</b><span>非相邻线段交叉数</span></div>
+</div>
+<p>观测值与随机排列的差异只有 0.46%。如果 k 顺序有明显的空间连续性，观测距离应明显低于随机排列基线；本次没有观察到这种现象。</p>
+<h3>随机排列对照</h3>
+<p>对同一批 1024 个点随机打乱顺序 1000 次，随机平均相邻距离为 0.526864，标准差 0.006988，中央 95% 区间 0.513281–0.540816。</p>
+<p>交叉数只描述按顺序画出的折线，不是 ECC 群性质。</p>
+<p class="muted"><a href="./data/exp-139-ordered-trajectory.json">完整统计 JSON</a> · <a href="./reports/exp-139-ordered-trajectory.md">研究报告</a> · <a href="#exp136">查看 1024 点投影</a></p>
 </div></section>
 
 </body></html>
