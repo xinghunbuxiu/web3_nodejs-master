@@ -102,7 +102,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp097"><span class="num">97</span><span><strong>方向场的坐标变换稳定性</strong><small>平移 / 旋转 / 镜像 / 缩放 / 剪切</small></span></button>
 <button class="nav" data-id="exp098"><span class="num">98</span><span><strong>群二分的有限集加法关系保持</strong><small>关系计数 / 点集双射 / 反倍验证</small></span></button>
 <button class="nav" data-id="exp126"><span class="num">126</span><span><strong>64 个真实 ECC 点空间分布</strong><small>原始点 / 群二分点 / 64 组对应关系</small></span></button><button class="nav" data-id="exp125"><span class="num">125</span><span><strong>群二分的多尺度网格分布</strong><small>64 个非连续标量 / 网格熵 / JSD / 起点敏感性</small></span></button>
-<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button><button class="nav" data-id="exp138"><span class="num">138</span><span><strong>投影点云的几何检验</strong><small>网格占用 / 相关性 / 曲线拟合</small></span></button><button class="nav" data-id="exp139"><span class="num">139</span><span><strong>按标量顺序连接的轨迹检验</strong><small>相邻距离 / 随机排列对照 / 交叉</small></span></button></div></aside>
+<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button><button class="nav" data-id="exp138"><span class="num">138</span><span><strong>投影点云的几何检验</strong><small>网格占用 / 相关性 / 曲线拟合</small></span></button><button class="nav" data-id="exp140"><span class="num">140</span><span><strong>ECC 轨迹的真实递推规则</strong><small>群加法 / 模逆 / 1023 步精确验证</small></span></button><button class="nav" data-id="exp139"><span class="num">139</span><span><strong>按标量顺序连接的轨迹检验</strong><small>相邻距离 / 随机排列对照 / 交叉</small></span></button></div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
 <div class="metric"><b>43</b><span>comb 中间状态（合成输入）</span></div><div class="metric"><b>7</b><span>重叠分段，每段 7 点</span></div><div class="metric"><b>6</b><span>相邻段共享边界</span></div><div class="metric"><b>NOT RUN</b><span>浏览器截图验收状态</span></div></div>
@@ -1603,6 +1603,27 @@ init();})();
 <p>对同一批 1024 个点随机打乱顺序 1000 次，随机平均相邻距离为 0.526864，标准差 0.006988，中央 95% 区间 0.513281–0.540816。</p>
 <p>交叉数只描述按顺序画出的折线，不是 ECC 群性质。</p>
 <p class="muted"><a href="./data/exp-139-ordered-trajectory.json">完整统计 JSON</a> · <a href="./reports/exp-139-ordered-trajectory.md">研究报告</a> · <a href="#exp136">查看 1024 点投影</a></p>
+</div></section>
+
+
+<section class="experiment" id="exp140">
+<div class="panel">
+<h2>实验 140 · ECC 投影轨迹的真实生成规则</h2>
+<p><strong>核心结论：</strong>kG 不是在实数平面上沿椭圆连续移动，而是每一步执行一次有限域群加法。缩放只改变显示坐标，不改变生成规则。</p>
+<h3>每一步怎么生成</h3>
+<p>对 Pₖ=(xₖ,yₖ)，Pₖ₊₁=Pₖ+G：</p>
+<pre><code>λₖ = (yₖ − yG) · inverse(xₖ − xG) mod p
+xₖ₊₁ = λₖ² − xₖ − xG mod p
+yₖ₊₁ = λₖ(xₖ − xₖ₊₁) − yₖ mod p</code></pre>
+<p>其中 inverse 是模 p 乘法逆元，不是普通实数除法。G→2G 的第一步使用椭圆曲线切线公式。</p>
+<div class="grid">
+<div class="metric"><b>1023/1023</b><span>真实递推精确匹配</span></div>
+<div class="metric"><b>889</b><span>x 第二次约简越界次数</span></div>
+<div class="metric"><b>497</b><span>y 第二次约简越界次数</span></div>
+<div class="metric"><b>mod p</b><span>每一步都必须执行</span></div>
+</div>
+<p>这就是为什么把点缩放到可视平面后，仍然不会自然变成一条连续椭圆：投影没有消除模逆和模 p 回绕。</p>
+<p class="muted"><a href="./data/exp-140-group-step-map.json">完整验证数据</a> · <a href="./reports/exp-140-group-step-map.md">研究推导报告</a> · <a href="#exp136">返回 1024 点投影</a></p>
 </div></section>
 
 </body></html>
