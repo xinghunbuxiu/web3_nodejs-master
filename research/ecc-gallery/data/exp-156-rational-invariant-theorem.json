@@ -1,0 +1,20 @@
+{
+  "experiment": "EXP-156",
+  "title": "No nonconstant rational-function invariant for the x-coordinate doubling map",
+  "curve": "secp256k1",
+  "p": "2^256 - 2^32 - 977",
+  "map": "f(x)=(x^4-56x)/(4(x^3+7)) mod p",
+  "numerator": "x^4-56x",
+  "denominator": "4(x^3+7)",
+  "gcdProof": "If x^3=-7 then numerator=x(-63), nonzero since p does not divide 3 or 7 and x!=0; hence gcd=1.",
+  "rationalMapDegree": 4,
+  "theorem": "For nonconstant J in F_p(x), deg(J∘f)=deg(J)deg(f)=4deg(J), so J∘f=J is impossible.",
+  "finiteSetDistinction": {
+    "nonzeroXCoordinateClasses": "(n-1)/2",
+    "orbitLength": "ord_n(2)",
+    "orbitCount": 32,
+    "invariantSetFunctions": "Exactly one arbitrary constant per full orbit; 32 independent values.",
+    "caveat": "This set-theoretic statement does not imply a low-complexity efficiently computable formula."
+  },
+  "conclusion": "No nonconstant rational-function invariant in F_p(x); finite-set, interpolation, piecewise and lookup invariants are not ruled out."
+}
