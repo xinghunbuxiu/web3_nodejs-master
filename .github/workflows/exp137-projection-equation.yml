@@ -1,4 +1,5 @@
 name: EXP-137 Exact projection equation
+# Recompute using the latest exact-integer quotient derivation.
 on:
   push:
     branches:
