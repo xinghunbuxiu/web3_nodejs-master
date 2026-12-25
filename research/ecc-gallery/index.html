@@ -2030,4 +2030,22 @@ init();})();
 </div></section>
 <script id="EXP157_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp157";b.innerHTML='<span class="num">157</span><span><strong>多项式不变量次数下界</strong><small>完整集合 / 253-bit 严格门槛</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp157");document.getElementById("pageTitle").textContent="实验 157 · 多项式不变量次数下界";});if(location.hash==="#exp157"&&typeof show==="function")show("exp157");})();</script>
 
+
+<section class="experiment" id="exp158"><div class="panel">
+<h2>实验 158 · 缩小坐标的精确轨迹方程</h2>
+<p>问题：真实 ECC 横坐标缩小到单位区间后，二维点图有没有可计算的公式？答案是有，但公式必须保留模约简商 q。</p>
+<div class="formula">x⁴ − 56x − 4(x³ + 7)x′ = qp</div>
+<p>令 u=x/p、v=x′/p，把整数等式除以 p⁴：</p>
+<div class="formula">u⁴ − 4u³v − (56u + 28v)/p³ = q/p³</div>
+<h3>关键：把被投影掉的模商补回来</h3>
+<p>定义 w=q/p³，则完整三维坐标 (u,v,w) 精确满足：</p>
+<div class="formula">w = u⁴ − 4u³v − (56u + 28v)/p³</div>
+<p>这是一条精确的曲面约束。二维图 (u,v) 看起来跳跃，是因为 q 记录了模 p 的回绕次数；只看二维投影就把这部分离散状态隐藏了。</p>
+<div class="callout">结论：缩小坐标并非没有公式；但单纯缩放不会把二维轨迹变成新的椭圆曲线。保留 q 后可以得到无损的三维关系。</div>
+<h3>机器验证</h3>
+<p>GitHub Actions 将用真实 secp256k1 生成元计算 96 组 kG 与 2kG，逐组验证横坐标映射、整数商以及缩小坐标方程。不是拟合数据，也不使用浮点数验证等式。</p>
+<p><a href="./data/exp-158-normalized-coordinate-exact-equation.json">EXP-158 精确方程数据</a> · <a href="./reports/exp-158-normalized-coordinate-exact-equation.md">完整推导</a> · <a href="#exp157">返回 EXP-157</a></p>
+</div></section>
+<script id="EXP158_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp158";b.innerHTML='<span class="num">158</span><span><strong>缩小坐标精确方程</strong><small>真实点 / 模商提升</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp158");document.getElementById("pageTitle").textContent="实验 158 · 缩小坐标精确方程";});if(location.hash==="#exp158"&&typeof show==="function")show("exp158");})();</script>
+
 </body></html>
