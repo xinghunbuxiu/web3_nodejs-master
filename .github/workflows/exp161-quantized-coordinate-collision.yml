@@ -1,0 +1,91 @@
+name: EXP-161 Quantized Coordinate Collision Test
+
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp161-quantized-coordinate-collision.yml"
+      - "research/ecc-gallery/reports/exp-161-quantized-coordinate-collision.md"
+      - "research/ecc-gallery/data/exp-161-quantized-coordinate-collision.json"
+      - "research/ecc-gallery/index.html"
+  pull_request:
+    paths:
+      - ".github/workflows/exp161-quantized-coordinate-collision.yml"
+      - "research/ecc-gallery/reports/exp-161-quantized-coordinate-collision.md"
+      - "research/ecc-gallery/data/exp-161-quantized-coordinate-collision.json"
+      - "research/ecc-gallery/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-orbit-collision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Run exact BigInt orbit and collision audit
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const mod=(a,m=p)=>((a%m)+m)%m;
+          function pow(a,e,m=p){let r=1n;a=mod(a,m);while(e){if(e&1n)r=r*a%m;a=a*a%m;e>>=1n;}return r;}
+          function nextX(x){
+            const x2=x*x%p, x3=x2*x%p, x4=x2*x2%p;
+            const A=mod(x4-56n*x), B=mod(4n*(x3+7n));
+            if(B===0n)throw Error('unexpected zero denominator on valid orbit');
+            return A*pow(B,p-2n)%p;
+          }
+          const cfg=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-161-quantized-coordinate-collision.json','utf8'));
+          const precisions=cfg.precisions, maps=new Map(precisions.map(t=>[t,new Map()]));
+          const stats=new Map(precisions.map(t=>[t,{repeatedInputCells:0,ambiguousInputCells:0,maxDistinctNextCellsPerInput:1,firstAmbiguityWitness:null}]));
+          const scale=t=>1n<<BigInt(t);
+          const cell=(x,t)=>((x*scale(t))/p).toString();
+          const Gx=BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798');
+          let x=Gx, x1=nextX(x);
+          for(let i=0;i<cfg.sampleCount;i++){
+            const x2=nextX(x1);
+            for(const t of precisions){
+              const key=cell(x,t)+','+cell(x1,t);
+              const out=cell(x1,t)+','+cell(x2,t);
+              const m=maps.get(t), st=stats.get(t);
+              let bucket=m.get(key);
+              if(!bucket){bucket=new Set();m.set(key,bucket);}
+              const before=bucket.size;
+              bucket.add(out);
+              if(before===1 && bucket.size===2)st.ambiguousInputCells++;
+              if(before===0 && m.has(key) && i>0){} 
+              if(bucket.size>1 && !st.firstAmbiguityWitness){
+                st.firstAmbiguityWitness={sampleIndex:i,inputCell:key,firstAndConflictingNextCells:[...bucket].slice(0,2)};
+              }
+              if(bucket.size>st.maxDistinctNextCellsPerInput)st.maxDistinctNextCellsPerInput=bucket.size;
+            }
+            x=x1; x1=x2;
+          }
+          const results=precisions.map(t=>{
+            const m=maps.get(t), st=stats.get(t);
+            let repeated=0; for(const b of m.values())if(b.size>1 || true){} 
+            // Count input cells observed more than once, independently of output ambiguity.
+            const seen=new Map();
+            let xx=Gx, yy=nextX(xx);
+            for(let i=0;i<cfg.sampleCount;i++){
+              const k=cell(xx,t);seen.set(k,(seen.get(k)||0)+1);
+              const zz=nextX(yy);xx=yy;yy=zz;
+            }
+            for(const n of seen.values())if(n>1)repeated++;
+            return {bits:t,uniqueInputCells:m.size,repeatedInputCells:repeated,...st};
+          });
+          const output={...cfg,results,arithmetic:"Exact BigInt; modular inverse via exponent p-2",verified:true};
+          fs.writeFileSync('exp161-results.json',JSON.stringify(output,null,2)+'\n');
+          for(const r of results)console.log(JSON.stringify(r));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-161 collision audit\n\n| Bits | Unique input cells | Repeated input cells | Ambiguous input cells |\n|---:|---:|---:|---:|\n'+results.map(r=>`| ${r.bits} | ${r.uniqueInputCells} | ${r.repeatedInputCells} | ${r.ambiguousInputCells} |`).join('\n')+'\n\nA nonzero ambiguous-cell count is an exact counterexample for that quantization precision on this real orbit sample.\n');
+          const report=fs.readFileSync('research/ecc-gallery/reports/exp-161-quantized-coordinate-collision.md','utf8');
+          if(!report.includes('不能唯一决定下一点格子'))throw Error('report scope check failed');
+          if(results.some(r=>r.ambiguousInputCells>r.repeatedInputCells))throw Error('ambiguous count exceeds repeated input cell count');
+          console.log('PASS: all orbit coordinates, quantization bins and collision witnesses computed with BigInt');
+          NODE
+          cat exp161-results.json
