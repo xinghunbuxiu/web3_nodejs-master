@@ -23,5 +23,75 @@
   ],
   "invariant": "I(k)=k^(2r) mod n; distinct values certify distinct <−1,2> scalar cosets",
   "quantization": "U_t(x)=floor(2^t*x/p)",
-  "interpretation": "A repeated quantized input pair with distinct quantized next pair is a rigorous ambiguity witness on these sampled orbit segments; absence is not a global uniqueness proof."
+  "interpretation": "A repeated quantized input pair with distinct quantized next pair is a rigorous ambiguity witness on these sampled orbit segments; absence is not a global uniqueness proof.",
+  "results": [
+    {
+      "bits": 12,
+      "uniqueInputCells": 238246,
+      "repeatedInputCells": 1746,
+      "ambiguousInputCells": 1746,
+      "maxDistinctNextCellsPerInput": 3,
+      "firstAmbiguityWitness": {
+        "orbitScalar": 3,
+        "sampleIndex": 2011,
+        "inputCell": "1084,778",
+        "nextCells": [
+          "778,2720",
+          "778,2333"
+        ]
+      }
+    },
+    {
+      "bits": 14,
+      "uniqueInputCells": 239887,
+      "repeatedInputCells": 113,
+      "ambiguousInputCells": 113,
+      "maxDistinctNextCellsPerInput": 2,
+      "firstAmbiguityWitness": {
+        "orbitScalar": 5,
+        "sampleIndex": 7344,
+        "inputCell": "13684,11848",
+        "nextCells": [
+          "11848,1318",
+          "11848,6779"
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "uniqueInputCells": 239997,
+      "repeatedInputCells": 3,
+      "ambiguousInputCells": 3,
+      "maxDistinctNextCellsPerInput": 2,
+      "firstAmbiguityWitness": {
+        "orbitScalar": 17,
+        "sampleIndex": 13213,
+        "inputCell": "31730,35779",
+        "nextCells": [
+          "35779,52766",
+          "35779,7933"
+        ]
+      }
+    },
+    {
+      "bits": 18,
+      "uniqueInputCells": 240000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    },
+    {
+      "bits": 20,
+      "uniqueInputCells": 240000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    }
+  ],
+  "verified": true,
+  "runId": 51774608607,
+  "runUrl": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51774608607",
+  "artifactUrl": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51774608607/artifacts/17843723038"
 }
