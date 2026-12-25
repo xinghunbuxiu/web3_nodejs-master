@@ -129,8 +129,8 @@ d_k=\\sqrt{{(u_{{k+1}}-u_k)^2+(v_{{k+1}}-v_k)^2}}.
 page_path=ROOT/"index.html"; page=page_path.read_text()
 nav='<button class="nav" data-id="exp147"><span class="num">147</span><span><strong>商值与轨迹步长关联</strong><small>相关系数 / 周期内置换检验</small></span></button>'
 if nav not in page:
-    marker='<button class="nav" data-id="exp146">'
-    if marker not in page: raise SystemExit("EXP-146 nav marker missing")
+    marker='<button class="nav" data-id="exp145">'
+    if marker not in page: raise SystemExit("EXP-145 nav marker missing")
     page=page.replace(marker,nav+marker,1)
 section=r'''
 <section class="experiment" id="exp147"><div class="panel">
@@ -160,5 +160,5 @@ const y=add("text",{x:20,y:T+H/2,fill:"#aab8cc","text-anchor":"middle","font-siz
 </script>
 '''
 if 'id="exp147"' not in page: page=page.replace("</body></html>",section+"\n</body></html>")
-page_path.write_text(page)
+page=page.replace('const names={exp146:', 'const names={exp147:"实验 147 · 商值与轨迹步长关联检验",exp146:', 1)\npage_path.write_text(page)
 print(json.dumps({"transition_count":len(rows),"metrics":metrics,"permutation_test":data["permutation_test"],"per_cycle":data["per_cycle_spearman"],"all_passed":True}))
