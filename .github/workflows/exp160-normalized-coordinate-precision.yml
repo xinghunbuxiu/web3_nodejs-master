@@ -35,11 +35,10 @@ jobs:
           const pow2=n=>1n<<BigInt(n);
           if(p3.toString(2).length!==768)throw Error('p^3 is not 768 bits');
           if(!(42n*p3<pow2(774)))throw Error('774-bit sufficient bound failed');
-          if(!(21n*pow2(-1) < 1n)){} // BigInt negative shifts are not used for the proof below.
           // Exact integer form of 21*2^-774 < 1/(2*p^3):
           if(!(42n*p3<pow2(774)))throw Error('direct quotient-rounding error bound failed');
-          // Check derivative bounds symbolically by their unit-square coefficient envelopes.
-          // |4u^3-12u^2v-56/p^3| < 16 and |-4u^3-28/p^3| < 5 for p^3 > 56.
+          // On [0,1]^2, |4u^2(u-3v)| <= 8; hence |dF/du| < 9 < 16.
+          // Also |dF/dv| <= 4+28/p^3 < 5 when p^3 > 28.
           if(!(p3>56n))throw Error('field too small for derivative envelope');
           const data=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-160-normalized-coordinate-precision.json','utf8'));
           const report=fs.readFileSync('research/ecc-gallery/reports/exp-160-normalized-coordinate-precision.md','utf8');
