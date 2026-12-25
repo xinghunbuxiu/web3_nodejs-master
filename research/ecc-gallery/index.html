@@ -2093,4 +2093,15 @@ init();})();
 </div></section>
 <script id="EXP161_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp161";b.innerHTML='<span class="num">161</span><span><strong>二维量化碰撞检验</strong><small>真实轨道 / 一步预测唯一性</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp161");document.getElementById("pageTitle").textContent="实验 161 · 二维量化碰撞检验";});if(location.hash==="#exp161"&&typeof show==="function")show("exp161");})();</script>
 
+
+<section class="experiment" id="exp162"><div class="panel">
+<h2>实验 162 · 跨 8 条独立加倍轨道的量化碰撞</h2>
+<p>EXP-161 在单轨道 30,000 个样本中已证明 8-bit 与 12-bit 输入格子存在歧义。本实验扩展到 8 个不同的 <code>⟨−1,2⟩</code> 标量陪集，每条轨道取 30,000 个连续状态，共 240,000 个样本。</p>
+<div class="formula">I(k)=k^(2r) mod n</div>
+<p>使用 k=3、5、7、11、13、17、19、23 对应的 kG 作为轨道起点，并先验证上述轨道不变量两两不同；再对 12、14、16、18、20 bit 量化格子做跨轨道碰撞检查。全部点运算和格子运算均使用 BigInt。</p>
+<div class="callout">目标：检查 16-bit 量化精度是否也会出现同一输入格子对应不同下一格子的真实反例。结果以 Actions 的精确计算和 artifact 为准。</div>
+<p><a href="./data/exp-162-multi-orbit-collision.json">EXP-162 测试定义</a> · <a href="./reports/exp-162-multi-orbit-collision.md">完整实验说明</a> · <a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/workflows/exp162-multi-orbit-collision.yml">查看 GitHub Actions</a> · <a href="#exp161">返回 EXP-161</a></p>
+</div></section>
+<script id="EXP162_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp162";b.innerHTML='<span class="num">162</span><span><strong>跨轨道量化碰撞</strong><small>8 个陪集 / 240,000 个样本</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp162");document.getElementById("pageTitle").textContent="实验 162 · 跨轨道量化碰撞";});if(location.hash==="#exp162"&&typeof show==="function")show("exp162");})();</script>
+
 </body></html>
