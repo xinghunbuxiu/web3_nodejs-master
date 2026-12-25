@@ -32,5 +32,75 @@
   "invariant": "I(k)=k^(2r) mod n; distinct values certify distinct <−1,2> scalar cosets",
   "quantization": "U_t(x)=floor(2^t*x/p)",
   "interpretation": "Exact collision witness proves non-uniqueness for sampled quantized states; no collision is sample-bounded only.",
-  "seedSelection": "First 16 distinct coset representatives found by exact I(k)=k^(2r) mod n scan; pairwise distinct verified."
+  "seedSelection": "First 16 distinct coset representatives found by exact I(k)=k^(2r) mod n scan; pairwise distinct verified.",
+  "results": [
+    {
+      "bits": 16,
+      "uniqueInputCells": 479974,
+      "repeatedInputCells": 26,
+      "ambiguousInputCells": 26,
+      "maxDistinctNextCellsPerInput": 2,
+      "firstAmbiguityWitness": {
+        "orbitScalar": 3,
+        "sampleIndex": 2974,
+        "inputCell": "6174,59111",
+        "nextCells": [
+          "59111,32023",
+          "59111,46198"
+        ]
+      }
+    },
+    {
+      "bits": 18,
+      "uniqueInputCells": 479998,
+      "repeatedInputCells": 2,
+      "ambiguousInputCells": 2,
+      "maxDistinctNextCellsPerInput": 2,
+      "firstAmbiguityWitness": {
+        "orbitScalar": 43,
+        "sampleIndex": 6134,
+        "inputCell": "151176,149351",
+        "nextCells": [
+          "149351,167604",
+          "149351,99352"
+        ]
+      }
+    },
+    {
+      "bits": 20,
+      "uniqueInputCells": 479999,
+      "repeatedInputCells": 1,
+      "ambiguousInputCells": 1,
+      "maxDistinctNextCellsPerInput": 2,
+      "firstAmbiguityWitness": {
+        "orbitScalar": 43,
+        "sampleIndex": 6134,
+        "inputCell": "604705,597405",
+        "nextCells": [
+          "597405,670419",
+          "597405,397410"
+        ]
+      }
+    },
+    {
+      "bits": 22,
+      "uniqueInputCells": 480000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    },
+    {
+      "bits": 24,
+      "uniqueInputCells": 480000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    }
+  ],
+  "arithmetic": "Exact BigInt",
+  "verified": true,
+  "actionsRun": 51792098067,
+  "actionsUrl": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51792098067"
 }
