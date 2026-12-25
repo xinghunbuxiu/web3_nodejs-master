@@ -1,0 +1,13 @@
+{
+  "experiment": "EXP-158",
+  "title": "Exact equation for normalized secp256k1 x-doubling points with quotient coordinate",
+  "p": "2^256 - 2^32 - 977",
+  "map": "x' = ((x^4 - 56x) / (4(x^3+7))) mod p",
+  "integerRelation": "x^4 - 56x - 4(x^3+7)x' = q p",
+  "normalizedCoordinates": "u=x/p, v=x'/p",
+  "exactNormalizedEquation": "u^4 - 4u^3v - (56u+28v)/p^3 = q/p^3",
+  "quotientCoordinate": "w=q/p^3",
+  "liftedSurface": "w = u^4 - 4u^3v - (56u+28v)/p^3",
+  "interpretation": "The normalized 2D projection is not a single smooth curve independent of the modular quotient. Retaining q (or equivalent wrap state) gives an exact 3D lifted surface relation.",
+  "validation": "GitHub Actions computes actual kG and 2kG points using secp256k1 BigInt arithmetic and checks the exact integer identity without floating-point arithmetic."
+}
