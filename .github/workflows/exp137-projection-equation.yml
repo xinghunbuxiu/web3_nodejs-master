@@ -1,5 +1,5 @@
 name: EXP-137 Exact projection equation
-# Recompute and publish the exact integer and screen-space projection equations.
+# Rebuild the EXP-137 page section even when the experiment already exists.
 on:
   push:
     branches:
