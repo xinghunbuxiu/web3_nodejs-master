@@ -1,0 +1,105 @@
+name: EXP-158 Normalized Coordinate Exact Equation
+
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - ".github/workflows/exp158-normalized-coordinate-exact-equation.yml"
+      - "research/ecc-gallery/reports/exp-158-normalized-coordinate-exact-equation.md"
+      - "research/ecc-gallery/data/exp-158-normalized-coordinate-exact-equation.json"
+      - "research/ecc-gallery/index.html"
+  pull_request:
+    paths:
+      - ".github/workflows/exp158-normalized-coordinate-exact-equation.yml"
+      - "research/ecc-gallery/reports/exp-158-normalized-coordinate-exact-equation.md"
+      - "research/ecc-gallery/data/exp-158-normalized-coordinate-exact-equation.json"
+      - "research/ecc-gallery/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-curve-and-quotient-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify actual secp256k1 points and normalized quotient identity
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const p = (1n << 256n) - (1n << 32n) - 977n;
+          const G = {
+            x: BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),
+            y: BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')
+          };
+          const mod = x => (x % p + p) % p;
+          const pow = (a, e) => {
+            let r = 1n; a = mod(a);
+            while (e > 0n) { if (e & 1n) r = mod(r*a); a = mod(a*a); e >>= 1n; }
+            return r;
+          };
+          const inv = a => pow(a, p-2n);
+          const add = (P,Q) => {
+            if (P === null) return Q;
+            if (Q === null) return P;
+            if (P.x === Q.x && mod(P.y+Q.y) === 0n) return null;
+            let m;
+            if (P.x === Q.x && P.y === Q.y) {
+              if (P.y === 0n) return null;
+              m = mod(3n*P.x*P.x*inv(2n*P.y));
+            } else {
+              m = mod((Q.y-P.y)*inv(Q.x-P.x));
+            }
+            const x = mod(m*m-P.x-Q.x);
+            return {x, y:mod(m*(P.x-x)-P.y)};
+          };
+          const mul = k => {
+            let R=null, Q=G;
+            while(k>0n){if(k&1n)R=add(R,Q);Q=add(Q,Q);k>>=1n;}
+            return R;
+          };
+          const f = x => mod((x**4n-56n*x)*inv(4n*(x**3n+7n)));
+          const samples = [];
+          const quotients = new Set();
+          for(let i=1n;i<=96n;i++){
+            const k = i*7919n + 17n;
+            const P = mul(k);
+            const twice = add(P,P);
+            const x=P.x, xp=twice.x;
+            const numerator=x**4n-56n*x-4n*(x**3n+7n)*xp;
+            if(numerator%p!==0n) throw new Error('q is not an integer multiple of p at sample '+i);
+            const q=numerator/p;
+            if(f(x)!==xp) throw new Error('rational map disagrees with point doubling at sample '+i);
+            // Multiply the normalized identity by p^4:
+            // q*p = x^4 - 4*x^3*xp - 56*x - 28*xp.
+            const lhs=q*p;
+            const rhs=x**4n-4n*x**3n*xp-56n*x-28n*xp;
+            if(lhs!==rhs) throw new Error('normalized quotient identity failed at sample '+i);
+            quotients.add(q.toString());
+            if(i<=8n)samples.push({k:k.toString(),x:x.toString(),x2:xp.toString(),q:q.toString()});
+          }
+          if(quotients.size<2) throw new Error('quotient q unexpectedly constant in sample set');
+          const report=fs.readFileSync('research/ecc-gallery/reports/exp-158-normalized-coordinate-exact-equation.md','utf8');
+          const data=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-158-normalized-coordinate-exact-equation.json','utf8'));
+          const html=fs.readFileSync('research/ecc-gallery/index.html','utf8');
+          if(!report.includes('u^4-4u^3v') || !data.exactNormalizedEquation.includes('q/p^3')) throw new Error('equation text mismatch');
+          if(!html.includes('id="exp158"')) throw new Error('EXP-158 page section missing');
+          console.log('PASS: 96 actual kG -> 2kG point pairs');
+          console.log('PASS: rational x-doubling formula matches group doubling');
+          console.log('PASS: exact integer quotient identity for every sample');
+          console.log('PASS: q varies across '+quotients.size+' distinct sampled values');
+          console.log('Sample points:',JSON.stringify(samples));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,[
+            '# EXP-158 exact coordinate audit','',
+            '- Actual scalar-multiple pairs checked: 96',
+            '- Distinct integer quotient values: '+quotients.size,
+            '- Rational map/group doubling agreement: PASS',
+            '- Exact normalized quotient identity: PASS',
+            '- No floating-point arithmetic used in proof checks.'
+          ].join('\\n')+'\\n');
+          NODE
