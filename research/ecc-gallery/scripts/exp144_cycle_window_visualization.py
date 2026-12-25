@@ -145,7 +145,7 @@ function draw(){svg.replaceChildren();const pad=40,size=920;svg.setAttribute("vi
 for(let i=0;i<=10;i++){const q=pad+i*size/10;el("line",{x1:q,y1:pad,x2:q,y2:960,stroke:"#fff","stroke-opacity":".07"});el("line",{x1:pad,y1:q,x2:960,y2:q,stroke:"#fff","stroke-opacity":".07"});}
 el("rect",{x:pad,y:pad,width:size,height:size,fill:"none",stroke:"#8193aa","stroke-width":"1.4"});
 const sx=p=>pad+size/2+(Number(BigInt(p.x)*1000000n/den)/1000000-size/2)*zoom;
-const sy=p=>pad+size/2+(size/2-Number(BigInt(p.y)*1000000n/den)/1000000-size/2)*zoom;
+const sy=p=>pad+size/2+(size/2-Number(BigInt(p.y)*1000000n/den)/1000000*size)*zoom;
 cycles.forEach((c,i)=>{const color=palette(i);if(mode==="path"){const d=c.points.map((p,j)=>(j?"L":"M")+sx(p).toFixed(2)+" "+sy(p).toFixed(2)).join(" ");el("path",{d,fill:"none",stroke:color,"stroke-width":"1.35","stroke-opacity":".82"});}
 c.points.forEach((p,j)=>el("circle",{cx:sx(p),cy:sy(p),r:mode==="path"?1.9:2.6,fill:color,"fill-opacity":".9"}));});
 status.textContent="已绘制 "+cycles.length+" 个代数周期窗口，共 "+(cycles.length*64).toLocaleString()+" 个真实点；"+(mode==="path"?"连续 64 步连线":"散点")+"；"+zoom+"× 中心缩放。";}
