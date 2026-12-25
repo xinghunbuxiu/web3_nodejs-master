@@ -1,0 +1,49 @@
+name: EXP-165 Residual-to-next-coordinate generalization
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/exp165-residual-generalization.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residual-generalization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fit on 12 scalar orbits and test on 4 unseen orbits
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          const inv=(a,m)=>pow(a,m-2n,m);
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p),y=mod(s*(P.x-x)-P.y,p);return{x,y};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,x4=x2*x2%p,A=mod(x4-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const scale=1n<<20n;
+          const frac=x=>Number((x*scale)%p)/Number(p);
+          const scalars=[1,3,5,7,9,11,15,17,19,21,23,25,29,33,43,45];
+          const train=scalars.slice(0,12),test=scalars.slice(12);
+          const rows={train:[],test:[]};
+          for(const k0 of scalars){let P=mul(BigInt(k0),G),x=P.x,x1=nextX(x);const bucket=train.includes(k0)?'train':'test';
+            for(let i=0;i<30000;i++){const x2=nextX(x1);rows[bucket].push({a:frac(x),b:frac(x1),y:frac(x2),orbit:k0});x=x1;x1=x2;}
+          }
+          const features=r=>[1,r.a,r.b,r.a*r.a,r.a*r.b,r.b*r.b];
+          function solve(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let pivot=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[pivot][c]))pivot=r;[M[c],M[pivot]]=[M[pivot],M[c]];const d=M[c][c];if(Math.abs(d)<1e-18)throw Error('singular normal matrix');for(let j=c;j<=n;j++)M[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j];}}return M.map(r=>r[n]);}
+          function fit(data,degree){const dim=degree===1?3:6,A=Array.from({length:dim},()=>Array(dim).fill(0)),b=Array(dim).fill(0);for(const r of data){const f=features(r).slice(0,dim);for(let i=0;i<dim;i++){b[i]+=f[i]*r.y;for(let j=0;j<dim;j++)A[i][j]+=f[i]*f[j];}}return solve(A,b);}
+          function metrics(data,beta,degree){let mean=data.reduce((s,r)=>s+r.y,0)/data.length,sse=0,sst=0,ae=0,max=0;for(const r of data){const f=features(r).slice(0,degree===1?3:6),pred=f.reduce((s,v,i)=>s+v*beta[i],0),e=pred-r.y;sse+=e*e;sst+=(r.y-mean)**2;ae+=Math.abs(e);max=Math.max(max,Math.abs(e));}return{r2:1-sse/sst,mae:ae/data.length,maxAbsError:max};}
+          const linear=fit(rows.train,1),quadratic=fit(rows.train,2);
+          const result={experiment:'EXP-165',precisionBits:20,samplesPerOrbit:30000,trainOrbits:train,testOrbits:test,trainCount:rows.train.length,testCount:rows.test.length,target:'fractional part of 2^20*x_(i+2)/p',inputs:['fractional part of 2^20*x_i/p','fractional part of 2^20*x_(i+1)/p'],linear:{coefficients:linear,train:metrics(rows.train,linear,1),unseenOrbits:metrics(rows.test,linear,1)},quadratic:{coefficients:quadratic,train:metrics(rows.train,quadratic,2),unseenOrbits:metrics(rows.test,quadratic,2)},interpretation:'Tests whether within-cell residuals alone admit a low-degree correction that generalizes to unseen scalar orbits. This is a finite-sample model test, not a proof of nonexistence.',arithmetic:'ECC state generation and modular recurrence use exact BigInt; regression uses IEEE-754 summaries.'};
+          fs.writeFileSync('exp165-residual-generalization.json',JSON.stringify(result,null,2)+'\n');
+          console.log(JSON.stringify(result,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-165 residual generalization\n\n'+JSON.stringify(result,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp165-residual-generalization
+          path: exp165-residual-generalization.json
