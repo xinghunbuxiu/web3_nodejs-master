@@ -2060,4 +2060,15 @@ init();})();
 </div></section>
 <script id="EXP159_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp159";b.innerHTML='<span class="num">159</span><span><strong>模商反向同余表示</strong><small>变量模数 / 唯一代表元</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp159");document.getElementById("pageTitle").textContent="实验 159 · 模商反向同余表示";});if(location.hash==="#exp159"&&typeof show==="function")show("exp159");})();</script>
 
+
+<section class="experiment" id="exp160"><div class="panel">
+<h2>实验 160 · 缩放坐标的精度极限</h2>
+<p>缩放坐标 u=x/p、v=x′/p 满足精确公式 q=p³F(u,v)，其中 F=u⁴−4u³v−(56u+28v)/p³。整数商相邻值在 F 轴上的间距只有 1/p³。</p>
+<div class="formula">ΔF = 1/p³ ≈ 2⁻⁷⁶⁸</div>
+<p>对直接代入连续公式并舍入恢复 q 的方法，若 u、v 各自误差不超过 2⁻ᵗ，则 |δF|&lt;21·2⁻ᵗ。secp256k1 满足 42p³&lt;2⁷⁷⁴，因此 774 位二进制小数精度是充分保证界。</p>
+<div class="callout">结论：普通屏幕像素和约 53 位双精度浮点坐标不可能保留直接恢复 q 所需的精度。此结论针对连续公式恢复 q，不是对所有可能轨道预测算法的否定。</div>
+<p><a href="./data/exp-160-normalized-coordinate-precision.json">EXP-160 数据</a> · <a href="./reports/exp-160-normalized-coordinate-precision.md">完整证明</a> · <a href="#exp159">返回 EXP-159</a></p>
+</div></section>
+<script id="EXP160_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp160";b.innerHTML='<span class="num">160</span><span><strong>缩放坐标精度极限</strong><small>768-bit 商间距 / 774-bit 保证界</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp160");document.getElementById("pageTitle").textContent="实验 160 · 缩放坐标精度极限";});if(location.hash==="#exp160"&&typeof show==="function")show("exp160");})();</script>
+
 </body></html>
