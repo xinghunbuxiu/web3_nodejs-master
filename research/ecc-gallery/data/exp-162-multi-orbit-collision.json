@@ -1,0 +1,27 @@
+{
+  "experiment": "EXP-162",
+  "title": "Multi-orbit quantized coordinate collision test",
+  "curve": "secp256k1",
+  "orbitScalars": [
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23
+  ],
+  "samplesPerOrbit": 30000,
+  "totalSamples": 240000,
+  "precisions": [
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "invariant": "I(k)=k^(2r) mod n; distinct values certify distinct <−1,2> scalar cosets",
+  "quantization": "U_t(x)=floor(2^t*x/p)",
+  "interpretation": "A repeated quantized input pair with distinct quantized next pair is a rigorous ambiguity witness on these sampled orbit segments; absence is not a global uniqueness proof."
+}
