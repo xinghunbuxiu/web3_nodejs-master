@@ -2071,4 +2071,16 @@ init();})();
 </div></section>
 <script id="EXP160_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp160";b.innerHTML='<span class="num">160</span><span><strong>缩放坐标精度极限</strong><small>768-bit 商间距 / 774-bit 保证界</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp160");document.getElementById("pageTitle").textContent="实验 160 · 缩放坐标精度极限";});if(location.hash==="#exp160"&&typeof show==="function")show("exp160");})();</script>
 
+
+<section class="experiment" id="exp161"><div class="panel">
+<h2>实验 161 · 量化二维坐标的一步预测碰撞</h2>
+<p>本实验不再拟合轨迹外观，而是检查同一个有限精度二维格子是否会对应不同的下一点格子。量化定义为 Uₜ(x)=⌊2ᵗx/p⌋；输入格子是 (Uₜ(x),Uₜ(x′))，下一格子是 (Uₜ(x′),Uₜ(x″))。</p>
+<div class="formula">same input cell → two different next cells ?</div>
+<p>GitHub Actions 沿生成元 G 的真实横坐标加倍轨道连续取样 30,000 步，使用 BigInt 精确模运算；测试 8、12、16、20、24、32、53 bit 七种量化精度。</p>
+<div class="callout">判定规则：若同一输入格子出现两个不同的下一格子，就是严格反例，证明该精度下的二维量化坐标不足以唯一确定下一点。若没有反例，只能说明有限样本未发现，不能推成全轨道唯一。</div>
+<p>运行结果以 GitHub Actions 的 job summary 和 artifact 为准。这里不把尚未完成的运行状态写成实验结论。</p>
+<p><a href="./data/exp-161-quantized-coordinate-collision.json">EXP-161 测试定义</a> · <a href="./reports/exp-161-quantized-coordinate-collision.md">完整实验说明</a> · <a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/workflows/exp161-quantized-coordinate-collision.yml">查看 GitHub Actions</a> · <a href="#exp160">返回 EXP-160</a></p>
+</div></section>
+<script id="EXP161_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp161";b.innerHTML='<span class="num">161</span><span><strong>二维量化碰撞检验</strong><small>真实轨道 / 一步预测唯一性</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp161");document.getElementById("pageTitle").textContent="实验 161 · 二维量化碰撞检验";});if(location.hash==="#exp161"&&typeof show==="function")show("exp161");})();</script>
+
 </body></html>
