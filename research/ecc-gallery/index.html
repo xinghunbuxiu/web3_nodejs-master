@@ -1728,7 +1728,7 @@ const el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(a
 function draw(){svg.replaceChildren();const pad=40,size=920;svg.setAttribute("viewBox","0 0 1000 1000");
 for(let i=0;i<=10;i++){const q=pad+i*size/10;el("line",{x1:q,y1:pad,x2:q,y2:960,stroke:"#fff","stroke-opacity":".07"});el("line",{x1:pad,y1:q,x2:960,y2:q,stroke:"#fff","stroke-opacity":".07"});}
 el("rect",{x:pad,y:pad,width:size,height:size,fill:"none",stroke:"#8193aa","stroke-width":"1.4"});
-const sx=p=>pad+size/2+(Number(BigInt(p.x)*1000000n/den)/1000000-size/2)*zoom;
+const sx=p=>pad+size/2+(Number(BigInt(p.x)*1000000n/den)/1000000-.5)*size*zoom;
 const sy=p=>pad+size/2+(size/2-Number(BigInt(p.y)*1000000n/den)/1000000*size)*zoom;
 cycles.forEach((c,i)=>{const color=palette(i);if(mode==="path"){const d=c.points.map((p,j)=>(j?"L":"M")+sx(p).toFixed(2)+" "+sy(p).toFixed(2)).join(" ");el("path",{d,fill:"none",stroke:color,"stroke-width":"1.35","stroke-opacity":".82"});}
 c.points.forEach((p,j)=>el("circle",{cx:sx(p),cy:sy(p),r:mode==="path"?1.9:2.6,fill:color,"fill-opacity":".9"}));});
