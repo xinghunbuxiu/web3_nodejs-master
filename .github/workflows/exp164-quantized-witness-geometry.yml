@@ -1,0 +1,82 @@
+name: EXP-164 Quantized Collision Geometry
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp164-quantized-witness-geometry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  witness-geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Recover exact coordinates and intra-cell positions
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const r=1809251394333065553493296640760748560200586941860545380978205674086221273349n;
+          const mod=(a,m)=>((a%m)+m)%m;
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function inv(a,m){if(a===0n)throw Error('inverse zero');return pow(a,m-2n,m);}
+          const add=(P,Q)=>{if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p),y=mod(s*(P.x-x)-P.y,p);return{x,y};};
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,x4=x2*x2%p,A=mod(x4-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const cfg=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-163-expanded-orbit-collision.json','utf8'));
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17D448A68554199C47D08FFB10D4B8')};
+          const cell=(x,t)=>x*(1n<<BigInt(t))/p;
+          const fmt=(x)=>x.toString();
+          const dec=(a,b,d=18)=>Number(a*10n**BigInt(d)/b)/10**d;
+          const records=new Map(cfg.precisions.map(t=>[t,new Map()]));
+          const found={};
+          for(const k0 of cfg.orbitScalars){
+            const k=BigInt(k0), invariant=pow(k,2n*r,n).toString();
+            let P=mul(k,G),x=P.x,x1=nextX(x);
+            for(let i=0;i<cfg.samplesPerOrbit;i++){
+              const x2=nextX(x1);
+              for(const t of cfg.precisions){
+                const a=cell(x,t),b=cell(x1,t),c=cell(x2,t);
+                const key=a+','+b, out=b+','+c, map=records.get(t);
+                const rec={orbitScalar:k0,invariant,sampleIndex:i,x:fmt(x),x1:fmt(x1),x2:fmt(x2),inputCell:key,nextCell:out};
+                const prior=map.get(key);
+                if(!prior) map.set(key,{first:rec,outputs:new Set([out])});
+                else if(!prior.outputs.has(out)){
+                  prior.outputs.add(out);
+                  if(!found[t])found[t]={bits:t,inputCell:key,first:prior.first,second:rec};
+                }
+              }
+              x=x1;x1=x2;
+            }
+          }
+          function enrich(rec,t){
+            const S=1n<<BigInt(t),x=BigInt(rec.x),x1=BigInt(rec.x1),x2=BigInt(rec.x2);
+            const u=cell(x,t),v=cell(x1,t),w=cell(x2,t);
+            const rx=x*S-u*p, ry=x1*S-v*p, rz=x2*S-w*p;
+            return {...rec, cells:{x:fmt(u),x1:fmt(v),x2:fmt(w)},intraCell:{x:fmt(rx),x1:fmt(ry),x2:fmt(rz),xFraction:dec(rx,p),x1Fraction:dec(ry,p),x2Fraction:dec(rz,p)},scaledCoordinates:{x:dec(x*S,p),x1:dec(x1*S,p),x2:dec(x2*S,p)}};
+          }
+          const witnesses=Object.entries(found).map(([t,w])=>{
+            const a=enrich(w.first,Number(t)),b=enrich(w.second,Number(t));
+            const delta=(key)=> (BigInt(b[key])-BigInt(a[key])).toString();
+            return {bits:Number(t),inputCell:w.inputCell,first:a,second:b,differences:{x:delta('x'),x1:delta('x1'),x2:delta('x2'),intraX: (BigInt(b.intraCell.x)-BigInt(a.intraCell.x)).toString(),intraX1:(BigInt(b.intraCell.x1)-BigInt(a.intraCell.x1)).toString(),intraX2:(BigInt(b.intraCell.x2)-BigInt(a.intraCell.x2)).toString()},nextCellDifference:(BigInt(b.cells.x2)-BigInt(a.cells.x2)).toString()};
+          });
+          if(!found[20])throw Error('Expected EXP-163 20-bit witness not reproduced');
+          const result={experiment:'EXP-164',title:'Exact geometry of quantized-state collisions',curve:'secp256k1',sourceRun:51792098067,orbitScalars:cfg.orbitScalars,samplesPerOrbit:cfg.samplesPerOrbit,precisions:cfg.precisions,quantization:'U_t(x)=floor(2^t*x/p)',method:'Exact BigInt; store both original ECC states when identical input cells lead to different next cells.',witnesses,interpretation:{confirmed:'For each witness, distinct exact states occupy the same quantized input cell but produce different next cells.',question:'Whether intra-cell residuals support a compact correction rule remains open; these residuals are not directly observable from quantized cells alone.'},arithmetic:'Exact BigInt',verified:true};
+          fs.writeFileSync('exp164-witness-geometry.json',JSON.stringify(result,null,2)+'\n');
+          console.log(JSON.stringify(result,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-164 exact collision geometry\n\n'+witnesses.map(w=>`## ${w.bits}-bit witness\n- Input cell: ${w.inputCell}\n- First next cell: ${w.first.nextCell}\n- Second next cell: ${w.second.nextCell}\n- First orbit/index: ${w.first.orbitScalar}/${w.first.sampleIndex}\n- Second orbit/index: ${w.second.orbitScalar}/${w.second.sampleIndex}\n`).join('\n'));
+          NODE
+      - name: Upload exact witness geometry
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp164-quantized-witness-geometry
+          path: exp164-witness-geometry.json
+          if-no-files-found: error
