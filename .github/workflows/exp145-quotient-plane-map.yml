@@ -1,0 +1,35 @@
+name: EXP-145 ECC quotient-aware plane map
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - research/ecc-gallery/scripts/exp145_quotient_plane_map.py
+      - .github/workflows/exp145-quotient-plane-map.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exp145-quotient-plane-map
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate exact quotient data and visualization
+        run: python research/ecc-gallery/scripts/exp145_quotient_plane_map.py
+      - name: Commit visualization
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ecc-gallery/index.html research/ecc-gallery/data/exp-145-quotient-plane-map.json research/ecc-gallery/reports/exp-145-quotient-plane-map.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "research: map exact ECC quotient transitions in projected plane"
+          git push origin HEAD:research/ecc-math-validation
