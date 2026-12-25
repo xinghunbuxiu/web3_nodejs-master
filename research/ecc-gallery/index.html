@@ -2078,8 +2078,18 @@ init();})();
 <div class="formula">same input cell → two different next cells ?</div>
 <p>GitHub Actions 沿生成元 G 的真实横坐标加倍轨道连续取样 30,000 步，使用 BigInt 精确模运算；测试 8、12、16、20、24、32、53 bit 七种量化精度。</p>
 <div class="callout">判定规则：若同一输入格子出现两个不同的下一格子，就是严格反例，证明该精度下的二维量化坐标不足以唯一确定下一点。若没有反例，只能说明有限样本未发现，不能推成全轨道唯一。</div>
-<p>运行结果以 GitHub Actions 的 job summary 和 artifact 为准。这里不把尚未完成的运行状态写成实验结论。</p>
-<p><a href="./data/exp-161-quantized-coordinate-collision.json">EXP-161 测试定义</a> · <a href="./reports/exp-161-quantized-coordinate-collision.md">完整实验说明</a> · <a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/workflows/exp161-quantized-coordinate-collision.yml">查看 GitHub Actions</a> · <a href="#exp160">返回 EXP-160</a></p>
+<h3>30,000 个连续真实轨道样本的结果</h3>
+<div class="table-wrap"><table><thead><tr><th>每轴精度</th><th>重复输入格子</th><th>歧义格子</th><th>最大不同下一格子数</th></tr></thead><tbody>
+<tr><td>8 bit</td><td>5,093</td><td>5,070</td><td>6</td></tr>
+<tr><td>12 bit</td><td>21</td><td>21</td><td>3</td></tr>
+<tr><td>16 bit</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>20 bit</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>24 bit</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>32 bit</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>53 bit</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<div class="callout">已找到确定反例：8-bit 输入格子 (162,218) 会映射到 (218,77) 和 (218,122)；12-bit 输入格子 (2603,3494) 会映射到 (3494,1243) 和 (3494,1963)。所以低精度二维格子不是一步确定状态。16 bit 以上仅表示本次 30,000 样本无重复，不代表全局唯一。</div>
+<p><a href="./data/exp-161-quantized-coordinate-collision.json">EXP-161 验证数据</a> · <a href="./reports/exp-161-quantized-coordinate-collision.md">完整实验说明</a> · <a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51774295002">成功的 Actions 运行</a> · <a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51774295002/artifacts/17844292288">下载原始结果 artifact</a> · <a href="#exp160">返回 EXP-160</a></p>
 </div></section>
 <script id="EXP161_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp161";b.innerHTML='<span class="num">161</span><span><strong>二维量化碰撞检验</strong><small>真实轨道 / 一步预测唯一性</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp161");document.getElementById("pageTitle").textContent="实验 161 · 二维量化碰撞检验";});if(location.hash==="#exp161"&&typeof show==="function")show("exp161");})();</script>
 
