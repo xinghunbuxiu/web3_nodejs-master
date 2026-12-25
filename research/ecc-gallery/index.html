@@ -102,7 +102,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp097"><span class="num">97</span><span><strong>方向场的坐标变换稳定性</strong><small>平移 / 旋转 / 镜像 / 缩放 / 剪切</small></span></button>
 <button class="nav" data-id="exp098"><span class="num">98</span><span><strong>群二分的有限集加法关系保持</strong><small>关系计数 / 点集双射 / 反倍验证</small></span></button>
 <button class="nav" data-id="exp126"><span class="num">126</span><span><strong>64 个真实 ECC 点空间分布</strong><small>原始点 / 群二分点 / 64 组对应关系</small></span></button><button class="nav" data-id="exp125"><span class="num">125</span><span><strong>群二分的多尺度网格分布</strong><small>64 个非连续标量 / 网格熵 / JSD / 起点敏感性</small></span></button>
-<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button></div></aside>
+<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button></div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
 <div class="metric"><b>43</b><span>comb 中间状态（合成输入）</span></div><div class="metric"><b>7</b><span>重叠分段，每段 7 点</span></div><div class="metric"><b>6</b><span>相邻段共享边界</span></div><div class="metric"><b>NOT RUN</b><span>浏览器截图验收状态</span></div></div>
@@ -1507,4 +1507,42 @@ init();
 <li>映射后的点全部唯一。</li></ul>
 <p class="muted">由 GitHub Actions 自动生成。<a href="./data/exp-135-scaling-verification.json">JSON 逐点数据</a> · <a href="./reports/exp-135-scaling-verification.md">完整计算报告</a> · 脚本：research/ecc-gallery/scripts/exp135_validate.py</p>
 <h3>适用边界（必须保留）</h3><ul><li>只适用于有限域 Fₚ 中的乘法坐标变换，要求 a、b 非零。</li><li>该变换可逆，不是压缩，不减少点的信息，也不提供从公钥恢复未知标量的捷径。</li><li>EXP-010/133 的 236-bit 整数除法量化会丢弃余数，浏览器像素映射是实数独立轴缩放；两者均不是本节有限域变换，不能套用 A、B 公式。</li><li>几何图像的视觉相似性不能单独推出群距离、离散对数或私钥信息结论。</li></ul><p class="muted">来源：research/ecc-gallery/data/exp-001-source-fixture.json；schema ecc-public-synthetic-trajectory/v1；seed 20261222；不含标量标签。详细计算对应 EXP-134。</p></div></section>
+
+<section class="experiment" id="exp136"><div class="panel">
+<h2>实验 136 · 真实 ECC 点映射到可视二维平面</h2>
+<p>这次不再做有限域坐标变换。直接把 256-bit 仿射坐标归一化到普通二维显示平面，并将连续显示与整数像素量化分开。数据是标准生成元 G 的连续倍点 kG，k=1…1024，共 1024 个真实 secp256k1 点。</p>
+<div class="grid"><div class="metric"><b>1,024</b><span>真实 ECC 点</span></div><div class="metric"><b>0–1</b><span>归一化坐标范围</span></div><div class="metric"><b>920×920</b><span>正方形显示绘图区</span></div><div class="metric"><b>4 档</b><span>像素量化碰撞检查</span></div></div>
+<div class="callout"><b>映射定义</b><br>u=x/(p−1)，v=y/(p−1)。正方形显示：X=40+920u，Y=40+920(1−v)。X/Y 使用相同像素跨度，避免把画布长宽比误当成 ECC 几何结构。</div>
+<div class="renderer-toolbar"><button id="exp136-square" class="active" type="button">等比例正方形</button><button id="exp136-wide" type="button">16:9 拉伸对照</button><button id="exp136-cloud" class="active" type="button">散点</button><button id="exp136-path" type="button">按 k 顺序连线</button></div>
+<div class="renderer-frame"><div class="muted" id="exp136-status">正在读取 1,024 个真实 ECC 点…</div><svg id="exp136-svg" viewBox="0 0 1000 1000" role="img" aria-label="1024 个真实 secp256k1 点映射到二维平面"></svg></div>
+<p class="muted">切换 16:9 拉伸时，点集不变，只改变 X/Y 显示比例；切换连线时，按已知 k=1…1024 的生成顺序连接，折线仅用于观察序列形态。</p></div>
+<div class="panel"><h3>整数像素量化与碰撞</h3><p>连续归一化坐标可以保留在原始 JSON 中；显示器最终需要离散像素。下表比较不同栅格尺寸下落入相同像素的情况。像素碰撞是显示分辨率损失，不是曲线上的点合并。</p>
+<table><thead><tr><th>像素栅格</th><th>占用像素</th><th>碰撞点数</th><th>单像素最多点数</th></tr></thead><tbody>
+<tr><td>256×256</td><td id="exp136-c256">计算中</td><td id="exp136-d256">—</td><td id="exp136-m256">—</td></tr>
+<tr><td>512×512</td><td id="exp136-c512">计算中</td><td id="exp136-d512">—</td><td id="exp136-m512">—</td></tr>
+<tr><td>1024×1024</td><td id="exp136-c1024">计算中</td><td id="exp136-d1024">—</td><td id="exp136-m1024">—</td></tr>
+<tr><td>1920×1920</td><td id="exp136-c1920">计算中</td><td id="exp136-d1920">—</td><td id="exp136-m1920">—</td></tr></tbody></table>
+<p class="muted">完整 256-bit 点表见 <a href="./data/exp-136-visible-plane.json">JSON 数据</a>；计算说明见 <a href="./reports/exp-136-visible-plane.md">报告</a>。</p></div>
+<div class="panel"><h3>研究边界</h3><ul><li>这是有限域坐标的普通数值归一化显示，不是有限域内椭圆曲线同构变换。</li><li>显示缩放不改变 ECC 点；像素量化会损失精度，可能发生碰撞。</li><li>点云欧氏距离和视觉轨迹不能直接解释为 ECC 群距离，也不能据此推断私钥信息或 ECDLP 难度。</li></ul></div></section>
+<script id="EXP136_RENDERER">
+(()=>{const svg=document.getElementById("exp136-svg"),status=document.getElementById("exp136-status");if(!svg||!status)return;
+const ns="http://www.w3.org/2000/svg",el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));svg.appendChild(n);return n;};
+let pts=[],aspect="square",mode="cloud";const DEN=BigInt("0x"+"f".repeat(64));
+function draw(){svg.replaceChildren();const pad=40,square=920,wideX=1120,wideY=630,dx=aspect==="square"?square:wideX,dy=aspect==="square"?square:wideY;
+const sx=p=>pad+Number(BigInt(p.x)*BigInt(dx)/DEN),sy=p=>pad+dy-Number(BigInt(p.y)*BigInt(dy)/DEN);
+const W=aspect==="square"?1000:1200,H=aspect==="square"?1000:710;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+for(let i=0;i<=10;i++){let x=pad+i*dx/10,y=pad+i*dy/10;el("line",{x1:x,y1:pad,x2:x,y2:H-pad,stroke:"#fff","stroke-opacity":".09"});el("line",{x1:pad,y1:y,x2:W-pad,y2:y,stroke:"#fff","stroke-opacity":".09"});}
+el("rect",{x:pad,y:pad,width:dx,height:dy,fill:"none",stroke:"#8193aa","stroke-width":"1.5"});
+if(mode==="path"){const d=pts.map((p,i)=>(i?"L":"M")+sx(p).toFixed(2)+" "+sy(p).toFixed(2)).join(" ");el("path",{d,fill:"none",stroke:"#f2b66d","stroke-width":"1.1","stroke-opacity":".75"});}
+pts.forEach((p,i)=>el("circle",{cx:sx(p),cy:sy(p),r:mode==="path"?2.2:2.7,fill:i===0?"#f5d36e":i===pts.length-1?"#ff896f":"#71b9e5","fill-opacity":".82"}));
+status.textContent="已绘制 "+pts.length.toLocaleString()+" 个真实点；"+(aspect==="square"?"等比例正方形":"16:9 非等比拉伸")+"；"+(mode==="cloud"?"散点":"按 k 顺序连接")+"。";}
+async function init(){try{const r=await fetch("./data/exp-136-visible-plane.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.schema!=="ecc-exp136-visible-plane/v1"||d.points.length!==1024)throw Error("JSON schema / 点数不匹配");pts=d.points;for(const [bins,v] of Object.entries(d.quantization_collision_summary)){document.getElementById("exp136-c"+bins).textContent=v.occupied_cells;document.getElementById("exp136-d"+bins).textContent=v.colliding_points;document.getElementById("exp136-m"+bins).textContent=v.max_points_in_cell;}draw();}catch(e){status.textContent="加载失败："+e.message;status.style.color="#ff9b8e";}}
+const bind=(id,fn)=>document.getElementById(id).addEventListener("click",()=>{fn();draw();});
+bind("exp136-square",()=>{aspect="square";document.getElementById("exp136-square").classList.add("active");document.getElementById("exp136-wide").classList.remove("active");});
+bind("exp136-wide",()=>{aspect="wide";document.getElementById("exp136-wide").classList.add("active");document.getElementById("exp136-square").classList.remove("active");});
+bind("exp136-cloud",()=>{mode="cloud";document.getElementById("exp136-cloud").classList.add("active");document.getElementById("exp136-path").classList.remove("active");});
+bind("exp136-path",()=>{mode="path";document.getElementById("exp136-path").classList.add("active");document.getElementById("exp136-cloud").classList.remove("active");});
+init();})();
+</script>
+
 </body></html>
