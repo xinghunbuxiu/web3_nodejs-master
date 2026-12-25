@@ -1,0 +1,37 @@
+name: EXP-143 ECC x-map cycle decomposition
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - research/ecc-gallery/scripts/exp143_x_map_cycle_decomposition.py
+      - .github/workflows/exp143-x-map-cycle-decomposition.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exp143-x-map-cycle-decomposition
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact arithmetic verifier
+        run: pip install sympy
+      - name: Verify cycle decomposition
+        run: python research/ecc-gallery/scripts/exp143_x_map_cycle_decomposition.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ecc-gallery/index.html research/ecc-gallery/data/exp-143-x-map-cycle-decomposition.json research/ecc-gallery/reports/exp-143-x-map-cycle-decomposition.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "research: derive ECC x-map cycle decomposition"
+          git push origin HEAD:research/ecc-math-validation
