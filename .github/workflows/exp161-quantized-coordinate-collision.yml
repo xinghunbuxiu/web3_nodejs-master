@@ -54,19 +54,24 @@ jobs:
               const out=cell(x1,t)+','+cell(x2,t);
               const m=maps.get(t), st=stats.get(t);
               let bucket=m.get(key);
-              if(!bucket){bucket=new Set();m.set(key,bucket);}
-              const before=bucket.size;
-              bucket.add(out);
-              if(before===1 && bucket.size===2)st.ambiguousInputCells++;
-              if(before===0 && m.has(key) && i>0){} 
-              if(bucket.size>1 && !st.firstAmbiguityWitness){
-                st.firstAmbiguityWitness={sampleIndex:i,inputCell:key,firstAndConflictingNextCells:[...bucket].slice(0,2)};
+              if(!bucket){bucket={outputs:new Set(),count:0};m.set(key,bucket);}
+              bucket.count++;
+              const before=bucket.outputs.size;
+              bucket.outputs.add(out);
+              if(bucket.count===2)st.repeatedInputCells++;
+              if(before===1 && bucket.outputs.size===2)st.ambiguousInputCells++;
+              if(bucket.outputs.size>1 && !st.firstAmbiguityWitness){
+                st.firstAmbiguityWitness={sampleIndex:i,inputCell:key,firstAndConflictingNextCells:[...bucket.outputs].slice(0,2)};
               }
-              if(bucket.size>st.maxDistinctNextCellsPerInput)st.maxDistinctNextCellsPerInput=bucket.size;
+              if(bucket.outputs.size>st.maxDistinctNextCellsPerInput)st.maxDistinctNextCellsPerInput=bucket.outputs.size;
             }
             x=x1; x1=x2;
           }
-          const results=precisions.map(t=>{\n            const m=maps.get(t), st=stats.get(t);\n            return {bits:t,uniqueInputCells:m.size,...st};\n          });\n          const output={...cfg,results,arithmetic:"Exact BigInt; modular inverse via exponent p-2",verified:true};
+          const results=precisions.map(t=>{
+            const m=maps.get(t), st=stats.get(t);
+            return {bits:t,uniqueInputCells:m.size,...st};
+          });
+          const output={...cfg,results,arithmetic:"Exact BigInt; modular inverse via exponent p-2",verified:true};
           fs.writeFileSync('exp161-results.json',JSON.stringify(output,null,2)+'\n');
           for(const r of results)console.log(JSON.stringify(r));
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-161 collision audit\n\n| Bits | Unique input cells | Repeated input cells | Ambiguous input cells |\n|---:|---:|---:|---:|\n'+results.map(r=>`| ${r.bits} | ${r.uniqueInputCells} | ${r.repeatedInputCells} | ${r.ambiguousInputCells} |`).join('\n')+'\n\nA nonzero ambiguous-cell count is an exact counterexample for that quantization precision on this real orbit sample.\n');
