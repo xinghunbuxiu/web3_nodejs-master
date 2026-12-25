@@ -1,0 +1,21 @@
+{
+  "schema": "ecc-exp150-scaled-quotient-polynomial/v1",
+  "source": "EXP-145 exact quotient records; EXP-144 real secp256k1 doubling transitions",
+  "curve": "secp256k1: y^2=x^3+7 mod p",
+  "variables": {
+    "p": "field prime",
+    "D": "p-1",
+    "u": "x/D",
+    "u_next": "x_next/D"
+  },
+  "exact_identity": "q/p^3 = (D/p)^4 * (u^4 - 4*u^3*u_next) - D*(56*u + 28*u_next)/p^4",
+  "leading_polynomial": "F(u,u_next)=u^4-4*u^3*u_next",
+  "transition_count": 2016,
+  "floating_check": {
+    "max_abs_error": 8.881784197001252e-16,
+    "mean_abs_error": 4.775275983666832e-17,
+    "rmse": 1.0561207159209468e-16,
+    "median_abs_error": 6.938893903907228e-18
+  },
+  "interpretation": "The normalized quotient is algebraically determined by the two adjacent normalized x-coordinates. This is an exact identity with finite-p correction terms; the leading polynomial approximates q/p^3 to floating-point precision for secp256k1. It is not an independent signal or a new curve equation."
+}
