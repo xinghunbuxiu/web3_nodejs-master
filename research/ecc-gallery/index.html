@@ -102,7 +102,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp097"><span class="num">97</span><span><strong>方向场的坐标变换稳定性</strong><small>平移 / 旋转 / 镜像 / 缩放 / 剪切</small></span></button>
 <button class="nav" data-id="exp098"><span class="num">98</span><span><strong>群二分的有限集加法关系保持</strong><small>关系计数 / 点集双射 / 反倍验证</small></span></button>
 <button class="nav" data-id="exp126"><span class="num">126</span><span><strong>64 个真实 ECC 点空间分布</strong><small>原始点 / 群二分点 / 64 组对应关系</small></span></button><button class="nav" data-id="exp125"><span class="num">125</span><span><strong>群二分的多尺度网格分布</strong><small>64 个非连续标量 / 网格熵 / JSD / 起点敏感性</small></span></button>
-<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button><button class="nav" data-id="exp138"><span class="num">138</span><span><strong>投影点云的几何检验</strong><small>网格占用 / 相关性 / 曲线拟合</small></span></button><button class="nav" data-id="exp142"><span class="num">142</span><span><strong>横坐标加倍映射的精确周期</strong><small>ordₙ(2) / 全局周期证明</small></span></button><button class="nav" data-id="exp141"><span class="num">141</span><span><strong>横坐标加倍映射</strong><small>四次有限域有理映射 / 精确验证</small></span></button><button class="nav" data-id="exp140"><span class="num">140</span><span><strong>ECC 轨迹的真实递推规则</strong><small>群加法 / 模逆 / 1023 步精确验证</small></span></button><button class="nav" data-id="exp139"><span class="num">139</span><span><strong>按标量顺序连接的轨迹检验</strong><small>相邻距离 / 随机排列对照 / 交叉</small></span></button></div></aside>
+<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button><button class="nav" data-id="exp138"><span class="num">138</span><span><strong>投影点云的几何检验</strong><small>网格占用 / 相关性 / 曲线拟合</small></span></button><button class="nav" data-id="exp143"><span class="num">143</span><span><strong>横坐标映射的全局周期分解</strong><small>32 个周期 / 双射结构</small></span></button><button class="nav" data-id="exp142"><span class="num">142</span><span><strong>横坐标加倍映射的精确周期</strong><small>ordₙ(2) / 全局周期证明</small></span></button><button class="nav" data-id="exp141"><span class="num">141</span><span><strong>横坐标加倍映射</strong><small>四次有限域有理映射 / 精确验证</small></span></button><button class="nav" data-id="exp140"><span class="num">140</span><span><strong>ECC 轨迹的真实递推规则</strong><small>群加法 / 模逆 / 1023 步精确验证</small></span></button><button class="nav" data-id="exp139"><span class="num">139</span><span><strong>按标量顺序连接的轨迹检验</strong><small>相邻距离 / 随机排列对照 / 交叉</small></span></button></div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
 <div class="metric"><b>43</b><span>comb 中间状态（合成输入）</span></div><div class="metric"><b>7</b><span>重叠分段，每段 7 点</span></div><div class="metric"><b>6</b><span>相邻段共享边界</span></div><div class="metric"><b>NOT RUN</b><span>浏览器截图验收状态</span></div></div>
@@ -1663,6 +1663,26 @@ yₖ₊₁ = λₖ(xₖ − xₖ₊₁) − yₖ mod p</code></pre>
 </div>
 <p>样本迭代只作实现交叉检查；全局周期来自群论证明，而不是图形统计。</p>
 <p class="muted"><a href="./data/exp-142-x-map-period.json">完整周期证据</a> · <a href="./reports/exp-142-x-map-period.md">推导报告</a> · <a href="#exp141">返回加倍映射</a></p>
+</div></section>
+
+
+<section class="experiment" id="exp143">
+<div class="panel">
+<h2>实验 143 · 横坐标加倍映射的全局周期分解</h2>
+<p><strong>核心发现：</strong>secp256k1 所有非无穷远点的横坐标类，并不是一条轨迹，而是精确分成 32 个互不相交的超长周期。</p>
+<div class="grid">
+<div class="metric"><b>32</b><span>全局周期总数</span></div>
+<div class="metric"><b>1809251394333065553493296640760748560200586941860545380978205674086221273349</b><span>每个周期的精确长度</span></div>
+<div class="metric"><b>57896044618658097711785492504343953926418782139537452191302581570759080747168</b><span>横坐标类总数 (n−1)/2</span></div>
+</div>
+<h3>为什么是排列</h3>
+<p>群阶 n 为奇数，因此乘 2 在 E(Fp) 上可逆，逆操作是乘以 2⁻¹ mod n。再把 P 与 −P 合并成同一横坐标类，仍然得到双射。</p>
+<h3>为什么恰好 32 个周期</h3>
+<p>返回同一横坐标类等价于 2ᵐ≡±1 (mod n)。EXP-142 已证明 ordₙ(2)=r 且 r 为奇数，因此 −1 不属于 2 生成的子群，每个周期长度都恰为 r。</p>
+<pre><code>cycle_count = (n − 1) / (2r) = 32
+cycle_length = ord_n(2) = 1809251394333065553493296640760748560200586941860545380978205674086221273349</code></pre>
+<p><strong>纠正一个容易混淆的概念：</strong>横坐标公式是四次有理函数，不代表它在 Fp 的 ECC 横坐标集合上有四个有理原像。代数闭包上的映射次数，与有限域有效点集合上的原像数不是一回事。</p>
+<p class="muted"><a href="./data/exp-143-x-map-cycle-decomposition.json">完整证明数据</a> · <a href="./reports/exp-143-x-map-cycle-decomposition.md">数学推导报告</a> · <a href="#exp142">返回周期证明</a></p>
 </div></section>
 
 </body></html>
