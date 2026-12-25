@@ -1,0 +1,15 @@
+{
+  "experiment": "EXP-159",
+  "title": "Reverse congruence representation of the modular quotient",
+  "prime": "secp256k1 field prime p",
+  "A": "x^4 - 56x",
+  "B": "4(x^3 + 7)",
+  "integerRelation": "A - B*x2 = q*p",
+  "reverseCongruence": "q*p ≡ A (mod B)",
+  "quotientResidue": "q ≡ A * inverse(p mod B) (mod B)",
+  "quotientInterval": "(A - B*(p-1))/p ≤ q ≤ A/p",
+  "intervalWidth": "B*(p-1)/p < B",
+  "recoverX2": "x2 = (A - q*p)/B",
+  "keyConclusion": "An exact alternative arithmetic formula exists, but it moves the modular inverse to the input-dependent modulus B(x); it does not produce a smooth real-plane curve or remove modular arithmetic.",
+  "validation": "96 actual kG -> 2kG pairs checked with exact BigInt arithmetic."
+}
