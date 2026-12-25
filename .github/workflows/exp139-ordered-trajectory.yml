@@ -1,0 +1,35 @@
+name: EXP-139 Ordered trajectory test
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - research/ecc-gallery/scripts/exp139_ordered_trajectory.py
+      - .github/workflows/exp139-ordered-trajectory.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exp139-ordered-trajectory
+  cancel-in-progress: false
+jobs:
+  calculate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Analyze ordered trajectory
+        run: python research/ecc-gallery/scripts/exp139_ordered_trajectory.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ecc-gallery/index.html research/ecc-gallery/data/exp-139-ordered-trajectory.json research/ecc-gallery/reports/exp-139-ordered-trajectory.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "research: publish EXP-139 ordered trajectory test"
+          git push origin HEAD:research/ecc-math-validation
