@@ -1,0 +1,53 @@
+{
+  "schema": "ecc-exp151-normalized-map-smoothness-test/v1",
+  "source": "EXP-145 real secp256k1 doubling transition sample",
+  "curve": "y^2=x^3+7 mod p",
+  "sample_count": 2016,
+  "question": "Does the canonical normalized map u -> u_next admit a useful low-degree smooth real-valued approximation on the sampled points?",
+  "polynomial_holdout": {
+    "split": "indices i mod 5 == 0 held out; remaining 80% training",
+    "results": [
+      {
+        "degree": 1,
+        "train_r2": 0.0005164194227973429,
+        "holdout_r2": 0.0009918045924166563
+      },
+      {
+        "degree": 2,
+        "train_r2": 0.001168617263509475,
+        "holdout_r2": 0.003760008066852727
+      },
+      {
+        "degree": 3,
+        "train_r2": 0.0011991588614200799,
+        "holdout_r2": 0.0032272458214565036
+      },
+      {
+        "degree": 5,
+        "train_r2": 0.003745151005926428,
+        "holdout_r2": 0.006732285296776164
+      },
+      {
+        "degree": 8,
+        "train_r2": 0.0044535076318530376,
+        "holdout_r2": 0.009590800888231277
+      }
+    ]
+  },
+  "local_continuity": {
+    "method": "Sort all sample points by u and compare adjacent pairs; take 202 smallest u gaps.",
+    "pair_count": 202,
+    "median_abs_u_gap": 0.00002366724927460595,
+    "median_abs_output_gap": 0.3231892689623278,
+    "output_gap_90th_percentile": 0.6735153338960636,
+    "random_pair_control_count": 10000,
+    "random_pair_median_abs_output_gap": 0.29639355939137113,
+    "adjacent_gap_vs_output_gap_pearson": -0.016108570525819595
+  },
+  "conclusion": "In this sampled set, nearby canonical u representatives do not map to nearby u_next values. Polynomial fits through degree 8 explain under 1% of held-out variance. This supports absence of a useful low-degree smooth real-valued approximation on this sample, not a proof about all field elements or all possible encodings.",
+  "caveats": [
+    "The sample contains only 2,016 transitions from 32 cycle windows, not the entire finite-field domain.",
+    "A low R² does not rule out non-polynomial, piecewise, symbolic, or finite-field structure.",
+    "The normalized map remains a discrete canonical-representative map; ordinary real distance is diagnostic only."
+  ]
+}
