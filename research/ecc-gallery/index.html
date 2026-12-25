@@ -1969,4 +1969,28 @@ init();})();
 <p><a href="./data/exp-154-quotient-order-centroid-geometry.json">EXP-154 原始计算结果 JSON</a> · <a href="./reports/exp-154-quotient-order-centroid-geometry.md">EXP-154 完整报告</a> · <a href="#exp153">返回 EXP-153</a></p>
 </div></section>
 <script id="EXP154_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp154";b.innerHTML='<span class="num">154</span><span><strong>商群顺序与空间质心</strong><small>32 类 / 随机排列检验</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp154");document.getElementById("pageTitle").textContent="实验 154 · 商群循环顺序与空间质心";});if(location.hash==="#exp154"&&typeof show==="function")show("exp154");})();</script>
+
+<section class="experiment" id="exp155"><div class="panel">
+<h2>实验 155 · 公开 x 坐标短序列能否识别轨道类？</h2>
+<p>EXP-153 的商群标签依赖标量 k。本实验改用公开横坐标 x，只计算加倍映射 f(x)，检查短序列能否产生真正的轨道类标签。</p>
+<div class="grid">
+<div class="metric"><b>2016 / 2016</b><span>映射递推精确匹配</span></div>
+<div class="metric"><b>32 / 32</b><span>起点 x 彼此不同</span></div>
+<div class="metric"><b>64 / 64</b><span>每条窗口内部 x 不重复</span></div>
+<div class="metric"><b>1–64</b><span>测试的短指纹长度</span></div>
+</div>
+<h3>短序列区分能力</h3>
+<table><thead><tr><th>前向迭代长度 m</th><th>不同序列指纹</th><th>样本总数</th></tr></thead><tbody>
+<tr><td>1</td><td>32</td><td>32</td></tr><tr><td>2</td><td>32</td><td>32</td></tr><tr><td>4</td><td>32</td><td>32</td></tr><tr><td>8</td><td>32</td><td>32</td></tr><tr><td>16</td><td>32</td><td>32</td></tr><tr><td>32</td><td>32</td><td>32</td></tr><tr><td>64</td><td>32</td><td>32</td></tr>
+</tbody></table>
+<div class="callout">重要区别：这些短指纹确实能区分当前选取的 32 个采样起点，但它们依赖起点在轨道中的相位。沿同一轨道前进一步，起点 x 和后续序列都会改变；因此它们不是轨道类不变量。</div>
+<h3>真正的不变量必须满足</h3>
+<p>若要给整条加倍轨道一个不依赖起点的标签，必须构造：</p>
+<div class="formula">J(f(x)) = J(x)</div>
+<p>也就是说，J 必须在整条长度为 r 的轨道上保持常数。当前每类只有 64 个连续点，远不足以覆盖完整周期。不能把短序列唯一性冒充成 32 类不变量。</p>
+<h3>本次结论</h3>
+<p>2016 次真实点映射递推全部精确匹配；短 x 序列能识别当前样本的起点，却没有解决“只凭公开 x 得到相位无关轨道标签”的问题。下一步应研究映射的代数不变量方程，而不是继续堆叠短序列哈希。</p>
+<p><a href="./data/exp-155-public-x-orbit-fingerprints.json">EXP-155 数据 JSON</a> · <a href="./reports/exp-155-public-x-orbit-fingerprints.md">完整报告</a> · <a href="#exp154">返回 EXP-154</a></p>
+</div></section>
+<script id="EXP155_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp155";b.innerHTML='<span class="num">155</span><span><strong>公开 x 序列指纹</strong><small>相位依赖 / 不变量检验</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp155");document.getElementById("pageTitle").textContent="实验 155 · 公开 x 序列指纹";});if(location.hash==="#exp155"&&typeof show==="function")show("exp155");})();</script>
 </body></html>
