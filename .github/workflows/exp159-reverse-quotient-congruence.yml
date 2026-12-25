@@ -1,0 +1,78 @@
+name: EXP-159 Reverse Quotient Congruence Audit
+
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp159-reverse-quotient-congruence.yml"
+      - "research/ecc-gallery/reports/exp-159-reverse-quotient-congruence.md"
+      - "research/ecc-gallery/data/exp-159-reverse-quotient-congruence.json"
+      - "research/ecc-gallery/index.html"
+  pull_request:
+    paths:
+      - ".github/workflows/exp159-reverse-quotient-congruence.yml"
+      - "research/ecc-gallery/reports/exp-159-reverse-quotient-congruence.md"
+      - "research/ecc-gallery/data/exp-159-reverse-quotient-congruence.json"
+      - "research/ecc-gallery/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reverse-congruence-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify reverse quotient reconstruction on actual curve points
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          const egcd=(a,b)=>{if(b===0n)return [a,1n,0n];const [g,x,y]=egcd(b,a%b);return [g,y,x-(a/b)*y];};
+          const inv=(a,m)=>{const [g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse does not exist');return mod(x,m);};
+          const add=(P,Q)=>{
+            if(!P)return Q;if(!Q)return P;
+            if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;
+            let m;
+            if(P.x===Q.x&&P.y===Q.y)m=mod(3n*P.x*P.x*inv(2n*P.y,p),p);
+            else m=mod((Q.y-P.y)*inv(Q.x-P.x,p),p);
+            const x=mod(m*m-P.x-Q.x,p);
+            return {x,y:mod(m*(P.x-x)-P.y,p)};
+          };
+          const mul=k=>{let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=add(Q,Q);k>>=1n;}return R;};
+          const floorDiv=(a,b)=>a>=0n?a/b:-((-a+b-1n)/b);
+          const ceilDiv=(a,b)=>-floorDiv(-a,b);
+          let checked=0;
+          for(let i=1n;i<=96n;i++){
+            const k=i*7919n+17n, P=mul(k), D=add(P,P);
+            const x=P.x, xp=D.x, A=x**4n-56n*x, B=4n*(x**3n+7n);
+            if(B%p===0n)throw Error('B divisible by p at sample '+i);
+            const q=(A-B*xp)/p;
+            if(A-B*xp!==q*p)throw Error('original quotient identity failed');
+            if(mod(q*p-A,B)!==0n)throw Error('reverse congruence failed');
+            const qResidue=mod(A*inv(p,B),B);
+            const lo=ceilDiv(A-B*(p-1n),p), hi=floorDiv(A,p);
+            const t=ceilDiv(lo-qResidue,B);
+            const qRecovered=qResidue+t*B;
+            if(qRecovered<lo||qRecovered>hi)throw Error('unique interval representative not found');
+            if(qRecovered!==q)throw Error('reverse quotient selected wrong representative');
+            const numerator=A-qRecovered*p;
+            if(numerator%B!==0n)throw Error('reconstructed x numerator not divisible by B');
+            const xRecovered=numerator/B;
+            if(xRecovered!==xp||xRecovered<0n||xRecovered>=p)throw Error('reconstructed x2 mismatch');
+            checked++;
+          }
+          const data=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-159-reverse-quotient-congruence.json','utf8'));
+          const report=fs.readFileSync('research/ecc-gallery/reports/exp-159-reverse-quotient-congruence.md','utf8');
+          if(!data.reverseCongruence.includes('inverse(p mod B)')||!report.includes('长度为 B'))throw Error('report/data audit failed');
+          console.log('PASS: '+checked+' actual kG -> 2kG pairs');
+          console.log('PASS: reverse congruence and unique interval representative');
+          console.log('PASS: reconstructed x(2kG) matches independent group doubling');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-159 reverse quotient audit\n\n- Actual point pairs: '+checked+'\n- Reverse congruence: PASS\n- Unique interval representative: PASS\n- Reconstructed x(2kG): PASS\n- Exact BigInt only; no floating-point arithmetic.\n');
+          NODE
