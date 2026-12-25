@@ -2006,4 +2006,28 @@ init();})();
 <p><a href="./data/exp-156-rational-invariant-theorem.json">EXP-156 结论数据 JSON</a> · <a href="./reports/exp-156-rational-invariant-theorem.md">完整证明报告</a> · <a href="#exp155">返回 EXP-155</a></p>
 </div></section>
 <script id="EXP156_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp156";b.innerHTML='<span class="num">156</span><span><strong>有理函数不变量定理</strong><small>映射次数 4 / 严格排除非恒定解</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp156");document.getElementById("pageTitle").textContent="实验 156 · 有理函数不变量定理";});if(location.hash==="#exp156"&&typeof show==="function")show("exp156");})();</script>
+
+<section class="experiment" id="exp157"><div class="panel">
+<h2>实验 157 · 完整横坐标集合上的多项式不变量次数下界</h2>
+<p>EXP-156 排除了全局非恒定有理函数不变量。本实验把问题收窄到完整有限横坐标集合，证明任何非恒定单变量多项式不变量都必须具有极高次数。</p>
+<div class="grid">
+<div class="metric"><b>5.7896 × 10⁷⁶</b><span>非零横坐标类总数 Nₓ</span></div>
+<div class="metric"><b>4d</b><span>清分母后差值多项式的次数上界</span></div>
+<div class="metric"><b>253 bit</b><span>非恒定多项式的最小次数位数</span></div>
+<div class="metric"><b>32</b><span>完整加倍轨道数</span></div>
+</div>
+<h3>严格次数下界</h3>
+<div class="formula">deg(P) ≥ ceil(Nₓ / 4) = ceil((n − 1) / 8)</div>
+<p>精确下界：</p>
+<div class="formula">14474011154664524427946373126085988481604695534884363047825645392689770186792</div>
+<h3>证明核心</h3>
+<p>设 A=x⁴−56x、B=4(x³+7)，并定义 Q(x)=B(x)^d(P(A/B)−P(x))。因为 deg(A)=4、deg(B)=3，所以 deg(Q)≤4d。若 P 在完整横坐标集合 X 上满足 P(f(x))=P(x)，Q 就有 Nₓ 个不同根。</p>
+<p>当 4d&lt;Nₓ 时，根数超过次数，Q 必须恒为零，于是 P∘f=P 成为有理函数恒等式。EXP-156 已证明这只能对应常数 P。故非恒定 P 必须满足 4d≥Nₓ。</p>
+<div class="callout">研究结论：所有次数低于上述 253-bit 下界的非恒定单变量多项式轨道判别器，已被严格排除。无需再对低次数多项式做盲目拟合。</div>
+<h3>边界</h3>
+<p>这不排除高次数插值、多变量或状态型算法、分段函数及查表；也没有提供从单个公开 x 高效计算 32 类标签的方法。研究对象是公开横坐标轨道分类，不是私钥恢复。</p>
+<p><a href="./data/exp-157-polynomial-invariant-degree-bound.json">EXP-157 精确数据 JSON</a> · <a href="./reports/exp-157-polynomial-invariant-degree-bound.md">完整证明报告</a> · <a href="#exp156">返回 EXP-156</a></p>
+</div></section>
+<script id="EXP157_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp157";b.innerHTML='<span class="num">157</span><span><strong>多项式不变量次数下界</strong><small>完整集合 / 253-bit 严格门槛</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp157");document.getElementById("pageTitle").textContent="实验 157 · 多项式不变量次数下界";});if(location.hash==="#exp157"&&typeof show==="function")show("exp157");})();</script>
+
 </body></html>
