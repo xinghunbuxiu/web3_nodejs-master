@@ -2108,4 +2108,15 @@ init();})();
 </div></section>
 <script id="EXP162_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp162";b.innerHTML='<span class="num">162</span><span><strong>跨轨道量化碰撞</strong><small>8 个陪集 / 240,000 个样本</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp162");document.getElementById("pageTitle").textContent="实验 162 · 跨轨道量化碰撞";});if(location.hash==="#exp162"&&typeof show==="function")show("exp162");})();</script>
 
+
+<section class="experiment" id="exp163"><div class="panel">
+<h2>实验 163 · 16–24 bit 精度边界扩展</h2>
+<p>EXP-162 已在 8 条不同轨道、240,000 个状态中找到 16-bit 歧义。本轮扩大到 16 条新轨道，每条 30,000 个连续状态，共 480,000 个状态，测试 16、18、20、22、24 bit。</p>
+<div class="formula">I(k)=k^(2r) mod n</div>
+<p>用轨道不变量验证起点属于不同的加倍轨道陪集，再以 BigInt 进行真实椭圆曲线点运算、横坐标递推和二维量化格子碰撞统计。</p>
+<div class="callout">核心问题：歧义是否会延伸到 18–24 bit？没有碰撞只能解释为有限样本未发现，不能作为全局唯一性证明。</div>
+<p><a href="./data/exp-163-expanded-orbit-collision.json">EXP-163 测试定义</a> · <a href="./reports/exp-163-expanded-orbit-collision.md">完整实验说明</a> · <a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/workflows/exp163-expanded-orbit-collision.yml">查看 GitHub Actions</a> · <a href="#exp162">返回 EXP-162</a></p>
+</div></section>
+<script id="EXP163_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp163";b.innerHTML='<span class="num">163</span><span><strong>精度边界扩展</strong><small>16 条轨道 / 480,000 个状态</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp163");document.getElementById("pageTitle").textContent="实验 163 · 精度边界扩展";});if(location.hash==="#exp163"&&typeof show==="function")show("exp163");})();</script>
+
 </body></html>
