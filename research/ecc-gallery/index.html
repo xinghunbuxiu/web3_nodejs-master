@@ -102,7 +102,7 @@ footer{color:#71839f;font-size:11px;margin-top:36px;padding-top:18px;border-top:
 <button class="nav" data-id="exp097"><span class="num">97</span><span><strong>方向场的坐标变换稳定性</strong><small>平移 / 旋转 / 镜像 / 缩放 / 剪切</small></span></button>
 <button class="nav" data-id="exp098"><span class="num">98</span><span><strong>群二分的有限集加法关系保持</strong><small>关系计数 / 点集双射 / 反倍验证</small></span></button>
 <button class="nav" data-id="exp126"><span class="num">126</span><span><strong>64 个真实 ECC 点空间分布</strong><small>原始点 / 群二分点 / 64 组对应关系</small></span></button><button class="nav" data-id="exp125"><span class="num">125</span><span><strong>群二分的多尺度网格分布</strong><small>64 个非连续标量 / 网格熵 / JSD / 起点敏感性</small></span></button>
-<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button></div></aside>
+<button class="nav" data-id="exp133"><span class="num">133</span><span><strong>原始点与量化缩放形状对照</strong><small>43 个真实坐标 / 五种视口 / 残差</small></span></button><button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button><button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button><button class="nav" data-id="exp137"><span class="num">137</span><span><strong>投影平面的精确方程</strong><small>整数商 t / 1024 点逐点验证</small></span></button><button class="nav" data-id="exp138"><span class="num">138</span><span><strong>投影点云的几何检验</strong><small>网格占用 / 相关性 / 曲线拟合</small></span></button></div></aside>
 <main class="main"><div class="top"><div><div class="eyebrow">ECC · Research archive</div><h2 id="pageTitle">实验总览</h2><div class="muted">固定实验目录 · 点击左侧切换内容 · 不为每次研究新建站点</div></div><div class="status">固定项目 · ecc-research-gallery</div></div>
 <section class="experiment active" id="overview"><div class="grid">
 <div class="metric"><b>43</b><span>comb 中间状态（合成输入）</span></div><div class="metric"><b>7</b><span>重叠分段，每段 7 点</span></div><div class="metric"><b>6</b><span>相邻段共享边界</span></div><div class="metric"><b>NOT RUN</b><span>浏览器截图验收状态</span></div></div>
@@ -1563,5 +1563,28 @@ init();})();
 </div>
 <div class="panel"><h3>这个方程意味着什么</h3><ul><li>这是投影平面的精确关系，所有系数和整数商均可计算。</li><li>t 随点变化，所以 1,024 个投影点不是由一条固定常数项的普通实数椭圆曲线统一描述。</li><li>若把 t 丢掉、平均或当成常数，会破坏精确等价关系；只能作为近似统计模型，必须另行验证。</li><li>计算全程使用大整数恒等式，不用浮点数判断方程是否成立。</li></ul></div>
 </section>
+
+
+<section class="experiment" id="exp138">
+<div class="panel">
+<h2>实验 138 · 投影点云是否形成普通实曲线？</h2>
+<p>先看结论：这 1,024 个真实 ECC 点投影后铺满单位正方形，不是在一条窄的连续椭圆弧上。有限域椭圆曲线不是实数域的连续椭圆曲线。</p>
+<div class="grid">
+<div class="metric"><b>1,024</b><span>真实 ECC 点</span></div>
+<div class="metric"><b>254/256</b><span>16×16 网格占用</span></div>
+<div class="metric"><b>-0.0415</b><span>x/y 相关系数</span></div>
+<div class="metric"><b>0.0046</b><span>三次拟合 R²</span></div>
+</div>
+<h3>每个方向的十等分区间点数</h3>
+<div class="table-wrap"><table><thead><tr><th>区间</th><th>x 点数</th><th>y 点数</th></tr></thead><tbody>
+<tr><td>0.0–0.1</td><td>108</td><td>109</td></tr><tr><td>0.1–0.2</td><td>101</td><td>110</td></tr><tr><td>0.2–0.3</td><td>101</td><td>89</td></tr><tr><td>0.3–0.4</td><td>99</td><td>96</td></tr><tr><td>0.4–0.5</td><td>111</td><td>114</td></tr><tr><td>0.5–0.6</td><td>102</td><td>100</td></tr><tr><td>0.6–0.7</td><td>93</td><td>100</td></tr><tr><td>0.7–0.8</td><td>84</td><td>103</td></tr><tr><td>0.8–0.9</td><td>123</td><td>96</td></tr><tr><td>0.9–1.0</td><td>102</td><td>107</td></tr>
+</tbody></table></div>
+<h3>普通函数曲线拟合 y=f(x)</h3>
+<div class="table-wrap"><table><thead><tr><th>多项式次数</th><th>R²</th></tr></thead><tbody>
+<tr><td>1</td><td>0.001724</td></tr><tr><td>2</td><td>0.004505</td></tr><tr><td>3</td><td>0.004624</td></tr><tr><td>5</td><td>0.006077</td></tr>
+</tbody></table></div>
+<p>原始方程仍是 y² ≡ x³ + 7 (mod p)。拟合 R² 很低，只能说明这些低次单值曲线不能解释点云，不代表不存在其他隐式关系。</p>
+<p class="muted"><a href="./data/exp-138-projection-geometry.json">完整统计 JSON</a> · <a href="./reports/exp-138-projection-geometry.md">研究报告</a> · <a href="#exp136">返回真实点云图</a></p>
+</div></section>
 
 </body></html>
