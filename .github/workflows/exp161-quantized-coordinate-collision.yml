@@ -66,20 +66,7 @@ jobs:
             }
             x=x1; x1=x2;
           }
-          const results=precisions.map(t=>{
-            const m=maps.get(t), st=stats.get(t);
-            let repeated=0; for(const b of m.values())if(b.size>1 || true){} 
-            // Count input cells observed more than once, independently of output ambiguity.
-            const seen=new Map();
-            let xx=Gx, yy=nextX(xx);
-            for(let i=0;i<cfg.sampleCount;i++){
-              const k=cell(xx,t);seen.set(k,(seen.get(k)||0)+1);
-              const zz=nextX(yy);xx=yy;yy=zz;
-            }
-            for(const n of seen.values())if(n>1)repeated++;
-            return {bits:t,uniqueInputCells:m.size,repeatedInputCells:repeated,...st};
-          });
-          const output={...cfg,results,arithmetic:"Exact BigInt; modular inverse via exponent p-2",verified:true};
+          const results=precisions.map(t=>{\n            const m=maps.get(t), st=stats.get(t);\n            return {bits:t,uniqueInputCells:m.size,...st};\n          });\n          const output={...cfg,results,arithmetic:"Exact BigInt; modular inverse via exponent p-2",verified:true};
           fs.writeFileSync('exp161-results.json',JSON.stringify(output,null,2)+'\n');
           for(const r of results)console.log(JSON.stringify(r));
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-161 collision audit\n\n| Bits | Unique input cells | Repeated input cells | Ambiguous input cells |\n|---:|---:|---:|---:|\n'+results.map(r=>`| ${r.bits} | ${r.uniqueInputCells} | ${r.repeatedInputCells} | ${r.ambiguousInputCells} |`).join('\n')+'\n\nA nonzero ambiguous-cell count is an exact counterexample for that quantization precision on this real orbit sample.\n');
