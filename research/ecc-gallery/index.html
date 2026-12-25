@@ -1993,4 +1993,17 @@ init();})();
 <p><a href="./data/exp-155-public-x-orbit-fingerprints.json">EXP-155 数据 JSON</a> · <a href="./reports/exp-155-public-x-orbit-fingerprints.md">完整报告</a> · <a href="#exp154">返回 EXP-154</a></p>
 </div></section>
 <script id="EXP155_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp155";b.innerHTML='<span class="num">155</span><span><strong>公开 x 序列指纹</strong><small>相位依赖 / 不变量检验</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp155");document.getElementById("pageTitle").textContent="实验 155 · 公开 x 序列指纹";});if(location.hash==="#exp155"&&typeof show==="function")show("exp155");})();</script>
+
+<section class="experiment" id="exp156"><div class="panel">
+<h2>实验 156 · 横坐标加倍映射的有理函数不变量是否存在？</h2>
+<p>这次不再做轨迹统计，直接检验能否用公开横坐标构造相位无关的代数标签。结果是一个严格的否定定理：全局有理函数范围内，非恒定不变量不存在。</p>
+<div class="grid"><div class="metric"><b>4</b><span>横坐标加倍有理映射次数</span></div><div class="metric"><b>0</b><span>非恒定有理函数不变量</span></div><div class="metric"><b>32</b><span>有限横坐标集合上的完整轨道数</span></div><div class="metric"><b>32</b><span>集合函数不变量的独立标签数</span></div></div>
+<h3>核心映射</h3><div class="formula">f(x) = (x⁴ − 56x) / (4(x³ + 7)) mod p</div>
+<h3>为什么次数是 4</h3><p>分子 A=x⁴−56x，分母 B=4(x³+7)。若 x³=−7，则 A=−63x≠0（secp256k1 的 p 不整除 3、7，且 x≠0），所以 gcd(A,B)=1。分子次数 4，分母次数 3，射影有理映射次数为 4。</p>
+<h3>严格证明</h3><p>假设存在非恒定 J∈Fₚ(x)，满足 J∘f=J 作为有理函数恒等式。令 deg(J)=d≥1。复合映射次数相乘：</p><div class="formula">deg(J∘f) = deg(J) · deg(f) = 4d</div><p>但 J∘f=J 又要求两者次数相等，即 4d=d，推出 d=0，与非恒定矛盾。</p><div class="callout">结论：所有非恒定全局有理函数不变量均被排除，不只是低次多项式。继续提高有理式次数没有意义。</div>
+<h3>但有限点集上仍有 32 个轨道标签</h3><p>非零横坐标类被加倍映射分成 32 条完整轨道。任意集合函数只要在每条轨道上取常数，就满足 J(f(x))=J(x)，因此存在 32 个独立标签自由度。这类函数不必是低复杂度有理式；有限集插值虽可构造，却不等于有效算法。</p>
+<h3>研究边界与下一步</h3><p>本结果不排除高次数插值、分段函数、查表或其他非有理表示，也没有给出从公开 x 高效计算轨道类别的方法。下一步应明确复杂度模型，研究有限集合上的低次数多项式判别器或低成本算法，而不是继续盲目拟合全局有理不变量。</p>
+<p><a href="./data/exp-156-rational-invariant-theorem.json">EXP-156 结论数据 JSON</a> · <a href="./reports/exp-156-rational-invariant-theorem.md">完整证明报告</a> · <a href="#exp155">返回 EXP-155</a></p>
+</div></section>
+<script id="EXP156_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp156";b.innerHTML='<span class="num">156</span><span><strong>有理函数不变量定理</strong><small>映射次数 4 / 严格排除非恒定解</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp156");document.getElementById("pageTitle").textContent="实验 156 · 有理函数不变量定理";});if(location.hash==="#exp156"&&typeof show==="function")show("exp156");})();</script>
 </body></html>
