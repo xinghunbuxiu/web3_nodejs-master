@@ -1,0 +1,160 @@
+{
+  "schema": "ecc-exp135-coordinate-scaling-verification/v1",
+  "curve": {
+    "name": "secp256k1",
+    "field_prime": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "group_order": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+    "original_equation": "y^2 = x^3 + 7 (mod p)",
+    "scaled_equation": "y'^2 = x'^3 + 448 (mod p)"
+  },
+  "transform": {
+    "u": 2,
+    "a_u_squared": "0x0000000000000000000000000000000000000000000000000000000000000004",
+    "b_u_cubed": "0x0000000000000000000000000000000000000000000000000000000000000008",
+    "A_coefficient": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "B_coefficient": "0x00000000000000000000000000000000000000000000000000000000000001c0",
+    "forward": [
+      "x'=4x mod p",
+      "y'=8y mod p"
+    ],
+    "inverse": [
+      "x=4^(-1)x' mod p",
+      "y=8^(-1)y' mod p"
+    ]
+  },
+  "sample_scalars": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17
+  ],
+  "points": [
+    {
+      "k": 1,
+      "original": {
+        "x": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "y": "0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+      },
+      "scaled": {
+        "x": "0xe6f999fbe772eeb156818a573a1c2c1c0a6ff36cb738a36567ca056d5be06231",
+        "y": "0x41d6d3b9351e232aed27dfe070884547e8bda245342aa0cce23e8481d886ad62"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    },
+    {
+      "k": 2,
+      "original": {
+        "x": "0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "y": "0x1ae168fea63dc339a3c58419466ceaeef7f632653266d0e1236431a950cfe52a"
+      },
+      "scaled": {
+        "x": "0x1811fe5107b5f5b4c11501ba5701f36171de392e33bcf29eaeb026e871c28707",
+        "y": "0xd70b47f531ee19cd1e2c20ca33675777bfb19329933687091b218d4a867f2950"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    },
+    {
+      "k": 3,
+      "original": {
+        "x": "0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+        "y": "0x388f7b0f632de8140fe337e62a37f3566500a99934c2231b6cb9fd7584b8e672"
+      },
+      "scaled": {
+        "x": "0xe4c2280649630c4124d13e17e27548a6d4c721160dbe66c21807c451f380e757",
+        "y": "0xc47bd87b196f40a07f19bf3151bf9ab328054cc9a61118db65cfebad25c73761"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    },
+    {
+      "k": 5,
+      "original": {
+        "x": "0x2f8bde4d1a07209355b4a7250a5c5128e88b84bddc619ab7cba8d569b240efe4",
+        "y": "0xd8ac222636e5e3d6d4dba9dda6c9c426f788271bab0d6840dca87d3aa6ac62d6"
+      },
+      "scaled": {
+        "x": "0xbe2f7934681c824d56d29c94297144a3a22e12f771866adf2ea355a6c903bf90",
+        "y": "0xc5611131b72f1eb6a6dd4eed364e2137bc4138dd586b4206e543e9db35632d96"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    },
+    {
+      "k": 7,
+      "original": {
+        "x": "0x5cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+        "y": "0x6aebca40ba255960a3178d6d861a54dba813d0b813fde7b5a5082628087264da"
+      },
+      "scaled": {
+        "x": "0x72f7c191b976d3aa8e63cd97cba9e838f5066df80cc38e73a4af77b82b13eac1",
+        "y": "0x575e5205d12acb0518bc6b6c30d2a6dd409e85c09fef3dad2841314343933243"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    },
+    {
+      "k": 11,
+      "original": {
+        "x": "0x774ae7f858a9411e5ef4246b70c65aac5649980be5c17891bbec17895da008cb",
+        "y": "0xd984a032eb6b5e190243dd56d7b7b365372db1e2dff9d6a8301d74c9c953c61b"
+      },
+      "scaled": {
+        "x": "0xdd2b9fe162a504797bd091adc3196ab15926602f9705e246efb05e26768026fd",
+        "y": "0xcc2501975b5af0c8121eeab6bdbd9b29b96d8f16ffceb54180eba6544a9e47be"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    },
+    {
+      "k": 13,
+      "original": {
+        "x": "0xf28773c2d975288bc7d1d205c3748651b075fbc6610e58cddeeddf8f19405aa8",
+        "y": "0x0ab0902e8d880a89758212eb65cdaf473a1a06da521fa91f29b5cb52db03ed81"
+      },
+      "scaled": {
+        "x": "0xca1dcf0b65d4a22f1f4748170dd21946c1d7ef19843963377bb77e3f65017613",
+        "y": "0x558481746c40544bac10975b2e6d7a39d0d036d290fd48f94dae5a96d81f6c08"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    },
+    {
+      "k": 17,
+      "original": {
+        "x": "0xdefdea4cdb677750a420fee807eacf21eb9898ae79b9768766e4faa04a2d4a34",
+        "y": "0x4211ab0694635168e997b0ead2a93daeced1f4a04a95c0f6cfb199f69e56eb77"
+      },
+      "scaled": {
+        "x": "0x7bf7a9336d9ddd429083fba01fab3c87ae6262b9e6e5da1d9b93ea8428b53443",
+        "y": "0x108d5834a31a8b474cbd87569549ed76768fa50254ae07b67d8ccfb6f2b7635a"
+      },
+      "original_on_curve": true,
+      "scaled_on_curve": true,
+      "inverse_round_trip": true
+    }
+  ],
+  "verification": {
+    "original_curve_points_passed": 8,
+    "scaled_curve_points_passed": 8,
+    "inverse_round_trips_passed": 8,
+    "unique_scaled_points": 8,
+    "group_homomorphism_pair_checks": 64,
+    "group_homomorphism_failures": 0,
+    "inverse_compatibility_checks": 8,
+    "all_passed": true
+  },
+  "method": "Pure-Python affine secp256k1 arithmetic, standard generator, all field operations modulo p."
+}
