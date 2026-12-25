@@ -70,7 +70,7 @@ jobs:
           }
           const data=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-159-reverse-quotient-congruence.json','utf8'));
           const report=fs.readFileSync('research/ecc-gallery/reports/exp-159-reverse-quotient-congruence.md','utf8');
-          if(!data.reverseCongruence.includes('inverse(p mod B)')||!report.includes('B(p-1)/p<B'))throw Error('report/data audit failed');
+          if(!data.reverseCongruence.includes('inverse(p mod B)')||!report.includes('区间长度小于 B'))throw Error('report/data audit failed');
           console.log('PASS: '+checked+' actual kG -> 2kG pairs');
           console.log('PASS: reverse congruence and unique interval representative');
           console.log('PASS: reconstructed x(2kG) matches independent group doubling');
