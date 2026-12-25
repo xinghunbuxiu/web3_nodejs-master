@@ -1,5 +1,5 @@
 name: EXP-137 Exact projection equation
-# Recompute using the latest exact-integer quotient derivation.
+# Recompute and publish the exact integer and screen-space projection equations.
 on:
   push:
     branches:
