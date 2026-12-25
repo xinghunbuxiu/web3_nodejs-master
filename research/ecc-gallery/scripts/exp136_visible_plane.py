@@ -75,10 +75,16 @@ init();})();
 </script>
 """
 page=INDEX.read_text(encoding="utf-8")
-if 'id="exp136"' in page:raise SystemExit("EXP-136 already exists")
-nav='<button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button>'
-if nav not in page:raise SystemExit("EXP-135 navigation marker missing")
-page=page.replace(nav,nav+'<button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button>',1)
-page=page.replace("</body></html>",block+"\n</body></html>")
+start=page.find('<section class="experiment" id="exp136">')
+if start>=0:
+ end=page.find("</script>",start)
+ if end<0:raise SystemExit("EXP-136 renderer script end marker missing")
+ end+=len("</script>")
+ page=page[:start]+block+page[end:]
+else:
+ nav='<button class="nav" data-id="exp135"><span class="num">135</span><span><strong>固定数学基线 · 有限域坐标缩放</strong><small>曲线方程变换 / 双射 / 逐点验证</small></span></button>'
+ if nav not in page:raise SystemExit("EXP-135 navigation marker missing")
+ page=page.replace(nav,nav+'<button class="nav" data-id="exp136"><span class="num">136</span><span><strong>真实点云映射到可视平面</strong><small>1024 点 / 等比例显示 / 像素碰撞</small></span></button>',1)
+ page=page.replace("</body></html>",block+"\\n</body></html>")
 INDEX.write_text(page,encoding="utf-8")
 print(json.dumps({"points":N,"curve_membership_passed":N,"quantization":collision},ensure_ascii=False))
