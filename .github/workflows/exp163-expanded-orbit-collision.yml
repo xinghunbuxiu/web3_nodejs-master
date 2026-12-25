@@ -1,0 +1,77 @@
+name: EXP-163 Expanded Multi-Orbit Precision Boundary
+
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp163-expanded-orbit-collision.yml"
+      - "research/ecc-gallery/reports/exp-163-expanded-orbit-collision.md"
+      - "research/ecc-gallery/data/exp-163-expanded-orbit-collision.json"
+      - "research/ecc-gallery/index.html"
+  pull_request:
+    paths:
+      - ".github/workflows/exp163-expanded-orbit-collision.yml"
+      - "research/ecc-gallery/reports/exp-163-expanded-orbit-collision.md"
+      - "research/ecc-gallery/data/exp-163-expanded-orbit-collision.json"
+      - "research/ecc-gallery/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  expanded-orbit-collision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Exact BigInt multi-orbit collision audit
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const r=1809251394333065553493296640760748560200586941860545380978205674086221273349n;
+          const mod=(a,m)=>((a%m)+m)%m;
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function inv(a,m){if(a===0n)throw Error('inverse zero');return pow(a,m-2n,m);}
+          const add=(P,Q)=>{if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p),y=mod(s*(P.x-x)-P.y,p);return{x,y};};
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,x4=x2*x2%p,A=mod(x4-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const cfg=JSON.parse(fs.readFileSync('research/ecc-gallery/data/exp-163-expanded-orbit-collision.json','utf8'));
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const starts=cfg.orbitScalars.map(k=>({k,x:mul(BigInt(k),G).x,invariant:pow(BigInt(k),2n*r,n).toString()}));
+          if(new Set(starts.map(v=>v.invariant)).size!==starts.length)throw Error('orbit coset invariant collision');
+          const maps=new Map(cfg.precisions.map(t=>[t,new Map()]));
+          const stats=new Map(cfg.precisions.map(t=>[t,{repeatedInputCells:0,ambiguousInputCells:0,maxDistinctNextCellsPerInput:1,firstAmbiguityWitness:null}]));
+          const scale=t=>1n<<BigInt(t),cell=(x,t)=>(x*scale(t)/p).toString();
+          for(let oi=0;oi<starts.length;oi++){
+            let x=starts[oi].x,x1=nextX(x);
+            for(let i=0;i<cfg.samplesPerOrbit;i++){
+              const x2=nextX(x1);
+              for(const t of cfg.precisions){
+                const key=cell(x,t)+','+cell(x1,t),out=cell(x1,t)+','+cell(x2,t),m=maps.get(t),st=stats.get(t);
+                let b=m.get(key);if(!b){b={outputs:new Set(),count:0};m.set(key,b);}
+                b.count++;const before=b.outputs.size;b.outputs.add(out);
+                if(b.count===2)st.repeatedInputCells++;
+                if(before===1&&b.outputs.size===2)st.ambiguousInputCells++;
+                if(b.outputs.size>1&&!st.firstAmbiguityWitness)st.firstAmbiguityWitness={orbitScalar:cfg.orbitScalars[oi],sampleIndex:i,inputCell:key,nextCells:[...b.outputs].slice(0,2)};
+                if(b.outputs.size>st.maxDistinctNextCellsPerInput)st.maxDistinctNextCellsPerInput=b.outputs.size;
+              }
+              x=x1;x1=x2;
+            }
+          }
+          const results=cfg.precisions.map(t=>({bits:t,uniqueInputCells:maps.get(t).size,...stats.get(t)}));
+          const out={...cfg,results,orbitChecks:starts.map(({k,invariant})=>({scalar:k,invariant})),arithmetic:'Exact BigInt',verified:true};
+          fs.writeFileSync('exp163-results.json',JSON.stringify(out,null,2)+'\n');
+          console.log(JSON.stringify(out,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-163 precision collision audit\n\n| Bits | Unique cells | Repeated cells | Ambiguous cells |\n|---:|---:|---:|---:|\n'+results.map(v=>`| ${v.bits} | ${v.uniqueInputCells} | ${v.repeatedInputCells} | ${v.ambiguousInputCells} |`).join('\n')+'\n');
+          NODE
+      - name: Upload exact results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp163-expanded-orbit-collision
+          path: exp163-results.json
+          if-no-files-found: error
