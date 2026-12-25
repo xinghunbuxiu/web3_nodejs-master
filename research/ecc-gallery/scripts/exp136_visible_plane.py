@@ -41,8 +41,8 @@ block = """
 <h2>实验 136 · 真实 ECC 点映射到可视二维平面</h2>
 <p>这次不再做有限域坐标变换。直接把 256-bit 仿射坐标归一化到普通二维显示平面，并将连续显示与整数像素量化分开。数据是标准生成元 G 的连续倍点 kG，k=1…1024，共 1024 个真实 secp256k1 点。</p>
 <div class="grid"><div class="metric"><b>1,024</b><span>真实 ECC 点</span></div><div class="metric"><b>0–1</b><span>归一化坐标范围</span></div><div class="metric"><b>920×920</b><span>正方形显示绘图区</span></div><div class="metric"><b>4 档</b><span>像素量化碰撞检查</span></div></div>
-<div class="callout"><b>映射定义</b><br>u=x/(p−1)，v=y/(p−1)。正方形显示：X=40+920u，Y=40+920(1−v)。X/Y 使用相同像素跨度，避免把画布长宽比误当成 ECC 几何结构。</div>
-<div class="renderer-toolbar"><button id="exp136-square" class="active" type="button">等比例正方形</button><button id="exp136-wide" type="button">16:9 拉伸对照</button><button id="exp136-cloud" class="active" type="button">散点</button><button id="exp136-path" type="button">按 k 顺序连线</button></div>
+<div class="callout"><b>原始曲线方程（有限域）</b><br><strong style="font-size:18px">E: y² ≡ x³ + 7 (mod p)</strong><br>p=2²⁵⁶−2³²−977。屏幕上的点云不是另一条实数椭圆曲线；这是该有限域曲线上真实点的二维数值投影。<br><b>映射定义</b><br>u=x/(p−1)，v=y/(p−1)。正方形显示：X=40+920u，Y=40+920(1−v)。X/Y 使用相同像素跨度。</div>
+<div class="renderer-toolbar"><button id="exp136-square" class="active" type="button">等比例正方形</button><button id="exp136-wide" type="button">16:9 拉伸对照</button><button id="exp136-cloud" class="active" type="button">散点</button><button id="exp136-path" type="button">按 k 顺序连线</button><button id="exp136-z1" class="active" type="button">1× 全景</button><button id="exp136-z2" type="button">2×</button><button id="exp136-z4" type="button">4×</button><button id="exp136-z8" type="button">8×</button></div>
 <div class="renderer-frame"><div class="muted" id="exp136-status">正在读取 1,024 个真实 ECC 点…</div><svg id="exp136-svg" viewBox="0 0 1000 1000" role="img" aria-label="1024 个真实 secp256k1 点映射到二维平面"></svg></div>
 <p class="muted">切换 16:9 拉伸时，点集不变，只改变 X/Y 显示比例；切换连线时，按已知 k=1…1024 的生成顺序连接，折线仅用于观察序列形态。</p></div>
 <div class="panel"><h3>整数像素量化与碰撞</h3><p>连续归一化坐标可以保留在原始 JSON 中；显示器最终需要离散像素。下表比较不同栅格尺寸下落入相同像素的情况。像素碰撞是显示分辨率损失，不是曲线上的点合并。</p>
@@ -56,21 +56,21 @@ block = """
 <script id="EXP136_RENDERER">
 (()=>{const svg=document.getElementById("exp136-svg"),status=document.getElementById("exp136-status");if(!svg||!status)return;
 const ns="http://www.w3.org/2000/svg",el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));svg.appendChild(n);return n;};
-let pts=[],aspect="square",mode="cloud";const DEN=BigInt("0x"+"f".repeat(64));
+let pts=[],aspect="square",mode="cloud",zoom=1,DEN=0n;
 function draw(){svg.replaceChildren();const pad=40,square=920,wideX=1120,wideY=630,dx=aspect==="square"?square:wideX,dy=aspect==="square"?square:wideY;
-const sx=p=>pad+Number(BigInt(p.x)*BigInt(dx)/DEN),sy=p=>pad+dy-Number(BigInt(p.y)*BigInt(dy)/DEN);
+const rawX=p=>Number(BigInt(p.x)*BigInt(dx)*1000000n/DEN)/1000000,rawY=p=>Number(BigInt(p.y)*BigInt(dy)*1000000n/DEN)/1000000;const sx=p=>pad+dx/2+(rawX(p)-dx/2)*zoom,sy=p=>pad+dy/2+(dy/2-rawY(p))*zoom;
 const W=aspect==="square"?1000:1200,H=aspect==="square"?1000:710;svg.setAttribute("viewBox","0 0 "+W+" "+H);
 for(let i=0;i<=10;i++){let x=pad+i*dx/10,y=pad+i*dy/10;el("line",{x1:x,y1:pad,x2:x,y2:H-pad,stroke:"#fff","stroke-opacity":".09"});el("line",{x1:pad,y1:y,x2:W-pad,y2:y,stroke:"#fff","stroke-opacity":".09"});}
 el("rect",{x:pad,y:pad,width:dx,height:dy,fill:"none",stroke:"#8193aa","stroke-width":"1.5"});
 if(mode==="path"){const d=pts.map((p,i)=>(i?"L":"M")+sx(p).toFixed(2)+" "+sy(p).toFixed(2)).join(" ");el("path",{d,fill:"none",stroke:"#f2b66d","stroke-width":"1.1","stroke-opacity":".75"});}
 pts.forEach((p,i)=>el("circle",{cx:sx(p),cy:sy(p),r:mode==="path"?2.2:2.7,fill:i===0?"#f5d36e":i===pts.length-1?"#ff896f":"#71b9e5","fill-opacity":".82"}));
-status.textContent="已绘制 "+pts.length.toLocaleString()+" 个真实点；"+(aspect==="square"?"等比例正方形":"16:9 非等比拉伸")+"；"+(mode==="cloud"?"散点":"按 k 顺序连接")+"。";}
-async function init(){try{const r=await fetch("./data/exp-136-visible-plane.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.schema!=="ecc-exp136-visible-plane/v1"||d.points.length!==1024)throw Error("JSON schema / 点数不匹配");pts=d.points;for(const [bins,v] of Object.entries(d.quantization_collision_summary)){document.getElementById("exp136-c"+bins).textContent=v.occupied_cells;document.getElementById("exp136-d"+bins).textContent=v.colliding_points;document.getElementById("exp136-m"+bins).textContent=v.max_points_in_cell;}draw();}catch(e){status.textContent="加载失败："+e.message;status.style.color="#ff9b8e";}}
+status.textContent="已绘制 "+pts.length.toLocaleString()+" 个真实点；"+(aspect==="square"?"等比例正方形":"16:9 非等比拉伸")+"；"+(mode==="cloud"?"散点":"按 k 顺序连接")+"；缩放 "+zoom+"×（围绕画面中心裁切）。";}
+async function init(){try{const r=await fetch("./data/exp-136-visible-plane.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.schema!=="ecc-exp136-visible-plane/v1"||d.points.length!==1024)throw Error("JSON schema / 点数不匹配");pts=d.points;DEN=BigInt(d.field_prime)-1n;for(const [bins,v] of Object.entries(d.quantization_collision_summary)){document.getElementById("exp136-c"+bins).textContent=v.occupied_cells;document.getElementById("exp136-d"+bins).textContent=v.colliding_points;document.getElementById("exp136-m"+bins).textContent=v.max_points_in_cell;}draw();}catch(e){status.textContent="加载失败："+e.message;status.style.color="#ff9b8e";}}
 const bind=(id,fn)=>document.getElementById(id).addEventListener("click",()=>{fn();draw();});
 bind("exp136-square",()=>{aspect="square";document.getElementById("exp136-square").classList.add("active");document.getElementById("exp136-wide").classList.remove("active");});
 bind("exp136-wide",()=>{aspect="wide";document.getElementById("exp136-wide").classList.add("active");document.getElementById("exp136-square").classList.remove("active");});
 bind("exp136-cloud",()=>{mode="cloud";document.getElementById("exp136-cloud").classList.add("active");document.getElementById("exp136-path").classList.remove("active");});
-bind("exp136-path",()=>{mode="path";document.getElementById("exp136-path").classList.add("active");document.getElementById("exp136-cloud").classList.remove("active");});
+bind("exp136-path",()=>{mode="path";document.getElementById("exp136-path").classList.add("active");document.getElementById("exp136-cloud").classList.remove("active");});\nfor(const z of [1,2,4,8])bind("exp136-z"+z,()=>{zoom=z;for(const q of [1,2,4,8])document.getElementById("exp136-z"+q).classList.toggle("active",q===z);});
 init();})();
 </script>
 """
