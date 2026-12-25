@@ -1,0 +1,35 @@
+{
+  "experiment": "EXP-163",
+  "title": "Expanded multi-orbit collision test at 16-24 bits",
+  "curve": "secp256k1",
+  "orbitScalars": [
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "samplesPerOrbit": 30000,
+  "totalSamples": 480000,
+  "precisions": [
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "invariant": "I(k)=k^(2r) mod n; distinct values certify distinct <−1,2> scalar cosets",
+  "quantization": "U_t(x)=floor(2^t*x/p)",
+  "interpretation": "Exact collision witness proves non-uniqueness for sampled quantized states; no collision is sample-bounded only."
+}
