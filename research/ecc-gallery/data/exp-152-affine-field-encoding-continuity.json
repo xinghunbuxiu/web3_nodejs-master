@@ -1,0 +1,93 @@
+{
+  "schema": "ecc-exp152-affine-field-encoding-continuity/v1",
+  "curve": "secp256k1: y^2=x^3+7 mod p",
+  "source": "data/exp-144-cycle-window-visualization.json",
+  "sample": {
+    "cycles": 32,
+    "transitions": 2016,
+    "allPointsAreReal": true
+  },
+  "encoding": "z = a*x mod p; normalized display coordinate z/(p-1)",
+  "scales": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    11,
+    17,
+    31
+  ],
+  "results": [
+    {
+      "a": 1,
+      "nearestPairs": 202,
+      "medianInputGap": 0.000023200869551764924,
+      "medianOutputGap": 0.32296366673446475,
+      "q90OutputGap": 0.6721371708231979,
+      "randomPairMedianOutputGap": 0.29484070296672005
+    },
+    {
+      "a": 2,
+      "nearestPairs": 202,
+      "medianInputGap": 0.00002507537980483976,
+      "medianOutputGap": 0.2530274574768506,
+      "q90OutputGap": 0.6886794914879307,
+      "randomPairMedianOutputGap": 0.29670112151348155
+    },
+    {
+      "a": 3,
+      "nearestPairs": 202,
+      "medianInputGap": 0.00002409041753603791,
+      "medianOutputGap": 0.2827350584611203,
+      "q90OutputGap": 0.6304612296884862,
+      "randomPairMedianOutputGap": 0.29074084710342885
+    },
+    {
+      "a": 5,
+      "nearestPairs": 202,
+      "medianInputGap": 0.000022847941338804967,
+      "medianOutputGap": 0.3123759522963596,
+      "q90OutputGap": 0.7058079518950462,
+      "randomPairMedianOutputGap": 0.29103603023924063
+    },
+    {
+      "a": 7,
+      "nearestPairs": 202,
+      "medianInputGap": 0.00002614437952038612,
+      "medianOutputGap": 0.298647885141764,
+      "q90OutputGap": 0.6742017318431103,
+      "randomPairMedianOutputGap": 0.29467339008549276
+    },
+    {
+      "a": 11,
+      "nearestPairs": 202,
+      "medianInputGap": 0.000021635977237803583,
+      "medianOutputGap": 0.3120109614929486,
+      "q90OutputGap": 0.7088285613794669,
+      "randomPairMedianOutputGap": 0.2954996016191871
+    },
+    {
+      "a": 17,
+      "nearestPairs": 202,
+      "medianInputGap": 0.000025991134030359242,
+      "medianOutputGap": 0.27833720685353625,
+      "q90OutputGap": 0.6727510861196438,
+      "randomPairMedianOutputGap": 0.289604919631856
+    },
+    {
+      "a": 31,
+      "nearestPairs": 202,
+      "medianInputGap": 0.000023010355230834723,
+      "medianOutputGap": 0.296165717997509,
+      "q90OutputGap": 0.6715444547452707,
+      "randomPairMedianOutputGap": 0.298419323100621
+    }
+  ],
+  "exactConjugacy": {
+    "checks": 14112,
+    "failures": 0,
+    "formula": "z_next = (z^4 - 56*a^3*z) * [4*(z^3 + 7*a^3)]^(-1) mod p"
+  },
+  "interpretation": "All encodings are bijections of F_p and preserve the same underlying finite-field dynamics. Euclidean continuity metrics are coordinate-representative dependent."
+}
