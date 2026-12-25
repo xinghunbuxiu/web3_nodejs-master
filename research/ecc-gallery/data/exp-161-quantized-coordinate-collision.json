@@ -21,5 +21,82 @@
     "maxDistinctNextCellsPerInput",
     "firstAmbiguityWitness"
   ],
-  "interpretation": "An ambiguity witness proves the quantized input cell does not uniquely determine the next quantized point cell for the sampled orbit. No witness is not a global uniqueness proof."
+  "interpretation": "An ambiguity witness proves the quantized input cell does not uniquely determine the next quantized point cell for the sampled orbit. No witness is not a global uniqueness proof.",
+  "results": [
+    {
+      "bits": 8,
+      "uniqueInputCells": 24033,
+      "repeatedInputCells": 5093,
+      "ambiguousInputCells": 5070,
+      "maxDistinctNextCellsPerInput": 6,
+      "firstAmbiguityWitness": {
+        "sampleIndex": 490,
+        "inputCell": "162,218",
+        "firstAndConflictingNextCells": [
+          "218,77",
+          "218,122"
+        ]
+      }
+    },
+    {
+      "bits": 12,
+      "uniqueInputCells": 29978,
+      "repeatedInputCells": 21,
+      "ambiguousInputCells": 21,
+      "maxDistinctNextCellsPerInput": 3,
+      "firstAmbiguityWitness": {
+        "sampleIndex": 490,
+        "inputCell": "2603,3494",
+        "firstAndConflictingNextCells": [
+          "3494,1243",
+          "3494,1963"
+        ]
+      }
+    },
+    {
+      "bits": 16,
+      "uniqueInputCells": 30000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    },
+    {
+      "bits": 20,
+      "uniqueInputCells": 30000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    },
+    {
+      "bits": 24,
+      "uniqueInputCells": 30000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    },
+    {
+      "bits": 32,
+      "uniqueInputCells": 30000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    },
+    {
+      "bits": 53,
+      "uniqueInputCells": 30000,
+      "repeatedInputCells": 0,
+      "ambiguousInputCells": 0,
+      "maxDistinctNextCellsPerInput": 1,
+      "firstAmbiguityWitness": null
+    }
+  ],
+  "verified": true,
+  "runId": 51774295002,
+  "runUrl": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51774295002",
+  "artifactUrl": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51774295002/artifacts/17844292288",
+  "arithmetic": "Exact BigInt; modular inverse via exponent p-2"
 }
