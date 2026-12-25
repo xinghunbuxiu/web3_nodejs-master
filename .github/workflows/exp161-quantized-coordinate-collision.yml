@@ -81,3 +81,10 @@ jobs:
           console.log('PASS: all orbit coordinates, quantization bins and collision witnesses computed with BigInt');
           NODE
           cat exp161-results.json
+
+      - name: Upload exact collision results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp161-quantized-coordinate-collision
+          path: exp161-results.json
+          if-no-files-found: error
