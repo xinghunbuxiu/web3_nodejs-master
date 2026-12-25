@@ -68,7 +68,7 @@ section=f"""
 <div class="panel">
 <h2>实验 137 · 缩放投影后的精确方程</h2>
 <p>目标：不再只展示投影图，而是从有限域曲线推导投影坐标的精确计算式，并对 EXP-136 的 1,024 个真实点逐点验证。</p>
-<div class="callout"><b>原始 ECC 曲线</b><br><strong style="font-size:18px">y² ≡ x³ + 7 (mod p)</strong><br>对规范整数代表元，存在整数 t，使：<br><strong style="font-size:18px">y² = x³ + 7 − t·p</strong><br><b>归一化投影</b><br>U=x/(p−1)，V=y/(p−1)。代入并整理：<br><strong style="font-size:20px">V² = (p−1)U³ + (7−t·p)/(p−1)²</strong><br>其中 t=(x³+7−y²)/p，是每个点对应的整数商。</div>
+<div class="callout"><b>原始 ECC 曲线</b><br><strong style="font-size:18px">y² ≡ x³ + 7 (mod p)</strong><br>对规范整数代表元，存在整数 t，使：<br><strong style="font-size:18px">y² = x³ + 7 − t·p</strong><br><b>归一化投影</b><br>U=x/(p−1)，V=y/(p−1)。代入并整理：<br><strong style="font-size:20px">V² = (p−1)U³ + (7−t·p)/(p−1)²</strong><br>其中 t=(x³+7−y²)/p，是每个点对应的整数商。<br>商分解：t=floor((x³+7)/p)−floor(y²/p)。<br><b>映射到屏幕</b><br>X=40+920U，Y=40+920(1−V)。因此：<br><strong>((960−Y)/920)²=(p−1)((X−40)/920)³+(7−t·p)/(p−1)²</strong></div>
 <div class="grid"><div class="metric"><b>{len(rows):,}/{len(rows):,}</b><span>精确整数恒等式通过</span></div><div class="metric"><b>{unique:,}</b><span>不同 t 值</span></div><div class="metric"><b>{summary['t_bit_length_min']}–{summary['t_bit_length_max']}</b><span>t 的位数范围</span></div><div class="metric"><b>0</b><span>验证失败</span></div></div>
 <h3>前 12 个点的整数商 t</h3>
 <div class="table-wrap"><table><thead><tr><th>k</th><th>t（十进制）</th><th>t（十六进制）</th></tr></thead><tbody>
