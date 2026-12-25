@@ -1,0 +1,25 @@
+{
+  "experiment": "EXP-161",
+  "title": "Quantized 2D coordinate collision test for one-step prediction",
+  "curve": "secp256k1",
+  "mapping": "x(2P) = (x^4 - 56x) / (4(x^3 + 7)) mod p",
+  "quantization": "U_t(x)=floor(2^t*x/p)",
+  "precisions": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    53
+  ],
+  "sampleMethod": "Consecutive x-only doubling orbit points starting from G; exact BigInt modular arithmetic",
+  "sampleCount": 30000,
+  "metrics": [
+    "repeatedInputCells",
+    "ambiguousInputCells",
+    "maxDistinctNextCellsPerInput",
+    "firstAmbiguityWitness"
+  ],
+  "interpretation": "An ambiguity witness proves the quantized input cell does not uniquely determine the next quantized point cell for the sampled orbit. No witness is not a global uniqueness proof."
+}
