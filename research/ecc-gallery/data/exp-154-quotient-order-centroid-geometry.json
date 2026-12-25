@@ -1,0 +1,319 @@
+{
+  "experiment": "EXP-154",
+  "source": "EXP-144 real secp256k1 point windows",
+  "curve": "secp256k1",
+  "field_prime": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+  "group_order": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+  "period_r": "1809251394333065553493296640760748560200586941860545380978205674086221273349",
+  "quotient_generator_scalar": "5",
+  "quotient_generator_alpha": "0x4d9f73b0d6881f081744b161cd7d308a0598b473b237889d31aadb7b9dfe179f",
+  "alpha_order": 32,
+  "alpha_order_verified": true,
+  "cycle_count": 32,
+  "points_per_cycle": 64,
+  "coordinate_mapping": "u=x/(p-1), v=y/(p-1)",
+  "centroid_definition": "arithmetic mean of the 64 normalized (u,v) points in each sampled cycle window",
+  "ordering": "ascending j where I(k)=k^(2r) mod n = alpha^j mod n",
+  "statistic": "mean Euclidean distance between consecutive centroids in cyclic j order, including last-to-first",
+  "observed_mean_adjacent_distance": 0.05645635702552601,
+  "random_permutations": 20000,
+  "random_seed": "0x01542026",
+  "random_mean_adjacent_distance": 0.04891918896924572,
+  "random_sd": 0.0031004390701065932,
+  "observed_percentile": 99.575,
+  "lower_tail_p": 0.9957502124893756,
+  "upper_tail_p": 0.0042997850107494625,
+  "pearson_index_vs_centroid_u": 0.16613629388753873,
+  "pearson_index_vs_centroid_v": 0.16450338163777933,
+  "interpretation": "The quotient-cycle order is not spatially smooth in the sampled centroid plane. Its mean adjacent centroid distance is in the upper tail of random permutations; it is about 15.4% above the random mean. This rejects the intuitive smooth-neighbor embedding for these 32 sampled windows, but does not prove absence of every possible geometric encoding or describe full length-r cycles.",
+  "centroids": [
+    {
+      "cycle_sample": 1,
+      "seed_scalar": 1,
+      "quotient_index": 0,
+      "centroid_u": 0.49268448255003267,
+      "centroid_v": 0.47180764960562643,
+      "rms_radius": 0.53261708339142,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 3,
+      "seed_scalar": 5,
+      "quotient_index": 1,
+      "centroid_u": 0.49572476951844,
+      "centroid_v": 0.5117424047999465,
+      "rms_radius": 0.5071695564876577,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 12,
+      "seed_scalar": 25,
+      "quotient_index": 2,
+      "centroid_u": 0.4512413109413504,
+      "centroid_v": 0.525998388414147,
+      "rms_radius": 0.5182840147647972,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 27,
+      "seed_scalar": 125,
+      "quotient_index": 3,
+      "centroid_u": 0.4858965405560443,
+      "centroid_v": 0.49658720268116757,
+      "rms_radius": 0.5012549105156605,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 32,
+      "seed_scalar": 263,
+      "quotient_index": 4,
+      "centroid_u": 0.5146678257280165,
+      "centroid_v": 0.5078502743793756,
+      "rms_radius": 0.48857601061245737,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 26,
+      "seed_scalar": 113,
+      "quotient_index": 5,
+      "centroid_u": 0.5146834468332508,
+      "centroid_v": 0.49838507834997947,
+      "rms_radius": 0.46261434140863916,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 30,
+      "seed_scalar": 227,
+      "quotient_index": 6,
+      "centroid_u": 0.4922018709203585,
+      "centroid_v": 0.467700874671009,
+      "rms_radius": 0.4941771541824585,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 17,
+      "seed_scalar": 47,
+      "quotient_index": 7,
+      "centroid_u": 0.48154505291419286,
+      "centroid_v": 0.5261142912559997,
+      "rms_radius": 0.469400101328353,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 31,
+      "seed_scalar": 235,
+      "quotient_index": 8,
+      "centroid_u": 0.5214845081486249,
+      "centroid_v": 0.44707059383280057,
+      "rms_radius": 0.4708483723420278,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 23,
+      "seed_scalar": 97,
+      "quotient_index": 9,
+      "centroid_u": 0.5472020863515636,
+      "centroid_v": 0.49919234626975145,
+      "rms_radius": 0.498539108981239,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 22,
+      "seed_scalar": 87,
+      "quotient_index": 10,
+      "centroid_u": 0.4521926077632465,
+      "centroid_v": 0.49460523474045576,
+      "rms_radius": 0.5059169544061832,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 20,
+      "seed_scalar": 53,
+      "quotient_index": 11,
+      "centroid_u": 0.5236536380108175,
+      "centroid_v": 0.5049532255216166,
+      "rms_radius": 0.5356954829115845,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 13,
+      "seed_scalar": 29,
+      "quotient_index": 12,
+      "centroid_u": 0.516378354954516,
+      "centroid_v": 0.5119064211327204,
+      "rms_radius": 0.5109278488897822,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 28,
+      "seed_scalar": 127,
+      "quotient_index": 13,
+      "centroid_u": 0.5319166010415266,
+      "centroid_v": 0.47634124396992283,
+      "rms_radius": 0.49262091962354326,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 25,
+      "seed_scalar": 107,
+      "quotient_index": 14,
+      "centroid_u": 0.5161053075465,
+      "centroid_v": 0.5149866272893434,
+      "rms_radius": 0.5143379390583415,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 29,
+      "seed_scalar": 153,
+      "quotient_index": 15,
+      "centroid_u": 0.5283490100071405,
+      "centroid_v": 0.4772545992509112,
+      "rms_radius": 0.49978034539415644,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 24,
+      "seed_scalar": 103,
+      "quotient_index": 16,
+      "centroid_u": 0.49566219191039057,
+      "centroid_v": 0.518091932197984,
+      "rms_radius": 0.501725340505456,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 19,
+      "seed_scalar": 51,
+      "quotient_index": 17,
+      "centroid_u": 0.4966763733134335,
+      "centroid_v": 0.49174054019713065,
+      "rms_radius": 0.49181291935502014,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 18,
+      "seed_scalar": 49,
+      "quotient_index": 18,
+      "centroid_u": 0.4703727431680996,
+      "centroid_v": 0.5548554444275092,
+      "rms_radius": 0.48183210662943377,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 8,
+      "seed_scalar": 17,
+      "quotient_index": 19,
+      "centroid_u": 0.5303936520467072,
+      "centroid_v": 0.47984084840136115,
+      "rms_radius": 0.466124737208392,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 21,
+      "seed_scalar": 69,
+      "quotient_index": 20,
+      "centroid_u": 0.4702969519176019,
+      "centroid_v": 0.48782610601917814,
+      "rms_radius": 0.5403347319735264,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 9,
+      "seed_scalar": 19,
+      "quotient_index": 21,
+      "centroid_u": 0.49130565559924433,
+      "centroid_v": 0.4888170176101516,
+      "rms_radius": 0.5233943859395491,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 11,
+      "seed_scalar": 23,
+      "quotient_index": 22,
+      "centroid_u": 0.4977788091674324,
+      "centroid_v": 0.4993329295486406,
+      "rms_radius": 0.4846627324492033,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 10,
+      "seed_scalar": 21,
+      "quotient_index": 23,
+      "centroid_u": 0.5141303049833527,
+      "centroid_v": 0.5474667407842709,
+      "rms_radius": 0.5003257423329295,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 14,
+      "seed_scalar": 33,
+      "quotient_index": 24,
+      "centroid_u": 0.5110569901893579,
+      "centroid_v": 0.45295738606265873,
+      "rms_radius": 0.511458563842751,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 4,
+      "seed_scalar": 7,
+      "quotient_index": 25,
+      "centroid_u": 0.4664071673622312,
+      "centroid_v": 0.5752646713433162,
+      "rms_radius": 0.5190626415826461,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 6,
+      "seed_scalar": 11,
+      "quotient_index": 26,
+      "centroid_u": 0.5015249633123563,
+      "centroid_v": 0.4739563503617835,
+      "rms_radius": 0.47207656283827487,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 15,
+      "seed_scalar": 43,
+      "quotient_index": 27,
+      "centroid_u": 0.5004653376818263,
+      "centroid_v": 0.5028801673678196,
+      "rms_radius": 0.4938200650801594,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 5,
+      "seed_scalar": 9,
+      "quotient_index": 28,
+      "centroid_u": 0.5279086995304524,
+      "centroid_v": 0.4555952998223761,
+      "rms_radius": 0.5162882431866596,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 16,
+      "seed_scalar": 45,
+      "quotient_index": 29,
+      "centroid_u": 0.541356456254626,
+      "centroid_v": 0.5193914097713771,
+      "rms_radius": 0.49842703240951947,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 2,
+      "seed_scalar": 3,
+      "quotient_index": 30,
+      "centroid_u": 0.48174284017246377,
+      "centroid_v": 0.5047078036678696,
+      "rms_radius": 0.4738232597403853,
+      "point_count": 64
+    },
+    {
+      "cycle_sample": 7,
+      "seed_scalar": 15,
+      "quotient_index": 31,
+      "centroid_u": 0.5248474283891393,
+      "centroid_v": 0.5589323207874658,
+      "rms_radius": 0.5114947757534036,
+      "point_count": 64
+    }
+  ]
+}
