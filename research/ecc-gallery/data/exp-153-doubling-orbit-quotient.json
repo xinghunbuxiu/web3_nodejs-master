@@ -1,0 +1,161 @@
+{
+  "schema": "ecc-exp153-doubling-orbit-quotient/v1",
+  "curve": "secp256k1",
+  "groupOrder": "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141",
+  "multiplier": 2,
+  "period": "1809251394333065553493296640760748560200586941860545380978205674086221273349",
+  "periodBits": 250,
+  "quotientSize": 32,
+  "quotientGroup": "F_n^* / < -1, 2 > ≅ C_32",
+  "orbitInvariant": "I(k) = k^(2r) mod n, where P=kG and r=ord_n(2)",
+  "invariantProperties": [
+    "I(2k)=I(k), because 2^(2r)=1 mod n",
+    "I(-k)=I(k), because 2r is even",
+    "kernel of k -> k^(2r) has size 2r",
+    "image has size (n-1)/(2r)=32"
+  ],
+  "quotientGenerator": {
+    "seedScalar": 5,
+    "element": "0x4d9f73b0d6881f081744b161cd7d308a0598b473b237889d31aadb7b9dfe179f",
+    "order": 32
+  },
+  "validation": {
+    "realECCCycleWindows": 32,
+    "pointsPerCycle": 64,
+    "sampledPoints": 2048,
+    "distinctOrbitInvariantLabels": 32,
+    "eachLabelIs32ndRootOfUnity": true,
+    "eachCycleInvariantConstantAcross64Scalars": true,
+    "allCycleIndicesAssigned": true
+  },
+  "cycles": [
+    {
+      "seedScalar": 1,
+      "quotientIndex": 0
+    },
+    {
+      "seedScalar": 3,
+      "quotientIndex": 30
+    },
+    {
+      "seedScalar": 5,
+      "quotientIndex": 1
+    },
+    {
+      "seedScalar": 7,
+      "quotientIndex": 25
+    },
+    {
+      "seedScalar": 9,
+      "quotientIndex": 28
+    },
+    {
+      "seedScalar": 11,
+      "quotientIndex": 26
+    },
+    {
+      "seedScalar": 15,
+      "quotientIndex": 31
+    },
+    {
+      "seedScalar": 17,
+      "quotientIndex": 19
+    },
+    {
+      "seedScalar": 19,
+      "quotientIndex": 21
+    },
+    {
+      "seedScalar": 21,
+      "quotientIndex": 23
+    },
+    {
+      "seedScalar": 23,
+      "quotientIndex": 22
+    },
+    {
+      "seedScalar": 25,
+      "quotientIndex": 2
+    },
+    {
+      "seedScalar": 29,
+      "quotientIndex": 12
+    },
+    {
+      "seedScalar": 33,
+      "quotientIndex": 24
+    },
+    {
+      "seedScalar": 43,
+      "quotientIndex": 27
+    },
+    {
+      "seedScalar": 45,
+      "quotientIndex": 29
+    },
+    {
+      "seedScalar": 47,
+      "quotientIndex": 7
+    },
+    {
+      "seedScalar": 49,
+      "quotientIndex": 18
+    },
+    {
+      "seedScalar": 51,
+      "quotientIndex": 17
+    },
+    {
+      "seedScalar": 53,
+      "quotientIndex": 11
+    },
+    {
+      "seedScalar": 69,
+      "quotientIndex": 20
+    },
+    {
+      "seedScalar": 87,
+      "quotientIndex": 10
+    },
+    {
+      "seedScalar": 97,
+      "quotientIndex": 9
+    },
+    {
+      "seedScalar": 103,
+      "quotientIndex": 16
+    },
+    {
+      "seedScalar": 107,
+      "quotientIndex": 14
+    },
+    {
+      "seedScalar": 113,
+      "quotientIndex": 5
+    },
+    {
+      "seedScalar": 125,
+      "quotientIndex": 3
+    },
+    {
+      "seedScalar": 127,
+      "quotientIndex": 13
+    },
+    {
+      "seedScalar": 153,
+      "quotientIndex": 15
+    },
+    {
+      "seedScalar": 227,
+      "quotientIndex": 6
+    },
+    {
+      "seedScalar": 235,
+      "quotientIndex": 8
+    },
+    {
+      "seedScalar": 263,
+      "quotientIndex": 4
+    }
+  ]
+}
