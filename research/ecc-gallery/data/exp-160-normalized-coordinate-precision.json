@@ -1,0 +1,18 @@
+{
+  "experiment": "EXP-160",
+  "title": "Precision limit of normalized coordinates for quotient recovery",
+  "fieldPrimeBits": 256,
+  "pCubedBits": 768,
+  "quotientSpacing": "1/p^3",
+  "requiredFAbsoluteError": "< 1/(2*p^3)",
+  "F": "u^4 - 4*u^3*v - (56*u + 28*v)/p^3",
+  "derivativeBounds": {
+    "u": "|dF/du| < 16 on [0,1]^2",
+    "v": "|dF/dv| < 5 on [0,1]^2"
+  },
+  "coordinateErrorAssumption": "|delta u|, |delta v| <= 2^-t",
+  "sufficientPrecisionBits": 774,
+  "proof": "|delta F| < 21*2^-t; 42*p^3 < 2^774, so t=774 guarantees |delta F|<1/(2*p^3).",
+  "scope": "Sufficient precision bound for direct continuous-formula quotient recovery, not a lower bound against all possible predictors/classifiers.",
+  "conclusion": "Ordinary 53-bit floating-point coordinates and raster pixels cannot preserve the quotient resolution required by direct q recovery."
+}
