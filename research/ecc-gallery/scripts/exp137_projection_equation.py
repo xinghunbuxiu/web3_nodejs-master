@@ -17,13 +17,7 @@ for q in src["points"]:
     # with U=x/d and V=y/d. Cross-multiplication must reproduce y^2.
     lhs=y*y
     rhs=x**3+7-t*p
-    if rem or lhs!=rhs or (lhs*d*d != (d*x**3)+(7-t*p)*d*d//1):
-        # The last expression is intentionally not used as a float check;
-        # the reduced identity is checked below with integer arithmetic.
-        failures.append(q["index"])
-    # Direct integer identity after substituting U=x/d and V=y/d:
-    # y^2 = x^3 + 7 - t*p.
-    if y*y != x**3+7-t*p: failures.append(q["index"])
+    if rem or lhs!=rhs: failures.append(q["index"])
     rows.append({"index":q["index"],"x":q["x"],"y":q["y"],"t":str(t),"t_hex":"0x"+format(t,"x")})
     ts.append(t)
 if failures: raise SystemExit("projection equation validation failed: "+str(sorted(set(failures))))
