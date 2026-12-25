@@ -1,0 +1,40 @@
+name: EXP-136 Visible 2-D plane mapping
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - research/ecc-gallery/scripts/exp136_visible_plane.py
+      - .github/workflows/exp136-visible-plane.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exp136-visible-plane
+  cancel-in-progress: false
+jobs:
+  calculate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Calculate 1,024 real secp256k1 points and render experiment
+        run: python research/ecc-gallery/scripts/exp136_visible_plane.py
+      - name: Commit generated point table, report and gallery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ecc-gallery/index.html research/ecc-gallery/data/exp-136-visible-plane.json research/ecc-gallery/reports/exp-136-visible-plane.md
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+          else
+            git commit -m "test(research): publish EXP-136 visible plane mapping"
+            git push origin HEAD:research/ecc-math-validation
+          fi
