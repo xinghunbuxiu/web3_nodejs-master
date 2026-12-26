@@ -1,0 +1,61 @@
+name: EXP-193 Modular phase serial dependence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp193-phase-serial-dependence.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure phase serial structure across orbit classes
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n, mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(m*m-2n*P.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,P=G;while(k){if(k&1n)R=add(R,P);P=dbl(P);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const L=4096, lagMax=32, allS=[], allU=[], allB=[], perOrbit=[];
+          const hist=Array(32).fill(0);let branch=0, count=0, exactFailures=0;
+          for(const seed of seeds){
+            let P=scalar(seed);const ss=[],us=[],bs=[];
+            for(let i=0;i<L;i++){
+              const x=P.x,A=x**4n-56n*x,B=4n*(x**3n+7n),q0=mod(A*inv(p,B),B);
+              const x0=(A-p*q0)/B,b=x0>=0n?1:0,xNext=dbl(P).x;
+              if((b?x0:x0+p)!==xNext)exactFailures++;
+              const s=Number(q0)/Number(B),u=Number(x)/Number(p);
+              ss.push(s);us.push(u);bs.push(b);hist[Math.min(31,Math.floor(s*32))]++;
+              branch+=b;count++;P=dbl(P);
+            }
+            const mean=ss.reduce((a,b)=>a+b,0)/L;
+            const variance=ss.reduce((a,b)=>a+(b-mean)**2,0)/L;
+            const ac=[];
+            for(let lag=1;lag<=lagMax;lag++){let c=0;for(let i=0;i<L-lag;i++)c+=(ss[i]-mean)*(ss[i+lag]-mean);ac.push(c/((L-lag)*variance));}
+            perOrbit.push({seed:String(seed),mean,lag1:ac[0],lag2:ac[1],lag4:ac[3],lag8:ac[7],lag16:ac[15],lag32:ac[31]});
+            allS.push(...ss);allU.push(...us);allB.push(...bs);
+          }
+          const mean=allS.reduce((a,b)=>a+b,0)/count, meanU=allU.reduce((a,b)=>a+b,0)/count;
+          const variance=allS.reduce((a,b)=>a+(b-mean)**2,0)/count;
+          const lagCorr=[];
+          for(let lag=1;lag<=lagMax;lag++){let c=0,n=0;for(let o=0;o<seeds.length;o++){const off=o*L;for(let i=0;i<L-lag;i++){c+=(allS[off+i]-mean)*(allS[off+i+lag]-mean);n++;}}lagCorr.push({lag,corr:c/(n*variance)});}
+          let covUS=0,varU=0,covSNext=0;
+          for(let o=0;o<seeds.length;o++){const off=o*L;for(let i=0;i<L-1;i++){covUS+=(allU[off+i]-meanU)*(allS[off+i]-mean);varU+=(allU[off+i]-meanU)**2;covSNext+=(allS[off+i]-mean)*(allS[off+i+1]-mean);}}
+          const expected=count/32,chi2=hist.reduce((z,n)=>z+(n-expected)**2/expected,0);
+          const summary={experiment:'EXP-193',samples:count,orbitClasses:seeds.length,pointsPerOrbit:L,exactReconstructionFailures:exactFailures,phaseMean:mean,phaseVariance:variance,branchQ0:branch,branchRate:branch/count,phaseHistogram32:hist,uniformHistogramChiSquare:chi2,pooledLagAutocorrelation:lagCorr,corr_u_i_s_i:covUS/varU,corr_s_i_s_i1:covSNext/((count-seeds.length)*variance),perOrbit,interpretation:'Descriptive finite-sample serial diagnostics only; not a proof of independence or equidistribution'};
+          fs.writeFileSync('exp193-phase-serial-dependence.json',JSON.stringify(summary,null,2)+'\n');
+          console.log(JSON.stringify(summary,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-193\n\n'+JSON.stringify(summary,null,2)+'\n');
+          if(exactFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp193-phase-serial-dependence
+          path: exp193-phase-serial-dependence.json
