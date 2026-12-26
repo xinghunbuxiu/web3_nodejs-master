@@ -1,0 +1,47 @@
+name: EXP-210 Branch-normalized remainder
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp210-branch-normalized-remainder.yml"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test normalized branch remainder on temporal holdout
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p),G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const slope=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(slope*slope-2n*P.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let slope;if(P.x===Q.x&&P.y===Q.y)slope=fp(3n*P.x*P.x*inv(2n*P.y,p));else slope=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(slope*slope-P.x-Q.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=dbl(Q);k>>=1n;}return R;}
+          function stats(a){if(!a.length)return null;const v=a.slice().sort((x,y)=>x-y),mean=v.reduce((s,x)=>s+x,0)/v.length,q=t=>v[Math.min(v.length-1,Math.floor((v.length-1)*t))];return{n:v.length,mean,sd:Math.sqrt(v.reduce((s,x)=>s+(x-mean)**2,0)/v.length),p01:q(.01),p10:q(.1),p25:q(.25),p50:q(.5),p75:q(.75),p90:q(.9),p99:q(.99),min:v[0],max:v[v.length-1]};}
+          function corr(a,key){const n=a.length,mx=a.reduce((s,z)=>s+z.U,0)/n,my=a.reduce((s,z)=>s+z[key],0)/n;let c=0,v=0,w=0;for(const z of a){c+=(z.U-mx)*(z[key]-my);v+=(z.U-mx)**2;w+=(z[key]-my)**2;}return c/Math.sqrt(v*w);}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n],L=16384,split=8192;
+          const groups=[[],[]],perOrbit=Array.from({length:32},()=>[[],[]]);let points=0,boundFailures=0,identityFailures=0;
+          for(let oi=0;oi<seeds.length;oi++){let P0=scalar(seeds[oi]);
+            for(let i=0;i<L;i++){const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,r=mod(-63n*x*inv(p,C),C),m0=mod(A*inv(p,4n*C),4n*C)/C===0n;
+              if(i>=split&&m0){const Tn=A,Td=p*C,branch1=p*r<=A,U=Number(x)/Number(p),R=Number(r)/Number(C),T=Number(Tn)/Number(Td),W=branch1?R/T:(R-T)/(1-T),k=branch1?1:0;
+                if(branch1?(p*r>A):(p*r<=A))boundFailures++;
+                if(!Number.isFinite(W)||W < -1e-10||W > 1+1e-10)boundFailures++;
+                const z={U,R,T,W};groups[k].push(z);perOrbit[oi][k].push(z);
+              }
+              P0=dbl(P0);points++;
+            }
+          }
+          const summary=groups.map((a,k)=>{const bins=Array.from({length:10},()=>[]),hist=Array(10).fill(0);for(const z of a){bins[Math.min(9,Math.floor(z.U*10))].push(z.W);hist[Math.min(9,Math.floor(z.W*10))]++;}
+            return{name:k===0?'m0-b0: W=(R-T)/(1-T)':'m0-b1: W=R/T',n:a.length,W:stats(a.map(z=>z.W)),corrU_W:corr(a,'W'),histogram10:hist,conditionalByU:bins.map((v,i)=>({uBin:[i/10,(i+1)/10],W:stats(v)}))};});
+          const orbitSummary=perOrbit.map((g,i)=>({orbit:i,branch0N:g[0].length,branch0Mean:g[0].length?g[0].reduce((s,z)=>s+z.W,0)/g[0].length:null,branch1N:g[1].length,branch1Mean:g[1].length?g[1].reduce((s,z)=>s+z.W,0)/g[1].length:null}));
+          const out={experiment:'EXP-210',points,holdoutStart:split,boundFailures,identityFailures,summary,orbitSummary,interpretation:'Tests whether the exact branch threshold T=A/(pC) partitions the m=0 remainder into intervals that become approximately uniform after affine normalization. This is distributional analysis, not a pointwise predictor.'};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('exp210-branch-normalized-remainder.json',JSON.stringify(out,null,2)+'\\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-210\\n\\n'+JSON.stringify(out,null,2)+'\\n');if(boundFailures||identityFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp210-branch-normalized-remainder
+          path: exp210-branch-normalized-remainder.json
