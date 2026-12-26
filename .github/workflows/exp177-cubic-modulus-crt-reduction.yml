@@ -36,9 +36,9 @@ jobs:
               if(A!==Ar)out.failures++;
               out.checks.A_equals_xC_minus_63x++;
               const tC=inv(p,C);
-              let j=-1n,tB;
-              for(let z=0n;z<4n;z++){const candidate=tC+z*C;if(mod(p*candidate,4n)===1n){j=z;tB=candidate;break;}}
-              if(j<0n)throw Error('CRT correction not found');
+              const k=(p*tC-1n)/C;
+              const j=mod(-k*inv(p,4n),4n);
+              const tB=tC+j*C;
               out.crtCorrectionCounts[Number(j)]++;
               if(mod(p*tB,B)!==1n)out.failures++;
               out.checks.inverseModulo4C++;
