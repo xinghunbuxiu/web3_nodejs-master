@@ -1,0 +1,64 @@
+name: EXP-178 Field inverse lifts large modulus inverse
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp178-field-inverse-lifts-large-modulus.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify field inverse lifting
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse absent');return mod(x,m);}
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const C=x**3n+7n,A=x**4n-56n*x;return mod(A*inv(4n*mod(C,p),p),p);}
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const out={experiment:'EXP-178',samples:0,failures:0,checks:{liftedInverseModuloC:0,crtLiftModulo4C:0,residueMatchesDirect:0,nextCoordinateMatches:0},correctionCounts:[0,0,0,0],maxCBitLength:0};
+          for(const seed of seeds){
+            let x=mul(seed,G).x;
+            for(let i=0;i<2048;i++){
+              const C=x**3n+7n,B=4n*C,A=x**4n-56n*x;
+              const k=mod(-inv(C,p),p);
+              const tC=(1n+k*C)/p;
+              if((1n+k*C)%p!==0n || mod(p*tC,C)!==1n)out.failures++;
+              out.checks.liftedInverseModuloC++;
+              const j=mod(k,4n),tB=tC+j*C;
+              if(mod(p*tB,B)!==1n)out.failures++;
+              out.checks.crtLiftModulo4C++;
+              out.correctionCounts[Number(j)]++;
+              const qLift=mod(A*tB,B),qDirect=mod(A*inv(p,B),B);
+              if(qLift!==qDirect)out.failures++;
+              out.checks.residueMatchesDirect++;
+              const b=A-p*qLift>=0n?1n:0n;
+              const recovered=(A-p*(qLift-(1n-b)*B))/B;
+              const xn=nextX(x);
+              if(recovered!==xn)out.failures++;
+              out.checks.nextCoordinateMatches++;
+              out.maxCBitLength=Math.max(out.maxCBitLength,C.toString(2).length);
+              out.samples++;x=xn;
+            }
+          }
+          out.identity='k = -C^{-1} mod p; t_C=(1+kC)/p is the exact inverse of p modulo C. Since p=3 mod 4, j=k mod 4 and t_B=t_C+jC is p^{-1} modulo 4C. Thus the large-modulus inverse is lifted from the ordinary field inverse modulo p.';
+          fs.writeFileSync('exp178-field-inverse-lift.json',JSON.stringify(out,null,2)+'\\n');
+          console.log(JSON.stringify(out,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-178\\n\\n'+JSON.stringify(out,null,2)+'\\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp178-field-inverse-lift
+          path: exp178-field-inverse-lift.json
