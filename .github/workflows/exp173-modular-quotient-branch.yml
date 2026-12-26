@@ -1,0 +1,60 @@
+name: EXP-173 Modular quotient branch reconstruction
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/exp173-modular-quotient-branch.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify one-bit quotient branch reconstruction
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(b===0n)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse does not exist');return mod(x,m);}
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,A=mod(x2*x2-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          let total=0,branchZero=0,branchMinusOne=0,otherBranch=0,mismatch=0,inverseFailures=0;
+          let minCandidate=1,maxCandidate=0,minQOverB=1,maxQOverB=-1;
+          const witnesses=[];
+          for(let oi=0;oi<32;oi++){
+            let P=mul(seeds[oi],G),x=P.x;
+            for(let i=0;i<2048;i++){
+              const x2=x*x%p,x3=x2*x%p,A=x**4n-56n*x,B=4n*(x3+7n);
+              let q0;
+              try{q0=mod(A*inv(p,B),B);}catch(e){inverseFailures++;x=nextX(x);continue;}
+              const candidate=(A-p*q0)/B;
+              if((A-p*q0)%B!==0n)throw Error('non-integral candidate');
+              const ratio=Number(candidate)/Number(p),qratio=Number(q0)/Number(B);
+              minCandidate=Math.min(minCandidate,ratio);maxCandidate=Math.max(maxCandidate,ratio);
+              minQOverB=Math.min(minQOverB,qratio);maxQOverB=Math.max(maxQOverB,qratio);
+              let reconstructed,branch;
+              if(candidate>=0n&&candidate<p){reconstructed=candidate;branch=0;branchZero++;}
+              else if(candidate<0n&&candidate+p>=0n&&candidate+p<p){reconstructed=candidate+p;branch=-1;branchMinusOne++;}
+              else{otherBranch++;if(witnesses.length<8)witnesses.push({orbitSeed:String(seeds[oi]),index:i,candidateOverP:ratio,q0OverB:qratio});}
+              if(branch!==undefined&&reconstructed!==nextX(x))mismatch++;
+              total++;x=nextX(x);
+            }
+          }
+          const result={experiment:'EXP-173',samples:total,branchZero,branchMinusOne,otherBranch,mismatch,inverseFailures,candidateOverPRange:[minCandidate,maxCandidate],q0OverBRange:[minQOverB,maxQOverB],witnesses,identity:'q0 = (A * p^{-1}) mod B; candidate = (A - p*q0)/B. If candidate is in [0,p), xNext=candidate; otherwise if candidate+p is in [0,p), xNext=candidate+p.',interpretation:'Tests whether the exact quotient representative is selected by only one branch bit (q=q0 or q0-B) over sampled valid ECC x-coordinates.'};
+          fs.writeFileSync('exp173-modular-quotient-branch.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-173\n\n'+JSON.stringify(result,null,2)+'\n');
+          if(mismatch||otherBranch||inverseFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp173-modular-quotient-branch
+          path: exp173-modular-quotient-branch.json
