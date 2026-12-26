@@ -1,0 +1,61 @@
+name: EXP-183 Lattes map critical and branch structure
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp183-lattes-critical-branch-structure.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify derivative and critical-value identities on ECC orbits
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse absent');return mod(x,m);}
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const cubicCharacter=pow(p-7n,(p-1n)/3n,p);
+          const out={experiment:'EXP-183',samples:0,failures:0,cubicCharacterOfMinus7:cubicCharacter.toString(),minus7IsCubeInFp:cubicCharacter===1n,checks:{derivativeNumeratorIdentity:0,derivativeFormula:0,criticalValueSquareIdentity:0,curveDenominatorNonzero:0,derivativeNonzeroOnSampledOrbits:0,nextXRemainsOnCurve:0},criticalStructure:'f(x)=(x^4-56x)/(4(x^3+7)); f\'(x)=D/(4C^2), C=x^3+7, D=x^6+140x^3-392; x\'^3+7=D^2/(64C^3). Thus finite critical points D=0 map to branch points x\'^3+7=0.'};
+          for(const seed of seeds){
+            let P=mul(seed,G);
+            for(let i=0;i<2048;i++){
+              const x=P.x,C=mod(x*x%p*x+7n,p),A=mod(x*x%p*x%p*x-56n*x,p);
+              const D=mod(x**6n+140n*x**3n-392n,p);
+              const derivativeNumerator=mod((4n*x**3n-56n)*C-3n*x*x*A,p);
+              if(derivativeNumerator!==D)out.failures++;
+              out.checks.derivativeNumeratorIdentity++;
+              if(C===0n)out.failures++;else out.checks.curveDenominatorNonzero++;
+              const derivative=mod(D*inv(4n*C%p*C%p,p),p);
+              if(derivative!==0n&&D!==0n)out.checks.derivativeFormula++;else out.failures++;
+              const xn=mod(A*inv(4n*C,p),p);
+              if(mod(64n*pow(C,3n,p)*(pow(xn,3n,p)+7n)-D*D,p)!==0n)out.failures++;
+              out.checks.criticalValueSquareIdentity++;
+              if(D!==0n)out.checks.derivativeNonzeroOnSampledOrbits++;else out.failures++;
+              const Q=add(P,P);
+              if(mod(pow(xn,3n,p)+7n-Q.y*Q.y,p)!==0n)out.failures++;
+              out.checks.nextXRemainsOnCurve++;
+              P=Q;out.samples++;
+            }
+          }
+          out.conclusion='Since p mod 3 = 1 and (-7)^((p-1)/3) != 1, -7 is not a cube in F_p, so x^3+7 has no root in F_p. The critical equation D=0 forces the image x\' to satisfy x\'^3+7=0, hence there are no finite F_p-rational critical points. This does not mean there are no critical points over the algebraic closure. On the ECC x-coordinate subset, f is the quotient of [2] on E by P ~ -P (a Lattes map), and doubling is a permutation because the group order n is odd.';
+          fs.writeFileSync('exp183-lattes-critical-branch-structure.json',JSON.stringify(out,null,2)+'\\n');
+          console.log(JSON.stringify(out,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-183\\n\\n'+JSON.stringify(out,null,2)+'\\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp183-lattes-critical-branch-structure
+          path: exp183-lattes-critical-branch-structure.json
