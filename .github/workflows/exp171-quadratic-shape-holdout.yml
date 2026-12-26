@@ -1,0 +1,65 @@
+name: EXP-171 Holdout validation of cross-orbit shape matches
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/exp171-quadratic-shape-holdout.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fit on first 64 points and validate on next 64
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}const inv=(a,m)=>pow(a,m-2n,m);
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,A=mod(x2*x2-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),exp=2n*r,seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,exp,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const L=64,starts=Array.from({length:27},(_,i)=>i*32),N=starts[starts.length-1]+2*L,orbits=[];
+          for(const seed of seeds){let P=mul(seed,G),x=P.x,x1=nextX(x),seq=[];for(let i=0;i<N;i++){seq.push([Number(x)/Number(p),Number(x1)/Number(p)]);x=x1;x1=nextX(x1);}orbits.push({seed:Number(seed),seq});}
+          function solve(M,b){
+            const a=M.map((row,i)=>[...row,b[i]]),n=a.length;
+            for(let k=0;k<n;k++){let pivot=k;for(let i=k+1;i<n;i++)if(Math.abs(a[i][k])>Math.abs(a[pivot][k]))pivot=i;
+              if(Math.abs(a[pivot][k])<1e-14)throw Error('Singular quadratic normal matrix');
+              [a[k],a[pivot]]=[a[pivot],a[k]];const d=a[k][k];for(let j=k;j<=n;j++)a[k][j]/=d;
+              for(let i=0;i<n;i++)if(i!==k){const f=a[i][k];for(let j=k;j<=n;j++)a[i][j]-=f*a[k][j];}}
+            return a.map(row=>row[n]);
+          }
+          function features(q){const x=q[0],y=q[1];return[1,x,y,x*x,x*y,y*y];}
+          function fit(A,B){
+            const dim=6,xtx=Array.from({length:dim},()=>Array(dim).fill(0)),xty0=Array(dim).fill(0),xty1=Array(dim).fill(0);
+            let ax=0,ay=0,bx=0,by=0,ss=0;
+            for(let i=0;i<L;i++){ax+=A[i][0];ay+=A[i][1];bx+=B[i][0];by+=B[i][1];}
+            ax/=L;ay/=L;bx/=L;by/=L;
+            for(let i=0;i<L;i++){const q=features([B[i][0]-bx,B[i][1]-by]),u=A[i][0]-ax,v=A[i][1]-ay;ss+=u*u+v*v;
+              for(let j=0;j<dim;j++){xty0[j]+=q[j]*u;xty1[j]+=q[j]*v;for(let k=0;k<dim;k++)xtx[j][k]+=q[j]*q[k];}}
+            const ridge=1e-10;for(let j=1;j<dim;j++)xtx[j][j]+=ridge;
+            return{bx,by,ax,ay,cx:solve(xtx,xty0),cy:solve(xtx,xty1),targetRms:Math.sqrt(ss/L)};
+          }
+          function errors(A,B){
+            const f=fit(A.slice(0,L),B.slice(0,L));
+            function calc(a,b){let e=0;for(let i=0;i<L;i++){const q=features([b[i][0]-f.bx,b[i][1]-f.by]),px=f.ax+q.reduce((s,v,j)=>s+v*f.cx[j],0),py=f.ay+q.reduce((s,v,j)=>s+v*f.cy[j],0);e+=(a[i][0]-px)**2+(a[i][1]-py)**2;}return Math.sqrt(e/L)/f.targetRms;}
+            return{train:calc(A.slice(0,L),B.slice(0,L)),holdout:calc(A.slice(L,2*L),B.slice(L,2*L))};
+          }
+          const candidates=[];
+          for(let a=0;a<32;a++)for(let b=a+1;b<32;b++)for(const sa of starts)for(const sb of starts){const A=orbits[a].seq.slice(sa,sa+2*L),B=orbits[b].seq.slice(sb,sb+2*L),e=errors(A,B);candidates.push({orbitA:orbits[a].seed,orbitB:orbits[b].seed,startA:sa,startB:sb,phaseOffset:sb-sa,...e});}
+          candidates.sort((a,b)=>a.train-b.train);
+          const top=candidates.slice(0,20),stride=Math.max(1,Math.floor(candidates.length/2000)),sample=candidates.filter((_,i)=>i%stride===0).slice(0,2000);
+          function summary(a){const s=a.slice().sort((x,y)=>x-y),q=t=>s[Math.floor((s.length-1)*t)];return{count:s.length,min:s[0],p10:q(.1),median:q(.5),p90:q(.9),max:s[s.length-1],mean:s.reduce((x,y)=>x+y,0)/s.length};}
+          const result={experiment:'EXP-171',orbitCount:32,trainWindowLength:L,holdoutWindowLength:L,phaseStartStep:32,candidateCount:candidates.length,selection:'Top 20 cross-orbit pairs selected only by training-window similarity; compare their unseen next 64 points against a deterministic broad sample of cross-orbit candidates.',top20TrainingError:summary(top.map(x=>x.train)),top20HoldoutError:summary(top.map(x=>x.holdout)),sampleTrainingError:summary(sample.map(x=>x.train)),sampleHoldoutError:summary(sample.map(x=>x.holdout)),topMatches:top,interpretation:'A genuine stable similarity transform should retain low error on the immediately following unseen window. Training similarity alone is expected to improve under a large search and is not evidence of a shared trajectory law.'};
+          fs.writeFileSync('exp171-quadratic-shape-holdout.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-171\n\n'+JSON.stringify(result,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp171-quadratic-shape-holdout
+          path: exp171-quadratic-shape-holdout.json
