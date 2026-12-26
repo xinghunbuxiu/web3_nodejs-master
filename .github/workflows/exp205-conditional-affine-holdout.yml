@@ -1,0 +1,50 @@
+name: EXP-205 Conditional affine holdout
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp205-conditional-affine-holdout.yml"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test m-conditioned affine prediction on temporal holdout
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p),G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(m*m-2n*P.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=dbl(Q);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n],L=16384,split=8192;
+          const pairs=[],orbits=[];let exactFailures=0;
+          for(let oi=0;oi<seeds.length;oi++){let P0=scalar(seeds[oi]);const u=[],m=[];
+            for(let i=0;i<L;i++){const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,B=4n*C,q0=mod(A*inv(p,B),B),mi=Number(q0/C),ui=Number(x)/Number(p);
+              const r=mod(-63n*x*inv(p,C),C),b=(mi===0&&p*r<=A)?1:0,x0=(A-p*q0)/B;
+              if((x0>=0n?1:0)!==b||(p*r+63n*x)%C!==0n)exactFailures++;
+              u.push(ui);m.push(mi);P0=dbl(P0);
+            }
+            const local=[];for(let cls=0;cls<4;cls++){const tr=[],te=[];for(let i=0;i<L-1;i++)if(m[i]===cls){const pair={x:u[i],y:u[i+1]};(i<split?tr:te).push(pair);}
+              const fit=arr=>{const n=arr.length,mx=arr.reduce((s,z)=>s+z.x,0)/n,my=arr.reduce((s,z)=>s+z.y,0)/n;let cov=0,vx=0,vy=0;for(const z of arr){cov+=(z.x-mx)*(z.y-my);vx+=(z.x-mx)**2;vy+=(z.y-my)**2;}return{a:cov/vx,b:my-(cov/vx)*mx,meanX:mx,meanY:my,corr:cov/Math.sqrt(vx*vy),n};};
+              const f=fit(tr);let sse=0,sst=0,mean=te.reduce((s,z)=>s+z.y,0)/te.length;for(const z of te){sse+=(z.y-(f.a*z.x+f.b))**2;sst+=(z.y-mean)**2;}
+              local.push({m:cls,trainN:f.n,testN:te.length,trainCorr:f.corr,trainSlope:f.a,trainIntercept:f.b,testR2:1-sse/sst});
+              pairs.push({orbit:oi+1,m:cls,train:tr,test:te});
+            }orbits.push({orbit:oi+1,seed:seeds[oi].toString(),classes:local});
+          }
+          const pooled=[];for(let cls=0;cls<4;cls++){const tr=pairs.filter(z=>z.m===cls).flatMap(z=>z.train),te=pairs.filter(z=>z.m===cls).flatMap(z=>z.test);
+            const n=tr.length,mx=tr.reduce((s,z)=>s+z.x,0)/n,my=tr.reduce((s,z)=>s+z.y,0)/n;let cov=0,vx=0;for(const z of tr){cov+=(z.x-mx)*(z.y-my);vx+=(z.x-mx)**2;}const a=cov/vx,b=my-a*mx;
+            const mean=te.reduce((s,z)=>s+z.y,0)/te.length;let sse=0,sst=0;for(const z of te){sse+=(z.y-(a*z.x+b))**2;sst+=(z.y-mean)**2;}
+            pooled.push({m:cls,trainN:n,testN:te.length,slope:a,intercept:b,testR2:1-sse/sst});
+          }
+          const out={experiment:'EXP-205',pointsPerOrbit:L,trainPointsPerOrbit:split,testPointsPerOrbit:L-split,orbitCount:seeds.length,totalPoints:L*seeds.length,exactFailures,pooled,orbits,interpretation:'A simple m-conditioned affine model is fit on the first half of each orbit and evaluated on the later contiguous half. Positive correlation is not equivalent to useful predictive accuracy; held-out R2 is the relevant diagnostic.'};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('exp205-conditional-affine-holdout.json',JSON.stringify(out,null,2)+'\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-205\n\n'+JSON.stringify(out,null,2)+'\n');if(exactFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp205-conditional-affine-holdout
+          path: exp205-conditional-affine-holdout.json
