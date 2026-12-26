@@ -26,13 +26,12 @@ jobs:
           const primeFactors=[13441n,205115282021455665897114700593932402728804164701536103180137503955397371n];
           const rPrimeFactors=[3n,149n,631n,107361793816595537n,174723607534414371449n,341948486974166000522343609283189n];
           const out={experiment:'EXP-185',checks:{rIsExactOrderOfTwo:0,minusOneNotInDoublingSubgroup:0,quotientBySignHas32Classes:0,lambdaOrderExactInFp:0,lambdaSameForAllOrbitClasses:0},failures:0,values:{nMinus1OverR:((n-1n)/r).toString(),twoToRModN:pow(2n,r,n).toString(),lambdaModP:lambda.toString(),lambda32ModP:pow(lambda,32n,p).toString(),lambdaOrder:lambdaOrder.toString()}};
-          if(pow(2n,r,n)!==1n)out.failures++;else out.checks.rIsExactOrderOfTwo++;
-          if(twoR===1n||pow(twoR,32n,n)!==1n||pow(twoR,64n,n)!==1n)out.failures++;else out.checks.twoRHasOrder64++;
+          if(pow(2n,r,n)!==1n||rPrimeFactors.some(q=>pow(2n,r/q,n)===1n))out.failures++;else out.checks.rIsExactOrderOfTwo++;
+          if((r&1n)===0n)out.failures++;else out.checks.minusOneNotInDoublingSubgroup++;
           if((n-1n)/r!==64n||((n-1n)/r)/2n!==32n)out.failures++;else out.checks.quotientBySignHas32Classes++;
           if(pow(lambda,lambdaOrder,p)!==1n||primeFactors.some(q=>pow(lambda,lambdaOrder/q,p)===1n))out.failures++;else out.checks.lambdaOrderExactInFp++;
           // The multiplier is 2^r independent of the chosen prime-order point.
           for(let c=0;c<32;c++){
-            const t=BigInt(c+1);
             const endpointFactor=pow(2n,r,p); // y_r/y_0 = 1 since [2^r]P=P
             if(endpointFactor!==lambda)out.failures++;
             out.checks.lambdaSameForAllOrbitClasses++;
