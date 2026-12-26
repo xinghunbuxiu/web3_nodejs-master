@@ -36,7 +36,7 @@ jobs:
               if(lift<0)hResidueFailures++;else{hLiftCounts[lift]++;liftByM[m][lift]++;}
               const predicted=(x-h-p*t)/4n;
               if((x-h-p*t)%4n!==0n||predicted!==xn)linearFailures++;
-              const d=h-p;if(d<0n)d=-d;if(d>maxAbsHMinusP)maxAbsHMinusP=d;
+              let delta=h-p;if(delta<0n)delta=-delta;if(delta>maxAbsHMinusP)maxAbsHMinusP=delta;
               branchCounts[b]++;samples++;P0=dbl(P0);
             }
           }
