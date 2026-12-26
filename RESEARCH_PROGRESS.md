@@ -1,14 +1,14 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-26 06:58 UTC  
+> 生成时间：2026-12-26 07:01 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
 ## 1. 自动采集概况
 
 - 匹配的 Actions 运行：**55**
-- 成功运行：**50**
-- JSON 文件：**272**
+- 成功运行：**51**
+- JSON 文件：**308**
 - 原始记录：**42769**
 - 有效记录：**12552**
 - 跳过记录：**1195**
@@ -44,30 +44,30 @@
 
 | Workflow | Run | 结论 | 更新时间 |
 |---|---:|---|---|
-| ECC math validation and experiments | [51911411864](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911411864) | in_progress | 2026-12-26T06:49:17Z |
+| ECC math validation and experiments | [51911411864](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911411864) | queued | 2026-12-26T06:59:23Z |
 | ECC affine segment distortion audit | [51911411850](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911411850) | success | 2026-12-26T06:49:15Z |
 | ECC missing boundary observations audit | [51911411894](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911411894) | success | 2026-12-26T06:49:15Z |
 | ECC boundary discovery with spurious observations | [51911411813](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911411813) | success | 2026-12-26T06:49:12Z |
 | ECC full-window boundary consensus audit | [51911411862](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911411862) | success | 2026-12-26T06:49:30Z |
 | ECC full-window consensus independent holdout | [51911411883](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911411883) | success | 2026-12-26T06:49:36Z |
-| ECC math validation and experiments | [51911408010](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911408010) | in_progress | 2026-12-26T06:48:59Z |
 | ECC full-window boundary consensus audit | [51911408008](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911408008) | success | 2026-12-26T06:48:56Z |
 | ECC missing boundary observations audit | [51911408021](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911408021) | success | 2026-12-26T06:49:04Z |
 | ECC affine segment distortion audit | [51911408061](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911408061) | success | 2026-12-26T06:49:01Z |
 | ECC boundary discovery with spurious observations | [51911408026](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911408026) | success | 2026-12-26T06:49:05Z |
 | ECC full-window consensus independent holdout | [51911408037](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911408037) | success | 2026-12-26T06:49:11Z |
+| ECC math validation and experiments | [51911408010](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911408010) | in_progress | 2026-12-26T06:59:17Z |
 | ECC full-window consensus independent holdout | [51911335560](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911335560) | success | 2026-12-26T06:48:21Z |
 | ECC boundary discovery with spurious observations | [51911335557](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911335557) | success | 2026-12-26T06:48:29Z |
 | ECC full-window boundary consensus audit | [51911335565](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911335565) | success | 2026-12-26T06:48:18Z |
 | ECC missing boundary observations audit | [51911335573](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911335573) | success | 2026-12-26T06:48:16Z |
 | ECC affine segment distortion audit | [51911335577](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911335577) | success | 2026-12-26T06:48:13Z |
-| ECC math validation and experiments | [51911335549](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911335549) | in_progress | 2026-12-26T06:56:29Z |
-| ECC math validation and experiments | [51911229855](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911229855) | in_progress | 2026-12-26T06:47:19Z |
+| ECC math validation and experiments | [51911335549](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911335549) | success | 2026-12-26T06:58:55Z |
 | ECC affine segment distortion audit | [51911229771](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911229771) | success | 2026-12-26T06:47:17Z |
 | ECC boundary discovery with spurious observations | [51911229769](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911229769) | success | 2026-12-26T06:47:23Z |
 | ECC full-window consensus independent holdout | [51911229796](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911229796) | success | 2026-12-26T06:47:28Z |
 | ECC full-window boundary consensus audit | [51911229819](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911229819) | success | 2026-12-26T06:47:29Z |
 | ECC missing boundary observations audit | [51911229765](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911229765) | success | 2026-12-26T06:47:19Z |
+| ECC math validation and experiments | [51911229855](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51911229855) | in_progress | 2026-12-26T06:57:59Z |
 | ECC full-window consensus independent holdout | [51909056735](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51909056735) | success | 2026-12-26T06:26:50Z |
 | ECC boundary discovery with spurious observations | [51909056734](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51909056734) | success | 2026-12-26T06:26:41Z |
 | ECC affine segment distortion audit | [51909056777](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51909056777) | success | 2026-12-26T06:26:39Z |
@@ -118,33 +118,33 @@
 
 ## 7. 采集警告
 
-- JSON parse run=51911411864 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=51911411864 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=51911411864 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=51911411864 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
 - Artifact contained no JSON run=51911411864 name=ecc-trajectory-scale-audit-51911411864
+- JSON parse run=51911411864 seed-20270152.json: Extra data: line 170014 column 2 (char 4173217)
+- JSON parse run=51911411864 seed-20270153.json: Extra data: line 170014 column 2 (char 4176049)
+- JSON parse run=51911411864 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
+- Artifact contained no JSON run=51911411864 name=ecc-seven-piece-quantization-robustness-51911411864
 - JSON parse run=51911411864 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51911411864 name=ecc-source-seven-piece-visualization-51911411864
-- JSON parse run=51911408010 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=51911408010 seed-20270152.json: Extra data: line 170014 column 2 (char 4173217)
+- JSON parse run=51911408010 seed-20270153.json: Extra data: line 170014 column 2 (char 4176049)
+- JSON parse run=51911408010 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
+- Artifact contained no JSON run=51911408010 name=ecc-seven-piece-quantization-robustness-51911408010
 - JSON parse run=51911408010 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=51911408010 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=51911408010 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
 - Artifact contained no JSON run=51911408010 name=ecc-trajectory-scale-audit-51911408010
 - JSON parse run=51911408010 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51911408010 name=ecc-source-seven-piece-visualization-51911408010
-- JSON parse run=51911335549 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
 - JSON parse run=51911335549 seed-20270152.json: Extra data: line 170014 column 2 (char 4173217)
 - JSON parse run=51911335549 seed-20270153.json: Extra data: line 170014 column 2 (char 4176049)
+- JSON parse run=51911335549 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
 - Artifact contained no JSON run=51911335549 name=ecc-seven-piece-quantization-robustness-51911335549
-- JSON parse run=51911335549 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=51911335549 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=51911335549 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=51911335549 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
 - Artifact contained no JSON run=51911335549 name=ecc-trajectory-scale-audit-51911335549
 - JSON parse run=51911335549 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=51911335549 name=ecc-source-seven-piece-visualization-51911335549
-- JSON parse run=51911229855 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
-- JSON parse run=51911229855 seed-20270152.json: Extra data: line 170014 column 2 (char 4173217)
-- JSON parse run=51911229855 seed-20270153.json: Extra data: line 170014 column 2 (char 4176049)
-- Artifact contained no JSON run=51911229855 name=ecc-seven-piece-quantization-robustness-51911229855
-- JSON parse run=51911229855 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
-- JSON parse run=51911229855 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
-- JSON parse run=51911229855 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
-- Artifact contained no JSON run=51911229855 name=ecc-trajectory-scale-audit-51911229855
