@@ -1,0 +1,55 @@
+name: EXP-206 Branch-split affine holdout
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp206-branch-split-affine-holdout.yml"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Split affine models by exact quotient branch
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p),G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const slope=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(slope*slope-2n*P.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let slope;if(P.x===Q.x&&P.y===Q.y)slope=fp(3n*P.x*P.x*inv(2n*P.y,p));else slope=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(slope*slope-P.x-Q.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=dbl(Q);k>>=1n;}return R;}
+          function fit(arr){const n=arr.length,mx=arr.reduce((s,z)=>s+z.x,0)/n,my=arr.reduce((s,z)=>s+z.y,0)/n;let cov=0,vx=0,vy=0;for(const z of arr){cov+=(z.x-mx)*(z.y-my);vx+=(z.x-mx)**2;vy+=(z.y-my)**2;}const a=cov/vx,b=my-a*mx;return{a,b,corr:cov/Math.sqrt(vx*vy),n};}
+          function score(f,arr){const mean=arr.reduce((s,z)=>s+z.y,0)/arr.length;let sse=0,sst=0;for(const z of arr){sse+=(z.y-(f.a*z.x+f.b))**2;sst+=(z.y-mean)**2;}return 1-sse/sst;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n],L=16384,split=8192;
+          const groups=Array.from({length:4},()=>({train:[],test:[]})),orbits=[];let exactFailures=0;
+          for(let oi=0;oi<seeds.length;oi++){let P0=scalar(seeds[oi]);const rows=[];
+            for(let i=0;i<L;i++){const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,B=4n*C,q0=mod(A*inv(p,B),B),m=Number(q0/C),u=Number(x)/Number(p);
+              const r=mod(-63n*x*inv(p,C),C),b=(m===0&&p*r<=A)?1:0,x0=(A-p*q0)/B;
+              const xNext=Number(P0.x); // branch is independently checked from exact quotient remainder below
+              if((x0>=0n?1:0)!==b||(p*r+63n*x)%C!==0n)exactFailures++;
+              rows.push({u,m,b});P0=dbl(P0);
+            }
+            const local=[];
+            for(let key=0;key<4;key++){const m=Math.floor(key/1);const branch=key===0?0:key===1?1:0; if(key>=2)continue;
+              const tr=[],te=[];for(let i=0;i<L-1;i++)if(rows[i].m===0&&rows[i].b===branch){const z={x:rows[i].u,y:rows[i+1].u};(i<split?tr:te).push(z);}
+              const f=fit(tr);local.push({m:0,b:branch,trainN:f.n,testN:te.length,trainCorr:f.corr,slope:f.a,intercept:f.b,testR2:score(f,te)});
+              groups[key].train.push(...tr);groups[key].test.push(...te);
+            }
+            for(let m=1;m<=3;m++){const tr=[],te=[];for(let i=0;i<L-1;i++)if(rows[i].m===m){const z={x:rows[i].u,y:rows[i+1].u};(i<split?tr:te).push(z);}
+              const f=fit(tr);local.push({m,b:0,trainN:f.n,testN:te.length,trainCorr:f.corr,slope:f.a,intercept:f.b,testR2:score(f,te)});
+              groups[m+1].train.push(...tr);groups[m+1].test.push(...te);
+            }
+            orbits.push({orbit:oi+1,seed:seeds[oi].toString(),classes:local});
+          }
+          const pooled=groups.map((g,key)=>{const f=fit(g.train);return{class:key===0?'m0-b0':key===1?'m0-b1':`m${key-1}`,trainN:f.n,testN:g.test.length,slope:f.a,intercept:f.b,testR2:score(f,g.test)};});
+          const stats=pooled.map(z=>{const a=orbits.flatMap(o=>o.classes.filter(c=>z.class==='m0-b0'?c.m===0&&c.b===0:z.class==='m0-b1'?c.m===0&&c.b===1:c.m===Number(z.class.slice(1))).map(c=>c.testR2)).sort((a,b)=>a-b);return{class:z.class,median:a[Math.floor(a.length/2)],min:a[0],max:a[a.length-1],orbitCount:a.length};});
+          const out={experiment:'EXP-206',pointsPerOrbit:L,trainPointsPerOrbit:split,testPointsPerOrbit:L-split,orbitCount:seeds.length,totalPoints:L*seeds.length,exactFailures,pooled,stats,orbits,interpretation:'EXP-206 isolates the exact quotient branch within m=0. It tests whether the unusual negative affine slope is a mixture of two branch-specific behaviors. This is a statistical diagnostic, not a private-key recovery method.'};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('exp206-branch-split-affine-holdout.json',JSON.stringify(out,null,2)+'\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-206\n\n'+JSON.stringify(out,null,2)+'\n');if(exactFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp206-branch-split-affine-holdout
+          path: exp206-branch-split-affine-holdout.json
