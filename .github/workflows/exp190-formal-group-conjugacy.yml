@@ -1,0 +1,49 @@
+name: EXP-190 Formal-group to affine-x jet conjugacy
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp190-formal-group-conjugacy.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact local-coordinate conjugacy over secp256k1
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n, N=7;
+          const mod=a=>((a%p)+p)%p;
+          function pow(a,e){let z=1n;a=mod(a);while(e){if(e&1n)z=z*a%p;a=a*a%p;e>>=1n;}return z;}
+          const inv=a=>pow(a,p-2n);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=mod(3n*P.x*P.x*inv(2n*P.y));else m=mod((Q.y-P.y)*inv(Q.x-P.x));const x=mod(m*m-P.x-Q.x),y=mod(m*(P.x-x)-P.y);return{x,y};}
+          function mul(k,P=G){let R=null;while(k){if(k&1n)R=add(R,P);P=add(P,P);k>>=1n;}return R;}
+          const zero=()=>Array(N).fill(0n);
+          const addp=(a,b)=>a.map((v,i)=>mod(v+b[i]));
+          const mulp=(a,b)=>{const z=zero();for(let i=0;i<N;i++)for(let j=0;i+j<N;j++)z[i+j]=mod(z[i+j]+a[i]*b[j]);return z;};
+          const scale=(a,c)=>a.map(v=>mod(v*c));
+          function divp(a,b){const z=zero();z[0]=mod(a[0]*inv(b[0]));for(let k=1;k<N;k++){let s=0n;for(let i=1;i<=k;i++)s=mod(s+b[i]*z[k-i]);z[k]=mod((a[k]-s)*inv(b[0]));}return z;}
+          function H(P){const X=P.x,Y=P.y;return[X,mod(2n*Y),mod(3n*X*X),mod(4n*X*Y),mod(5n*X**3n+14n),mod(6n*X*X*Y),mod(7n*X**4n+28n*X)];}
+          function hpoly(P){const h=H(P),z=zero();for(let i=1;i<N;i++)z[i]=h[i];return z;}
+          function affineDoubleSeries(P){const X=hpoly(P),X2=mulp(X,X),X3=mulp(X2,X),X4=mulp(X3,X);const xp=Array(N).fill(0n);xp[0]=P.x;const xx=addp(xp,X);const num=addp(X4,scale(xx,-56n));const den=scale(addp(X3,[7n,...Array(N-1).fill(0n)]),4n);return divp(num,den);}
+          function formalSide(P2){const h=H(P2),z=zero();for(let i=1;i<N;i++)z[i]=mod(h[i]*pow(2n,BigInt(i)));z[0]=P2.x;return z;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const phases=[0,1,2,4,8,16,32,64];let checked=0,maxDegree=0,failures=[];
+          for(const s of seeds)for(const phase of phases){let P=mul(s);for(let i=0;i<phase;i++)P=add(P,P);const P2=add(P,P);if(!P||!P2)throw Error('unexpected infinity');
+            const lhs=affineDoubleSeries(P),rhs=formalSide(P2);
+            for(let k=0;k<N;k++){checked++;if(lhs[k]!==rhs[k]){failures.push({seed:String(s),phase,degree:k,lhs:String(lhs[k]),rhs:String(rhs[k])});if(failures.length>10)break;}}
+            maxDegree=N-1;if(failures.length)break;
+          }
+          const summary={experiment:'EXP-190',curve:'y^2=x^3+7 over secp256k1 Fp',classes:32,phaseOffsets:phases,seriesOrder:N-1,coefficientComparisons:checked,failures:failures.length,firstFailures:failures.slice(0,10),identity:'x(2(P+T)) = x(2P + [2]T), with t=-x(T)/y(T), [2](t)=2t+O(t^7)'};
+          fs.writeFileSync('exp190-formal-group-conjugacy.json',JSON.stringify(summary,null,2)+'\n');
+          console.log(JSON.stringify(summary,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-190\n\n'+JSON.stringify(summary,null,2)+'\n');
+          if(failures.length)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp190-formal-group-conjugacy
+          path: exp190-formal-group-conjugacy.json
