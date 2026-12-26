@@ -29,7 +29,7 @@ jobs:
           const seeds=Array.from({length:32},(_,i)=>BigInt(2*i+1));
           const invs=seeds.map(k=>pow(k,2n*BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),n).toString(16));
           if(new Set(invs).size!==32)throw Error('Seed set contains duplicate x-only orbit classes; aborting comparison.');
-          const N=512, windows=16, L=64, points=[];
+          const windows=16, L=64, N=windows*L, points=[];
           for(let oi=0;oi<seeds.length;oi++){let P=mul(seeds[oi],G),x=P.x,x1=nextX(x),seq=[];for(let i=0;i<N+L;i++){seq.push([Number(x)/Number(p),Number(x1)/Number(p)]);x=x1;x1=nextX(x1);}for(let w=0;w<windows;w++){const start=w*L;points.push({orbit:Number(seeds[oi]),window:w,pts:seq.slice(start,start+L)});}}
           function normalize(pts){let mx=0,my=0;for(const q of pts){mx+=q[0];my+=q[1];}mx/=pts.length;my/=pts.length;let s=0;const z=pts.map(q=>{const x=q[0]-mx,y=q[1]-my;s+=x*x+y*y;return[x,y];});const scale=Math.sqrt(s/pts.length)||1;return z.map(q=>[q[0]/scale,q[1]/scale]);}
           function procrustes(A0,B0){const A=normalize(A0),B=normalize(B0);let dot=0,cross=0;for(let i=0;i<L;i++){dot+=A[i][0]*B[i][0]+A[i][1]*B[i][1];cross+=A[i][0]*B[i][1]-A[i][1]*B[i][0];}const angle=Math.atan2(cross,dot),c=Math.cos(angle),s=Math.sin(angle);let err=0;for(let i=0;i<L;i++){const x=c*B[i][0]-s*B[i][1],y=s*B[i][0]+c*B[i][1];err+=(A[i][0]-x)**2+(A[i][1]-y)**2;}return err/L;}
