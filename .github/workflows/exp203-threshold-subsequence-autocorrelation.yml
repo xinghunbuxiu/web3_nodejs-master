@@ -1,0 +1,66 @@
+name: EXP-203 Threshold subsequence autocorrelation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp203-threshold-subsequence-autocorrelation.yml"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyze lag structure
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(m*m-2n*P.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,P0=G;while(k){if(k&1n)R=add(R,P0);P0=dbl(P0);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const L=16384,maxLag=16;
+          const corr=(a,b)=>{const n=a.length;if(n<3)return null;const ma=a.reduce((s,x)=>s+x,0)/n,mb=b.reduce((s,x)=>s+x,0)/n;let c=0,va=0,vb=0;for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;c+=x*y;va+=x*x;vb+=y*y;}return c/Math.sqrt(va*vb);};
+          const results=[];let total=0,identityFailures=0;
+          for(let oi=0;oi<seeds.length;oi++){
+            let P0=scalar(seeds[oi]);const fullU=[],selectedT=[],selectedR=[],selectedIndex=[];
+            for(let i=0;i<L;i++){
+              const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,B=4n*C;
+              const q0=mod(A*inv(p,B),B),r=mod(-63n*x*inv(p,C),C),m=Number(q0/C);
+              const u=Number(x)/Number(p),T=Number(A)/(Number(p)*Number(C)),R=Number(r)/Number(C);
+              if(Math.abs((T-u)+63*Number(x)/(Number(p)*Number(C)))>1e-12)identityFailures++;
+              fullU.push(u);
+              if(m===0){selectedT.push(T);selectedR.push(R);selectedIndex.push(i);}
+              total++;P0=dbl(P0);
+            }
+            const lagStats=[];
+            for(let k=1;k<=maxLag;k++){
+              lagStats.push({lag:k,fullU:corr(fullU.slice(0,-k),fullU.slice(k)),selectedT:corr(selectedT.slice(0,-k),selectedT.slice(k)),selectedR:corr(selectedR.slice(0,-k),selectedR.slice(k))});
+            }
+            const gaps=[];for(let i=1;i<selectedIndex.length;i++)gaps.push(selectedIndex[i]-selectedIndex[i-1]);
+            const gapCounts={};for(const g of gaps)gapCounts[g]=(gapCounts[g]||0)+1;
+            const byGap=Object.entries(gapCounts).sort((a,b)=>Number(a[0])-Number(b[0])).map(([gap,count])=>{
+              const a=[],b=[];for(let i=1;i<selectedIndex.length;i++)if(selectedIndex[i]-selectedIndex[i-1]===Number(gap)){a.push(selectedT[i-1]);b.push(selectedT[i]);}
+              return {gap:Number(gap),count,corrT:corr(a,b)};
+            });
+            results.push({orbit:oi+1,seed:seeds[oi].toString(),selectedCount:selectedT.length,meanGap:gaps.reduce((s,x)=>s+x,0)/gaps.length,lagStats,byGap});
+          }
+          const allLags=Array.from({length:maxLag},(_,i)=>i+1).map(k=>{
+            const a=[],b=[],c=[],d=[];
+            for(const o of results){const z=o.lagStats[k-1];if(z.selectedT!==null){a.push(z.selectedT);b.push(z.selectedR);c.push(z.fullU);}}
+            const sorted=a.slice().sort((x,y)=>x-y);
+            return {lag:k,medianSelectedT:sorted[Math.floor(sorted.length/2)],minSelectedT:sorted[0],maxSelectedT:sorted[sorted.length-1],medianSelectedR:b.slice().sort((x,y)=>x-y)[Math.floor(b.length/2)],medianFullU:c.slice().sort((x,y)=>x-y)[Math.floor(c.length/2)]};
+          });
+          const out={experiment:'EXP-203',pointsPerOrbit:L,totalPoints:total,orbitCount:results.length,identityFailures,aggregateLagMedians:allLags,orbits:results,interpretation:'Descriptive autocorrelation diagnostics only. The threshold subsequence is selected by m=0; lag here means lag in that filtered subsequence unless explicitly marked fullU.'};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('exp203-threshold-subsequence-autocorrelation.json',JSON.stringify(out,null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-203\n\n'+JSON.stringify(out,null,2)+'\n');
+          if(identityFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp203-threshold-subsequence-autocorrelation
+          path: exp203-threshold-subsequence-autocorrelation.json
