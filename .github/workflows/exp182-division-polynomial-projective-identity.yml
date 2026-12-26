@@ -1,0 +1,81 @@
+name: EXP-182 Division polynomial identity for projective doubling
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp182-division-polynomial-projective-identity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify projective coordinates equal division polynomial formulas
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse absent');return mod(x,m);}
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function step(X,Z){const X2=X*X%p,X3=X2*X%p,X4=X2*X2%p,Z2=Z*Z%p,Z3=Z2*Z%p;return{X:mod(X4-56n*X*Z3,p),Z:mod(4n*Z*(X3+7n*Z3),p)};}
+          function divisionPolys(x,y,maxN){
+            const memo=new Map([[0,0n],[1,1n],[2,mod(2n*y,p)],[3,mod(3n*pow(x,4n,p)+84n*x,p)],[4,mod(4n*y*(pow(x,6n,p)+140n*pow(x,3n,p)-392n),p)]]);
+            function psi(k){
+              if(memo.has(k))return memo.get(k);
+              let v;
+              if(k&1){
+                const m=(k-1)/2;
+                v=mod(psi(m+2)*pow(psi(m),3n,p)-psi(m-1)*pow(psi(m+1),3n,p),p);
+              }else{
+                const m=k/2;
+                v=mod(psi(m)*inv(2n*y,p)*(psi(m+2)*pow(psi(m-1),2n,p)-psi(m-2)*pow(psi(m+1),2n,p)),p);
+              }
+              memo.set(k,v);return v;
+            }
+            for(let k=0;k<=maxN;k++)psi(k);
+            return psi;
+          }
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const out={experiment:'EXP-182',samples:0,failures:0,depths:{},checks:{projectiveDenominatorEqualsPsiSquared:0,projectiveNumeratorEqualsPhi:0,divisionPolynomialXMatchesProjective:0,nonzeroPsiForNonInfinity:0},maxN:64};
+          for(let t=1;t<=6;t++)out.depths[t]=0;
+          for(const seed of seeds){
+            let P=mul(seed,G);
+            for(let i=0;i<128;i++){
+              const x=P.x,y=P.y,psi=divisionPolys(x,y,65);
+              let X=x,Z=1n;
+              for(let t=1;t<=6;t++){
+                XZ=step(X,Z);X=XZ.X;Z=XZ.Z;
+                const N=2**t, pn=psi(N), pm=psi(N-1), pp=psi(N+1);
+                const zExpected=mod(pn*pn,p);
+                const xExpected=mod(x*zExpected-pm*pp,p);
+                if(Z!==zExpected)out.failures++;
+                out.checks.projectiveDenominatorEqualsPsiSquared++;
+                if(X!==xExpected)out.failures++;
+                out.checks.projectiveNumeratorEqualsPhi++;
+                if(pn===0n)out.failures++;else out.checks.nonzeroPsiForNonInfinity++;
+                if(Z===0n||mod(X*inv(Z,p),p)!==mod(x-pm*pp*inv(pn*pn,p),p))out.failures++;
+                out.checks.divisionPolynomialXMatchesProjective++;
+                out.depths[t]++;out.samples++;
+              }
+              P=add(P,P);
+            }
+          }
+          out.identities='For n=2^t, projective iteration from [x:1] gives Z_t = psi_n(P)^2 and X_t = phi_n(P) = x*psi_n(P)^2 - psi_(n-1)(P)*psi_(n+1)(P). Thus X_t/Z_t = x(nP). Division polynomials are evaluated by the standard odd/even recurrences, not by using the projective output.';
+          out.interpretation='This identifies the homogeneous orbit coordinates with classical elliptic division polynomials. It is an algebraic explanation of the denominator/numerator, not a lower-degree shortcut: psi indices and polynomial degrees grow with n, and evaluating them still requires field arithmetic.';
+          fs.writeFileSync('exp182-division-polynomial-projective-identity.json',JSON.stringify(out,null,2)+'\\n');
+          console.log(JSON.stringify(out,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-182\\n\\n'+JSON.stringify(out,null,2)+'\\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp182-division-polynomial-projective-identity
+          path: exp182-division-polynomial-projective-identity.json
