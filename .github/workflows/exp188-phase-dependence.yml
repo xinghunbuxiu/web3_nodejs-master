@@ -26,12 +26,11 @@ jobs:
           function advance(j,c){const[a,b,d]=c.slice(1),[A,B,C]=j;return[mod(a*A),mod(a*B+b*A*A),mod(a*C+2n*b*A*B+d*A*A*A)];}
           const seeds=[1,3,5,7,9,11,15,17,19,21,23,25,29,33,43,45,47,49,51,53,69,87,97,103,107,113,125,127,153,227,235,263].map(BigInt);
           const phases=[0,1,2,4,8,16,32,64],window=16,rows=[];let checks=0;
-          for(let i=0;i<seeds.length;i++){let P=mul(seeds[i]);const phaseRows=[];let phase=0;
-            for(const target of phases){while(phase<target){P=add(P,P);phase++;checks++;}
+          for(let i=0;i<seeds.length;i++){const phaseRows=[];
+            for(const target of phases){let P=mul(seeds[i]);
+              for(let t=0;t<target;t++){P=add(P,P);checks++;}
               let J=[1n,0n,0n];for(let k=0;k<window;k++){const c=jetAt(P.x),Q=add(P,P);if(!Q||Q.x!==c[0])throw Error('map/group mismatch');J=advance(J,c);P=Q;checks++;}
               phaseRows.push({phase:target,beta:mod(J[1]*inv(J[0])).toString(),gamma:mod(J[2]*inv(J[0])).toString()});
-              // Restore the phase base for the next target: current point is target+window.
-              if(target!==phases[phases.length-1]){for(let z=0;z<window;z++){P=add(P, mul(0n));} /* no-op; handled by rebuilding below */}
             }
             rows.push({seed:seeds[i].toString(),samples:phaseRows});
           }
