@@ -24,6 +24,22 @@
 <p class="muted">行表示当前点 mᵢ，列表示下一点 mᵢ₊₁。格内显示相关系数与样本数。</p>
 <div class="callout"><b>新现象：</b>mᵢ=0 的四组相关约 −0.51；mᵢ=1、2、3 的十二组相关约 +0.70。符号差异横跨所有下一位类别，值得作为下一轮核心验证对象。但这是按 mᵢ 条件分层后的统计相关，不是单步精确递推公式；必须继续检查它是否跨轨道、跨相位稳定，以及能否被已有代数恒等式解释。</div>
 <div class="links"><a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51960267821">EXP-204 Actions 日志与 JSON Artifact ↗</a></div></section>
+<section class="panel"><span class="tag">EXP-204 · 轨道拆分复核</span><h2>32 条轨道分别计算：符号差异全部保留</h2>
+<p>这次直接读取 EXP-204 原始逐轨道结果，不再只看合并矩阵。每条轨道的 4 种下一位类别分别计算，共 32 × 4 = 128 个条件相关系数。</p>
+<div class="metrics">
+<div class="metric"><b>−0.5113</b><span>mᵢ=0 的轨道中位数</span></div>
+<div class="metric"><b>−0.5663</b><span>mᵢ=0 的最小值</span></div>
+<div class="metric"><b>+0.7035</b><span>mᵢ=1 的轨道中位数</span></div>
+<div class="metric"><b>+0.7066</b><span>mᵢ=2 / 3 的轨道中位数</span></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>当前商位数 mᵢ</th><th>128 个相关系数范围</th><th>中位数</th><th>有效配对数</th></tr></thead><tbody>
+<tr><td>0</td><td>[−0.5663, −0.4624]</td><td>−0.5113</td><td>130,681</td></tr>
+<tr><td>1</td><td>[+0.6772, +0.7324]</td><td>+0.7035</td><td>130,915</td></tr>
+<tr><td>2</td><td>[+0.6759, +0.7349]</td><td>+0.7066</td><td>131,422</td></tr>
+<tr><td>3</td><td>[+0.6607, +0.7363]</td><td>+0.7064</td><td>131,238</td></tr>
+</tbody></table></div>
+<div class="callout"><b>结论升级：</b>这不是把 32 条轨道混合后才出现的 Simpson 型假象。每条轨道内部，mᵢ=0 都是负相关，mᵢ=1、2、3 都是正相关。它是稳定的条件统计结构；但仍然不是精确公式，也不能仅凭相关系数推断未来点。</div>
+<div class="links"><a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51960267821">查看 EXP-204 原始逐轨道结果 ↗</a></div></section>
 <section class="panel"><h2>目前已经得到的精确关系</h2><div class="formula">q₀ = mC + r,　C = x³ + 7,　0 ≤ r &lt; C</div>
 <div class="formula">T = A / (pC),　A = x⁴ − 56x</div>
 <div class="formula">b = 1 ⇔ m = 0 且 pr ≤ A</div>
