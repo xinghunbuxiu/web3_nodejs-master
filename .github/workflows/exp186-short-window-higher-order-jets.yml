@@ -64,7 +64,7 @@ jobs:
               if(windows.includes(t)){
                 // Relative second/third coefficients are invariant under multiplying the entire jet by its linear term.
                 const Ainv=inv(jet[0]);
-                track.push({t,linear:jet[0],beta:mod(jet[1]*Ainv),gamma:mod(jet[2]*Ainv)});
+                track.push({t,linear:jet[0].toString(),beta:mod(jet[1]*Ainv).toString(),gamma:mod(jet[2]*Ainv).toString()});
                 checks++;
               }
             }
