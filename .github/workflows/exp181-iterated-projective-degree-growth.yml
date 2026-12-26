@@ -1,0 +1,59 @@
+name: EXP-181 Iterated projective map and degree growth
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp181-iterated-projective-degree-growth.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify multi-step projective orbit recurrence
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse absent');return mod(x,m);}
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function step(X,Z){const X2=X*X%p,X3=X2*X%p,X4=X2*X2%p,Z2=Z*Z%p,Z3=Z2*Z%p;return{X:mod(X4-56n*X*Z3,p),Z:mod(4n*Z*(X3+7n*Z3),p)};}
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const out={experiment:'EXP-181',samples:0,failures:0,depths:{},theoreticalDegrees:{},checks:{affineProjectionMatchesGroupX:0,projectivePairNonzero:0,homogeneousRescalingInvariant:0}};
+          for(let t=1;t<=8;t++){out.depths[t]=0;out.theoreticalDegrees[t]=4**t;}
+          for(const seed of seeds){
+            let P=mul(seed,G),X=P.x,Z=1n;
+            for(let i=0;i<256;i++){
+              let Q=P,XX=X,ZZ=Z;
+              for(let t=1;t<=8;t++){
+                Q=add(Q,Q);({X:XX,Z:ZZ}=step(XX,ZZ));
+                if(ZZ===0n||mod(XX*inv(ZZ,p),p)!==Q.x)out.failures++;
+                out.checks.affineProjectionMatchesGroupX++;
+                if(XX!==0n||ZZ!==0n)out.checks.projectivePairNonzero++;else out.failures++;
+                const scaled=step(mod(19n*XX,p),mod(19n*ZZ,p));
+                if(scaled.Z===0n||mod(scaled.X*inv(scaled.Z,p),p)!==Q.x)out.failures++;
+                out.checks.homogeneousRescalingInvariant++;
+                out.depths[t]++;out.samples++;
+              }
+              P=add(P,P);({X,Z}=step(X,Z));
+            }
+          }
+          out.degreeProof='F=X^4-56XZ^3 and G=4Z(X^3+7Z^3) have no common projective zero over the algebraic closure: at Z=0 F!=0; at X=0 G!=0; with XZ!=0, F=G=0 would imply 56=-7 in characteristic p, i.e. 63=0, impossible. Thus the homogeneous pair has no common factor and each composition multiplies degree by 4. deg(f^t)=4^t.';
+          out.interpretation='Repeated projective iteration exactly follows x([2^t]P). The degree grows as 4^t, so expanding the entire t-step map into one ordinary polynomial is not a compact representation; the two-coordinate recurrence remains compact.';
+          fs.writeFileSync('exp181-iterated-projective-degree-growth.json',JSON.stringify(out,null,2)+'\\n');
+          console.log(JSON.stringify(out,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-181\\n\\n'+JSON.stringify(out,null,2)+'\\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp181-iterated-projective-degree-growth
+          path: exp181-iterated-projective-degree-growth.json
