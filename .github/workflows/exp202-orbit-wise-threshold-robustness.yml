@@ -1,0 +1,56 @@
+name: EXP-202 Orbit-wise phase threshold robustness
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp202-orbit-wise-threshold-robustness.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyze orbit-wise R T dependence
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(m*m-2n*P.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,P0=G;while(k){if(k&1n)R=add(R,P0);P0=dbl(P0);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const L=4096,bins=20;
+          const corr=(a,b)=>{const n=a.length,ma=a.reduce((s,x)=>s+x,0)/n,mb=b.reduce((s,x)=>s+x,0)/n;let c=0,va=0,vb=0;for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;c+=x*y;va+=x*x;vb+=y*y;}return c/Math.sqrt(va*vb);};
+          const orbits=[];let exactFailures=0,total=0;
+          for(let oi=0;oi<seeds.length;oi++){
+            let P0=scalar(seeds[oi]);const R=[],T=[],B=[],M=[],lagR=[],lagT=[];
+            for(let i=0;i<L;i++){
+              const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,Bden=4n*C;
+              const q0=mod(A*inv(p,Bden),Bden),r=mod(-63n*x*inv(p,C),C),m=Number(q0/C);
+              const t=Number(A)/Number(p*C),rr=Number(r)/Number(C),b=(m===0&&p*r<=A)?1:0;
+              const x0=(A-p*q0)/Bden,actual=x0>=0n?1:0;
+              if(actual!==b||(p*r+63n*x)%C!==0n)exactFailures++;
+              if(m===0){R.push(rr);T.push(t);B.push(b);M.push(m);}
+              total++;P0=dbl(P0);
+            }
+            let rHist=Array(bins).fill(0),tHist=Array(bins).fill(0),joint=Array.from({length:bins},()=>Array(bins).fill(0));
+            for(let i=0;i<R.length;i++){const a=Math.min(bins-1,Math.floor(R[i]*bins)),b=Math.min(bins-1,Math.floor(T[i]*bins));rHist[a]++;tHist[b]++;joint[a][b]++;}
+            let chi=0,used=0;for(let i=0;i<bins;i++)for(let j=0;j<bins;j++){const e=rHist[i]*tHist[j]/R.length;if(e>=5){chi+=(joint[i][j]-e)**2/e;used++;}}
+            const lag=(a)=>a.length>1?corr(a.slice(0,-1),a.slice(1)):null;
+            orbits.push({orbit:oi+1,seed:seeds[oi].toString(),m0Count:R.length,positiveRate:B.reduce((s,x)=>s+x,0)/B.length,corrRT:corr(R,T),lag1R:lag(R),lag1T:lag(T),jointChiSquare:chi,jointDf:used-(2*bins-1),rMean:R.reduce((s,x)=>s+x,0)/R.length,tMean:T.reduce((s,x)=>s+x,0)/T.length});
+          }
+          const sorted=orbits.map(x=>x.corrRT).sort((a,b)=>a-b);
+          const out={experiment:'EXP-202',totalPoints:total,orbitCount:orbits.length,exactFailures,pooledCorrelationMedian:sorted[Math.floor(sorted.length/2)],pooledCorrelationRange:[sorted[0],sorted[sorted.length-1]],orbits,interpretation:'Orbit-wise descriptive robustness check. Similar orbit-level correlations and near-uniform conditional threshold rates support a stable empirical pattern, but do not prove independence or predict future orbit points.'};
+          console.log(JSON.stringify(out,null,2));
+          fs.writeFileSync('exp202-orbit-wise-threshold-robustness.json',JSON.stringify(out,null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-202\n\n'+JSON.stringify(out,null,2)+'\n');
+          if(exactFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp202-orbit-wise-threshold-robustness
+          path: exp202-orbit-wise-threshold-robustness.json
