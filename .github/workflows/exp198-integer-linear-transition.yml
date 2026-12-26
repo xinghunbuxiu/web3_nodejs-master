@@ -1,0 +1,56 @@
+name: EXP-198 Integer linear transition identity
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp198-integer-linear-transition.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify quotient-based exact transition
+        shell: bash
+        run: |
+          node <<'NODE'
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(m*m-2n*P.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,P0=G;while(k){if(k&1n)R=add(R,P0);P0=dbl(P0);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const L=4096;let samples=0,identityFailures=0,linearFailures=0,hResidueFailures=0,hLiftCounts=[0,0],branchCounts=[0,0],liftByM=Array.from({length:4},()=>[0,0]),maxAbsHMinusP=0n;
+          for(const seed of seeds){let P0=scalar(seed);
+            for(let i=0;i<L;i++){
+              const x=P0.x,C=x**3n+7n,B=4n*C,A=x**4n-56n*x;
+              const q0=mod(A*inv(p,B),B),x0=(A-p*q0)/B,r=mod(-63n*x*inv(p,C),C),m=Number(q0/C);
+              const xn=dbl(P0).x,b=x0>=0n?1:0,t=BigInt(b?m:m-4);
+              const h=(p*r+63n*x)/C;
+              const h0=mod(63n*x*inv(C,p),p);
+              if((p*r+63n*x)%C!==0n)identityFailures++;
+              if(h%p!==h0)hResidueFailures++;
+              const lift=h===h0?0:(h===h0+p?1:-1);
+              if(lift<0)hResidueFailures++;else{hLiftCounts[lift]++;liftByM[m][lift]++;}
+              const predicted=(x-h-p*t)/4n;
+              if((x-h-p*t)%4n!==0n||predicted!==xn)linearFailures++;
+              const d=h-p;if(d<0n)d=-d;if(d>maxAbsHMinusP)maxAbsHMinusP=d;
+              branchCounts[b]++;samples++;P0=dbl(P0);
+            }
+          }
+          const out={experiment:'EXP-198',samples,orbitClasses:seeds.length,pointsPerOrbit:L,identityFailures,linearTransitionFailures:linearFailures,hModuloPFailures:hResidueFailures,hLiftCounts_hEqualsH0OrH0PlusP:hLiftCounts,liftByM,branchCounts,maxAbsHMinusP_bits:maxAbsHMinusP.toString(2).length,identities:{
+            'h=(p*r+63*x)/C':'exact integer',
+            'h mod p = 63*x/C mod p':'verified using modular inverse',
+            'xNext=(x-h-p*t)/4':'t=m when x0>=0; t=m-4 otherwise'
+          },interpretation:'Exact identity checks on generated secp256k1 doubling trajectories; this tests an algebraic rewrite, not a shortcut around modular inversion.'};
+          console.log(JSON.stringify(out,null,2));
+          require('node:fs').writeFileSync('exp198-integer-linear-transition.json',JSON.stringify(out,null,2)+'\n');
+          require('node:fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-198\n\n'+JSON.stringify(out,null,2)+'\n');
+          if(identityFailures||linearFailures||hResidueFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp198-integer-linear-transition
+          path: exp198-integer-linear-transition.json
