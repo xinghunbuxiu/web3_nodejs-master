@@ -1,0 +1,56 @@
+name: EXP-168 Phase-shifted orbit-window matching
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/exp168-phase-shifted-orbit-matching.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase-matching:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search cross-orbit ordered windows across phase offsets
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          const inv=(a,m)=>pow(a,m-2n,m);
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,A=mod(x2*x2-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const exponent=2n*BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349');
+          const seeds=[],classes=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const key=pow(k,exponent,n).toString(16);if(!classes.has(key)){classes.add(key);seeds.push(k);}}
+          if(seeds.length!==32)throw Error('Could not find 32 distinct x-only orbit classes.');
+          const L=64,step=32,starts=Array.from({length:31},(_,i)=>i*step),N=starts[starts.length-1]+L,orbits=[];
+          for(const seed of seeds){let P=mul(seed,G),x=P.x,x1=nextX(x),seq=[];for(let i=0;i<N;i++){seq.push([Number(x)/Number(p),Number(x1)/Number(p)]);x=x1;x1=nextX(x1);}orbits.push({seed:Number(seed),seq});}
+          function norm(pts){let mx=0,my=0;for(const q of pts){mx+=q[0];my+=q[1];}mx/=pts.length;my/=pts.length;let ss=0;const z=pts.map(q=>{const x=q[0]-mx,y=q[1]-my;ss+=x*x+y*y;return[x,y];});const scale=Math.sqrt(ss/pts.length)||1;return z.map(q=>[q[0]/scale,q[1]/scale]);}
+          function distance(a,b){const A=norm(a),B=norm(b);let dot=0,cross=0;for(let i=0;i<L;i++){dot+=A[i][0]*B[i][0]+A[i][1]*B[i][1];cross+=A[i][0]*B[i][1]-A[i][1]*B[i][0];}const ang=Math.atan2(cross,dot),c=Math.cos(ang),s=Math.sin(ang);let e=0;for(let i=0;i<L;i++){const x=c*B[i][0]-s*B[i][1],y=s*B[i][0]+c*B[i][1];e+=(A[i][0]-x)**2+(A[i][1]-y)**2;}return e/L;}
+          const windows=orbits.map(o=>starts.map(start=>o.seq.slice(start,start+L)));
+          const cross=[],within=[],bestCross=[],bestWithin=[];
+          for(let a=0;a<orbits.length;a++){
+            let localBest=Infinity,localPair=null;
+            for(let i=0;i<starts.length;i++)for(let j=i+1;j<starts.length;j++){const d=distance(windows[a][i],windows[a][j]);within.push(d);if(d<localBest){localBest=d;localPair={orbit:orbits[a].seed,startA:starts[i],startB:starts[j],distance:d};}}
+            bestWithin.push(localPair);
+            for(let b=a+1;b<orbits.length;b++){
+              let best=Infinity,pair=null;
+              for(let i=0;i<starts.length;i++)for(let j=0;j<starts.length;j++){const d=distance(windows[a][i],windows[b][j]);cross.push(d);if(d<best){best=d;pair={orbitA:orbits[a].seed,orbitB:orbits[b].seed,startA:starts[i],startB:starts[j],phaseOffset:starts[j]-starts[i],distance:d};}}
+              bestCross.push(pair);
+            }
+          }
+          function summary(arr){const s=[...arr].sort((a,b)=>a-b),q=t=>s[Math.floor((s.length-1)*t)];return{count:s.length,min:s[0],p01:q(.01),p05:q(.05),p10:q(.1),median:q(.5),p90:q(.9),max:s[s.length-1],mean:s.reduce((a,b)=>a+b,0)/s.length};}
+          const result={experiment:'EXP-168',orbitCount:seeds.length,orbitSeeds:seeds.map(String),distinctOrbitClasses:classes.size,windowLength:L,phaseSearch:{startsPerOrbit:starts.length,startStep:step,starts,description:'All ordered 64-point windows at 32-step phase intervals; compare every start pair across distinct orbits. Translation and uniform scale removed; optimal rotation allowed; no reflection or reordering.'},allCrossOrbitPhaseDistances:summary(cross),withinOrbitDifferentWindowDistances:summary(within),bestMatchPerCrossOrbitPair:summary(bestCross.map(x=>x.distance)),bestMatchPerOrbitPairExamples:bestCross.sort((a,b)=>a.distance-b.distance).slice(0,20),bestWithinOrbitWindowExamples:bestWithin.sort((a,b)=>a.distance-b.distance).slice(0,10),interpretation:'The raw cross-orbit distribution is compared with within-orbit non-identical windows. Pairwise minima are selection-biased because each minimum searches many candidate phase pairs; use them only as a discovery list, not proof of a shared law.'};
+          fs.writeFileSync('exp168-phase-shifted-orbit-matching.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-168\n\n'+JSON.stringify(result,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp168-phase-shifted-orbit-matching
+          path: exp168-phase-shifted-orbit-matching.json
