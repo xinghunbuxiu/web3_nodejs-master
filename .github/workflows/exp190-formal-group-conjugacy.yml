@@ -28,7 +28,7 @@ jobs:
           function divp(a,b){const z=zero();z[0]=mod(a[0]*inv(b[0]));for(let k=1;k<N;k++){let s=0n;for(let i=1;i<=k;i++)s=mod(s+b[i]*z[k-i]);z[k]=mod((a[k]-s)*inv(b[0]));}return z;}
           function H(P){const X=P.x,Y=P.y;return[X,mod(2n*Y),mod(3n*X*X),mod(4n*X*Y),mod(5n*X**3n+14n),mod(6n*X*X*Y),mod(7n*X**4n+28n*X)];}
           function hpoly(P){const h=H(P),z=zero();for(let i=1;i<N;i++)z[i]=h[i];return z;}
-          function affineDoubleSeries(P){const X=hpoly(P),X2=mulp(X,X),X3=mulp(X2,X),X4=mulp(X3,X);const xp=Array(N).fill(0n);xp[0]=P.x;const xx=addp(xp,X);const num=addp(X4,scale(xx,-56n));const den=scale(addp(X3,[7n,...Array(N-1).fill(0n)]),4n);return divp(num,den);}
+          function affineDoubleSeries(P){const delta=hpoly(P),xp=Array(N).fill(0n);xp[0]=P.x;const xx=addp(xp,delta),X2=mulp(xx,xx),X3=mulp(X2,xx),X4=mulp(X3,xx);const num=addp(X4,scale(xx, -56n));const den=scale(addp(X3,[7n,...Array(N-1).fill(0n)]),4n);return divp(num,den);}
           function formalSide(P2){const h=H(P2),z=zero();for(let i=1;i<N;i++)z[i]=mod(h[i]*pow(2n,BigInt(i)));z[0]=P2.x;return z;}
           const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
           const phases=[0,1,2,4,8,16,32,64];let checked=0,maxDegree=0,failures=[];
