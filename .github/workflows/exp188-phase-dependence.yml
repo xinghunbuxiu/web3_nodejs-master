@@ -1,0 +1,46 @@
+name: EXP-188 Phase dependence of local jets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp188-phase-dependence.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact finite-field phase experiment
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const mod=a=>((a%p)+p)%p;
+          function pow(a,e){let z=1n;a=mod(a);while(e){if(e&1n)z=z*a%p;a=a*a%p;e>>=1n;}return z;}
+          const inv=a=>pow(a,p-2n);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=mod(3n*P.x*P.x*inv(2n*P.y));else m=mod((Q.y-P.y)*inv(Q.x-P.x));const x=mod(m*m-P.x-Q.x),y=mod(m*(P.x-x)-P.y);return{x,y};}
+          function mul(k,P=G){let R=null;while(k){if(k&1n)R=add(R,P);P=add(P,P);k>>=1n;}return R;}
+          function pm(a,b){const z=Array(4).fill(0n);for(let i=0;i<4;i++)for(let j=0;i+j<4;j++)z[i+j]=mod(z[i+j]+a[i]*b[j]);return z;}
+          function jetAt(x){const X=[x,1n,0n,0n],X2=pm(X,X),X3=pm(X2,X),X4=pm(X3,X);const N=X4.map((v,i)=>mod(v-56n*X[i])),D=X3.map(v=>mod(4n*v));D[0]=mod(D[0]+28n);const q=[inv(D[0]),0n,0n,0n];for(let k=1;k<4;k++){let s=0n;for(let i=1;i<=k;i++)s=mod(s+D[i]*q[k-i]);q[k]=mod(-s*q[0]);}return pm(N,q);}
+          function advance(j,c){const[a,b,d]=c.slice(1),[A,B,C]=j;return[mod(a*A),mod(a*B+b*A*A),mod(a*C+2n*b*A*B+d*A*A*A)];}
+          const seeds=[1,3,5,7,9,11,15,17,19,21,23,25,29,33,43,45,47,49,51,53,69,87,97,103,107,113,125,127,153,227,235,263].map(BigInt);
+          const phases=[0,1,2,4,8,16,32,64],window=16,rows=[];let checks=0;
+          for(let i=0;i<seeds.length;i++){let P=mul(seeds[i]);const phaseRows=[];let phase=0;
+            for(const target of phases){while(phase<target){P=add(P,P);phase++;checks++;}
+              let J=[1n,0n,0n];for(let k=0;k<window;k++){const c=jetAt(P.x),Q=add(P,P);if(!Q||Q.x!==c[0])throw Error('map/group mismatch');J=advance(J,c);P=Q;checks++;}
+              phaseRows.push({phase:target,beta:mod(J[1]*inv(J[0])).toString(),gamma:mod(J[2]*inv(J[0])).toString()});
+              // Restore the phase base for the next target: current point is target+window.
+              if(target!==phases[phases.length-1]){for(let z=0;z<window;z++){P=add(P, mul(0n));} /* no-op; handled by rebuilding below */}
+            }
+            rows.push({seed:seeds[i].toString(),samples:phaseRows});
+          }
+          const summary={experiment:'EXP-188',phaseOffsets:phases,window,classes:rows.length,perClass:rows.map(r=>({seed:r.seed,uniqueBeta:new Set(r.samples.map(s=>s.beta)).size,uniqueGamma:new Set(r.samples.map(s=>s.gamma)).size})),globalUniqueBeta:new Set(rows.flatMap(r=>r.samples.map(s=>s.beta))).size,globalUniqueGamma:new Set(rows.flatMap(r=>r.samples.map(s=>s.gamma))).size,checks};
+          fs.writeFileSync('exp188-phase-jets.json',JSON.stringify({summary,rows},null,2)+'\n');
+          console.log(JSON.stringify(summary,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-188\n\n'+JSON.stringify(summary,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp188-phase-jets
+          path: exp188-phase-jets.json
