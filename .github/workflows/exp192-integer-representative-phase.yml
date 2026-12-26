@@ -1,0 +1,70 @@
+name: EXP-192 Integer representative map and hidden modular phase
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp192-integer-representative-phase.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact quotient-phase decomposition over secp256k1
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(b===0n)return [a,1n,0n];const [g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const [g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          function fp(a){return mod(a,p);}
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p));const x=fp(m*m-2n*P.x),y=fp(m*(P.x-x)-P.y);return{x,y};}
+          function mul(k){let R=null,P=G;while(k){if(k&1n){if(!R)R=P;else throw Error('seed routine only expects small scalar bit accumulation');}P=dbl(P);k>>=1n;}return R;}
+          // General affine addition, used only to construct seed multiples.
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x),y=fp(m*(P.x-x)-P.y);return{x,y};}
+          function scalar(k){let R=null,P=G;while(k){if(k&1n)R=add(R,P);P=dbl(P);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const samples=32*2048;
+          let checked=0,failures=0,branch0=0,branch1=0;
+          const bins=Array.from({length:16},()=>({count:0,sSum:0,s2Sum:0,b0:0,b1:0}));
+          let sumU=0,sumS=0,sumUS=0,sumU2=0,sumS2=0,minS=1,maxS=0;
+          for(const seed of seeds){
+            let P=scalar(seed);
+            for(let i=0;i<2048;i++){
+              const x=P.x, xNext=dbl(P).x;
+              const A=x**4n-56n*x, B=4n*(x**3n+7n);
+              const q0=mod(A*inv(p,B),B);
+              const x0=(A-p*q0)/B;
+              const b=x0>=0n?1:0;
+              const reconstructed=b?x0:x0+p;
+              const q=b?q0:q0-B;
+              const exact=(A-p*q)/B;
+              if(reconstructed!==xNext||exact!==xNext||A-p*q!==B*xNext)failures++;
+              // Exact identity: q0/B = A/(Bp) - xNext/p + (1-b).
+              // Compare after clearing all denominators; no floating-point arithmetic.
+              const lhs=q0*p*B; // retained only to make the integer-scaled relation explicit below
+              const rhs=A - B*xNext + BigInt(1-b)*B*p;
+              if(q0*p!==A-B*xNext+BigInt(1-b)*B*p)failures++;
+              const u=Number(x)/Number(p),s=Number(q0)/Number(B);
+              const bin=Math.min(15,Math.floor(u*16));
+              const z=bins[bin];z.count++;z.sSum+=s;z.s2Sum+=s*s;if(b)z.b1++;else z.b0++;
+              sumU+=u;sumS+=s;sumUS+=u*s;sumU2+=u*u;sumS2+=s*s;minS=Math.min(minS,s);maxS=Math.max(maxS,s);
+              if(b)branch1++;else branch0++;
+              checked++;
+              P=dbl(P);
+            }
+          }
+          const corr=(sumUS/checked-(sumU/checked)*(sumS/checked))/Math.sqrt((sumU2/checked-(sumU/checked)**2)*(sumS2/checked-(sumS/checked)**2));
+          const byUBin=bins.map((z,i)=>({uBin:[i/16,(i+1)/16],count:z.count,meanS:z.sSum/z.count,sdS:Math.sqrt(Math.max(0,z.s2Sum/z.count-(z.sSum/z.count)**2)),branchQ0:z.b1,branchQ0MinusB:z.b0}));
+          const summary={experiment:'EXP-192',curve:'secp256k1 Fp',samples:checked,failures,branch_q0:branch1,branch_q0_minus_B:branch0,branch_q0_rate:branch1/checked,global_corr_u_s:corr,s_range:[minS,maxS],u_bins:byUBin,identity:'v = frac(a - s), a=A/(Bp), s=q0/B, with q0=(A*p^{-1}) mod B; exact integer reconstruction verified'};
+          fs.writeFileSync('exp192-integer-representative-phase.json',JSON.stringify(summary,null,2)+'\n');
+          console.log(JSON.stringify(summary,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-192\n\n'+JSON.stringify(summary,null,2)+'\n');
+          if(failures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp192-integer-representative-phase
+          path: exp192-integer-representative-phase.json
