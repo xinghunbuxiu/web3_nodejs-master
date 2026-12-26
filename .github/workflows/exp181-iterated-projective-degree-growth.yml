@@ -39,8 +39,8 @@ jobs:
                 if(ZZ===0n||mod(XX*inv(ZZ,p),p)!==Q.x)out.failures++;
                 out.checks.affineProjectionMatchesGroupX++;
                 if(XX!==0n||ZZ!==0n)out.checks.projectivePairNonzero++;else out.failures++;
-                const scaled=step(mod(19n*XX,p),mod(19n*ZZ,p));
-                if(scaled.Z===0n||mod(scaled.X*inv(scaled.Z,p),p)!==Q.x)out.failures++;
+                const baseNext=step(XX,ZZ),scaled=step(mod(19n*XX,p),mod(19n*ZZ,p));
+                if(baseNext.Z===0n||scaled.Z===0n||mod(baseNext.X*inv(baseNext.Z,p),p)!==mod(scaled.X*inv(scaled.Z,p),p))out.failures++;
                 out.checks.homogeneousRescalingInvariant++;
                 out.depths[t]++;out.samples++;
               }
