@@ -1,0 +1,49 @@
+name: EXP-172 Polynomial degree sweep for scaled ECC recurrence
+on:
+  push:
+    branches:
+      - research/ecc-math-validation
+    paths:
+      - .github/workflows/exp172-polynomial-degree-sweep.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  degree-sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fit scaled next-coordinate recurrence across orbit holdout
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          const inv=(a,m)=>pow(a,m-2n,m);
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function nextX(x){const x2=x*x%p,x3=x2*x%p,A=mod(x2*x2-56n*x,p),B=mod(4n*(x3+7n),p);return A*inv(B,p)%p;}
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const samples=[];
+          for(let oi=0;oi<32;oi++){let P=mul(seeds[oi],G),x=P.x,x1=nextX(x);const rows=[];for(let i=0;i<2048;i++){const x2=nextX(x1);rows.push([Number(x)/Number(p),Number(x1)/Number(p),Number(x2)/Number(p)]);x=x1;x1=x2;}samples.push(rows);}
+          const train=samples.slice(0,24).flat(),test=samples.slice(24).flat();
+          function features(u,v,d){const a=[1];for(let total=1;total<=d;total++)for(let j=0;j<=total;j++){const i=total-j;a.push((u**i)*(v**j));}return a;}
+          function solve(A,b){const m=A.map((row,i)=>[...row,b[i]]),N=b.length;for(let k=0;k<N;k++){let q=k;for(let i=k+1;i<N;i++)if(Math.abs(m[i][k])>Math.abs(m[q][k]))q=i;if(Math.abs(m[q][k])<1e-18)throw Error('singular normal matrix');[m[k],m[q]]=[m[q],m[k]];const z=m[k][k];for(let j=k;j<=N;j++)m[k][j]/=z;for(let i=0;i<N;i++)if(i!==k){const f=m[i][k];for(let j=k;j<=N;j++)m[i][j]-=f*m[k][j];}}return m.map(x=>x[N]);}
+          function fit(d){const dim=(d+1)*(d+2)/2,Gm=Array.from({length:dim},()=>Array(dim).fill(0)),b=Array(dim).fill(0);let sy=0,sy2=0;
+            for(const [u,v,y] of train){const f=features(u,v,d);sy+=y;sy2+=y*y;for(let i=0;i<dim;i++){b[i]+=f[i]*y;for(let j=0;j<dim;j++)Gm[i][j]+=f[i]*f[j];}}
+            const lambda=1e-8;for(let i=1;i<dim;i++)Gm[i][i]+=lambda;
+            const c=solve(Gm,b);
+            function metrics(rows){let se=0,ae=0,mean=0;for(const q of rows)mean+=q[2];mean/=rows.length;let sst=0;for(const [u,v,y] of rows){const f=features(u,v,d);let pred=0;for(let i=0;i<dim;i++)pred+=c[i]*f[i];se+=(y-pred)**2;ae+=Math.abs(y-pred);sst+=(y-mean)**2;}return{r2:1-se/sst,mae:ae/rows.length,rmse:Math.sqrt(se/rows.length)};}
+            return{degree:d,featureCount:dim,train:metrics(train),unseenOrbitTest:metrics(test)};
+          }
+          const results=[0,1,2,3,4,5,6].map(fit);
+          const result={experiment:'EXP-172',curve:'secp256k1',input:'(x_i/p, x_(i+1)/p)',target:'x_(i+2)/p',trainOrbitSeeds:seeds.slice(0,24).map(String),testOrbitSeeds:seeds.slice(24).map(String),samplesPerOrbit:2048,trainSamples:train.length,testSamples:test.length,models:results,interpretation:'Degree sweep tests whether a higher-degree ordinary real polynomial generalizes across unseen ECC doubling orbits. It does not test arbitrary rational, modular, or quotient-aware formulas.'};
+          fs.writeFileSync('exp172-polynomial-degree-sweep.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-172\n\n'+JSON.stringify(result,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp172-polynomial-degree-sweep
+          path: exp172-polynomial-degree-sweep.json
