@@ -1,0 +1,46 @@
+name: EXP-209 Conditional remainder distribution
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp209-conditional-remainder-distribution.yml"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure conditional remainder distribution on temporal holdout
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p),G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const slope=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(slope*slope-2n*P.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let slope;if(P.x===Q.x&&P.y===Q.y)slope=fp(3n*P.x*P.x*inv(2n*P.y,p));else slope=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(slope*slope-P.x-Q.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=dbl(Q);k>>=1n;}return R;}
+          function stats(a){if(!a.length)return null;const v=a.slice().sort((x,y)=>x-y),q=t=>v[Math.min(v.length-1,Math.floor((v.length-1)*t))];return{n:v.length,mean:v.reduce((s,x)=>s+x,0)/v.length,sd:Math.sqrt(v.reduce((s,x)=>s+(x-v.reduce((u,y)=>u+y,0)/v.length)**2,0)/v.length),p10:q(.1),p25:q(.25),p50:q(.5),p75:q(.75),p90:q(.9),min:v[0],max:v[v.length-1]};}
+          function corr(a){const n=a.length,mx=a.reduce((s,z)=>s+z.U,0)/n,my=a.reduce((s,z)=>s+z.R,0)/n;let c=0,v=0,w=0;for(const z of a){c+=(z.U-mx)*(z.R-my);v+=(z.U-mx)**2;w+=(z.R-my)**2;}return c/Math.sqrt(v*w);}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n],L=16384,split=8192;
+          const names=['m0-b0','m0-b1','m1','m2','m3'],groups=names.map(()=>[]);let points=0,identityFailures=0;
+          for(const seed of seeds){let P0=scalar(seed);
+            for(let i=0;i<L;i++){const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,B=4n*C,q0=mod(A*inv(p,B),B),m=Number(q0/C),r=mod(-63n*x*inv(p,C),C),b=(m===0&&p*r<=A)?1:0;
+              const U=Number(x)/Number(p),R=Number(r)/Number(C),h=(p*r+63n*x)/C,next=dbl(P0);
+              if((4n*next.x)!==(x-h-p*BigInt(b===1?m:m-4)))identityFailures++;
+              if(i>=split){const k=m===0?b:m+1;groups[k].push({U,R,orbitIndex:i});}
+              P0=next;points++;
+            }
+          }
+          const summary=names.map((name,k)=>{const a=groups[k],bins=Array.from({length:10},()=>[]),hist=Array(10).fill(0);for(const z of a){bins[Math.min(9,Math.floor(z.U*10))].push(z);hist[Math.min(9,Math.floor(z.R*10))]++;}
+            const conditional=bins.map((v,i)=>({uBin:[i/10,(i+1)/10],R:stats(v.map(z=>z.R))}));
+            const residual=a.map(z=>z.R-(k===0?(z.U+1)/2:k===1?z.U/2:.5));
+            return{name,n:a.length,corrU_R:corr(a),R:stats(a.map(z=>z.R)),fixedCenterResidual:stats(residual),RHistogram10:hist,conditional};});
+          const out={experiment:'EXP-209',points,identityFailures,holdoutStart:split,summary,interpretation:'Tests whether EXP-208 residuals are merely broad scatter or retain conditional structure across normalized x bins; reports R quantiles and histograms without fitting a new predictor.'};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('exp209-conditional-remainder-distribution.json',JSON.stringify(out,null,2)+'\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-209\n\n'+JSON.stringify(out,null,2)+'\n');if(identityFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp209-conditional-remainder-distribution
+          path: exp209-conditional-remainder-distribution.json
