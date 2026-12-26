@@ -24,8 +24,8 @@ jobs:
           const lambda=pow(2n,r,p);
           const lambdaOrder=2756954505650385605323118690683045425077856777753346762844228190664496063611n;
           const primeFactors=[13441n,205115282021455665897114700593932402728804164701536103180137503955397371n];
-          const twoR=pow(2n,r,n);
-          const out={experiment:'EXP-185',checks:{rIsExactOrderOfTwo:0,twoRHasOrder64:0,quotientBySignHas32Classes:0,lambdaOrderExactInFp:0,lambdaSameForAllOrbitClasses:0},failures:0,values:{nMinus1OverR:((n-1n)/r).toString(),twoToRModN:twoR.toString(),lambdaModP:lambda.toString(),lambda32ModP:pow(lambda,32n,p).toString(),lambdaOrder:lambdaOrder.toString()}};
+          const rPrimeFactors=[3n,149n,631n,107361793816595537n,174723607534414371449n,341948486974166000522343609283189n];
+          const out={experiment:'EXP-185',checks:{rIsExactOrderOfTwo:0,minusOneNotInDoublingSubgroup:0,quotientBySignHas32Classes:0,lambdaOrderExactInFp:0,lambdaSameForAllOrbitClasses:0},failures:0,values:{nMinus1OverR:((n-1n)/r).toString(),twoToRModN:pow(2n,r,n).toString(),lambdaModP:lambda.toString(),lambda32ModP:pow(lambda,32n,p).toString(),lambdaOrder:lambdaOrder.toString()}};
           if(pow(2n,r,n)!==1n)out.failures++;else out.checks.rIsExactOrderOfTwo++;
           if(twoR===1n||pow(twoR,32n,n)!==1n||pow(twoR,64n,n)!==1n)out.failures++;else out.checks.twoRHasOrder64++;
           if((n-1n)/r!==64n||((n-1n)/r)/2n!==32n)out.failures++;else out.checks.quotientBySignHas32Classes++;
