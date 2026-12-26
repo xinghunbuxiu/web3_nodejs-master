@@ -1,0 +1,77 @@
+name: EXP-201 Conditional threshold independence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp201-conditional-threshold-independence.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test R and T conditional distribution
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(m*m-2n*P.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,P0=G;while(k){if(k&1n)R=add(R,P0);P0=dbl(P0);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const L=4096,bins=20;
+          let samples=0,m0n=0,identityFailures=0,branchFailures=0;
+          const rHist=Array(bins).fill(0),tHist=Array(bins).fill(0),joint=Array.from({length:bins},()=>Array(bins).fill(0));
+          const rConditional=Array.from({length:bins},()=>({n:0,pos:0,tSum:0,t2:0}));
+          const points=[];
+          let sumR=0,sumT=0,sumR2=0,sumT2=0,sumRT=0,positive=0;
+          for(const seed of seeds){let P0=scalar(seed);
+            for(let i=0;i<L;i++){
+              const x=P0.x,C=x**3n+7n,B=4n*C,A=x**4n-56n*x;
+              const q0=mod(A*inv(p,B),B),r=mod(-63n*x*inv(p,C),C),m=Number(q0/C);
+              const Tnum=A, Tden=p*C;
+              const R=Number(r)/Number(C),T=Number(Tnum)/Number(Tden),u=Number(x)/Number(p);
+              const b=(m===0&&p*r<=A)?1:0;
+              const x0=(A-p*q0)/B,actual=x0>=0n?1:0;
+              if((p*r+63n*x)%C!==0n)identityFailures++;
+              if(actual!==b)branchFailures++;
+              if(m===0){
+                m0n++;positive+=b;
+                const ri=Math.min(bins-1,Math.floor(R*bins)),ti=Math.min(bins-1,Math.floor(T*bins));
+                rHist[ri]++;tHist[ti]++;joint[ri][ti]++;
+                const z=rConditional[ri];z.n++;z.pos+=b;z.tSum+=T;z.t2+=T*T;
+                sumR+=R;sumT+=T;sumR2+=R*R;sumT2+=T*T;sumRT+=R*T;
+                points.push({R,T,u,b});
+              }
+              samples++;P0=dbl(P0);
+            }
+          }
+          const n=m0n,meanR=sumR/n,meanT=sumT/n;
+          const corr=(sumRT/n-meanR*meanT)/Math.sqrt((sumR2/n-meanR*meanR)*(sumT2/n-meanT*meanT));
+          let chi2=0,df=0;
+          for(let i=0;i<bins;i++)for(let j=0;j<bins;j++){
+            const expected=rHist[i]*tHist[j]/n;
+            if(expected>=5){chi2+=(joint[i][j]-expected)**2/expected;df++;}
+          }
+          df-=2*bins-1;
+          const survival=[];
+          for(let i=0;i<bins;i++){
+            const threshold=(i+0.5)/bins;
+            const expected=points.filter(z=>z.R>=i/bins&&z.R<(i+1)/bins).filter(z=>z.T>=z.R).length;
+            const actual=rConditional[i].pos;
+            survival.push({rBin:[i/bins,(i+1)/bins],n:rConditional[i].n,observedPositive:actual,observedRate:rConditional[i].n?actual/rConditional[i].n:null,meanT:rConditional[i].n?rConditional[i].tSum/rConditional[i].n:null});
+          }
+          const out={experiment:'EXP-201',samples,conditionalPopulation:'m=0 only',m0Count:n,positiveCount:positive,positiveRate:positive/n,identityFailures,branchCriterionFailures:branchFailures,Rmean:meanR,Tmean:meanT,correlationR_T:corr,jointHistogram:{bins,chiSquare:chi2,degreesOfFreedom:df,rMarginal:rHist,tMarginal:tHist},conditionalByR:survival,interpretation:'Descriptive finite-sample diagnostics only. Exact branch rule is b=1 iff m=0 and R<=T. The R/T histogram and correlation test whether conditional near-independence is plausible; trajectory dependence means chi-square is not an iid proof.'};
+          console.log(JSON.stringify(out,null,2));
+          fs.writeFileSync('exp201-conditional-threshold-independence.json',JSON.stringify(out,null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-201\n\n'+JSON.stringify(out,null,2)+'\n');
+          if(identityFailures||branchFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp201-conditional-threshold-independence
+          path: exp201-conditional-threshold-independence.json
