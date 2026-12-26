@@ -34,7 +34,7 @@ jobs:
           for(let oi=0;oi<32;oi++){
             let P=mul(seeds[oi],G),x=P.x;
             for(let i=0;i<2048;i++){
-              const x2=x*x%p,x3=x2*x%p,A=x**4n-56n*x,B=4n*(x3+7n);
+              const A=x**4n-56n*x,B=4n*(x**3n+7n);
               let q0;
               try{q0=mod(A*inv(p,B),B);}catch(e){inverseFailures++;x=nextX(x);continue;}
               const candidate=(A-p*q0)/B;
@@ -50,7 +50,7 @@ jobs:
               total++;x=nextX(x);
             }
           }
-          const result={experiment:'EXP-173',samples:total,branchZero,branchMinusOne,otherBranch,mismatch,inverseFailures,candidateOverPRange:[minCandidate,maxCandidate],q0OverBRange:[minQOverB,maxQOverB],witnesses,identity:'q0 = (A * p^{-1}) mod B; candidate = (A - p*q0)/B. If candidate is in [0,p), xNext=candidate; otherwise if candidate+p is in [0,p), xNext=candidate+p.',interpretation:'Tests whether the exact quotient representative is selected by only one branch bit (q=q0 or q0-B) over sampled valid ECC x-coordinates.'};
+          const result={experiment:'EXP-173',samples:total,branchZero,branchMinusOne,otherBranch,mismatch,inverseFailures,candidateOverPRange:[minCandidate,maxCandidate],q0OverBRange:[minQOverB,maxQOverB],witnesses,identity:'A=x^4-56x and raw B=4(x^3+7); q0=(A*p^{-1}) mod B; candidate=(A-p*q0)/B. Since q=q0 or q0-B, xNext is candidate or candidate+p.',interpretation:'Tests whether q is q0 or q0-B using the raw integer denominator B, over sampled valid ECC x-coordinates.'};
           fs.writeFileSync('exp173-modular-quotient-branch.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-173\n\n'+JSON.stringify(result,null,2)+'\n');
           if(mismatch||otherBranch||inverseFailures)process.exit(1);
           NODE
