@@ -1,0 +1,90 @@
+name: EXP-186 Short-window higher-order jet propagation
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp186-short-window-higher-order-jets.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Propagate exact finite-field Taylor jets along real doubling orbits
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n;
+          const mod=(a,m=p)=>((a%m)+m)%m;
+          function pow(a,e,m=p){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          const inv=(a,m=p)=>pow(a,m-2n,m);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function add(P,Q){
+            if(!P)return Q;if(!Q)return P;
+            if(P.x===Q.x&&mod(P.y+Q.y)===0n)return null;
+            let m;
+            if(P.x===Q.x&&P.y===Q.y)m=mod(3n*P.x*P.x*inv(2n*P.y));
+            else m=mod((Q.y-P.y)*inv(Q.x-P.x));
+            const x=mod(m*m-P.x-Q.x),y=mod(m*(P.x-x)-P.y);return{x,y};
+          }
+          function mul(k,P=G){let R=null;while(k){if(k&1n)R=add(R,P);P=add(P,P);k>>=1n;}return R;}
+          // Taylor coefficients of f(x+e)=A(x+e)/B(x+e), through e^3.
+          function localMapJet(x){
+            const X=[x,1n,0n,0n], X2=Array(4).fill(0n),X3=Array(4).fill(0n),X4=Array(4).fill(0n);
+            const mul=(a,b)=>{const z=Array(4).fill(0n);for(let i=0;i<4;i++)for(let j=0;i+j<4;j++)z[i+j]=mod(z[i+j]+a[i]*b[j]);return z;};
+            const addc=(a,b)=>a.map((v,i)=>mod(v+b[i]));
+            const scale=(a,c)=>a.map(v=>mod(v*c));
+            X2.splice(0,4,...mul(X,X));X3.splice(0,4,...mul(X2,X));X4.splice(0,4,...mul(X3,X));
+            const numerator=addc(X4,scale(X,-56n));
+            const denominator=scale(addc(X3,[7n,0n,0n,0n]),4n);
+            const q=Array(4).fill(0n);q[0]=inv(denominator[0]);
+            for(let k=1;k<4;k++){let s=0n;for(let i=1;i<=k;i++)s=mod(s+denominator[i]*q[k-i]);q[k]=mod(-s*q[0]);}
+            return mul(numerator,q);
+          }
+          function stepJet(jet,co){
+            const [a,b,c]=co.slice(1);
+            const [A,B,C]=jet;
+            return [mod(a*A),mod(a*B+b*A*A),mod(a*C+2n*b*A*B+c*A*A*A)];
+          }
+          const windows=[1,2,4,8,16,32,64,128];
+          const seeds=Array.from({length:32},(_,i)=>BigInt(2*i+1));
+          const rows=[];let failures=0,checks=0;
+          const summary={experiment:'EXP-186',fieldPrime:p.toString(),orbits:32,windowLengths:windows,jetOrder:3,rows:[]};
+          for(let oi=0;oi<seeds.length;oi++){
+            let P=mul(seeds[oi]);let jet=[1n,0n,0n];
+            const track=[];
+            for(let t=1;t<=128;t++){
+              const co=localMapJet(P.x);
+              const expectedX=mod(co[0]);
+              const Q=add(P,P);
+              if(!Q||Q.x!==expectedX){failures++;break;}
+              jet=stepJet(jet,co);P=Q;
+              if(windows.includes(t)){
+                // Relative second/third coefficients are invariant under multiplying the entire jet by its linear term.
+                const Ainv=inv(jet[0]);
+                track.push({t,linear:jet[0],beta:mod(jet[1]*Ainv),gamma:mod(jet[2]*Ainv)});
+                checks++;
+              }
+            }
+            rows.push({seed:seeds[oi].toString(),samples:track});
+          }
+          for(const t of windows){
+            const vals=rows.map(r=>r.samples.find(s=>s.t===t)).filter(Boolean);
+            const uniqueBeta=new Set(vals.map(v=>v.beta)).size;
+            const uniqueGamma=new Set(vals.map(v=>v.gamma)).size;
+            summary.rows.push({window:t,orbits:vals.length,uniqueNormalizedSecondOrder:uniqueBeta,uniqueNormalizedThirdOrder:uniqueGamma,
+              betaExamples:vals.slice(0,4).map(v=>v.beta),gammaExamples:vals.slice(0,4).map(v=>v.gamma)});
+          }
+          summary.checks={realDoublingTransitions:32*128,jetSnapshots:checks,failures};
+          summary.conclusion='Exact third-order Taylor jets were propagated in F_p along 32 real secp256k1 doubling orbits for windows up to 128 steps. The normalized higher-order coefficients are compared across orbit starts. This is a finite-window experiment only; it does not compute the infeasibly long full-period higher derivatives.';
+          if(failures)throw new Error('Exact orbit/jet consistency failure: '+failures);
+          fs.writeFileSync('exp186-higher-order-jets.json',JSON.stringify(summary,null,2)+'\n');
+          console.log(JSON.stringify(summary,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-186\n\n'+JSON.stringify(summary,null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp186-higher-order-jets
+          path: exp186-higher-order-jets.json
