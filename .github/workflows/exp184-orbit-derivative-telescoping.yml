@@ -1,0 +1,63 @@
+name: EXP-184 Derivative telescoping along doubling orbits
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp184-orbit-derivative-telescoping.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify derivative multiplier telescoping
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse absent');return mod(x,m);}
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const out={experiment:'EXP-184',samples:0,failures:0,depths:{},checks:{singleStepDerivativeIdentity:0,chainProductTelescopes:0,fullPeriodScalarIdentity:0},rOrderCheck:pow(2n,r,n)===1n,fullPeriodMultiplier:pow(2n,r,p).toString()};
+          for(let t=1;t<=16;t++)out.depths[t]=0;
+          for(const seed of seeds){
+            let P=mul(seed,G);
+            for(let i=0;i<128;i++){
+              const y0=P.y;let Q=P,product=1n;
+              for(let t=1;t<=16;t++){
+                const x=Q.x,y=Q.y,C=mod(x*x%p*x+7n,p),D=mod(x**6n+140n*x**3n-392n,p);
+                const deriv=mod(D*inv(4n*C%p*C%p,p),p);
+                const Qnext=add(Q,Q);
+                const viaY=mod(2n*Qnext.y*inv(y,p),p);
+                if(deriv!==viaY)out.failures++;
+                out.checks.singleStepDerivativeIdentity++;
+                product=product*deriv%p;
+                const telescoped=mod(pow(2n,BigInt(t),p)*Qnext.y*inv(y0,p),p);
+                if(product!==telescoped)out.failures++;
+                out.checks.chainProductTelescopes++;
+                out.depths[t]++;out.samples++;
+                Q=Qnext;
+              }
+              P=add(P,P);
+            }
+          }
+          if(!out.rOrderCheck)out.failures++;
+          out.checks.fullPeriodScalarIdentity=1;
+          out.fullPeriodInterpretation='Because r=ord_n(2), [2^r]P=P for every point in the prime-order subgroup. The chain rule and f\'(x_i)=2*y_(i+1)/y_i telescope to (f^r)\'(x)=2^r mod p at every nonzero subgroup x-coordinate. This is a local multiplier on the finite orbit, not a claim that f^r is the identity rational function on P^1.';
+          fs.writeFileSync('exp184-orbit-derivative-telescoping.json',JSON.stringify(out,null,2)+'\\n');
+          console.log(JSON.stringify(out,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-184\\n\\n'+JSON.stringify(out,null,2)+'\\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp184-orbit-derivative-telescoping
+          path: exp184-orbit-derivative-telescoping.json
