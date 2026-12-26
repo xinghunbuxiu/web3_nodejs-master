@@ -1,0 +1,46 @@
+name: EXP-194 Nonlinear modular phase dependence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/exp194-phase-mutual-information.yml'
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test nonlinear phase dependence against permutation baseline
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const fp=a=>mod(a,p);
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const m=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(m*m-2n*P.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let m;if(P.x===Q.x&&P.y===Q.y)m=fp(3n*P.x*P.x*inv(2n*P.y,p));else m=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(m*m-P.x-Q.x);return{x,y:fp(m*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,P=G;while(k){if(k&1n)R=add(R,P);P=dbl(P);k>>=1n;}return R;}
+          const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n];
+          const L=4096,K=16,N=seeds.length*(L-1),xs=[],ys=[],bs=[];
+          let exactFailures=0;
+          for(const seed of seeds){let P=scalar(seed);const ss=[],bb=[];
+            for(let i=0;i<L;i++){const x=P.x,A=x**4n-56n*x,B=4n*(x**3n+7n),q0=mod(A*inv(p,B),B),x0=(A-p*q0)/B,b=x0>=0n?1:0,xNext=dbl(P).x;if((b?x0:x0+p)!==xNext)exactFailures++;ss.push(Number(q0)/Number(B));bb.push(b);P=dbl(P);}
+            for(let i=0;i<L-1;i++){xs.push(Math.min(K-1,Math.floor(ss[i]*K)));ys.push(Math.min(K-1,Math.floor(ss[i+1]*K)));bs.push(bb[i]);}
+          }
+          function mi(a,b,k){const joint=Array.from({length:k},()=>Array(k).fill(0)),ha=Array(k).fill(0),hb=Array(k).fill(0);for(let i=0;i<a.length;i++){joint[a[i]][b[i]]++;ha[a[i]]++;hb[b[i]]++;}let z=0;for(let i=0;i<k;i++)for(let j=0;j<k;j++){const c=joint[i][j];if(c)z+=(c/a.length)*Math.log2((c*a.length)/(ha[i]*hb[j]));}return z;}
+          function entropy(a,k){const h=Array(k).fill(0);for(const x of a)h[x]++;let z=0;for(const c of h)if(c) {const q=c/a.length;z-=q*Math.log2(q);}return z;}
+          const observedMI=mi(xs,ys,K),hX=entropy(xs,K),hY=entropy(ys,K);
+          let seed=0x192194,perm=ys.slice(),nullMI=[];
+          for(let r=0;r<100;r++){perm=ys.slice();let state=(seed+r*0x9e3779b9)>>>0;for(let i=perm.length-1;i>0;i--){state=(Math.imul(state,1664525)+1013904223)>>>0;const j=state%(i+1);[perm[i],perm[j]]=[perm[j],perm[i]];}nullMI.push(mi(xs,perm,K));}
+          nullMI.sort((a,b)=>a-b);
+          const branchRate=bs.reduce((a,b)=>a+b,0)/bs.length;
+          const branchJoint=Array.from({length:2},()=>[0,0]);for(let i=0;i<xs.length;i++)branchJoint[bs[i]][ys[i]>=K/2?1:0]++;
+          const summary={experiment:'EXP-194',samples:N,orbitClasses:seeds.length,pointsPerOrbit:L,exactReconstructionFailures:exactFailures,bins:K,phaseEntropyCurrentBits:hX,phaseEntropyNextBits:hY,observedLag1MutualInformationBits:observedMI,permutationNullMI:{median:nullMI[49],p95:nullMI[94],max:nullMI[99],repetitions:100},branchQ0Rate:branchRate,branchVsNextPhaseHalf:branchJoint,interpretation:'Quantized finite-sample dependence diagnostic. Permutation baseline controls finite-sample MI bias but does not prove independence.'};
+          fs.writeFileSync('exp194-phase-mutual-information.json',JSON.stringify(summary,null,2)+'\n');console.log(JSON.stringify(summary,null,2));fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-194\n\n'+JSON.stringify(summary,null,2)+'\n');if(exactFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp194-phase-mutual-information
+          path: exp194-phase-mutual-information.json
