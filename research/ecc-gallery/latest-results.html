@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECC Research · 最新实验结果</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--line:#25334d;--muted:#93a4bd;--text:#e8eef8;--blue:#70a7ff;--orange:#ffb66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1180px;margin:auto;padding:32px 22px 64px}a{color:#9dc2ff}.back{display:inline-block;margin-bottom:20px}.eyebrow{color:var(--blue);letter-spacing:.14em;font-size:11px;text-transform:uppercase}h1{font-size:30px;margin:5px 0 8px}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.metric{background:#0c1425;border:1px solid var(--line);border-radius:10px;padding:14px}.metric b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted)}.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:11px;color:#bdd2f1;margin-right:5px}.chart{width:100%;height:auto;display:block;background:#0b1425;border:1px solid var(--line);border-radius:10px}.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}.heat{display:grid;grid-template-columns:repeat(4,minmax(90px,1fr));gap:8px}.cell{border-radius:9px;padding:12px 8px;text-align:center;border:1px solid #ffffff20}.cell b{font-size:17px;display:block}.cell small{font-size:11px;opacity:.85}.callout{border-left:3px solid var(--orange);background:#1c1b21;padding:12px 15px;border-radius:0 8px 8px 0}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.links a{border:1px solid #365783;border-radius:8px;padding:7px 11px;text-decoration:none}.formula{font:15px ui-monospace,SFMono-Regular,monospace;background:#0a1424;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto}.foot{color:#71839f;font-size:11px;margin-top:32px;border-top:1px solid var(--line);padding-top:15px}@media(max-width:620px){.wrap{padding:22px 14px}.panel{padding:16px}h1{font-size:25px}.heat{gap:5px}.cell{padding:9px 4px}}
+</style></head><body><main class="wrap">
+<a class="back" href="./">← 返回 ECC Research Lab</a>
+<div class="eyebrow">Research workspace / live findings</div><h1>最新实验结果</h1><p class="muted">截至 2026-12-26 · EXP-203 / EXP-204 · 真实 secp256k1 倍点轨道 · 32 条轨道分别取样</p>
+<section class="panel"><h2>当前进度</h2><div class="metrics">
+<div class="metric"><b>524,288</b><span>每项实验总样本数</span></div><div class="metric"><b>32</b><span>独立起始轨道</span></div><div class="metric"><b>0</b><span>精确恒等式校验失败</span></div><div class="metric"><b>16</b><span>EXP-204 位数转移类别</span></div></div>
+<p class="muted">实验自动计算已完成。此页把 Actions 的结果摘要转为可直接查看的图表和矩阵；完整逐轨道 JSON 仍保留在各次 Actions Artifact 中。</p></section>
+<section class="panel"><span class="tag">EXP-203</span><span class="tag">时间序列</span><h2>筛选子序列的相关结构</h2>
+<p>对每条轨道取 16,384 个连续倍点。完整序列的归一化横坐标 U 的一阶相关中位数接近 0；筛选条件 m=0 后，T 的一阶相关中位数约为 −0.231。</p>
+<div class="metrics"><div class="metric"><b>−0.2310</b><span>筛选后 T 的 lag-1 相关中位数</span></div><div class="metric"><b>−0.0103</b><span>筛选后 R 的 lag-1 相关中位数</span></div><div class="metric"><b>+0.0011</b><span>完整 U 的 lag-1 相关中位数</span></div><div class="metric"><b>0</b><span>恒等式数值检查失败</span></div></div>
+<div class="legend"><span><i class="swatch" style="background:#ffb66d"></i>筛选 T</span><span><i class="swatch" style="background:#70a7ff"></i>筛选 R</span><span><i class="swatch" style="background:#8bd5a8"></i>完整 U</span></div>
+<svg id="lagChart" class="chart" viewBox="0 0 900 330" role="img" aria-label="EXP-203 lag 1 to 16 autocorrelation"></svg>
+<div class="tablewrap"><table><thead><tr><th>Lag</th><th>筛选 T 中位数</th><th>筛选 R 中位数</th><th>完整 U 中位数</th></tr></thead><tbody id="lagRows"></tbody></table></div>
+<div class="callout"><b>解释：</b>明显的负相关出现在 m=0 筛选后的 T 子序列，而不是完整 U 序列。这表明筛选机制改变了时间邻接关系；不能把它直接解释成原始 ECC 轨道具有同样的负相关，也不能据此声称存在可预测下一坐标的公式。</div>
+<div class="links"><a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51959974835">EXP-203 Actions 日志与 JSON Artifact ↗</a></div></section>
+<section class="panel"><span class="tag">EXP-204</span><span class="tag">分层条件相关</span><h2>mᵢ → mᵢ₊₁ 条件下的坐标相关矩阵</h2>
+<p>按相邻两个点的商位数类别 mᵢ、mᵢ₊₁ 分组，计算归一化横坐标 Uᵢ 与 Uᵢ₊₁ 的 Pearson 相关。每格约 3.2 万～3.3 万对。</p>
+<div class="heat" id="heat"></div>
+<p class="muted">行表示当前点 mᵢ，列表示下一点 mᵢ₊₁。格内显示相关系数与样本数。</p>
+<div class="callout"><b>新现象：</b>mᵢ=0 的四组相关约 −0.51；mᵢ=1、2、3 的十二组相关约 +0.70。符号差异横跨所有下一位类别，值得作为下一轮核心验证对象。但这是按 mᵢ 条件分层后的统计相关，不是单步精确递推公式；必须继续检查它是否跨轨道、跨相位稳定，以及能否被已有代数恒等式解释。</div>
+<div class="links"><a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/51960267821">EXP-204 Actions 日志与 JSON Artifact ↗</a></div></section>
+<section class="panel"><h2>目前已经得到的精确关系</h2><div class="formula">q₀ = mC + r,　C = x³ + 7,　0 ≤ r &lt; C</div>
+<div class="formula">T = A / (pC),　A = x⁴ − 56x</div>
+<div class="formula">b = 1 ⇔ m = 0 且 pr ≤ A</div>
+<p class="muted">分支条件来自严格整数恒等式；统计相关则是有限样本现象，两者不能混为一谈。</p></section>
+<section class="panel"><h2>下一步验证重点</h2><ol><li>把 EXP-204 的相关矩阵按 32 条轨道分别拆开，检查 −0.51 / +0.70 是否每条轨道都出现。</li><li>对每个 m 类别，按实际相位和连续时间位置做 holdout，而不是随机拆分样本。</li><li>检验相关是否由 U 的区间分布、m 的筛选机制或倍点映射的代数项直接解释。</li><li>只有通过跨轨道 holdout，才进入构造可计算的下一点公式这一步。</li></ol></section>
+<footer class="foot">ECC Research Lab · secp256k1 数学结构研究 · 统计结论仅描述实验样本，不表示私钥恢复能力。</footer>
+</main>
+<script>
+const lagData=[[-0.2309815182,-0.0102565497,0.0010978354],[0.0537609749,0.0018601988,0.0005446149],[-0.0036563788,0.0005119685,-0.0007503516],[-0.0022777094,0.0000159095,0.0007517787],[0.0046491159,0.0043321621,-0.0042989855],[0.0014054989,0.0018987484,-0.0019693858],[-0.000968454,-0.0024924568,-0.0005655568],[0.0022185563,0.0012309845,0.0010140763],[0.0011894931,0.0006449394,0.0020282859],[-0.0004910849,-0.0027123329,-0.000258959],[0.0020452785,0.0001233935,-0.0006436887],[0.0036130514,0.0095966942,-0.0003390535],[0.0016685725,-0.0005708355,-0.0010136323],[-0.0014302703,0.0064064479,0.0007460038],[-0.0010491401,-0.001946524,-0.0028032213],[-0.0012261468,0.0001736994,0.0005093815]];
+const svg=document.getElementById('lagChart'),W=900,H=330,L=58,R=22,T=22,B=42,x=i=>L+i*(W-L-R)/15,y=v=>T+(0.35-v)*(H-T-B)/0.7;
+let s='';for(let k=-0.3;k<=0.3001;k+=0.1){const yy=y(k);s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#25334d"/><text x="8" y="${yy+4}" fill="#93a4bd" font-size="11">${k.toFixed(1)}</text>`;}
+s+=`<line x1="${L}" y1="${y(0)}" x2="${W-R}" y2="${y(0)}" stroke="#8a9bb2" stroke-dasharray="5 4"/>`;
+const colors=['#ffb66d','#70a7ff','#8bd5a8'];for(let j=0;j<3;j++){const pts=lagData.map((d,i)=>x(i)+','+y(d[j])).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="${colors[j]}" stroke-width="2.5"/>`;lagData.forEach((d,i)=>s+=`<circle cx="${x(i)}" cy="${y(d[j])}" r="3.5" fill="${colors[j]}"/>`);}
+for(let i=0;i<16;i++)s+=`<text x="${x(i)}" y="${H-13}" fill="#93a4bd" font-size="11" text-anchor="middle">${i+1}</text>`;
+s+=`<text x="${W/2}" y="${H-2}" fill="#93a4bd" font-size="11" text-anchor="middle">Lag（筛选序列步数）</text>`;svg.innerHTML=s;
+document.getElementById('lagRows').innerHTML=lagData.map((d,i)=>`<tr><td>${i+1}</td><td>${d[0].toFixed(5)}</td><td>${d[1].toFixed(5)}</td><td>${d[2].toFixed(5)}</td></tr>`).join('');
+const matrix=[[{"count":32552,"corr":-0.5123903293},{"count":32466,"corr":-0.5116971136},{"count":32838,"corr":-0.5161869706},{"count":32825,"corr":-0.5087099341}],[{"count":32651,"corr":0.7026095022},{"count":32739,"corr":0.705814045},{"count":32942,"corr":0.7039857466},{"count":32583,"corr":0.7101649567}],[{"count":32540,"corr":0.7048780585},{"count":33170,"corr":0.7073413694},{"count":32949,"corr":0.705430274},{"count":32763,"corr":0.7074600693}],[{"count":32937,"corr":0.7067995598},{"count":32543,"corr":0.7054768982},{"count":32694,"corr":0.7060937305},{"count":33064,"corr":0.7030173862}]];
+const heat=document.getElementById('heat');matrix.forEach((row,i)=>row.forEach((v,j)=>{const t=Math.max(0,Math.min(1,(v.corr+0.6)/1.4));const c=v.corr<0?'rgba(255,142,104,'+(0.18+0.65*(1-t))+')':'rgba(91,164,255,'+(0.18+0.65*t)+')';const el=document.createElement('div');el.className='cell';el.style.background=c;el.innerHTML=`<small>m ${i} → ${j}</small><b>${v.corr>=0?'+':''}${v.corr.toFixed(3)}</b><small>n = ${v.count.toLocaleString('en-US')}</small>`;heat.appendChild(el);}));
+</script></body></html>
