@@ -24,7 +24,7 @@ jobs:
           function fit(arr){const n=arr.length,mx=arr.reduce((s,z)=>s+z.x,0)/n,my=arr.reduce((s,z)=>s+z.y,0)/n;let cov=0,vx=0,vy=0;for(const z of arr){cov+=(z.x-mx)*(z.y-my);vx+=(z.x-mx)**2;vy+=(z.y-my)**2;}const a=cov/vx,b=my-a*mx;return{a,b,corr:cov/Math.sqrt(vx*vy),n};}
           function score(f,arr){const mean=arr.reduce((s,z)=>s+z.y,0)/arr.length;let sse=0,sst=0;for(const z of arr){sse+=(z.y-(f.a*z.x+f.b))**2;sst+=(z.y-mean)**2;}return 1-sse/sst;}
           const seeds=[1n,3n,5n,7n,9n,11n,15n,17n,19n,21n,23n,25n,29n,33n,43n,45n,47n,49n,51n,53n,69n,87n,97n,103n,107n,113n,125n,127n,153n,227n,235n,263n],L=16384,split=8192;
-          const groups=Array.from({length:4},()=>({train:[],test:[]})),orbits=[];let exactFailures=0;
+          const groups=Array.from({length:5},()=>({train:[],test:[]})),orbits=[];let exactFailures=0;
           for(let oi=0;oi<seeds.length;oi++){let P0=scalar(seeds[oi]);const rows=[];
             for(let i=0;i<L;i++){const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,B=4n*C,q0=mod(A*inv(p,B),B),m=Number(q0/C),u=Number(x)/Number(p);
               const r=mod(-63n*x*inv(p,C),C),b=(m===0&&p*r<=A)?1:0,x0=(A-p*q0)/B;
