@@ -1,0 +1,62 @@
+name: EXP-180 Homogeneous projective x-coordinate map
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - ".github/workflows/exp180-homogeneous-projective-x-map.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify inversion-free homogeneous recurrence
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,n=BigInt('0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141');
+          const G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          const mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('inverse absent');return mod(x,m);}
+          function pow(a,e,m){let z=1n;a=mod(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&mod(P.y+Q.y,p)===0n)return null;const s=P.x===Q.x?mod(3n*P.x*P.x*inv(2n*P.y,p),p):mod((Q.y-P.y)*inv(Q.x-P.x,p),p);const x=mod(s*s-P.x-Q.x,p);return{x,y:mod(s*(P.x-x)-P.y,p)};}
+          function mul(k,P){let z=null,b=P;while(k){if(k&1n)z=add(z,b);b=add(b,b);k>>=1n;}return z;}
+          function projectiveStep(X,Z){
+            const Z2=Z*Z%p,Z3=Z2*Z%p,X2=X*X%p,X3=X2*X%p,X4=X2*X2%p;
+            return {X:mod(X4-56n*X*Z3,p),Z:mod(4n*Z*(X3+7n*Z3),p)};
+          }
+          const r=BigInt('1809251394333065553493296640760748560200586941860545380978205674086221273349'),seeds=[],seen=new Set();
+          for(let k=1n;k<=4096n&&seeds.length<32;k++){const h=pow(k,2n*r,n).toString(16);if(!seen.has(h)){seen.add(h);seeds.push(k);}}
+          const out={experiment:'EXP-180',samples:0,failures:0,checks:{projectiveAffineMatch:0,denominatorNonzero:0,homogeneousScaleInvariant:0,projectivePairNonzero:0},zeroDenominators:0,zeroPairs:0,recurrence:'X_next = X^4 - 56 X Z^3; Z_next = 4 Z (X^3 + 7 Z^3), all modulo p; x = X/Z.'};
+          for(const seed of seeds){
+            const start=mul(seed,G);
+            let X=start.x,Z=1n;
+            for(let i=0;i<2048;i++){
+              if(Z===0n){out.zeroDenominators++;out.failures++;break;}
+              const x=mod(X*inv(Z,p),p);
+              const C=mod(x*x%p*x+7n,p),A=mod(x*x%p*x%p*x-56n*x,p);
+              const direct=mod(A*inv(4n*C,p),p);
+              const next=projectiveStep(X,Z),scaled=projectiveStep(mod(17n*X,p),mod(17n*Z,p));
+              if(next.Z===0n)out.zeroDenominators++;
+              else if(mod(next.X*inv(next.Z,p),p)!==direct)out.failures++;
+              out.checks.projectiveAffineMatch++;
+              if(next.Z!==0n)out.checks.denominatorNonzero++;
+              if(next.Z!==0n&&scaled.Z!==0n&&mod(scaled.X*inv(scaled.Z,p),p)===mod(next.X*inv(next.Z,p),p))out.checks.homogeneousScaleInvariant++;
+              else out.failures++;
+              if(next.X!==0n||next.Z!==0n)out.checks.projectivePairNonzero++;else{out.zeroPairs++;out.failures++;}
+              X=next.X;Z=next.Z;out.samples++;
+            }
+          }
+          out.interpretation='The rational x-doubling map is represented exactly on P^1(F_p) by a homogeneous degree-4 polynomial pair. The recurrence itself uses only modular multiplication/addition/reduction; inversion is needed only when converting the projective pair back to affine x for display or comparison. This is a representation change, not a new real-plane curve and not a scalar/private-key recovery method.';
+          fs.writeFileSync('exp180-homogeneous-projective-x-map.json',JSON.stringify(out,null,2)+'\\n');
+          console.log(JSON.stringify(out,null,2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-180\\n\\n'+JSON.stringify(out,null,2)+'\\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp180-homogeneous-projective-x-map
+          path: exp180-homogeneous-projective-x-map.json
