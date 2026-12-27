@@ -88,7 +88,7 @@ result={
  "normal":{"train_combined":stats([x["train"]["combined"] for x in main]),"test_combined":stats([x["test"]["combined"] for x in main]),"test_ratio":stats([x["test"]["ratio"] for x in main]),"test_turn":stats([x["test"]["turn"] for x in main])},
  "shuffled_point_order":{"train_combined":stats([x["train"]["combined"] for x in shuffled]),"test_combined":stats([x["test"]["combined"] for x in shuffled]),"test_ratio":stats([x["test"]["ratio"] for x in shuffled]),"test_turn":stats([x["test"]["turn"] for x in shuffled])},
  "first_candidate":{"test_combined":stats([x["combined"] for x in first]),"test_ratio":stats([x["ratio"] for x in first]),"test_turn":stats([x["turn"] for x in first])},
- "matched_pairs":pairs}
+ "matched_pairs":pairs,"paired_comparison":{"normal_holdout_better_than_shuffled_count":sum(1 for x,y in zip(main,shuffled) if x["test"]["combined"]<y["test"]["combined"]),"anchor_count":len(pairs),"normal_holdout_better_than_shuffled_fraction":sum(1 for x,y in zip(main,shuffled) if x["test"]["combined"]<y["test"]["combined"])/len(pairs)}}
 out=ROOT/"data"/"exp-234-intrinsic-geometry-recurrence.json"
 out.write_text(json.dumps(result,indent=2)+"\n")
 print(json.dumps({k:v for k,v in result.items() if k!="matched_pairs"},indent=2))
