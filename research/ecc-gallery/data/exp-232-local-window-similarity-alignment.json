@@ -1,0 +1,4535 @@
+{
+  "schema": "ecc-exp232-local-window-similarity-alignment/v1",
+  "experiment": "EXP-232",
+  "source_schema": "ecc-exp144-cycle-window-visualization/v1",
+  "curve": "secp256k1: y^2=x^3+7 mod p",
+  "trajectory_definition": "P_i=(u_i,u_{i+1}), u_i=x_i/(p-1)",
+  "scope": {
+    "trajectory_count": 32,
+    "coordinates_per_window": 64,
+    "ordered_2d_points_per_window": 63,
+    "pair_count": 496,
+    "fit_points_per_pair": 32,
+    "held_out_points_per_pair": 31,
+    "warning": "Finite 64-coordinate local windows, not complete order-r cycles."
+  },
+  "method": {
+    "transform": "2D translation + rotation + one uniform scale (orientation preserving)",
+    "fit": "first 32 ordered points",
+    "evaluation": "remaining 31 ordered points, never used in fit",
+    "controls": [
+      "untransformed corresponding-point holdout",
+      "reverse source time order, then fit on first 32",
+      "deterministically shuffled target point correspondence, then fit on first 32"
+    ],
+    "shuffle_seed": "232000 + cycle_a_zero_based*1009 + cycle_b_zero_based*9176"
+  },
+  "summary": {
+    "direct_holdout_rmse": {
+      "min": 0.39995701515515986,
+      "p10": 0.5008150449895525,
+      "median": 0.5713550321496446,
+      "p90": 0.6393056212142968,
+      "max": 0.7171877672049352,
+      "mean": 0.5688367120689575
+    },
+    "similarity_forward_holdout_rmse": {
+      "min": 0.3294967754768636,
+      "p10": 0.3656882713257922,
+      "median": 0.4165464222881181,
+      "p90": 0.4530514471021728,
+      "max": 0.5568778489408186,
+      "mean": 0.4137645148796895
+    },
+    "similarity_time_reversed_holdout_rmse": {
+      "min": 0.3319911564155836,
+      "p10": 0.36240868440151686,
+      "median": 0.41218615153526156,
+      "p90": 0.44554167149550494,
+      "max": 0.49196660583129553,
+      "mean": 0.40785226734549346
+    },
+    "similarity_shuffled_correspondence_holdout_rmse": {
+      "min": 0.30664208804947507,
+      "p10": 0.36925420040337786,
+      "median": 0.4128250754964329,
+      "p90": 0.4494888787695058,
+      "max": 0.4940311399293295,
+      "mean": 0.4114602113720619
+    },
+    "fitted_scale": {
+      "min": 0.007740854651459142,
+      "p10": 0.06618576275313698,
+      "median": 0.18217274980710652,
+      "p90": 0.3264677102505109,
+      "max": 0.5951761054343333,
+      "mean": 0.19065031374396907
+    }
+  },
+  "pairs": [
+    {
+      "cycle_a": 1,
+      "cycle_b": 2,
+      "direct_holdout_rmse": 0.5976638457338189,
+      "similarity_forward_holdout_rmse": 0.39926434990179255,
+      "similarity_time_reversed_holdout_rmse": 0.39352915605573446,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40086434311218355,
+      "fitted_scale": 0.06894641780591834
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 3,
+      "direct_holdout_rmse": 0.6561256627291918,
+      "similarity_forward_holdout_rmse": 0.394934147679467,
+      "similarity_time_reversed_holdout_rmse": 0.38231555597521005,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42131566686659855,
+      "fitted_scale": 0.10169790409009845
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 4,
+      "direct_holdout_rmse": 0.632472176867301,
+      "similarity_forward_holdout_rmse": 0.43754670741563456,
+      "similarity_time_reversed_holdout_rmse": 0.42577296906745227,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4473210538550802,
+      "fitted_scale": 0.27491236643492706
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 5,
+      "direct_holdout_rmse": 0.6210553458963189,
+      "similarity_forward_holdout_rmse": 0.48923257223874983,
+      "similarity_time_reversed_holdout_rmse": 0.4475424240007597,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.459511219713585,
+      "fitted_scale": 0.3146976773626655
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 6,
+      "direct_holdout_rmse": 0.6090585984763097,
+      "similarity_forward_holdout_rmse": 0.416882670597817,
+      "similarity_time_reversed_holdout_rmse": 0.4437893284543884,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4222278339186998,
+      "fitted_scale": 0.1079166629407654
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 7,
+      "direct_holdout_rmse": 0.687294358005471,
+      "similarity_forward_holdout_rmse": 0.39904214106364216,
+      "similarity_time_reversed_holdout_rmse": 0.40584577310077546,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44989269264919063,
+      "fitted_scale": 0.20097992806317727
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 8,
+      "direct_holdout_rmse": 0.6226784960862067,
+      "similarity_forward_holdout_rmse": 0.4101091824374994,
+      "similarity_time_reversed_holdout_rmse": 0.3945118037353708,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43708223224033166,
+      "fitted_scale": 0.2927963296482417
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.6153867497484236,
+      "similarity_forward_holdout_rmse": 0.4513896783415858,
+      "similarity_time_reversed_holdout_rmse": 0.4502378232735719,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4599623324259987,
+      "fitted_scale": 0.1933933294429798
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.6608204317944599,
+      "similarity_forward_holdout_rmse": 0.3491776110401041,
+      "similarity_time_reversed_holdout_rmse": 0.3492555104312121,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4226730195187659,
+      "fitted_scale": 0.03927373941714808
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.6954266113236032,
+      "similarity_forward_holdout_rmse": 0.44668622358356175,
+      "similarity_time_reversed_holdout_rmse": 0.41244221417955107,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40609391342171053,
+      "fitted_scale": 0.23307191377681888
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.7171877672049352,
+      "similarity_forward_holdout_rmse": 0.44042774868151385,
+      "similarity_time_reversed_holdout_rmse": 0.43569158736682584,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4291252157371832,
+      "fitted_scale": 0.06587424007972269
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.6209659207124538,
+      "similarity_forward_holdout_rmse": 0.4066473562500522,
+      "similarity_time_reversed_holdout_rmse": 0.40067862351036393,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3814558790034826,
+      "fitted_scale": 0.1540249060103771
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.6592136863818308,
+      "similarity_forward_holdout_rmse": 0.42785674114594646,
+      "similarity_time_reversed_holdout_rmse": 0.42126296275545577,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41805694108951896,
+      "fitted_scale": 0.1269143254445721
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.6131039949260153,
+      "similarity_forward_holdout_rmse": 0.4092517317837648,
+      "similarity_time_reversed_holdout_rmse": 0.40612794685058995,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43507989049949725,
+      "fitted_scale": 0.13674004445392882
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.6087791355497205,
+      "similarity_forward_holdout_rmse": 0.44914327853541713,
+      "similarity_time_reversed_holdout_rmse": 0.4593727890529508,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4675596754425721,
+      "fitted_scale": 0.1970422865664691
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.6025378940929733,
+      "similarity_forward_holdout_rmse": 0.4185418458375975,
+      "similarity_time_reversed_holdout_rmse": 0.37131262643663127,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.378688334547511,
+      "fitted_scale": 0.3379975702473988
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.6925102430521235,
+      "similarity_forward_holdout_rmse": 0.3678091727478069,
+      "similarity_time_reversed_holdout_rmse": 0.37825296134836206,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43656748543106194,
+      "fitted_scale": 0.053902437868037265
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.6609833964015471,
+      "similarity_forward_holdout_rmse": 0.4371514332863973,
+      "similarity_time_reversed_holdout_rmse": 0.4339778673447756,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4044473010229195,
+      "fitted_scale": 0.20314337540031646
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5290713343870799,
+      "similarity_forward_holdout_rmse": 0.41031367958162457,
+      "similarity_time_reversed_holdout_rmse": 0.4368427123112243,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4747353677113508,
+      "fitted_scale": 0.13312156973032568
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.6300213136205789,
+      "similarity_forward_holdout_rmse": 0.36295749202748057,
+      "similarity_time_reversed_holdout_rmse": 0.3656901822166987,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39323811307186946,
+      "fitted_scale": 0.08132013861069204
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5040552032189106,
+      "similarity_forward_holdout_rmse": 0.41421013309214433,
+      "similarity_time_reversed_holdout_rmse": 0.4092751812611925,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4055862697388664,
+      "fitted_scale": 0.1012376116612251
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.6360332155975893,
+      "similarity_forward_holdout_rmse": 0.34160304904423733,
+      "similarity_time_reversed_holdout_rmse": 0.34948902407945037,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3752536255904067,
+      "fitted_scale": 0.12303227577980595
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5511717175376625,
+      "similarity_forward_holdout_rmse": 0.5568778489408186,
+      "similarity_time_reversed_holdout_rmse": 0.4379110045087382,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4094269301917135,
+      "fitted_scale": 0.4916723504717142
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.4974249073863401,
+      "similarity_forward_holdout_rmse": 0.38324656104623994,
+      "similarity_time_reversed_holdout_rmse": 0.3931732256535742,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4457391194913761,
+      "fitted_scale": 0.33581517119501925
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.7129060338909136,
+      "similarity_forward_holdout_rmse": 0.4336616536740081,
+      "similarity_time_reversed_holdout_rmse": 0.4448459123475657,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4133352420083868,
+      "fitted_scale": 0.1296132534249946
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.655828643681576,
+      "similarity_forward_holdout_rmse": 0.45936220264076394,
+      "similarity_time_reversed_holdout_rmse": 0.4406845153989083,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.48562890287143107,
+      "fitted_scale": 0.28963394366637923
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5320680059962554,
+      "similarity_forward_holdout_rmse": 0.4324955521069103,
+      "similarity_time_reversed_holdout_rmse": 0.4187419224014687,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43170513184056897,
+      "fitted_scale": 0.04726220481012467
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.6013404110789268,
+      "similarity_forward_holdout_rmse": 0.417316985431329,
+      "similarity_time_reversed_holdout_rmse": 0.4123287006932628,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.430051100063848,
+      "fitted_scale": 0.18045111978364428
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6114470488081918,
+      "similarity_forward_holdout_rmse": 0.42075473443731004,
+      "similarity_time_reversed_holdout_rmse": 0.4099252744157487,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4187984670378511,
+      "fitted_scale": 0.2184848605860262
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.6082189099233529,
+      "similarity_forward_holdout_rmse": 0.3676708357393981,
+      "similarity_time_reversed_holdout_rmse": 0.3620661589330841,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38289210118282124,
+      "fitted_scale": 0.14855219399686476
+    },
+    {
+      "cycle_a": 1,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5911328814954715,
+      "similarity_forward_holdout_rmse": 0.3720673506296633,
+      "similarity_time_reversed_holdout_rmse": 0.36367617797730434,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36999304610637346,
+      "fitted_scale": 0.14783386893902375
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 3,
+      "direct_holdout_rmse": 0.5248179618457294,
+      "similarity_forward_holdout_rmse": 0.38558335867955823,
+      "similarity_time_reversed_holdout_rmse": 0.40938159820467557,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4166397186770411,
+      "fitted_scale": 0.1964302941937073
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 4,
+      "direct_holdout_rmse": 0.6116792797956974,
+      "similarity_forward_holdout_rmse": 0.4083898573638756,
+      "similarity_time_reversed_holdout_rmse": 0.4135703592654711,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43115845310538053,
+      "fitted_scale": 0.05995112814585458
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 5,
+      "direct_holdout_rmse": 0.5882454332092163,
+      "similarity_forward_holdout_rmse": 0.45147764356077696,
+      "similarity_time_reversed_holdout_rmse": 0.4416258852698353,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4462211941856303,
+      "fitted_scale": 0.1421955796760732
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 6,
+      "direct_holdout_rmse": 0.5376299023685492,
+      "similarity_forward_holdout_rmse": 0.4200274541909932,
+      "similarity_time_reversed_holdout_rmse": 0.42545394322637364,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4452739094278957,
+      "fitted_scale": 0.030596797472818838
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 7,
+      "direct_holdout_rmse": 0.65190571838482,
+      "similarity_forward_holdout_rmse": 0.395754590515795,
+      "similarity_time_reversed_holdout_rmse": 0.4065996926841441,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4940311399293295,
+      "fitted_scale": 0.3377869280977285
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 8,
+      "direct_holdout_rmse": 0.5513973962435532,
+      "similarity_forward_holdout_rmse": 0.38725434500565953,
+      "similarity_time_reversed_holdout_rmse": 0.38444761649539916,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4003996254240021,
+      "fitted_scale": 0.11751628150997587
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.49855376648219213,
+      "similarity_forward_holdout_rmse": 0.429768287048033,
+      "similarity_time_reversed_holdout_rmse": 0.46101718770046246,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4517508030729341,
+      "fitted_scale": 0.363847973792484
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.5581826310092404,
+      "similarity_forward_holdout_rmse": 0.3436526102667866,
+      "similarity_time_reversed_holdout_rmse": 0.34755551326989276,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38506533495018375,
+      "fitted_scale": 0.02876688088830693
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.5062392325194114,
+      "similarity_forward_holdout_rmse": 0.3999967687698437,
+      "similarity_time_reversed_holdout_rmse": 0.4364390008141497,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39236512778284316,
+      "fitted_scale": 0.08748788011943921
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.5450456460185277,
+      "similarity_forward_holdout_rmse": 0.43183858022452964,
+      "similarity_time_reversed_holdout_rmse": 0.43576979171598956,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4147209634590693,
+      "fitted_scale": 0.08506805781854772
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5009975629275177,
+      "similarity_forward_holdout_rmse": 0.3858522918465405,
+      "similarity_time_reversed_holdout_rmse": 0.4023204413242537,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40470833643901355,
+      "fitted_scale": 0.2664100787644403
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.6505175228232963,
+      "similarity_forward_holdout_rmse": 0.40618027110639354,
+      "similarity_time_reversed_holdout_rmse": 0.42378005639784894,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3942041978543645,
+      "fitted_scale": 0.27718570484308946
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5829115698930535,
+      "similarity_forward_holdout_rmse": 0.4068595886179659,
+      "similarity_time_reversed_holdout_rmse": 0.4024228476957857,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41234157534944493,
+      "fitted_scale": 0.10799478387823716
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.4419851261048257,
+      "similarity_forward_holdout_rmse": 0.4700914976301206,
+      "similarity_time_reversed_holdout_rmse": 0.44609344056259387,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40023997763117863,
+      "fitted_scale": 0.12243950468396166
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5202639631617594,
+      "similarity_forward_holdout_rmse": 0.37042953125312356,
+      "similarity_time_reversed_holdout_rmse": 0.3697563285466984,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38898126269481886,
+      "fitted_scale": 0.07309357247839661
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.6024731643504871,
+      "similarity_forward_holdout_rmse": 0.3535605571289329,
+      "similarity_time_reversed_holdout_rmse": 0.3726301034383452,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4311715715518237,
+      "fitted_scale": 0.3976234173153444
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5398407828496296,
+      "similarity_forward_holdout_rmse": 0.43092540294570664,
+      "similarity_time_reversed_holdout_rmse": 0.4340615824416446,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4156666498121716,
+      "fitted_scale": 0.030016013842606534
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6029020413967562,
+      "similarity_forward_holdout_rmse": 0.4325765845206294,
+      "similarity_time_reversed_holdout_rmse": 0.4281134385906946,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4280635802116105,
+      "fitted_scale": 0.2626769569050758
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5408641963221572,
+      "similarity_forward_holdout_rmse": 0.38049801494485763,
+      "similarity_time_reversed_holdout_rmse": 0.3704873346831561,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38960856071837063,
+      "fitted_scale": 0.30359714033032736
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.4877149663103106,
+      "similarity_forward_holdout_rmse": 0.4083343955350411,
+      "similarity_time_reversed_holdout_rmse": 0.4121227763301727,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3981682943170689,
+      "fitted_scale": 0.0819237842206495
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.6260031097211788,
+      "similarity_forward_holdout_rmse": 0.3443203477752606,
+      "similarity_time_reversed_holdout_rmse": 0.35039284272019855,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3935416306649722,
+      "fitted_scale": 0.053921395005898064
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6304347033533572,
+      "similarity_forward_holdout_rmse": 0.443140362502865,
+      "similarity_time_reversed_holdout_rmse": 0.4362925701998446,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3987415490592233,
+      "fitted_scale": 0.10081047858340927
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5489496229342765,
+      "similarity_forward_holdout_rmse": 0.3999359096041077,
+      "similarity_time_reversed_holdout_rmse": 0.41512328146160266,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42669702852649966,
+      "fitted_scale": 0.1492750634773295
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5834680519364404,
+      "similarity_forward_holdout_rmse": 0.4438540028078672,
+      "similarity_time_reversed_holdout_rmse": 0.4504055177574374,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3714211445150389,
+      "fitted_scale": 0.03080806425248186
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5152296799718905,
+      "similarity_forward_holdout_rmse": 0.46345272580254,
+      "similarity_time_reversed_holdout_rmse": 0.49196660583129553,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39712788655950765,
+      "fitted_scale": 0.18631133379586226
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.48508772680650347,
+      "similarity_forward_holdout_rmse": 0.4681960095806657,
+      "similarity_time_reversed_holdout_rmse": 0.42280366242963924,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4081666228117064,
+      "fitted_scale": 0.2589517895602507
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5850311007372777,
+      "similarity_forward_holdout_rmse": 0.42590033436098035,
+      "similarity_time_reversed_holdout_rmse": 0.4272697467225063,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4915313280824698,
+      "fitted_scale": 0.15406187344305208
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5108292288776677,
+      "similarity_forward_holdout_rmse": 0.42008754101993123,
+      "similarity_time_reversed_holdout_rmse": 0.41293958395348224,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4329489737037041,
+      "fitted_scale": 0.17090715912140367
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5667889730273254,
+      "similarity_forward_holdout_rmse": 0.3853454663303817,
+      "similarity_time_reversed_holdout_rmse": 0.3672409265973592,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.32904032069689465,
+      "fitted_scale": 0.2945511011937155
+    },
+    {
+      "cycle_a": 2,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.41922201683991633,
+      "similarity_forward_holdout_rmse": 0.353275181538779,
+      "similarity_time_reversed_holdout_rmse": 0.3733807650485416,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35731513553017596,
+      "fitted_scale": 0.11475287891491177
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 4,
+      "direct_holdout_rmse": 0.6056374205050856,
+      "similarity_forward_holdout_rmse": 0.4066340876893361,
+      "similarity_time_reversed_holdout_rmse": 0.413262574276658,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4241982428727648,
+      "fitted_scale": 0.44732096751507505
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 5,
+      "direct_holdout_rmse": 0.5309648910556973,
+      "similarity_forward_holdout_rmse": 0.4703382635607151,
+      "similarity_time_reversed_holdout_rmse": 0.44281307894257343,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44560840603240837,
+      "fitted_scale": 0.34289061518614633
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 6,
+      "direct_holdout_rmse": 0.54097730390434,
+      "similarity_forward_holdout_rmse": 0.43612420861243123,
+      "similarity_time_reversed_holdout_rmse": 0.42020529498406045,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.34634449285029245,
+      "fitted_scale": 0.2322831850831528
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 7,
+      "direct_holdout_rmse": 0.5489548838619283,
+      "similarity_forward_holdout_rmse": 0.4283144703430546,
+      "similarity_time_reversed_holdout_rmse": 0.4074768891118058,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4271383066658851,
+      "fitted_scale": 0.35039354332038697
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 8,
+      "direct_holdout_rmse": 0.5473214320997114,
+      "similarity_forward_holdout_rmse": 0.37738081344964186,
+      "similarity_time_reversed_holdout_rmse": 0.39905986860704673,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4276207423345988,
+      "fitted_scale": 0.20918335876086222
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.4736521429948979,
+      "similarity_forward_holdout_rmse": 0.42646066382180425,
+      "similarity_time_reversed_holdout_rmse": 0.4517097286295059,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.48955304070976463,
+      "fitted_scale": 0.23676113174020455
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.46598461447623374,
+      "similarity_forward_holdout_rmse": 0.36064651768919825,
+      "similarity_time_reversed_holdout_rmse": 0.3319911564155836,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4022821490593093,
+      "fitted_scale": 0.17537500501119752
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.5828097010563212,
+      "similarity_forward_holdout_rmse": 0.41067370898214944,
+      "similarity_time_reversed_holdout_rmse": 0.43306026927104846,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4164297102949196,
+      "fitted_scale": 0.1444810174681988
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.4606749662734016,
+      "similarity_forward_holdout_rmse": 0.43578965252608637,
+      "similarity_time_reversed_holdout_rmse": 0.4325416893781476,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.45733036201062804,
+      "fitted_scale": 0.011439993716187431
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5767180649720063,
+      "similarity_forward_holdout_rmse": 0.3982116147360818,
+      "similarity_time_reversed_holdout_rmse": 0.4075943198513085,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39054870885145687,
+      "fitted_scale": 0.10117251010175174
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.6126029791785509,
+      "similarity_forward_holdout_rmse": 0.44731916816655604,
+      "similarity_time_reversed_holdout_rmse": 0.4215189211406978,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38038376887739633,
+      "fitted_scale": 0.22369685351586463
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5401250907420775,
+      "similarity_forward_holdout_rmse": 0.4075617568459895,
+      "similarity_time_reversed_holdout_rmse": 0.4426348605113282,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41473595538430286,
+      "fitted_scale": 0.05710800918527882
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5045417449260331,
+      "similarity_forward_holdout_rmse": 0.4363413394109059,
+      "similarity_time_reversed_holdout_rmse": 0.4648045587090935,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4655546498345869,
+      "fitted_scale": 0.19760595540704698
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5185132099627783,
+      "similarity_forward_holdout_rmse": 0.37056669185285646,
+      "similarity_time_reversed_holdout_rmse": 0.3791981004309927,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41070796573506346,
+      "fitted_scale": 0.08101446601723783
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5694087778806805,
+      "similarity_forward_holdout_rmse": 0.3938946561471561,
+      "similarity_time_reversed_holdout_rmse": 0.3810381066272757,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4033485460859204,
+      "fitted_scale": 0.1936354320888722
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.432964205309702,
+      "similarity_forward_holdout_rmse": 0.4915806176083315,
+      "similarity_time_reversed_holdout_rmse": 0.43000284113321496,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.417424990309346,
+      "fitted_scale": 0.3225410549058508
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6671319872415756,
+      "similarity_forward_holdout_rmse": 0.40877001195971896,
+      "similarity_time_reversed_holdout_rmse": 0.4266208471357133,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4164195584747349,
+      "fitted_scale": 0.18835775888878473
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5857520913646731,
+      "similarity_forward_holdout_rmse": 0.36503931376777904,
+      "similarity_time_reversed_holdout_rmse": 0.3628686372157877,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3541700580089349,
+      "fitted_scale": 0.05291726437887872
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5149493994996921,
+      "similarity_forward_holdout_rmse": 0.39802884757106366,
+      "similarity_time_reversed_holdout_rmse": 0.4100754892696134,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38973202140444,
+      "fitted_scale": 0.20305636115219253
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.4855551404164049,
+      "similarity_forward_holdout_rmse": 0.3801669500435427,
+      "similarity_time_reversed_holdout_rmse": 0.3566372052116445,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36445014751793997,
+      "fitted_scale": 0.26967946864841774
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6038637537453044,
+      "similarity_forward_holdout_rmse": 0.4431258988435731,
+      "similarity_time_reversed_holdout_rmse": 0.43973255605424344,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4532274739770615,
+      "fitted_scale": 0.18123270420493864
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5503759778020144,
+      "similarity_forward_holdout_rmse": 0.43178785084169363,
+      "similarity_time_reversed_holdout_rmse": 0.40786553066317505,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4278470240964194,
+      "fitted_scale": 0.3422175845152728
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5303610272814032,
+      "similarity_forward_holdout_rmse": 0.45336162149709547,
+      "similarity_time_reversed_holdout_rmse": 0.4352832657789712,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43059283768481343,
+      "fitted_scale": 0.11316458529666731
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5401495348540072,
+      "similarity_forward_holdout_rmse": 0.47540509158765254,
+      "similarity_time_reversed_holdout_rmse": 0.44723707998790346,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4559648082002151,
+      "fitted_scale": 0.254150149043536
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6244378160120438,
+      "similarity_forward_holdout_rmse": 0.4200990615207038,
+      "similarity_time_reversed_holdout_rmse": 0.42801324584645273,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4141802200434892,
+      "fitted_scale": 0.25009999408829175
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.6062812534071104,
+      "similarity_forward_holdout_rmse": 0.41137429782515383,
+      "similarity_time_reversed_holdout_rmse": 0.41361096850112117,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41194290206137835,
+      "fitted_scale": 0.06827928874200345
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5091368357577264,
+      "similarity_forward_holdout_rmse": 0.3965304609318055,
+      "similarity_time_reversed_holdout_rmse": 0.4114591619825625,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.45170309326027813,
+      "fitted_scale": 0.2623583550714235
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.575773064393997,
+      "similarity_forward_holdout_rmse": 0.3766953552261647,
+      "similarity_time_reversed_holdout_rmse": 0.36193190768935335,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39549361139192724,
+      "fitted_scale": 0.14003495122204868
+    },
+    {
+      "cycle_a": 3,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5964258274843449,
+      "similarity_forward_holdout_rmse": 0.3560404895176554,
+      "similarity_time_reversed_holdout_rmse": 0.36510949177582375,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37366270704262594,
+      "fitted_scale": 0.14249573642440608
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 5,
+      "direct_holdout_rmse": 0.5508009573270395,
+      "similarity_forward_holdout_rmse": 0.442954007288254,
+      "similarity_time_reversed_holdout_rmse": 0.44543600234535974,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.46907386205340257,
+      "fitted_scale": 0.18669765535656868
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 6,
+      "direct_holdout_rmse": 0.6883437069472848,
+      "similarity_forward_holdout_rmse": 0.4597429757996488,
+      "similarity_time_reversed_holdout_rmse": 0.42453085601354074,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.401125649163132,
+      "fitted_scale": 0.19722253100925285
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 7,
+      "direct_holdout_rmse": 0.5103900716446628,
+      "similarity_forward_holdout_rmse": 0.4049346653142894,
+      "similarity_time_reversed_holdout_rmse": 0.40639470781030096,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4529061189782896,
+      "fitted_scale": 0.21893724598105463
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 8,
+      "direct_holdout_rmse": 0.4808146348473707,
+      "similarity_forward_holdout_rmse": 0.3769184012662019,
+      "similarity_time_reversed_holdout_rmse": 0.3836758528008675,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4159597081900658,
+      "fitted_scale": 0.14503079764247992
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.6686613582225552,
+      "similarity_forward_holdout_rmse": 0.4529287878852147,
+      "similarity_time_reversed_holdout_rmse": 0.4481887906824786,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4349436923148458,
+      "fitted_scale": 0.09611821457095343
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.5081180195376551,
+      "similarity_forward_holdout_rmse": 0.36084587015706976,
+      "similarity_time_reversed_holdout_rmse": 0.34206709138958535,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39133451260174257,
+      "fitted_scale": 0.18375907805205563
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.595996239910522,
+      "similarity_forward_holdout_rmse": 0.40727097511754357,
+      "similarity_time_reversed_holdout_rmse": 0.41236484177142296,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.414136774645517,
+      "fitted_scale": 0.05624866820810759
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.5268934722836603,
+      "similarity_forward_holdout_rmse": 0.42712113865279283,
+      "similarity_time_reversed_holdout_rmse": 0.4691498444208223,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44097567530436876,
+      "fitted_scale": 0.15373195876740667
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5225725580083085,
+      "similarity_forward_holdout_rmse": 0.4041011588110023,
+      "similarity_time_reversed_holdout_rmse": 0.4056263228175347,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4009061758684169,
+      "fitted_scale": 0.12711751321074538
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.5879755505094968,
+      "similarity_forward_holdout_rmse": 0.4389792117563421,
+      "similarity_time_reversed_holdout_rmse": 0.4219609064492362,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40787837932794857,
+      "fitted_scale": 0.28281030684536845
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5687603666501682,
+      "similarity_forward_holdout_rmse": 0.4062664042523029,
+      "similarity_time_reversed_holdout_rmse": 0.42583695806756433,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40561602433183425,
+      "fitted_scale": 0.05276580373424118
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5802157611430178,
+      "similarity_forward_holdout_rmse": 0.44966696385437993,
+      "similarity_time_reversed_holdout_rmse": 0.45422370932738815,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39448838252592067,
+      "fitted_scale": 0.09793660116624134
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5501512391595001,
+      "similarity_forward_holdout_rmse": 0.3771942356799748,
+      "similarity_time_reversed_holdout_rmse": 0.37403556594758003,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43284501549779597,
+      "fitted_scale": 0.23433482821856993
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5793346046404728,
+      "similarity_forward_holdout_rmse": 0.3798643574622283,
+      "similarity_time_reversed_holdout_rmse": 0.3781952581196953,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43112676005511413,
+      "fitted_scale": 0.17738072858622736
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.6423203171491939,
+      "similarity_forward_holdout_rmse": 0.46107631929790627,
+      "similarity_time_reversed_holdout_rmse": 0.4288157298828766,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4176758089336734,
+      "fitted_scale": 0.29713023411720635
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5674339268832657,
+      "similarity_forward_holdout_rmse": 0.4353679206218405,
+      "similarity_time_reversed_holdout_rmse": 0.4319085015517551,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41835635875441524,
+      "fitted_scale": 0.1577645510379546
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.48102947052970657,
+      "similarity_forward_holdout_rmse": 0.3740276995831555,
+      "similarity_time_reversed_holdout_rmse": 0.3594532561684261,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35802829008956555,
+      "fitted_scale": 0.16630528961795607
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.602825957851653,
+      "similarity_forward_holdout_rmse": 0.39450794048007903,
+      "similarity_time_reversed_holdout_rmse": 0.40377333807949056,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3788265297473409,
+      "fitted_scale": 0.16453598894701985
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5232943743137589,
+      "similarity_forward_holdout_rmse": 0.3521869503683226,
+      "similarity_time_reversed_holdout_rmse": 0.35028588432380464,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36445668798275777,
+      "fitted_scale": 0.21049477230951166
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.47388146011361315,
+      "similarity_forward_holdout_rmse": 0.41697664761264386,
+      "similarity_time_reversed_holdout_rmse": 0.43612522184005403,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42452436846522346,
+      "fitted_scale": 0.42596483693659803
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5808096932861267,
+      "similarity_forward_holdout_rmse": 0.4112251623952752,
+      "similarity_time_reversed_holdout_rmse": 0.4361459173595431,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.416725346937546,
+      "fitted_scale": 0.1836851813895417
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5443607943333625,
+      "similarity_forward_holdout_rmse": 0.4495021367348259,
+      "similarity_time_reversed_holdout_rmse": 0.4572166442825282,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4007347165654431,
+      "fitted_scale": 0.1604426622884503
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6967513225672942,
+      "similarity_forward_holdout_rmse": 0.48716278490711934,
+      "similarity_time_reversed_holdout_rmse": 0.44208524353975326,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4085021641261388,
+      "fitted_scale": 0.21684226779335733
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6052978464057261,
+      "similarity_forward_holdout_rmse": 0.45352790537625914,
+      "similarity_time_reversed_holdout_rmse": 0.43080302448954694,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4301348021894988,
+      "fitted_scale": 0.1867115840258612
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.6057171646251032,
+      "similarity_forward_holdout_rmse": 0.42957900068714666,
+      "similarity_time_reversed_holdout_rmse": 0.41763810707791116,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3971790840369453,
+      "fitted_scale": 0.1649022927482007
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6197999987711407,
+      "similarity_forward_holdout_rmse": 0.4079100853834453,
+      "similarity_time_reversed_holdout_rmse": 0.4103387022073812,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44572617787980195,
+      "fitted_scale": 0.01673334580269467
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.4337831120041919,
+      "similarity_forward_holdout_rmse": 0.3562776350707249,
+      "similarity_time_reversed_holdout_rmse": 0.360487968918981,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3867454463805731,
+      "fitted_scale": 0.03860212930749499
+    },
+    {
+      "cycle_a": 4,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.42971680862798006,
+      "similarity_forward_holdout_rmse": 0.36767207053555095,
+      "similarity_time_reversed_holdout_rmse": 0.3686931504502933,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3724714022169813,
+      "fitted_scale": 0.10304285179078936
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 6,
+      "direct_holdout_rmse": 0.6376018772275401,
+      "similarity_forward_holdout_rmse": 0.40726598260093105,
+      "similarity_time_reversed_holdout_rmse": 0.4224151113146444,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4497782150222063,
+      "fitted_scale": 0.1800876936062706
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 7,
+      "direct_holdout_rmse": 0.6270556507715171,
+      "similarity_forward_holdout_rmse": 0.4112089090874409,
+      "similarity_time_reversed_holdout_rmse": 0.40631817465374254,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.48614610828128896,
+      "fitted_scale": 0.29928276227788153
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 8,
+      "direct_holdout_rmse": 0.5292990641447806,
+      "similarity_forward_holdout_rmse": 0.3770328114237508,
+      "similarity_time_reversed_holdout_rmse": 0.38417345805927755,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4335224636632201,
+      "fitted_scale": 0.21299737928446544
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.5837278240414653,
+      "similarity_forward_holdout_rmse": 0.45132657285802263,
+      "similarity_time_reversed_holdout_rmse": 0.44563604821229813,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4454105684429697,
+      "fitted_scale": 0.17625081134461903
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.5446007866757104,
+      "similarity_forward_holdout_rmse": 0.3776423827594573,
+      "similarity_time_reversed_holdout_rmse": 0.3467279288641533,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3686563662125293,
+      "fitted_scale": 0.2595249791859246
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.6194016328175719,
+      "similarity_forward_holdout_rmse": 0.4101753212875281,
+      "similarity_time_reversed_holdout_rmse": 0.4122377962755562,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3921901566511499,
+      "fitted_scale": 0.15069416088557258
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.6283681990416667,
+      "similarity_forward_holdout_rmse": 0.4558268905119407,
+      "similarity_time_reversed_holdout_rmse": 0.43570660519379883,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38968961565125765,
+      "fitted_scale": 0.23661258503299007
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5882461910003404,
+      "similarity_forward_holdout_rmse": 0.4009060023562594,
+      "similarity_time_reversed_holdout_rmse": 0.40387875485180935,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4573552022578543,
+      "fitted_scale": 0.09785161217440201
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.615275958198303,
+      "similarity_forward_holdout_rmse": 0.4288096830356623,
+      "similarity_time_reversed_holdout_rmse": 0.42265258243859344,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4267837758448969,
+      "fitted_scale": 0.11684910681364817
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5746179034107266,
+      "similarity_forward_holdout_rmse": 0.4129709303117514,
+      "similarity_time_reversed_holdout_rmse": 0.4007986090851288,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3994351727035471,
+      "fitted_scale": 0.2739325015175101
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5283764673298254,
+      "similarity_forward_holdout_rmse": 0.4698577097594592,
+      "similarity_time_reversed_holdout_rmse": 0.4395527656174804,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4284138892910306,
+      "fitted_scale": 0.23914767994928543
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.6012438706334204,
+      "similarity_forward_holdout_rmse": 0.3697977191623122,
+      "similarity_time_reversed_holdout_rmse": 0.3752244186194033,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4080518680444866,
+      "fitted_scale": 0.15651097779808
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5791057162784661,
+      "similarity_forward_holdout_rmse": 0.39131562160233957,
+      "similarity_time_reversed_holdout_rmse": 0.38815080700251303,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39288910778621206,
+      "fitted_scale": 0.20923001963333265
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5651755963559545,
+      "similarity_forward_holdout_rmse": 0.4431926663612352,
+      "similarity_time_reversed_holdout_rmse": 0.430436287891706,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37931608354017393,
+      "fitted_scale": 0.11281246144512229
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5934547476696921,
+      "similarity_forward_holdout_rmse": 0.4572147504762775,
+      "similarity_time_reversed_holdout_rmse": 0.45822312944502547,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4348425866303714,
+      "fitted_scale": 0.18367213225873616
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.6137575414032611,
+      "similarity_forward_holdout_rmse": 0.360665601955015,
+      "similarity_time_reversed_holdout_rmse": 0.3801205674546178,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36714122525696447,
+      "fitted_scale": 0.1939779584314857
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.6434780875091725,
+      "similarity_forward_holdout_rmse": 0.4024432027131037,
+      "similarity_time_reversed_holdout_rmse": 0.400809749286934,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4529424817351218,
+      "fitted_scale": 0.017355833183154493
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5133634414127183,
+      "similarity_forward_holdout_rmse": 0.35833409595698623,
+      "similarity_time_reversed_holdout_rmse": 0.3666846437327493,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3731547454627566,
+      "fitted_scale": 0.1236961958092458
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5541830671040661,
+      "similarity_forward_holdout_rmse": 0.42792708363586845,
+      "similarity_time_reversed_holdout_rmse": 0.4366443088512317,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44267738648947597,
+      "fitted_scale": 0.14398126699882033
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5565281123114861,
+      "similarity_forward_holdout_rmse": 0.43126788289104034,
+      "similarity_time_reversed_holdout_rmse": 0.403892780332926,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40733396898797614,
+      "fitted_scale": 0.33895736143981714
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6337030332342299,
+      "similarity_forward_holdout_rmse": 0.4489372115780304,
+      "similarity_time_reversed_holdout_rmse": 0.4411508619163222,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4051935889581936,
+      "fitted_scale": 0.06194813496070834
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.7135753828505452,
+      "similarity_forward_holdout_rmse": 0.44911954627677875,
+      "similarity_time_reversed_holdout_rmse": 0.44000275765839425,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41283158595350583,
+      "fitted_scale": 0.09163292513172411
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5935063222577524,
+      "similarity_forward_holdout_rmse": 0.4440455347437492,
+      "similarity_time_reversed_holdout_rmse": 0.45644123317886925,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4166687227266066,
+      "fitted_scale": 0.14783014941484846
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.4627772597416337,
+      "similarity_forward_holdout_rmse": 0.47115178350711345,
+      "similarity_time_reversed_holdout_rmse": 0.4185312270518517,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3846146460676214,
+      "fitted_scale": 0.2425552092671559
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6008945401080561,
+      "similarity_forward_holdout_rmse": 0.4270892834767002,
+      "similarity_time_reversed_holdout_rmse": 0.4091581970397794,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43202504594181074,
+      "fitted_scale": 0.1829921576138458
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5449217735472107,
+      "similarity_forward_holdout_rmse": 0.3603124547004027,
+      "similarity_time_reversed_holdout_rmse": 0.3619900452839021,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3371465114677592,
+      "fitted_scale": 0.10396069588207667
+    },
+    {
+      "cycle_a": 5,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5391953103788467,
+      "similarity_forward_holdout_rmse": 0.3623014602823085,
+      "similarity_time_reversed_holdout_rmse": 0.3671589366769961,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35019787921748924,
+      "fitted_scale": 0.12357801942189328
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 7,
+      "direct_holdout_rmse": 0.6698045192757274,
+      "similarity_forward_holdout_rmse": 0.3821122726742025,
+      "similarity_time_reversed_holdout_rmse": 0.4041027815367816,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4772811507751197,
+      "fitted_scale": 0.2137971220898558
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 8,
+      "direct_holdout_rmse": 0.6006632377161643,
+      "similarity_forward_holdout_rmse": 0.39892885522065014,
+      "similarity_time_reversed_holdout_rmse": 0.38992988296555525,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37402388989561053,
+      "fitted_scale": 0.17466310815879585
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.595436490319671,
+      "similarity_forward_holdout_rmse": 0.44842650231510234,
+      "similarity_time_reversed_holdout_rmse": 0.4566252309945412,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4627144238270711,
+      "fitted_scale": 0.06818828941323349
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.5922850084572779,
+      "similarity_forward_holdout_rmse": 0.33793066663013077,
+      "similarity_time_reversed_holdout_rmse": 0.3467924712630644,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4437509725532505,
+      "fitted_scale": 0.14324512985437918
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.6049155385016585,
+      "similarity_forward_holdout_rmse": 0.41060539248977945,
+      "similarity_time_reversed_holdout_rmse": 0.417657532708598,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40650489675919005,
+      "fitted_scale": 0.13394657065350613
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.61310383577277,
+      "similarity_forward_holdout_rmse": 0.4713958930130541,
+      "similarity_time_reversed_holdout_rmse": 0.44049730518381974,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42693472773943314,
+      "fitted_scale": 0.3422254488249509
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.654484030216653,
+      "similarity_forward_holdout_rmse": 0.3906040934644369,
+      "similarity_time_reversed_holdout_rmse": 0.4002365566269203,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4321732222235202,
+      "fitted_scale": 0.2085498374544022
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.5897178160662775,
+      "similarity_forward_holdout_rmse": 0.46979511746755137,
+      "similarity_time_reversed_holdout_rmse": 0.4346658932260197,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41594723403981404,
+      "fitted_scale": 0.387578440315482
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.53484268769023,
+      "similarity_forward_holdout_rmse": 0.4024136736308554,
+      "similarity_time_reversed_holdout_rmse": 0.40526607263023345,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38901814160973397,
+      "fitted_scale": 0.252838199762619
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.6273755404413743,
+      "similarity_forward_holdout_rmse": 0.4724013269955326,
+      "similarity_time_reversed_holdout_rmse": 0.4443002535634966,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4530864478509002,
+      "fitted_scale": 0.32589008059867974
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5203129926849444,
+      "similarity_forward_holdout_rmse": 0.3808783692211489,
+      "similarity_time_reversed_holdout_rmse": 0.373581285716224,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40693966203292253,
+      "fitted_scale": 0.12031233194625449
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5855768674862445,
+      "similarity_forward_holdout_rmse": 0.3884018041504939,
+      "similarity_time_reversed_holdout_rmse": 0.37487269291003655,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42600053604624427,
+      "fitted_scale": 0.2200638832376009
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5067231327928622,
+      "similarity_forward_holdout_rmse": 0.43401288631585744,
+      "similarity_time_reversed_holdout_rmse": 0.4322201036563759,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43267593140712024,
+      "fitted_scale": 0.28695752679895115
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6297164713428747,
+      "similarity_forward_holdout_rmse": 0.45052460882633893,
+      "similarity_time_reversed_holdout_rmse": 0.42667965836339894,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3876343587605148,
+      "fitted_scale": 0.21624668468649788
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5804616537088811,
+      "similarity_forward_holdout_rmse": 0.3630990260553279,
+      "similarity_time_reversed_holdout_rmse": 0.3647925034910472,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36599149102944245,
+      "fitted_scale": 0.10974648365857963
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5146452000291837,
+      "similarity_forward_holdout_rmse": 0.46472589122890057,
+      "similarity_time_reversed_holdout_rmse": 0.41221602075689195,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42127631811913485,
+      "fitted_scale": 0.399499104642718
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.52720064139119,
+      "similarity_forward_holdout_rmse": 0.36783378941088185,
+      "similarity_time_reversed_holdout_rmse": 0.3528811376592856,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40702967041469507,
+      "fitted_scale": 0.2396051428961422
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6721607763712992,
+      "similarity_forward_holdout_rmse": 0.45556159129535984,
+      "similarity_time_reversed_holdout_rmse": 0.43776751416273246,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42898336801682746,
+      "fitted_scale": 0.1305986943283004
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.4560795790028194,
+      "similarity_forward_holdout_rmse": 0.3847251012123942,
+      "similarity_time_reversed_holdout_rmse": 0.40516524513454816,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.419448353893257,
+      "fitted_scale": 0.1574789750215216
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6469853641744497,
+      "similarity_forward_holdout_rmse": 0.4664003056030672,
+      "similarity_time_reversed_holdout_rmse": 0.4489441090715266,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4034459716644463,
+      "fitted_scale": 0.1700343619117323
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5612167954084958,
+      "similarity_forward_holdout_rmse": 0.49856172841744395,
+      "similarity_time_reversed_holdout_rmse": 0.44000655334100003,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44152634853750916,
+      "fitted_scale": 0.37467708562836155
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5312002746686297,
+      "similarity_forward_holdout_rmse": 0.43827449766879223,
+      "similarity_time_reversed_holdout_rmse": 0.4260237617445627,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3883601820234171,
+      "fitted_scale": 0.32244374588248376
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.6123991316012898,
+      "similarity_forward_holdout_rmse": 0.4492221248953036,
+      "similarity_time_reversed_holdout_rmse": 0.4317256580661429,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4068449019949367,
+      "fitted_scale": 0.3012871148890283
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5628984267975166,
+      "similarity_forward_holdout_rmse": 0.4220972604977783,
+      "similarity_time_reversed_holdout_rmse": 0.4127215125609625,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.47415219045192436,
+      "fitted_scale": 0.23443267178394664
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.6652940573892937,
+      "similarity_forward_holdout_rmse": 0.36164095255342993,
+      "similarity_time_reversed_holdout_rmse": 0.36300496413975825,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3553875629152089,
+      "fitted_scale": 0.007740854651459142
+    },
+    {
+      "cycle_a": 6,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5951423026959665,
+      "similarity_forward_holdout_rmse": 0.3654876229221003,
+      "similarity_time_reversed_holdout_rmse": 0.36574105749962815,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3555697552164165,
+      "fitted_scale": 0.3744865768776224
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 8,
+      "direct_holdout_rmse": 0.5850513345663086,
+      "similarity_forward_holdout_rmse": 0.4024343895449647,
+      "similarity_time_reversed_holdout_rmse": 0.38468216691149293,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4319964727134155,
+      "fitted_scale": 0.29050171604379044
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.658182623019214,
+      "similarity_forward_holdout_rmse": 0.44412511066357757,
+      "similarity_time_reversed_holdout_rmse": 0.4499096908184162,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4479000771413696,
+      "fitted_scale": 0.10874870752016634
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.4797304844905598,
+      "similarity_forward_holdout_rmse": 0.3664666880839973,
+      "similarity_time_reversed_holdout_rmse": 0.34815202918374044,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39332889664248954,
+      "fitted_scale": 0.1970593078520406
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.5724545089395152,
+      "similarity_forward_holdout_rmse": 0.43467540618819617,
+      "similarity_time_reversed_holdout_rmse": 0.4104471639265633,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43886824885284265,
+      "fitted_scale": 0.26913819072330303
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.5785216591350243,
+      "similarity_forward_holdout_rmse": 0.44403107660612584,
+      "similarity_time_reversed_holdout_rmse": 0.4356042701682798,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42272656537433456,
+      "fitted_scale": 0.2002969254206864
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.519653440317659,
+      "similarity_forward_holdout_rmse": 0.42356738798847926,
+      "similarity_time_reversed_holdout_rmse": 0.40595341561936615,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4162276562731391,
+      "fitted_scale": 0.19585783517607494
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.47559036908091096,
+      "similarity_forward_holdout_rmse": 0.42893842066298576,
+      "similarity_time_reversed_holdout_rmse": 0.4213831371317516,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42959518313128026,
+      "fitted_scale": 0.08572791999282228
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5978356451713098,
+      "similarity_forward_holdout_rmse": 0.39974521319244155,
+      "similarity_time_reversed_holdout_rmse": 0.4272952157412883,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4081441455509608,
+      "fitted_scale": 0.19682443790594858
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.634979582497457,
+      "similarity_forward_holdout_rmse": 0.47009588185003903,
+      "similarity_time_reversed_holdout_rmse": 0.4536190664686679,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4194896723147915,
+      "fitted_scale": 0.241784551786082
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5055363266010046,
+      "similarity_forward_holdout_rmse": 0.3801101069424436,
+      "similarity_time_reversed_holdout_rmse": 0.38179945646073604,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36207814017289264,
+      "fitted_scale": 0.2995952149902006
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.49558651322363834,
+      "similarity_forward_holdout_rmse": 0.3672276588158464,
+      "similarity_time_reversed_holdout_rmse": 0.37934698104154063,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43981496379900065,
+      "fitted_scale": 0.2212375750539097
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.558151032931313,
+      "similarity_forward_holdout_rmse": 0.437837610634262,
+      "similarity_time_reversed_holdout_rmse": 0.4468780102768087,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43752916345352794,
+      "fitted_scale": 0.08517544653186061
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5605813629421486,
+      "similarity_forward_holdout_rmse": 0.43325523508833547,
+      "similarity_time_reversed_holdout_rmse": 0.4309037420656738,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44353566476487105,
+      "fitted_scale": 0.16955796481359936
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5465936122195555,
+      "similarity_forward_holdout_rmse": 0.36709087380520355,
+      "similarity_time_reversed_holdout_rmse": 0.3667775659075317,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3915618562737635,
+      "fitted_scale": 0.03134473750348097
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5629249215421843,
+      "similarity_forward_holdout_rmse": 0.40452035996164754,
+      "similarity_time_reversed_holdout_rmse": 0.40126700895076334,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38652287514671146,
+      "fitted_scale": 0.09461931985581504
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.4888853605539466,
+      "similarity_forward_holdout_rmse": 0.38704374424008514,
+      "similarity_time_reversed_holdout_rmse": 0.36508069348781014,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39783111301493856,
+      "fitted_scale": 0.28399815379267285
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6086778492947132,
+      "similarity_forward_holdout_rmse": 0.4456636030805335,
+      "similarity_time_reversed_holdout_rmse": 0.4383509407287725,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43567272897922504,
+      "fitted_scale": 0.07622772949663165
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.6342937206880629,
+      "similarity_forward_holdout_rmse": 0.4139238546583403,
+      "similarity_time_reversed_holdout_rmse": 0.40720773097646296,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38728119364713615,
+      "fitted_scale": 0.2639970666749958
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.4928992284754571,
+      "similarity_forward_holdout_rmse": 0.4562712352559394,
+      "similarity_time_reversed_holdout_rmse": 0.4450764918033264,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40461320709507465,
+      "fitted_scale": 0.1593137243542486
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5189665765750429,
+      "similarity_forward_holdout_rmse": 0.43338793571994827,
+      "similarity_time_reversed_holdout_rmse": 0.4492687506148475,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41366431760759237,
+      "fitted_scale": 0.14219907585115918
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6812623017047622,
+      "similarity_forward_holdout_rmse": 0.4065518567121952,
+      "similarity_time_reversed_holdout_rmse": 0.4304453503432687,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4194600522739303,
+      "fitted_scale": 0.1462977595756831
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5759643674509118,
+      "similarity_forward_holdout_rmse": 0.417830534777158,
+      "similarity_time_reversed_holdout_rmse": 0.4163038214543086,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42286561205875395,
+      "fitted_scale": 0.06893496007391485
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6717031089500981,
+      "similarity_forward_holdout_rmse": 0.3868361995931253,
+      "similarity_time_reversed_holdout_rmse": 0.41215628231363116,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41109698760711183,
+      "fitted_scale": 0.20859196024341886
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5123413854316927,
+      "similarity_forward_holdout_rmse": 0.3669567121569734,
+      "similarity_time_reversed_holdout_rmse": 0.361606656132599,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3845768574119031,
+      "fitted_scale": 0.09530403565079358
+    },
+    {
+      "cycle_a": 7,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5659237912113143,
+      "similarity_forward_holdout_rmse": 0.36352899854109644,
+      "similarity_time_reversed_holdout_rmse": 0.3706406745596116,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.349337755074647,
+      "fitted_scale": 0.14192287231609343
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 9,
+      "direct_holdout_rmse": 0.5453034368359697,
+      "similarity_forward_holdout_rmse": 0.45574870136721457,
+      "similarity_time_reversed_holdout_rmse": 0.4464700784834874,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4425341094294327,
+      "fitted_scale": 0.12855039853111488
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.5194359574233157,
+      "similarity_forward_holdout_rmse": 0.36907578976451416,
+      "similarity_time_reversed_holdout_rmse": 0.3591183826714638,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4332990872641511,
+      "fitted_scale": 0.2414564287021984
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.44888492246284234,
+      "similarity_forward_holdout_rmse": 0.4433913019729216,
+      "similarity_time_reversed_holdout_rmse": 0.41074825038933443,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3946653903849798,
+      "fitted_scale": 0.22239670842264522
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.573830722006778,
+      "similarity_forward_holdout_rmse": 0.43834466714767384,
+      "similarity_time_reversed_holdout_rmse": 0.43612047270987203,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40715161033136926,
+      "fitted_scale": 0.14328277719237995
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5736558565050477,
+      "similarity_forward_holdout_rmse": 0.40678968094258605,
+      "similarity_time_reversed_holdout_rmse": 0.40048803732532057,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42004304537639986,
+      "fitted_scale": 0.20030715272790164
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.4865591717991502,
+      "similarity_forward_holdout_rmse": 0.43252902119135866,
+      "similarity_time_reversed_holdout_rmse": 0.4214803095282356,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4182931214431415,
+      "fitted_scale": 0.1839485263338226
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.4982588623390492,
+      "similarity_forward_holdout_rmse": 0.40572417050905946,
+      "similarity_time_reversed_holdout_rmse": 0.4054884625596577,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41658053894672153,
+      "fitted_scale": 0.062236339602052285
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5600781644318187,
+      "similarity_forward_holdout_rmse": 0.4566316866125028,
+      "similarity_time_reversed_holdout_rmse": 0.4455610805754121,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42957220149576936,
+      "fitted_scale": 0.28158202163357404
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.517001300320985,
+      "similarity_forward_holdout_rmse": 0.4017076945623059,
+      "similarity_time_reversed_holdout_rmse": 0.3718219846310779,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4560467961548319,
+      "fitted_scale": 0.44565409429068326
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.6187490882798343,
+      "similarity_forward_holdout_rmse": 0.38338476329267485,
+      "similarity_time_reversed_holdout_rmse": 0.3786779058140302,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3879593105457918,
+      "fitted_scale": 0.21018795210320546
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.6487119486521401,
+      "similarity_forward_holdout_rmse": 0.4504250764490427,
+      "similarity_time_reversed_holdout_rmse": 0.42070270650967545,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4395116895000181,
+      "fitted_scale": 0.17073677919303792
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6009728953159293,
+      "similarity_forward_holdout_rmse": 0.43617340758114403,
+      "similarity_time_reversed_holdout_rmse": 0.4286588701827766,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4340335957854054,
+      "fitted_scale": 0.28221462208735704
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5010918548766616,
+      "similarity_forward_holdout_rmse": 0.3679444420465567,
+      "similarity_time_reversed_holdout_rmse": 0.36482575220738794,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3852056543326033,
+      "fitted_scale": 0.08954368815924398
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.4991961280120875,
+      "similarity_forward_holdout_rmse": 0.39633765789592684,
+      "similarity_time_reversed_holdout_rmse": 0.4079786429063175,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4189461362509645,
+      "fitted_scale": 0.18034682441959016
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5250688249612269,
+      "similarity_forward_holdout_rmse": 0.35359344308623425,
+      "similarity_time_reversed_holdout_rmse": 0.3672514729157243,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3691590808510166,
+      "fitted_scale": 0.09600215836702242
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6168519736244101,
+      "similarity_forward_holdout_rmse": 0.4646421066883328,
+      "similarity_time_reversed_holdout_rmse": 0.4384257433965314,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4180115652371427,
+      "fitted_scale": 0.26721233686713874
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5116404506552796,
+      "similarity_forward_holdout_rmse": 0.433376360465009,
+      "similarity_time_reversed_holdout_rmse": 0.4016481073789348,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4265838426815912,
+      "fitted_scale": 0.31136301589595444
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5866953745106491,
+      "similarity_forward_holdout_rmse": 0.4450913272867276,
+      "similarity_time_reversed_holdout_rmse": 0.43368796630838635,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37414755566967633,
+      "fitted_scale": 0.014602590214441933
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5967405226056222,
+      "similarity_forward_holdout_rmse": 0.44731590774315694,
+      "similarity_time_reversed_holdout_rmse": 0.4430243805086699,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4603836351214285,
+      "fitted_scale": 0.15292284463461459
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5204185586913732,
+      "similarity_forward_holdout_rmse": 0.4325091295611288,
+      "similarity_time_reversed_holdout_rmse": 0.4342523435053924,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44447647391150835,
+      "fitted_scale": 0.08831000682850124
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5529369375077989,
+      "similarity_forward_holdout_rmse": 0.41877001650291973,
+      "similarity_time_reversed_holdout_rmse": 0.40910098125949534,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4020838113725382,
+      "fitted_scale": 0.2040041681523966
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5551274106612368,
+      "similarity_forward_holdout_rmse": 0.43318106418922453,
+      "similarity_time_reversed_holdout_rmse": 0.40906752498583854,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4648722743095214,
+      "fitted_scale": 0.3726593071941703
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5239542065052962,
+      "similarity_forward_holdout_rmse": 0.37378571241386166,
+      "similarity_time_reversed_holdout_rmse": 0.3731786164425178,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36394683970982616,
+      "fitted_scale": 0.2266514538344716
+    },
+    {
+      "cycle_a": 8,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5117406614189536,
+      "similarity_forward_holdout_rmse": 0.3629463957311784,
+      "similarity_time_reversed_holdout_rmse": 0.37114660394418886,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37334653288878233,
+      "fitted_scale": 0.14704848350725414
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 10,
+      "direct_holdout_rmse": 0.6217179390764255,
+      "similarity_forward_holdout_rmse": 0.3583372183872442,
+      "similarity_time_reversed_holdout_rmse": 0.3536777322579565,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4183988283876897,
+      "fitted_scale": 0.32638064147962415
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.5776074511244703,
+      "similarity_forward_holdout_rmse": 0.4162101739784192,
+      "similarity_time_reversed_holdout_rmse": 0.414488012243127,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39542423431895046,
+      "fitted_scale": 0.2141672274350663
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.5926694346303066,
+      "similarity_forward_holdout_rmse": 0.43625050713391045,
+      "similarity_time_reversed_holdout_rmse": 0.43986341280038804,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4592764209173044,
+      "fitted_scale": 0.05302609115826785
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.6029865364587628,
+      "similarity_forward_holdout_rmse": 0.400464348972458,
+      "similarity_time_reversed_holdout_rmse": 0.3984359300714996,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41865983906244464,
+      "fitted_scale": 0.08311036130245272
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.5632203069085037,
+      "similarity_forward_holdout_rmse": 0.4439083731658111,
+      "similarity_time_reversed_holdout_rmse": 0.42311633479785826,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43807115435529576,
+      "fitted_scale": 0.2700860821163503
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5965998674963329,
+      "similarity_forward_holdout_rmse": 0.41211659065492373,
+      "similarity_time_reversed_holdout_rmse": 0.4013370815479918,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42661940093034895,
+      "fitted_scale": 0.19822846821806187
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.516539269096717,
+      "similarity_forward_holdout_rmse": 0.4510229648765485,
+      "similarity_time_reversed_holdout_rmse": 0.4515587067718858,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44567305411667524,
+      "fitted_scale": 0.031280056560690155
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.6228376661263614,
+      "similarity_forward_holdout_rmse": 0.3988013591673983,
+      "similarity_time_reversed_holdout_rmse": 0.3745210302216284,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40282155417095117,
+      "fitted_scale": 0.18625369715980386
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.6183145985937502,
+      "similarity_forward_holdout_rmse": 0.40926951296405767,
+      "similarity_time_reversed_holdout_rmse": 0.38640253605734576,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43387532180594285,
+      "fitted_scale": 0.4574014047583172
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5606263157233077,
+      "similarity_forward_holdout_rmse": 0.43852791952386133,
+      "similarity_time_reversed_holdout_rmse": 0.4254172969233737,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37367049076532843,
+      "fitted_scale": 0.13225067603335997
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6504581859230694,
+      "similarity_forward_holdout_rmse": 0.42804190539388065,
+      "similarity_time_reversed_holdout_rmse": 0.4295897751589619,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4225819348568003,
+      "fitted_scale": 0.22638696368921202
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5976439106663071,
+      "similarity_forward_holdout_rmse": 0.3669112811753396,
+      "similarity_time_reversed_holdout_rmse": 0.3648976266223879,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36922588649145194,
+      "fitted_scale": 0.18199183807900576
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5888814817798854,
+      "similarity_forward_holdout_rmse": 0.4039753870962754,
+      "similarity_time_reversed_holdout_rmse": 0.4038357020163176,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4468209262893485,
+      "fitted_scale": 0.1053129600997873
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.6280299712982321,
+      "similarity_forward_holdout_rmse": 0.3665182709040117,
+      "similarity_time_reversed_holdout_rmse": 0.34942456704258557,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3872385166459339,
+      "fitted_scale": 0.36363898057672467
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6228307172910766,
+      "similarity_forward_holdout_rmse": 0.44386107986467566,
+      "similarity_time_reversed_holdout_rmse": 0.44651853340904124,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4483562433880238,
+      "fitted_scale": 0.07071901060270762
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5857895785959595,
+      "similarity_forward_holdout_rmse": 0.40389301179840015,
+      "similarity_time_reversed_holdout_rmse": 0.40493835174236537,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41007192310004575,
+      "fitted_scale": 0.15560812126009024
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6558809851442474,
+      "similarity_forward_holdout_rmse": 0.4417943136234895,
+      "similarity_time_reversed_holdout_rmse": 0.44572212107122144,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40690063041777835,
+      "fitted_scale": 0.2112742825746905
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5715376210200033,
+      "similarity_forward_holdout_rmse": 0.4837872962244308,
+      "similarity_time_reversed_holdout_rmse": 0.45156207104414947,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40755055309251437,
+      "fitted_scale": 0.31576331062553975
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5006325270515872,
+      "similarity_forward_holdout_rmse": 0.4598207609381578,
+      "similarity_time_reversed_holdout_rmse": 0.4326663658744071,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43540947803408386,
+      "fitted_scale": 0.15214392794874956
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5937898733830587,
+      "similarity_forward_holdout_rmse": 0.42344669472210955,
+      "similarity_time_reversed_holdout_rmse": 0.41588218989137005,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42381638690104484,
+      "fitted_scale": 0.11629518486451135
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.595226463186792,
+      "similarity_forward_holdout_rmse": 0.4050814610244667,
+      "similarity_time_reversed_holdout_rmse": 0.4105254706501496,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4351477558353402,
+      "fitted_scale": 0.049665593866565085
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5318090222975879,
+      "similarity_forward_holdout_rmse": 0.374073254648685,
+      "similarity_time_reversed_holdout_rmse": 0.3620413287723265,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37096060725748636,
+      "fitted_scale": 0.2836478194943959
+    },
+    {
+      "cycle_a": 9,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5619793921973425,
+      "similarity_forward_holdout_rmse": 0.3701899669602151,
+      "similarity_time_reversed_holdout_rmse": 0.3704616658720464,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3759368212458163,
+      "fitted_scale": 0.08334666243038007
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 11,
+      "direct_holdout_rmse": 0.5173011170772085,
+      "similarity_forward_holdout_rmse": 0.4183481475277161,
+      "similarity_time_reversed_holdout_rmse": 0.437237671058564,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36197247350409156,
+      "fitted_scale": 0.27732601256694933
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.515917948980034,
+      "similarity_forward_holdout_rmse": 0.4424436455196111,
+      "similarity_time_reversed_holdout_rmse": 0.43473030878956875,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4465552079294578,
+      "fitted_scale": 0.09158322459705001
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5295578067606556,
+      "similarity_forward_holdout_rmse": 0.399893654791344,
+      "similarity_time_reversed_holdout_rmse": 0.40000213738606316,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.45201095859338924,
+      "fitted_scale": 0.1654775810784265
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.520104986777451,
+      "similarity_forward_holdout_rmse": 0.42592040008323095,
+      "similarity_time_reversed_holdout_rmse": 0.4394304562490425,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4226245989439056,
+      "fitted_scale": 0.11056109657174448
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5127454518416102,
+      "similarity_forward_holdout_rmse": 0.42090202031283996,
+      "similarity_time_reversed_holdout_rmse": 0.4047390690296585,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.421372388872716,
+      "fitted_scale": 0.2683161233197719
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.4464033128241553,
+      "similarity_forward_holdout_rmse": 0.4350868434131269,
+      "similarity_time_reversed_holdout_rmse": 0.4455222624155977,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44617237125364917,
+      "fitted_scale": 0.2371743850797296
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5903391748226974,
+      "similarity_forward_holdout_rmse": 0.36487551642713273,
+      "similarity_time_reversed_holdout_rmse": 0.3733181641778046,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43161695189581484,
+      "fitted_scale": 0.032143906251017346
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.549760168557364,
+      "similarity_forward_holdout_rmse": 0.3746336448131116,
+      "similarity_time_reversed_holdout_rmse": 0.378772759678235,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44009830150632084,
+      "fitted_scale": 0.1669187274905395
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5606030429096056,
+      "similarity_forward_holdout_rmse": 0.44172408721680834,
+      "similarity_time_reversed_holdout_rmse": 0.47873461025805747,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40700586158346214,
+      "fitted_scale": 0.2877338399301242
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5948519992288048,
+      "similarity_forward_holdout_rmse": 0.41896665538419237,
+      "similarity_time_reversed_holdout_rmse": 0.4273086869827324,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4179531007256472,
+      "fitted_scale": 0.14563131359723108
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5683875690022213,
+      "similarity_forward_holdout_rmse": 0.3529380916869584,
+      "similarity_time_reversed_holdout_rmse": 0.37255469343800046,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3584533032425326,
+      "fitted_scale": 0.19678689101101074
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.6263425567968,
+      "similarity_forward_holdout_rmse": 0.44186523752925877,
+      "similarity_time_reversed_holdout_rmse": 0.38061587065415586,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4017509232865945,
+      "fitted_scale": 0.21714673610334603
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.407933342580121,
+      "similarity_forward_holdout_rmse": 0.3294967754768636,
+      "similarity_time_reversed_holdout_rmse": 0.35453974163399476,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4022261974240973,
+      "fitted_scale": 0.34626709176742937
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.575190953432469,
+      "similarity_forward_holdout_rmse": 0.43110875578075314,
+      "similarity_time_reversed_holdout_rmse": 0.44283445019898776,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4491995425168053,
+      "fitted_scale": 0.2407025989175265
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5748824833369812,
+      "similarity_forward_holdout_rmse": 0.43129152189159004,
+      "similarity_time_reversed_holdout_rmse": 0.4172422493813769,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4322502246294984,
+      "fitted_scale": 0.24851497112016724
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5184250888657694,
+      "similarity_forward_holdout_rmse": 0.44306538251250077,
+      "similarity_time_reversed_holdout_rmse": 0.44172452645443366,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4243511079881674,
+      "fitted_scale": 0.047266887051766515
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5526618427248616,
+      "similarity_forward_holdout_rmse": 0.45112721085202173,
+      "similarity_time_reversed_holdout_rmse": 0.4418626657994064,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4208859096037947,
+      "fitted_scale": 0.144211769863218
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5514508507502022,
+      "similarity_forward_holdout_rmse": 0.4202625410320497,
+      "similarity_time_reversed_holdout_rmse": 0.4284290655964507,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42429590603497525,
+      "fitted_scale": 0.17230677113199785
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5200055935968475,
+      "similarity_forward_holdout_rmse": 0.4107560044519738,
+      "similarity_time_reversed_holdout_rmse": 0.412407430368855,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4057455851560891,
+      "fitted_scale": 0.12673317620149552
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.4736066086043142,
+      "similarity_forward_holdout_rmse": 0.4085787551733563,
+      "similarity_time_reversed_holdout_rmse": 0.4008918171446934,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.427782424009926,
+      "fitted_scale": 0.1183850969345892
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.47199252453652857,
+      "similarity_forward_holdout_rmse": 0.345360775841973,
+      "similarity_time_reversed_holdout_rmse": 0.36093088294850373,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40706227350333524,
+      "fitted_scale": 0.19702607017559073
+    },
+    {
+      "cycle_a": 10,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5600981464107967,
+      "similarity_forward_holdout_rmse": 0.41241281994574835,
+      "similarity_time_reversed_holdout_rmse": 0.36710744430345577,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3714392625677583,
+      "fitted_scale": 0.32173941176860366
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 12,
+      "direct_holdout_rmse": 0.5434284737764623,
+      "similarity_forward_holdout_rmse": 0.43345491555488225,
+      "similarity_time_reversed_holdout_rmse": 0.43221082030363656,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43747544973686286,
+      "fitted_scale": 0.22386175438476877
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5592679159243895,
+      "similarity_forward_holdout_rmse": 0.42540192948734096,
+      "similarity_time_reversed_holdout_rmse": 0.40233164717692393,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4023425401338161,
+      "fitted_scale": 0.30482267426887344
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.4901934727396339,
+      "similarity_forward_holdout_rmse": 0.41940397789784867,
+      "similarity_time_reversed_holdout_rmse": 0.41686414655996645,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4122133092895179,
+      "fitted_scale": 0.15317587258114582
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.6061782200554892,
+      "similarity_forward_holdout_rmse": 0.4189830092062918,
+      "similarity_time_reversed_holdout_rmse": 0.4090379057235525,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4486044364345723,
+      "fitted_scale": 0.20526995404606904
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.6328394408932642,
+      "similarity_forward_holdout_rmse": 0.4455281229840295,
+      "similarity_time_reversed_holdout_rmse": 0.4575098277552539,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4455924863595668,
+      "fitted_scale": 0.11225823618464337
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5143293932913462,
+      "similarity_forward_holdout_rmse": 0.40085120432214905,
+      "similarity_time_reversed_holdout_rmse": 0.3537167626811047,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37342140660652945,
+      "fitted_scale": 0.3512039499774409
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5844580137232778,
+      "similarity_forward_holdout_rmse": 0.3793375804277987,
+      "similarity_time_reversed_holdout_rmse": 0.37751540303800657,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4520539157284956,
+      "fitted_scale": 0.18274841437011552
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.6538383825902456,
+      "similarity_forward_holdout_rmse": 0.4702871690042035,
+      "similarity_time_reversed_holdout_rmse": 0.43021378010846567,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44606622919704464,
+      "fitted_scale": 0.352211063519717
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5985291572830367,
+      "similarity_forward_holdout_rmse": 0.46513777951184637,
+      "similarity_time_reversed_holdout_rmse": 0.43105232549463146,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4237521215416272,
+      "fitted_scale": 0.32655477902139773
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.517515381802866,
+      "similarity_forward_holdout_rmse": 0.38536885059528775,
+      "similarity_time_reversed_holdout_rmse": 0.3598363787241515,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40613802469887167,
+      "fitted_scale": 0.21593451283977724
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.503019904807403,
+      "similarity_forward_holdout_rmse": 0.43471700732927265,
+      "similarity_time_reversed_holdout_rmse": 0.3975334656405492,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4074402044365856,
+      "fitted_scale": 0.2276143639535378
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5288383040664296,
+      "similarity_forward_holdout_rmse": 0.3492144487565987,
+      "similarity_time_reversed_holdout_rmse": 0.34994719215488496,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.419361724791796,
+      "fitted_scale": 0.15797578776845933
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.629254401551666,
+      "similarity_forward_holdout_rmse": 0.4321910551500532,
+      "similarity_time_reversed_holdout_rmse": 0.43839777443166666,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.437744017527786,
+      "fitted_scale": 0.1738429802298177
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.6410432815592771,
+      "similarity_forward_holdout_rmse": 0.4944816626910817,
+      "similarity_time_reversed_holdout_rmse": 0.40576612629849557,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4146618187878147,
+      "fitted_scale": 0.5499945485552001
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6736241231111413,
+      "similarity_forward_holdout_rmse": 0.42916306400652615,
+      "similarity_time_reversed_holdout_rmse": 0.44637543188967616,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4217705111509801,
+      "fitted_scale": 0.29474420712689536
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5514405688384728,
+      "similarity_forward_holdout_rmse": 0.4442441743047565,
+      "similarity_time_reversed_holdout_rmse": 0.44161408825861054,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4124468786128799,
+      "fitted_scale": 0.18354074888650856
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5825369666060329,
+      "similarity_forward_holdout_rmse": 0.4422549902027224,
+      "similarity_time_reversed_holdout_rmse": 0.4323635881995636,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38319179309052137,
+      "fitted_scale": 0.18407827623733697
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5572070831733948,
+      "similarity_forward_holdout_rmse": 0.4197339726711234,
+      "similarity_time_reversed_holdout_rmse": 0.4175882212664858,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4039148100514489,
+      "fitted_scale": 0.23544263262721232
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6146663025485011,
+      "similarity_forward_holdout_rmse": 0.40809041313421635,
+      "similarity_time_reversed_holdout_rmse": 0.40546379040924596,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.47066790157783733,
+      "fitted_scale": 0.18703883575640778
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.549003410127796,
+      "similarity_forward_holdout_rmse": 0.3680677451319223,
+      "similarity_time_reversed_holdout_rmse": 0.3545820000019798,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35415813140557717,
+      "fitted_scale": 0.1674546221310081
+    },
+    {
+      "cycle_a": 11,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5250195920831032,
+      "similarity_forward_holdout_rmse": 0.3689392795279441,
+      "similarity_time_reversed_holdout_rmse": 0.36431220661587177,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3795618374442019,
+      "fitted_scale": 0.09110951682120758
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 13,
+      "direct_holdout_rmse": 0.5122516559015154,
+      "similarity_forward_holdout_rmse": 0.38544958566479454,
+      "similarity_time_reversed_holdout_rmse": 0.3992788219201541,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3995072422104076,
+      "fitted_scale": 0.17839658260380623
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.5824440067314384,
+      "similarity_forward_holdout_rmse": 0.4181628998739743,
+      "similarity_time_reversed_holdout_rmse": 0.4208064596844391,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.48713471443021505,
+      "fitted_scale": 0.06306156553191884
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5892871744963658,
+      "similarity_forward_holdout_rmse": 0.4044195599166492,
+      "similarity_time_reversed_holdout_rmse": 0.411114908391703,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4484655540584236,
+      "fitted_scale": 0.025181115576417983
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5713902154403938,
+      "similarity_forward_holdout_rmse": 0.4630255506440992,
+      "similarity_time_reversed_holdout_rmse": 0.4526192462839047,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43182300463268997,
+      "fitted_scale": 0.2765609247492022
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.5062346950184544,
+      "similarity_forward_holdout_rmse": 0.3669581361656255,
+      "similarity_time_reversed_holdout_rmse": 0.3737651444529941,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39397073027255713,
+      "fitted_scale": 0.1797891577414017
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5782634883523801,
+      "similarity_forward_holdout_rmse": 0.4200301169077816,
+      "similarity_time_reversed_holdout_rmse": 0.37556911655239994,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.403290789964428,
+      "fitted_scale": 0.369816348619789
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.54522213415475,
+      "similarity_forward_holdout_rmse": 0.43036363102635705,
+      "similarity_time_reversed_holdout_rmse": 0.42833591491026063,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39659743383169577,
+      "fitted_scale": 0.015545726397809904
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6298209744226966,
+      "similarity_forward_holdout_rmse": 0.42429982363917834,
+      "similarity_time_reversed_holdout_rmse": 0.4270077101368341,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44700457787031145,
+      "fitted_scale": 0.09559794647226322
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5802124888987686,
+      "similarity_forward_holdout_rmse": 0.38194337645359366,
+      "similarity_time_reversed_holdout_rmse": 0.36616611218795114,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35205294470751364,
+      "fitted_scale": 0.38629271188735603
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5702844085867631,
+      "similarity_forward_holdout_rmse": 0.3967719945124133,
+      "similarity_time_reversed_holdout_rmse": 0.4044039842540165,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42155848478799446,
+      "fitted_scale": 0.07062469417513297
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5254726795735681,
+      "similarity_forward_holdout_rmse": 0.41368637603416225,
+      "similarity_time_reversed_holdout_rmse": 0.35594522762340486,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3987492726655928,
+      "fitted_scale": 0.4001422624532361
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5490506600322513,
+      "similarity_forward_holdout_rmse": 0.4373318857363642,
+      "similarity_time_reversed_holdout_rmse": 0.44292172858026063,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40578868671416995,
+      "fitted_scale": 0.008193279789860588
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.6666059881481847,
+      "similarity_forward_holdout_rmse": 0.4400148010737485,
+      "similarity_time_reversed_holdout_rmse": 0.4151957804297233,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.410610525620667,
+      "fitted_scale": 0.1926669902881927
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6108624563980044,
+      "similarity_forward_holdout_rmse": 0.4691851605720262,
+      "similarity_time_reversed_holdout_rmse": 0.4593188580638125,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.422191306324988,
+      "fitted_scale": 0.2414108533633601
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6660107731004531,
+      "similarity_forward_holdout_rmse": 0.43380648135972666,
+      "similarity_time_reversed_holdout_rmse": 0.4496613473272126,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4095352543187768,
+      "fitted_scale": 0.17532840817496012
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6288043861468797,
+      "similarity_forward_holdout_rmse": 0.4135078510707683,
+      "similarity_time_reversed_holdout_rmse": 0.42915509136197455,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.45415811777948867,
+      "fitted_scale": 0.25517423297702724
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5335868739259216,
+      "similarity_forward_holdout_rmse": 0.4087545809720424,
+      "similarity_time_reversed_holdout_rmse": 0.41114703762062943,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3928267978702782,
+      "fitted_scale": 0.08322059575595488
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5365642840869638,
+      "similarity_forward_holdout_rmse": 0.4444226916830003,
+      "similarity_time_reversed_holdout_rmse": 0.4041693873798867,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42687091227377,
+      "fitted_scale": 0.25691689912639015
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.562586239175246,
+      "similarity_forward_holdout_rmse": 0.3666722985139317,
+      "similarity_time_reversed_holdout_rmse": 0.35698120259287225,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35478298780548495,
+      "fitted_scale": 0.07612463876438356
+    },
+    {
+      "cycle_a": 12,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5902014201239909,
+      "similarity_forward_holdout_rmse": 0.36353078456908644,
+      "similarity_time_reversed_holdout_rmse": 0.36144347519570375,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35883619413439843,
+      "fitted_scale": 0.1762451138367332
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 14,
+      "direct_holdout_rmse": 0.5573698650323418,
+      "similarity_forward_holdout_rmse": 0.4508531881423875,
+      "similarity_time_reversed_holdout_rmse": 0.45366671429644156,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39473515042214413,
+      "fitted_scale": 0.3983886069962846
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5432659029548627,
+      "similarity_forward_holdout_rmse": 0.4102164340553306,
+      "similarity_time_reversed_holdout_rmse": 0.4081842057225581,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.403053888093084,
+      "fitted_scale": 0.1076603904355673
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5896426530452392,
+      "similarity_forward_holdout_rmse": 0.4521402773587088,
+      "similarity_time_reversed_holdout_rmse": 0.46441008149559854,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4405673286538671,
+      "fitted_scale": 0.13565199233084396
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.504405184429979,
+      "similarity_forward_holdout_rmse": 0.44771792256037435,
+      "similarity_time_reversed_holdout_rmse": 0.36898909333509844,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40372508717696076,
+      "fitted_scale": 0.43235826452366904
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5139384936735668,
+      "similarity_forward_holdout_rmse": 0.39753690941995906,
+      "similarity_time_reversed_holdout_rmse": 0.39647351473918974,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3956253255378507,
+      "fitted_scale": 0.219855260310959
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5871775939182836,
+      "similarity_forward_holdout_rmse": 0.4379724275096727,
+      "similarity_time_reversed_holdout_rmse": 0.43546038170953366,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4633397970966928,
+      "fitted_scale": 0.151674668273076
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5766415737995222,
+      "similarity_forward_holdout_rmse": 0.44509698169059936,
+      "similarity_time_reversed_holdout_rmse": 0.4225354807736089,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4197557428625122,
+      "fitted_scale": 0.32387623883388444
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.595077813794761,
+      "similarity_forward_holdout_rmse": 0.3866594301026442,
+      "similarity_time_reversed_holdout_rmse": 0.3658034827457853,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37862607864257636,
+      "fitted_scale": 0.2286826911187772
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5832292988241671,
+      "similarity_forward_holdout_rmse": 0.4153625493084751,
+      "similarity_time_reversed_holdout_rmse": 0.4307523460057284,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4319672959131967,
+      "fitted_scale": 0.2346949426575243
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5014775152933986,
+      "similarity_forward_holdout_rmse": 0.3532993882711843,
+      "similarity_time_reversed_holdout_rmse": 0.3484808451008693,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4089498473305793,
+      "fitted_scale": 0.16049805593972774
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5655290722643428,
+      "similarity_forward_holdout_rmse": 0.4524390010073677,
+      "similarity_time_reversed_holdout_rmse": 0.43769740332281415,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41853857856751137,
+      "fitted_scale": 0.21213624150146382
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.6459419523251471,
+      "similarity_forward_holdout_rmse": 0.4229718022308827,
+      "similarity_time_reversed_holdout_rmse": 0.4027346413086764,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4194742886450535,
+      "fitted_scale": 0.16479717466181712
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.544952797872342,
+      "similarity_forward_holdout_rmse": 0.44245689218931294,
+      "similarity_time_reversed_holdout_rmse": 0.4439736469245029,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42861816758174287,
+      "fitted_scale": 0.08882030304251792
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6754308308714203,
+      "similarity_forward_holdout_rmse": 0.43634728520854305,
+      "similarity_time_reversed_holdout_rmse": 0.46786615966517864,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42748409000663995,
+      "fitted_scale": 0.16540770422013323
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5544477194556184,
+      "similarity_forward_holdout_rmse": 0.42913262799585467,
+      "similarity_time_reversed_holdout_rmse": 0.4358138946805406,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4384061322375287,
+      "fitted_scale": 0.18493328848594165
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.553549029233746,
+      "similarity_forward_holdout_rmse": 0.4149545381819687,
+      "similarity_time_reversed_holdout_rmse": 0.411721933873047,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.422523375585613,
+      "fitted_scale": 0.00817941752149534
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6151118662431021,
+      "similarity_forward_holdout_rmse": 0.4016122183692677,
+      "similarity_time_reversed_holdout_rmse": 0.40760982698663367,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4344307639191366,
+      "fitted_scale": 0.2918164780422216
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.46658640940723417,
+      "similarity_forward_holdout_rmse": 0.376215713786302,
+      "similarity_time_reversed_holdout_rmse": 0.36062161721513086,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3649933546404565,
+      "fitted_scale": 0.11687979438841126
+    },
+    {
+      "cycle_a": 13,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.48329687669251603,
+      "similarity_forward_holdout_rmse": 0.3908121465288552,
+      "similarity_time_reversed_holdout_rmse": 0.36962660815047366,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.34587764405263105,
+      "fitted_scale": 0.17180248054908684
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 15,
+      "direct_holdout_rmse": 0.5691721932877125,
+      "similarity_forward_holdout_rmse": 0.41828816848225997,
+      "similarity_time_reversed_holdout_rmse": 0.4080135514394566,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4010097503254219,
+      "fitted_scale": 0.19196469424112067
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5810627274030964,
+      "similarity_forward_holdout_rmse": 0.4482044085110426,
+      "similarity_time_reversed_holdout_rmse": 0.4475985860929889,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.46880656262437004,
+      "fitted_scale": 0.03895905202053902
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.6122167395013643,
+      "similarity_forward_holdout_rmse": 0.40903405424248035,
+      "similarity_time_reversed_holdout_rmse": 0.3697819464546101,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3828964025574911,
+      "fitted_scale": 0.31280420218823424
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5010142916349972,
+      "similarity_forward_holdout_rmse": 0.390258177291392,
+      "similarity_time_reversed_holdout_rmse": 0.3721056227640007,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4289281589566538,
+      "fitted_scale": 0.40818221857160514
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.6051506419896842,
+      "similarity_forward_holdout_rmse": 0.43864391901409744,
+      "similarity_time_reversed_holdout_rmse": 0.4315568917930665,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4056065169561548,
+      "fitted_scale": 0.23647416057570714
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.492038809250414,
+      "similarity_forward_holdout_rmse": 0.426881499651737,
+      "similarity_time_reversed_holdout_rmse": 0.42912885677721374,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4061769786392428,
+      "fitted_scale": 0.06290894269863816
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5141609137964387,
+      "similarity_forward_holdout_rmse": 0.37352880690584,
+      "similarity_time_reversed_holdout_rmse": 0.3749252973944748,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.398651049612672,
+      "fitted_scale": 0.12407698690007561
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.6092564264356173,
+      "similarity_forward_holdout_rmse": 0.4099949369052372,
+      "similarity_time_reversed_holdout_rmse": 0.4007381645115056,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40981672310918515,
+      "fitted_scale": 0.3697128824558132
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.49485020064267987,
+      "similarity_forward_holdout_rmse": 0.3556251540359974,
+      "similarity_time_reversed_holdout_rmse": 0.3507574047928074,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3779096089762319,
+      "fitted_scale": 0.18865370224035657
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6117453594875933,
+      "similarity_forward_holdout_rmse": 0.4536633368936892,
+      "similarity_time_reversed_holdout_rmse": 0.4448845294646289,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4730790238104121,
+      "fitted_scale": 0.2772347551794824
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.6002055955852511,
+      "similarity_forward_holdout_rmse": 0.41110551597995487,
+      "similarity_time_reversed_holdout_rmse": 0.4056216186949157,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.46089779830444044,
+      "fitted_scale": 0.18296238346189442
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6270202746703945,
+      "similarity_forward_holdout_rmse": 0.4428082788021792,
+      "similarity_time_reversed_holdout_rmse": 0.4449146408356109,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39988488226512203,
+      "fitted_scale": 0.02901607445806647
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6239400617208551,
+      "similarity_forward_holdout_rmse": 0.4386461098786494,
+      "similarity_time_reversed_holdout_rmse": 0.4547585757413288,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.408596033673469,
+      "fitted_scale": 0.252587536533948
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.552028056763856,
+      "similarity_forward_holdout_rmse": 0.43345867458739984,
+      "similarity_time_reversed_holdout_rmse": 0.4193676571584351,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4685268569087895,
+      "fitted_scale": 0.09747633567387544
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.47484783195480706,
+      "similarity_forward_holdout_rmse": 0.40831575176016155,
+      "similarity_time_reversed_holdout_rmse": 0.41971905087068045,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.430953028051069,
+      "fitted_scale": 0.25610310910432355
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6407747506742327,
+      "similarity_forward_holdout_rmse": 0.4365417314501868,
+      "similarity_time_reversed_holdout_rmse": 0.4025360973787147,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4336798246898177,
+      "fitted_scale": 0.3350665988406851
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.4909168558650601,
+      "similarity_forward_holdout_rmse": 0.369887066946584,
+      "similarity_time_reversed_holdout_rmse": 0.3645505900335178,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3692211953919595,
+      "fitted_scale": 0.2125645338301873
+    },
+    {
+      "cycle_a": 14,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.593084642170818,
+      "similarity_forward_holdout_rmse": 0.3568555152333005,
+      "similarity_time_reversed_holdout_rmse": 0.38772677034710284,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3176052249508119,
+      "fitted_scale": 0.3253331589070125
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 16,
+      "direct_holdout_rmse": 0.5919469631232177,
+      "similarity_forward_holdout_rmse": 0.5103897409091178,
+      "similarity_time_reversed_holdout_rmse": 0.4465929181781221,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4217381493151907,
+      "fitted_scale": 0.5951761054343333
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.574040612601546,
+      "similarity_forward_holdout_rmse": 0.369032934862506,
+      "similarity_time_reversed_holdout_rmse": 0.36807211351354024,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42970712019680574,
+      "fitted_scale": 0.11548369563981552
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5811064511338536,
+      "similarity_forward_holdout_rmse": 0.3787405850009591,
+      "similarity_time_reversed_holdout_rmse": 0.3919378019736347,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4043605127048406,
+      "fitted_scale": 0.304816464881364
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5884364254864293,
+      "similarity_forward_holdout_rmse": 0.43449396613304764,
+      "similarity_time_reversed_holdout_rmse": 0.4220428477062282,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40507095829652845,
+      "fitted_scale": 0.1847092331892858
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6337346128701183,
+      "similarity_forward_holdout_rmse": 0.46741289993511165,
+      "similarity_time_reversed_holdout_rmse": 0.42527230398723764,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42765320216720737,
+      "fitted_scale": 0.27330193191057073
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.5224944087509823,
+      "similarity_forward_holdout_rmse": 0.36612620108319527,
+      "similarity_time_reversed_holdout_rmse": 0.3697475721714825,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3248781092006337,
+      "fitted_scale": 0.06649728542655126
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.587926609739017,
+      "similarity_forward_holdout_rmse": 0.40314423035070013,
+      "similarity_time_reversed_holdout_rmse": 0.40587924007683807,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3949364166937204,
+      "fitted_scale": 0.12143041204817574
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5275491960601607,
+      "similarity_forward_holdout_rmse": 0.35166263469750547,
+      "similarity_time_reversed_holdout_rmse": 0.34966378240489604,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.398564674776185,
+      "fitted_scale": 0.04057593291603201
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5498068114404153,
+      "similarity_forward_holdout_rmse": 0.4419201459050766,
+      "similarity_time_reversed_holdout_rmse": 0.4378506385857627,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42633480258088224,
+      "fitted_scale": 0.10490191096284196
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.4264050032560408,
+      "similarity_forward_holdout_rmse": 0.4488642326369326,
+      "similarity_time_reversed_holdout_rmse": 0.3909077950775516,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41694552550796077,
+      "fitted_scale": 0.3395520132195468
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5840515784450179,
+      "similarity_forward_holdout_rmse": 0.442909986053299,
+      "similarity_time_reversed_holdout_rmse": 0.4448892200231352,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41817311324282025,
+      "fitted_scale": 0.08149409083745889
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5937781670460692,
+      "similarity_forward_holdout_rmse": 0.4402744844353132,
+      "similarity_time_reversed_holdout_rmse": 0.4375644907593202,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3985388895210582,
+      "fitted_scale": 0.02479177493314999
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5367381652082961,
+      "similarity_forward_holdout_rmse": 0.42462148677152467,
+      "similarity_time_reversed_holdout_rmse": 0.4304524087364079,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.450426175317806,
+      "fitted_scale": 0.11623681113844658
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5898437494918003,
+      "similarity_forward_holdout_rmse": 0.4257777529864601,
+      "similarity_time_reversed_holdout_rmse": 0.4174556021817262,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44092551491398574,
+      "fitted_scale": 0.19539234433071695
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5684696858200546,
+      "similarity_forward_holdout_rmse": 0.4256490436765758,
+      "similarity_time_reversed_holdout_rmse": 0.4127235706333359,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44981661793292743,
+      "fitted_scale": 0.18235366153520724
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.6191504062893852,
+      "similarity_forward_holdout_rmse": 0.3790078379870704,
+      "similarity_time_reversed_holdout_rmse": 0.3674051693861475,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3673907422725413,
+      "fitted_scale": 0.3252757477954565
+    },
+    {
+      "cycle_a": 15,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5713709509938472,
+      "similarity_forward_holdout_rmse": 0.37115994077281,
+      "similarity_time_reversed_holdout_rmse": 0.3674112009359176,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3278126692165375,
+      "fitted_scale": 0.14931774055430386
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 17,
+      "direct_holdout_rmse": 0.693942841868046,
+      "similarity_forward_holdout_rmse": 0.35890535803059925,
+      "similarity_time_reversed_holdout_rmse": 0.37165622019324956,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4120779008999644,
+      "fitted_scale": 0.1043559634059404
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.6113076322548154,
+      "similarity_forward_holdout_rmse": 0.39618960614527193,
+      "similarity_time_reversed_holdout_rmse": 0.37327585978581607,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4414509089548178,
+      "fitted_scale": 0.2040589068495383
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.560187340679367,
+      "similarity_forward_holdout_rmse": 0.42651222142569695,
+      "similarity_time_reversed_holdout_rmse": 0.4267828458268476,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39872299287324764,
+      "fitted_scale": 0.18356857447359257
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5814787815368532,
+      "similarity_forward_holdout_rmse": 0.4307550703265124,
+      "similarity_time_reversed_holdout_rmse": 0.43771770278953037,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4274623182795626,
+      "fitted_scale": 0.2519554941812997
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.6198369363609258,
+      "similarity_forward_holdout_rmse": 0.4134868842669574,
+      "similarity_time_reversed_holdout_rmse": 0.36512404331052317,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3897047745082117,
+      "fitted_scale": 0.3613353307526228
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.6119466989227963,
+      "similarity_forward_holdout_rmse": 0.4051956257866654,
+      "similarity_time_reversed_holdout_rmse": 0.4128470495547632,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4035497633434292,
+      "fitted_scale": 0.052503378609580695
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5629243034540539,
+      "similarity_forward_holdout_rmse": 0.38680012189041385,
+      "similarity_time_reversed_holdout_rmse": 0.34951499981672746,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42151399037311105,
+      "fitted_scale": 0.3141109200056356
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6185546145720043,
+      "similarity_forward_holdout_rmse": 0.4307189368016373,
+      "similarity_time_reversed_holdout_rmse": 0.4370450408348231,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39219932045034456,
+      "fitted_scale": 0.1960889299125889
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5527778987753224,
+      "similarity_forward_holdout_rmse": 0.40656490343702445,
+      "similarity_time_reversed_holdout_rmse": 0.40919063078185286,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4168497681055076,
+      "fitted_scale": 0.21864513745814146
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5927589050745355,
+      "similarity_forward_holdout_rmse": 0.4462275727063866,
+      "similarity_time_reversed_holdout_rmse": 0.4464252455786518,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37683006424522625,
+      "fitted_scale": 0.10981854140207882
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6096692429050319,
+      "similarity_forward_holdout_rmse": 0.4471436576673812,
+      "similarity_time_reversed_holdout_rmse": 0.44022397902204197,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3918698017046421,
+      "fitted_scale": 0.13642115509573338
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5403654492957096,
+      "similarity_forward_holdout_rmse": 0.4233266432052141,
+      "similarity_time_reversed_holdout_rmse": 0.4275322766883778,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4050969491135766,
+      "fitted_scale": 0.18096658875860433
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5456473268756442,
+      "similarity_forward_holdout_rmse": 0.4177368387738134,
+      "similarity_time_reversed_holdout_rmse": 0.4253488460277636,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4083323009054467,
+      "fitted_scale": 0.07642230265994382
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5470147387433087,
+      "similarity_forward_holdout_rmse": 0.4020672570067613,
+      "similarity_time_reversed_holdout_rmse": 0.42162412480950967,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44674415563688313,
+      "fitted_scale": 0.13577847331761603
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.523227398594056,
+      "similarity_forward_holdout_rmse": 0.3761573267914999,
+      "similarity_time_reversed_holdout_rmse": 0.3646581287260026,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38729729777517075,
+      "fitted_scale": 0.2356305276717674
+    },
+    {
+      "cycle_a": 16,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5673370180123044,
+      "similarity_forward_holdout_rmse": 0.37338768170620346,
+      "similarity_time_reversed_holdout_rmse": 0.36303897299526267,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3481451754334448,
+      "fitted_scale": 0.09892103758517207
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 18,
+      "direct_holdout_rmse": 0.5716370823991922,
+      "similarity_forward_holdout_rmse": 0.38702697105753925,
+      "similarity_time_reversed_holdout_rmse": 0.38196958624436,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41310587792633957,
+      "fitted_scale": 0.12944714340229463
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5734185589582729,
+      "similarity_forward_holdout_rmse": 0.4441602951982652,
+      "similarity_time_reversed_holdout_rmse": 0.4267681744513164,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4346496880959743,
+      "fitted_scale": 0.3086783904074256
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5778535114568402,
+      "similarity_forward_holdout_rmse": 0.4423963896319295,
+      "similarity_time_reversed_holdout_rmse": 0.4316727709392754,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.45565406697074823,
+      "fitted_scale": 0.45310445331236343
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.483567811439781,
+      "similarity_forward_holdout_rmse": 0.3755672202612102,
+      "similarity_time_reversed_holdout_rmse": 0.36395654028327523,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37247808869728916,
+      "fitted_scale": 0.19648730491278016
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.39995701515515986,
+      "similarity_forward_holdout_rmse": 0.3688216732395716,
+      "similarity_time_reversed_holdout_rmse": 0.4081012664032244,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4263478123528161,
+      "fitted_scale": 0.23796090289651703
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5188699819389286,
+      "similarity_forward_holdout_rmse": 0.36518812057472794,
+      "similarity_time_reversed_holdout_rmse": 0.3511978718426458,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39890981267688114,
+      "fitted_scale": 0.20281987531080445
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5997613904242433,
+      "similarity_forward_holdout_rmse": 0.4531741063191309,
+      "similarity_time_reversed_holdout_rmse": 0.44532249505290433,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.45654158206994583,
+      "fitted_scale": 0.27490229566109275
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.6027881700358892,
+      "similarity_forward_holdout_rmse": 0.4176146358045112,
+      "similarity_time_reversed_holdout_rmse": 0.4022003452180063,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3920730849542318,
+      "fitted_scale": 0.1953295871738332
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5234977569738922,
+      "similarity_forward_holdout_rmse": 0.4507409475497365,
+      "similarity_time_reversed_holdout_rmse": 0.4507071942569913,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3899085782941949,
+      "fitted_scale": 0.159638765651444
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5616097915352176,
+      "similarity_forward_holdout_rmse": 0.4525473533601905,
+      "similarity_time_reversed_holdout_rmse": 0.44220726436419355,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3913349200302186,
+      "fitted_scale": 0.21807630162950495
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6026178156935373,
+      "similarity_forward_holdout_rmse": 0.4225035744852013,
+      "similarity_time_reversed_holdout_rmse": 0.42274420226492004,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40775738807891404,
+      "fitted_scale": 0.1461815309403389
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5984592377657297,
+      "similarity_forward_holdout_rmse": 0.41136018264127994,
+      "similarity_time_reversed_holdout_rmse": 0.4127540320186756,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41001878404210307,
+      "fitted_scale": 0.09651667487721385
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5479207911438463,
+      "similarity_forward_holdout_rmse": 0.40488912032059965,
+      "similarity_time_reversed_holdout_rmse": 0.4072630170639517,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4498338982671759,
+      "fitted_scale": 0.18430095884848816
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5472328671852837,
+      "similarity_forward_holdout_rmse": 0.37505150034380075,
+      "similarity_time_reversed_holdout_rmse": 0.3630945685556047,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3692825143153038,
+      "fitted_scale": 0.1909524437558542
+    },
+    {
+      "cycle_a": 17,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5229067672357768,
+      "similarity_forward_holdout_rmse": 0.3653357995836735,
+      "similarity_time_reversed_holdout_rmse": 0.36229706059283834,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.34859983343583917,
+      "fitted_scale": 0.05528113826465807
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 19,
+      "direct_holdout_rmse": 0.5852192304704814,
+      "similarity_forward_holdout_rmse": 0.43668059938316406,
+      "similarity_time_reversed_holdout_rmse": 0.4284495438654141,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4518191550014988,
+      "fitted_scale": 0.24250572582770866
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.5546093363206678,
+      "similarity_forward_holdout_rmse": 0.4270046468092589,
+      "similarity_time_reversed_holdout_rmse": 0.4269835575398329,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4206226873087785,
+      "fitted_scale": 0.09512243680242709
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.4382714130580925,
+      "similarity_forward_holdout_rmse": 0.35572846492251836,
+      "similarity_time_reversed_holdout_rmse": 0.3782988263601742,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3637642500617335,
+      "fitted_scale": 0.10790095036743952
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5905253329135071,
+      "similarity_forward_holdout_rmse": 0.3909145364651579,
+      "similarity_time_reversed_holdout_rmse": 0.40361470248005754,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3852765592972353,
+      "fitted_scale": 0.20057268935709865
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.4355786751227071,
+      "similarity_forward_holdout_rmse": 0.39349240535284086,
+      "similarity_time_reversed_holdout_rmse": 0.36638980931557363,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41880602740060596,
+      "fitted_scale": 0.23968884906450896
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5438739195464347,
+      "similarity_forward_holdout_rmse": 0.44367195906709084,
+      "similarity_time_reversed_holdout_rmse": 0.44026807226738907,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44407042383213313,
+      "fitted_scale": 0.1521816209728589
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5602318052232472,
+      "similarity_forward_holdout_rmse": 0.4009605253543167,
+      "similarity_time_reversed_holdout_rmse": 0.40293948232828264,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3905348498612312,
+      "fitted_scale": 0.2792746913176939
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.542531351112996,
+      "similarity_forward_holdout_rmse": 0.44902685764855765,
+      "similarity_time_reversed_holdout_rmse": 0.4491628158312801,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4137441611034389,
+      "fitted_scale": 0.2547467987810969
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6364975510245017,
+      "similarity_forward_holdout_rmse": 0.44538261864727424,
+      "similarity_time_reversed_holdout_rmse": 0.43553033621181714,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4040458669833589,
+      "fitted_scale": 0.10441146427272016
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.597342444485138,
+      "similarity_forward_holdout_rmse": 0.42418468242406565,
+      "similarity_time_reversed_holdout_rmse": 0.43126285510670803,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4065595610337623,
+      "fitted_scale": 0.08475244020327986
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5480376667676088,
+      "similarity_forward_holdout_rmse": 0.42861855496655704,
+      "similarity_time_reversed_holdout_rmse": 0.41635352023738675,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38545349464442163,
+      "fitted_scale": 0.19119665639403782
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.638886185287855,
+      "similarity_forward_holdout_rmse": 0.4421926920441981,
+      "similarity_time_reversed_holdout_rmse": 0.4065054060637108,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4455704489468733,
+      "fitted_scale": 0.2980635363643811
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.502493865830895,
+      "similarity_forward_holdout_rmse": 0.3759708502060365,
+      "similarity_time_reversed_holdout_rmse": 0.3626613674432114,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.30664208804947507,
+      "fitted_scale": 0.19333410064232
+    },
+    {
+      "cycle_a": 18,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5580909089633934,
+      "similarity_forward_holdout_rmse": 0.360217836830828,
+      "similarity_time_reversed_holdout_rmse": 0.362578412973657,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3815847960450361,
+      "fitted_scale": 0.18061443252172887
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 20,
+      "direct_holdout_rmse": 0.6202183546753003,
+      "similarity_forward_holdout_rmse": 0.43922879112486984,
+      "similarity_time_reversed_holdout_rmse": 0.4248722334877412,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4310274728730192,
+      "fitted_scale": 0.19184467104874559
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.6528950478492598,
+      "similarity_forward_holdout_rmse": 0.3664899229627154,
+      "similarity_time_reversed_holdout_rmse": 0.3688063204498768,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.377675172528599,
+      "fitted_scale": 0.07921642551591082
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5958770727464244,
+      "similarity_forward_holdout_rmse": 0.40686010109065124,
+      "similarity_time_reversed_holdout_rmse": 0.4001361175084682,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4159501142774978,
+      "fitted_scale": 0.285641187389217
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.6302426361707772,
+      "similarity_forward_holdout_rmse": 0.40812909047496104,
+      "similarity_time_reversed_holdout_rmse": 0.35495988974796483,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41027936227009204,
+      "fitted_scale": 0.27418866853086454
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5657474445802605,
+      "similarity_forward_holdout_rmse": 0.46451624792692353,
+      "similarity_time_reversed_holdout_rmse": 0.43864722126250344,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4599179322215614,
+      "fitted_scale": 0.3360522538119927
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.599282915183102,
+      "similarity_forward_holdout_rmse": 0.42553976216403866,
+      "similarity_time_reversed_holdout_rmse": 0.4013398764608017,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4125326662799115,
+      "fitted_scale": 0.31323652646245026
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5328303566179781,
+      "similarity_forward_holdout_rmse": 0.4816549898565581,
+      "similarity_time_reversed_holdout_rmse": 0.44225264760813077,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4053781928486072,
+      "fitted_scale": 0.3643522336246406
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5906719965956727,
+      "similarity_forward_holdout_rmse": 0.43988267640398576,
+      "similarity_time_reversed_holdout_rmse": 0.43758154476105754,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4013557150862541,
+      "fitted_scale": 0.08979873690383115
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6131248465698113,
+      "similarity_forward_holdout_rmse": 0.42385132061286046,
+      "similarity_time_reversed_holdout_rmse": 0.43305455497350276,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4231328780632571,
+      "fitted_scale": 0.12654837864525506
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.571339113305442,
+      "similarity_forward_holdout_rmse": 0.43660176707823517,
+      "similarity_time_reversed_holdout_rmse": 0.4199630033926466,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3943666224491904,
+      "fitted_scale": 0.3901419231264708
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5995036480769307,
+      "similarity_forward_holdout_rmse": 0.43397465388293044,
+      "similarity_time_reversed_holdout_rmse": 0.406338708878546,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4283306281847472,
+      "fitted_scale": 0.37554050914168396
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.6589487349458799,
+      "similarity_forward_holdout_rmse": 0.3554266755260076,
+      "similarity_time_reversed_holdout_rmse": 0.36611516225490165,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4052677929914962,
+      "fitted_scale": 0.11720497245400202
+    },
+    {
+      "cycle_a": 19,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5545685406110551,
+      "similarity_forward_holdout_rmse": 0.3782811058094888,
+      "similarity_time_reversed_holdout_rmse": 0.36492355848951125,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3720131150938255,
+      "fitted_scale": 0.24393748951839853
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 21,
+      "direct_holdout_rmse": 0.4688247588889636,
+      "similarity_forward_holdout_rmse": 0.34556536373629887,
+      "similarity_time_reversed_holdout_rmse": 0.37191665364842774,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3872293632814854,
+      "fitted_scale": 0.3234456302323217
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.541451111256223,
+      "similarity_forward_holdout_rmse": 0.4065066694745112,
+      "similarity_time_reversed_holdout_rmse": 0.4069180279535064,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41281856503935993,
+      "fitted_scale": 0.13907210898189412
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.6029403456510098,
+      "similarity_forward_holdout_rmse": 0.3530751821353272,
+      "similarity_time_reversed_holdout_rmse": 0.35114803932471217,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3909580700390238,
+      "fitted_scale": 0.04731784844356303
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5002731479794398,
+      "similarity_forward_holdout_rmse": 0.4494459547815889,
+      "similarity_time_reversed_holdout_rmse": 0.44048052840303703,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43531293370879076,
+      "fitted_scale": 0.16059343914690896
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5789271988703498,
+      "similarity_forward_holdout_rmse": 0.40132915117018875,
+      "similarity_time_reversed_holdout_rmse": 0.4030331616725669,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4240634354382334,
+      "fitted_scale": 0.035446521953200465
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6570854323847253,
+      "similarity_forward_holdout_rmse": 0.4351792223592614,
+      "similarity_time_reversed_holdout_rmse": 0.4447778604506776,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39499425315344505,
+      "fitted_scale": 0.186840759587839
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6397250571407386,
+      "similarity_forward_holdout_rmse": 0.444910872208916,
+      "similarity_time_reversed_holdout_rmse": 0.45169476490608207,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3877283562564559,
+      "fitted_scale": 0.11949004383959749
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.529110947007776,
+      "similarity_forward_holdout_rmse": 0.42621767695712726,
+      "similarity_time_reversed_holdout_rmse": 0.42646541254723064,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.418580845323981,
+      "fitted_scale": 0.3080101659566941
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.44405456529513165,
+      "similarity_forward_holdout_rmse": 0.3957758269176172,
+      "similarity_time_reversed_holdout_rmse": 0.41234807339483504,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41530090260463065,
+      "fitted_scale": 0.2006459382620503
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6067394496767043,
+      "similarity_forward_holdout_rmse": 0.41928420930807925,
+      "similarity_time_reversed_holdout_rmse": 0.4073554537273543,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42304695472566306,
+      "fitted_scale": 0.3576692120033779
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5182230814681751,
+      "similarity_forward_holdout_rmse": 0.36186179065565743,
+      "similarity_time_reversed_holdout_rmse": 0.36376575749973106,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3733699680892483,
+      "fitted_scale": 0.05956875601435108
+    },
+    {
+      "cycle_a": 20,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5516385116283271,
+      "similarity_forward_holdout_rmse": 0.3831723918898632,
+      "similarity_time_reversed_holdout_rmse": 0.367131037074514,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.35667291033407794,
+      "fitted_scale": 0.2674432170845434
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 22,
+      "direct_holdout_rmse": 0.5317273127081837,
+      "similarity_forward_holdout_rmse": 0.39843604094393215,
+      "similarity_time_reversed_holdout_rmse": 0.4147072371849278,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4281832142984516,
+      "fitted_scale": 0.16304798593208808
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5121997996817537,
+      "similarity_forward_holdout_rmse": 0.3558012216457526,
+      "similarity_time_reversed_holdout_rmse": 0.37633365494671256,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.384584574348009,
+      "fitted_scale": 0.16961993384060517
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.4922714108098181,
+      "similarity_forward_holdout_rmse": 0.4350968762800716,
+      "similarity_time_reversed_holdout_rmse": 0.4381946350523753,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42282653783888635,
+      "fitted_scale": 0.22236391412412115
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5025812711959023,
+      "similarity_forward_holdout_rmse": 0.40874729690316,
+      "similarity_time_reversed_holdout_rmse": 0.40307094880983624,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4240420921020744,
+      "fitted_scale": 0.1074701125804697
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.5533060530516158,
+      "similarity_forward_holdout_rmse": 0.46823837258222034,
+      "similarity_time_reversed_holdout_rmse": 0.44634249622580885,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3940163124449307,
+      "fitted_scale": 0.25959220733911764
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5823555810855118,
+      "similarity_forward_holdout_rmse": 0.4500069535062779,
+      "similarity_time_reversed_holdout_rmse": 0.44171905805602585,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4585929391318505,
+      "fitted_scale": 0.11717725248467771
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5625170322528682,
+      "similarity_forward_holdout_rmse": 0.44586070051196286,
+      "similarity_time_reversed_holdout_rmse": 0.43831855621314014,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3995944590951467,
+      "fitted_scale": 0.4450686659984506
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5410478571415046,
+      "similarity_forward_holdout_rmse": 0.41508857647978165,
+      "similarity_time_reversed_holdout_rmse": 0.4006958358335686,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4430898403678607,
+      "fitted_scale": 0.06373315988862926
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5384989500008404,
+      "similarity_forward_holdout_rmse": 0.4203797505730333,
+      "similarity_time_reversed_holdout_rmse": 0.40631549048010684,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44199526367684333,
+      "fitted_scale": 0.2953247134142062
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5023731466236758,
+      "similarity_forward_holdout_rmse": 0.3654685580026192,
+      "similarity_time_reversed_holdout_rmse": 0.36198019115145,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36163413125384636,
+      "fitted_scale": 0.15511752576650595
+    },
+    {
+      "cycle_a": 21,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5243379637649592,
+      "similarity_forward_holdout_rmse": 0.3716391217879954,
+      "similarity_time_reversed_holdout_rmse": 0.3620594427186275,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3420885782215013,
+      "fitted_scale": 0.14092121384510636
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 23,
+      "direct_holdout_rmse": 0.5701581564300484,
+      "similarity_forward_holdout_rmse": 0.3524047527807573,
+      "similarity_time_reversed_holdout_rmse": 0.34966376201770577,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3928625481427854,
+      "fitted_scale": 0.03875370673648054
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.6420470295434527,
+      "similarity_forward_holdout_rmse": 0.4416754347880444,
+      "similarity_time_reversed_holdout_rmse": 0.4382667053617819,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.45887680561654953,
+      "fitted_scale": 0.4087719814305159
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.513009774706073,
+      "similarity_forward_holdout_rmse": 0.40169294961304636,
+      "similarity_time_reversed_holdout_rmse": 0.41237958235901456,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4472007643834044,
+      "fitted_scale": 0.26748231178538917
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6264126111874044,
+      "similarity_forward_holdout_rmse": 0.4378124054681855,
+      "similarity_time_reversed_holdout_rmse": 0.4284189482999933,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4055340317816028,
+      "fitted_scale": 0.14340353212131973
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5130603770755653,
+      "similarity_forward_holdout_rmse": 0.46074617565021986,
+      "similarity_time_reversed_holdout_rmse": 0.43690600705812976,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44248623409218957,
+      "fitted_scale": 0.15067929076575173
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5762169151129822,
+      "similarity_forward_holdout_rmse": 0.43610222884041705,
+      "similarity_time_reversed_holdout_rmse": 0.42856194223458305,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4011813975569753,
+      "fitted_scale": 0.14013435821421694
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.6195179628124754,
+      "similarity_forward_holdout_rmse": 0.4282786249500019,
+      "similarity_time_reversed_holdout_rmse": 0.437257438250693,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4181355048761146,
+      "fitted_scale": 0.1330809744094446
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5953972138848157,
+      "similarity_forward_holdout_rmse": 0.43399883982266607,
+      "similarity_time_reversed_holdout_rmse": 0.406027198190044,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4457742755896871,
+      "fitted_scale": 0.2604099807466486
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.6000694790956447,
+      "similarity_forward_holdout_rmse": 0.3798983154884693,
+      "similarity_time_reversed_holdout_rmse": 0.36743923616201196,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36336651412762083,
+      "fitted_scale": 0.15445578275463767
+    },
+    {
+      "cycle_a": 22,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5247817747557224,
+      "similarity_forward_holdout_rmse": 0.365888919729484,
+      "similarity_time_reversed_holdout_rmse": 0.36283624114284996,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.33861921129464795,
+      "fitted_scale": 0.2693158395175836
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 24,
+      "direct_holdout_rmse": 0.5655575584924963,
+      "similarity_forward_holdout_rmse": 0.4371571802558139,
+      "similarity_time_reversed_holdout_rmse": 0.4401698017723469,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40716225801560696,
+      "fitted_scale": 0.1503379097749543
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.51022679760048,
+      "similarity_forward_holdout_rmse": 0.40135021952977934,
+      "similarity_time_reversed_holdout_rmse": 0.4007357637976381,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4014246985552884,
+      "fitted_scale": 0.05930307853277737
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6079969077226655,
+      "similarity_forward_holdout_rmse": 0.473029166099807,
+      "similarity_time_reversed_holdout_rmse": 0.4456101904806598,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39514904543719553,
+      "fitted_scale": 0.2884411735593998
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6240735868866987,
+      "similarity_forward_holdout_rmse": 0.47061321155758645,
+      "similarity_time_reversed_holdout_rmse": 0.45466659161677725,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41733062217706707,
+      "fitted_scale": 0.26164872817030765
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.637138286255139,
+      "similarity_forward_holdout_rmse": 0.44515525361172287,
+      "similarity_time_reversed_holdout_rmse": 0.4290947108362833,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44529230893394206,
+      "fitted_scale": 0.09650552217925587
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5293392652966942,
+      "similarity_forward_holdout_rmse": 0.41896570137845845,
+      "similarity_time_reversed_holdout_rmse": 0.4171118452230179,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37758862051960895,
+      "fitted_scale": 0.056368539345413006
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5078380084677214,
+      "similarity_forward_holdout_rmse": 0.40350528104629024,
+      "similarity_time_reversed_holdout_rmse": 0.4218301937874722,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.46122709098413994,
+      "fitted_scale": 0.0905092455871962
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.47484375753000746,
+      "similarity_forward_holdout_rmse": 0.3628827588371772,
+      "similarity_time_reversed_holdout_rmse": 0.36518070534498137,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37334683244170286,
+      "fitted_scale": 0.1132532517887938
+    },
+    {
+      "cycle_a": 23,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.57148812283339,
+      "similarity_forward_holdout_rmse": 0.38451976683871336,
+      "similarity_time_reversed_holdout_rmse": 0.3567570716323982,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3345845943453219,
+      "fitted_scale": 0.1783581944083251
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 25,
+      "direct_holdout_rmse": 0.5585201427669262,
+      "similarity_forward_holdout_rmse": 0.4403832377356467,
+      "similarity_time_reversed_holdout_rmse": 0.40204871001590126,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3979354727468943,
+      "fitted_scale": 0.3371090013567366
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6893513134173365,
+      "similarity_forward_holdout_rmse": 0.46347124006111634,
+      "similarity_time_reversed_holdout_rmse": 0.444587653763326,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3482514400950521,
+      "fitted_scale": 0.1757450242962099
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.7043395629843671,
+      "similarity_forward_holdout_rmse": 0.47051922009657826,
+      "similarity_time_reversed_holdout_rmse": 0.4416508199830793,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44783081170577393,
+      "fitted_scale": 0.17398247964950667
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6084665174474901,
+      "similarity_forward_holdout_rmse": 0.44758488506962435,
+      "similarity_time_reversed_holdout_rmse": 0.4462791565260894,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4519505236523218,
+      "fitted_scale": 0.24120177195333312
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5311319930595915,
+      "similarity_forward_holdout_rmse": 0.41085462041843207,
+      "similarity_time_reversed_holdout_rmse": 0.4181738523832188,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.409856007096329,
+      "fitted_scale": 0.05566351633124349
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.6071282548788475,
+      "similarity_forward_holdout_rmse": 0.4129591546234502,
+      "similarity_time_reversed_holdout_rmse": 0.4101740825293721,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4404415074596846,
+      "fitted_scale": 0.08669354580657403
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5836216318886364,
+      "similarity_forward_holdout_rmse": 0.3808289012370595,
+      "similarity_time_reversed_holdout_rmse": 0.3651939535943737,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.37986792363687355,
+      "fitted_scale": 0.2464210508721474
+    },
+    {
+      "cycle_a": 24,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5453590662831957,
+      "similarity_forward_holdout_rmse": 0.3783417716885128,
+      "similarity_time_reversed_holdout_rmse": 0.3631526838549729,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3835287896351191,
+      "fitted_scale": 0.10351827036904473
+    },
+    {
+      "cycle_a": 25,
+      "cycle_b": 26,
+      "direct_holdout_rmse": 0.6633115908157255,
+      "similarity_forward_holdout_rmse": 0.434173394812535,
+      "similarity_time_reversed_holdout_rmse": 0.44558758956042416,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.39431145067318085,
+      "fitted_scale": 0.1898881057110491
+    },
+    {
+      "cycle_a": 25,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.5357595475083659,
+      "similarity_forward_holdout_rmse": 0.43871001941667653,
+      "similarity_time_reversed_holdout_rmse": 0.43886327555649624,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4120727929256074,
+      "fitted_scale": 0.1271908851986301
+    },
+    {
+      "cycle_a": 25,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5081598465562941,
+      "similarity_forward_holdout_rmse": 0.4282350627469144,
+      "similarity_time_reversed_holdout_rmse": 0.4292870126219122,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43183386512835764,
+      "fitted_scale": 0.11347246980589352
+    },
+    {
+      "cycle_a": 25,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.5481096494711802,
+      "similarity_forward_holdout_rmse": 0.4268268292369638,
+      "similarity_time_reversed_holdout_rmse": 0.4166732569985014,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.408517460604787,
+      "fitted_scale": 0.22031483297090027
+    },
+    {
+      "cycle_a": 25,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5075528033028046,
+      "similarity_forward_holdout_rmse": 0.4573854732135401,
+      "similarity_time_reversed_holdout_rmse": 0.4190257837359983,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43383203021951794,
+      "fitted_scale": 0.3558496187842559
+    },
+    {
+      "cycle_a": 25,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.6582083997345138,
+      "similarity_forward_holdout_rmse": 0.4130787179364014,
+      "similarity_time_reversed_holdout_rmse": 0.35816001900381184,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4006334048281975,
+      "fitted_scale": 0.221005040198538
+    },
+    {
+      "cycle_a": 25,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5127293037212453,
+      "similarity_forward_holdout_rmse": 0.36380337182914696,
+      "similarity_time_reversed_holdout_rmse": 0.37106279317416985,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3698172070459948,
+      "fitted_scale": 0.058673626725991496
+    },
+    {
+      "cycle_a": 26,
+      "cycle_b": 27,
+      "direct_holdout_rmse": 0.6017892220070883,
+      "similarity_forward_holdout_rmse": 0.45240774069630585,
+      "similarity_time_reversed_holdout_rmse": 0.439085405123986,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4466074052475096,
+      "fitted_scale": 0.1980497514871426
+    },
+    {
+      "cycle_a": 26,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.6173930089601651,
+      "similarity_forward_holdout_rmse": 0.4327528404738847,
+      "similarity_time_reversed_holdout_rmse": 0.4258232221263116,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4300611568320321,
+      "fitted_scale": 0.24109562714669427
+    },
+    {
+      "cycle_a": 26,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.6247101842801349,
+      "similarity_forward_holdout_rmse": 0.4350313702034136,
+      "similarity_time_reversed_holdout_rmse": 0.40931269967527073,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4191117634601113,
+      "fitted_scale": 0.5044374218444334
+    },
+    {
+      "cycle_a": 26,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.594770993268156,
+      "similarity_forward_holdout_rmse": 0.4366495039499315,
+      "similarity_time_reversed_holdout_rmse": 0.40926486536678414,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44007591897902604,
+      "fitted_scale": 0.4090013140074274
+    },
+    {
+      "cycle_a": 26,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5131440267137585,
+      "similarity_forward_holdout_rmse": 0.3794203730810999,
+      "similarity_time_reversed_holdout_rmse": 0.3576289913859291,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3753082205245076,
+      "fitted_scale": 0.349874859219077
+    },
+    {
+      "cycle_a": 26,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5833172133930219,
+      "similarity_forward_holdout_rmse": 0.3703374477223123,
+      "similarity_time_reversed_holdout_rmse": 0.3631490484891637,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.40550315377398666,
+      "fitted_scale": 0.16655336140151392
+    },
+    {
+      "cycle_a": 27,
+      "cycle_b": 28,
+      "direct_holdout_rmse": 0.5180972228131653,
+      "similarity_forward_holdout_rmse": 0.43272564864890245,
+      "similarity_time_reversed_holdout_rmse": 0.43045397790786133,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.42453251687485755,
+      "fitted_scale": 0.0860544772382971
+    },
+    {
+      "cycle_a": 27,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.6876980026844248,
+      "similarity_forward_holdout_rmse": 0.4022610299599312,
+      "similarity_time_reversed_holdout_rmse": 0.4158705840786132,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.397319835874141,
+      "fitted_scale": 0.12188904248372981
+    },
+    {
+      "cycle_a": 27,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5788847777781753,
+      "similarity_forward_holdout_rmse": 0.4117439975537439,
+      "similarity_time_reversed_holdout_rmse": 0.4041847914062107,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.44308405943249596,
+      "fitted_scale": 0.2535399993731737
+    },
+    {
+      "cycle_a": 27,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.6552984388326508,
+      "similarity_forward_holdout_rmse": 0.3738880358057827,
+      "similarity_time_reversed_holdout_rmse": 0.3606623033245028,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.36044086519649304,
+      "fitted_scale": 0.07732687877642139
+    },
+    {
+      "cycle_a": 27,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.6367551603436142,
+      "similarity_forward_holdout_rmse": 0.3826418563407864,
+      "similarity_time_reversed_holdout_rmse": 0.36359681746646755,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3661815230174735,
+      "fitted_scale": 0.13639742830081175
+    },
+    {
+      "cycle_a": 28,
+      "cycle_b": 29,
+      "direct_holdout_rmse": 0.567932697208006,
+      "similarity_forward_holdout_rmse": 0.41456511800849916,
+      "similarity_time_reversed_holdout_rmse": 0.420414387844149,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.41559625498015673,
+      "fitted_scale": 0.13907677742245642
+    },
+    {
+      "cycle_a": 28,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5179716792198507,
+      "similarity_forward_holdout_rmse": 0.4061610215934302,
+      "similarity_time_reversed_holdout_rmse": 0.41897851069772424,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.4371496277713155,
+      "fitted_scale": 0.17710085840370157
+    },
+    {
+      "cycle_a": 28,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.49693409680224354,
+      "similarity_forward_holdout_rmse": 0.39391483190245113,
+      "similarity_time_reversed_holdout_rmse": 0.36252030821019543,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3778034108662571,
+      "fitted_scale": 0.2740164118666622
+    },
+    {
+      "cycle_a": 28,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5673943135087386,
+      "similarity_forward_holdout_rmse": 0.3720794527531169,
+      "similarity_time_reversed_holdout_rmse": 0.367448559201322,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.34022640270421417,
+      "fitted_scale": 0.23169952168768326
+    },
+    {
+      "cycle_a": 29,
+      "cycle_b": 30,
+      "direct_holdout_rmse": 0.5395569329356698,
+      "similarity_forward_holdout_rmse": 0.405150925048365,
+      "similarity_time_reversed_holdout_rmse": 0.43567951573742714,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.43115660520598176,
+      "fitted_scale": 0.1439956480369172
+    },
+    {
+      "cycle_a": 29,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5620793550926738,
+      "similarity_forward_holdout_rmse": 0.3693818704868643,
+      "similarity_time_reversed_holdout_rmse": 0.36010158725995284,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.38627514767053944,
+      "fitted_scale": 0.13766781426338026
+    },
+    {
+      "cycle_a": 29,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5431919922266458,
+      "similarity_forward_holdout_rmse": 0.3819759900355232,
+      "similarity_time_reversed_holdout_rmse": 0.361732928786361,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.34999259229616064,
+      "fitted_scale": 0.15369137703745891
+    },
+    {
+      "cycle_a": 30,
+      "cycle_b": 31,
+      "direct_holdout_rmse": 0.5350739658705277,
+      "similarity_forward_holdout_rmse": 0.3774817430393936,
+      "similarity_time_reversed_holdout_rmse": 0.3581227623950992,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3598444113288516,
+      "fitted_scale": 0.2870392637138148
+    },
+    {
+      "cycle_a": 30,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.5830641579222768,
+      "similarity_forward_holdout_rmse": 0.373632359506427,
+      "similarity_time_reversed_holdout_rmse": 0.3725360668548414,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.34762896889399203,
+      "fitted_scale": 0.1432842411836896
+    },
+    {
+      "cycle_a": 31,
+      "cycle_b": 32,
+      "direct_holdout_rmse": 0.502767365992659,
+      "similarity_forward_holdout_rmse": 0.3637772534618297,
+      "similarity_time_reversed_holdout_rmse": 0.3631958838925799,
+      "similarity_shuffled_correspondence_holdout_rmse": 0.3645675924612568,
+      "fitted_scale": 0.030460633362728886
+    }
+  ]
+}
