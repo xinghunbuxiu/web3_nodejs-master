@@ -573,3 +573,5 @@ jobs:
           path: exp220-full-state-joint-transition.json
           if-no-files-found: error
           retention-days: 30
+
+# EXP-220 rerun after correcting its JavaScript entrypoint.
