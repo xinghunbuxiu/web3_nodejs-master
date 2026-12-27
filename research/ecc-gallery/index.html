@@ -2319,4 +2319,26 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp239";b.innerHTML='<span class="num">239</span><span><strong>公共分布模板</strong><small>整周期留出 / 能量距离</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp239");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 239 · 公共分布模板";});if(location.hash==="#exp239"&&typeof show==="function")show("exp239");})();
 </script>
 
+
+<section class="experiment" id="exp240"><div class="panel">
+<h2>实验 240 · 径向轮廓与角向密度分解</h2>
+<p>分别对原始曲线投影和延迟点云做去中心、PCA 主轴旋转及 RMS 半径归一化。比较 32 个周期的径向分位数和角向 Fourier 幅值。</p>
+<div class="grid">
+<div class="metric"><b>2.69%</b><span>原始投影径向 q75 跨周期 CV</span></div>
+<div class="metric"><b>2.68%</b><span>延迟点云径向 q75 跨周期 CV</span></div>
+<div class="metric"><b>14.84%</b><span>原始投影径向 q10 跨周期 CV</span></div>
+<div class="metric"><b>16.68%</b><span>延迟点云径向 q10 跨周期 CV</span></div>
+</div>
+<h3>径向分位数跨周期变异系数</h3>
+<div class="renderer-frame"><div class="muted" id="exp240-status">正在加载实验数据…</div><svg id="exp240-svg" viewBox="0 0 900 430" role="img" aria-label="EXP-240 radial quantile coefficient of variation"></svg></div>
+<div class="callout">当前最稳定的是归一化后的外侧径向轮廓，尤其 q75；中心区域和角向密度变化更大。说明可能存在稳定的径向骨架，但尚未得到完整二维公共公式。</div>
+<p><a href="./data/exp-240-radial-angular-shape-decomposition.json">完整描述符数据</a> · <a href="./reports/exp-240-radial-angular-shape-decomposition.md">实验报告</a> · <a href="./scripts/exp240_radial_angular_shape_decomposition.py">复现脚本</a></p>
+</div></section>
+<script id="EXP240_RENDERER">
+(()=>{const svg=document.getElementById("exp240-svg"),status=document.getElementById("exp240-status");if(!svg||!status)return;const ns="http://www.w3.org/2000/svg",add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};async function init(){try{const r=await fetch("./data/exp-240-radial-angular-shape-decomposition.json");if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json(),keys=["q10","q25","q50","q75","q90"],sets=[["原始投影",d.objects.xy.metrics],["延迟点云",d.objects.delay.metrics]],L=100,T=30,W=740,H=310,max=.20;add("rect",{x:L,y:T,width:W,height:H,fill:"#0b1220",stroke:"#34445c"});for(let v=0;v<=.20;v+=.04){const y=T+H-v/max*H;add("line",{x1:L,y1:y,x2:L+W,y2:y,stroke:"#26354a"});add("text",{x:L-12,y:y+4,fill:"#aab8cc","text-anchor":"end","font-size":12}).textContent=(v*100).toFixed(0)+"%";}sets.forEach((s,i)=>{const x=L+85+i*350;keys.forEach((k,j)=>{const v=s[1][k].cv,h=v/max*H,bx=x+j*54;add("rect",{x:bx,y:T+H-h,width:36,height:h,rx:3,fill:j>=3?"#69c5a4":"#e5a35b"});add("text",{x:bx+18,y:T+H-h-7,fill:"#e6edf7","text-anchor":"middle","font-size":10}).textContent=(v*100).toFixed(1);add("text",{x:bx+18,y:T+H+18,fill:"#aab8cc","text-anchor":"middle","font-size":11}).textContent=k;});add("text",{x:x+108,y:T+H+47,fill:"#d2dbea","text-anchor":"middle","font-size":14}).textContent=s[0];});status.textContent="径向 q75 的跨周期变异约 2.7%，而 q10 约 15%–17%；数值越低，跨周期越稳定。";}catch(e){status.textContent="加载失败："+e.message;}}init();})();
+</script>
+<script id="EXP240_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp240";b.innerHTML='<span class="num">240</span><span><strong>径向与角向分解</strong><small>径向分位数 / Fourier 密度</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp240");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 240 · 径向与角向分解";});if(location.hash==="#exp240"&&typeof show==="function")show("exp240");})();
+</script>
+
 </body></html>
