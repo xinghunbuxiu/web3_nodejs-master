@@ -1,0 +1,221 @@
+{
+  "schema": "ecc-exp241-radial-cdf-holdout/v1",
+  "source": "research/ecc-gallery/data/exp-237-coordinate-archive.json",
+  "definition": "Per-cycle centering, covariance-PCA rotation, RMS-radius normalization, then point radii.",
+  "comparison": "Each replicate compares 31 held-out radii with 31 radii sampled from the other 31 cycles; within-cycle baseline compares a random 31/32 split of the held-out cycle. 50 replicates per fold, 32 folds.",
+  "seed": 241002,
+  "results": {
+    "delay": {
+      "cross": {
+        "n": 1600,
+        "mean": 0.10269660207647907,
+        "median": 0.09520704977601789,
+        "p10": 0.060194188401175276,
+        "p90": 0.15316187392220207
+      },
+      "within": {
+        "n": 1600,
+        "mean": 0.10419894465917272,
+        "median": 0.09565763528338825,
+        "p10": 0.06020165426157288,
+        "p90": 0.15929009439011182
+      },
+      "cross_to_within_median_ratio": 0.9952896022775862,
+      "folds_cross_median_below_within": 17,
+      "quantile_abs_error": {
+        "q10": {
+          "mean": 0.06122563635592747,
+          "median": 0.059620822176462446,
+          "min": 0.00028354870287938816,
+          "max": 0.20296166646344588
+        },
+        "q25": {
+          "mean": 0.05694874001152946,
+          "median": 0.04681274695966858,
+          "min": 0.0007712133579241831,
+          "max": 0.19664266925794993
+        },
+        "q50": {
+          "mean": 0.040572367361935854,
+          "median": 0.028621526090299887,
+          "min": 0.00032815284823217716,
+          "max": 0.21109246449463637
+        },
+        "q75": {
+          "mean": 0.025853532946415687,
+          "median": 0.02003777580490529,
+          "min": 0.0013505500621215916,
+          "max": 0.0812638351217454
+        },
+        "q90": {
+          "mean": 0.058791157617895655,
+          "median": 0.05454467724132439,
+          "min": 0.0027390627996188854,
+          "max": 0.21011710675858786
+        }
+      },
+      "folds": [
+        {
+          "cycle": 1,
+          "cross_median": 0.09730379179733131,
+          "within_median": 0.07645484264790171
+        },
+        {
+          "cycle": 2,
+          "cross_median": 0.09328423541682196,
+          "within_median": 0.09540045240348907
+        },
+        {
+          "cycle": 3,
+          "cross_median": 0.09934608303516741,
+          "within_median": 0.08407644790187258
+        },
+        {
+          "cycle": 4,
+          "cross_median": 0.10372457552477789,
+          "within_median": 0.0913133127962637
+        },
+        {
+          "cycle": 5,
+          "cross_median": 0.11045764555749435,
+          "within_median": 0.07962362852994957
+        },
+        {
+          "cycle": 6,
+          "cross_median": 0.08260350743595318,
+          "within_median": 0.09071774631011105
+        },
+        {
+          "cycle": 7,
+          "cross_median": 0.08622838057391415,
+          "within_median": 0.09459084529077633
+        },
+        {
+          "cycle": 8,
+          "cross_median": 0.0881521338382552,
+          "within_median": 0.10266632762250644
+        },
+        {
+          "cycle": 9,
+          "cross_median": 0.08599608297604053,
+          "within_median": 0.1010911553780182
+        },
+        {
+          "cycle": 10,
+          "cross_median": 0.1224555748452817,
+          "within_median": 0.11685872797942848
+        },
+        {
+          "cycle": 11,
+          "cross_median": 0.09368476134971016,
+          "within_median": 0.09606358493538326
+        },
+        {
+          "cycle": 12,
+          "cross_median": 0.09553338063748881,
+          "within_median": 0.08788866039698118
+        },
+        {
+          "cycle": 13,
+          "cross_median": 0.10631750806733252,
+          "within_median": 0.08396557016052432
+        },
+        {
+          "cycle": 14,
+          "cross_median": 0.09572811993650798,
+          "within_median": 0.08880105828379298
+        },
+        {
+          "cycle": 15,
+          "cross_median": 0.0898592245915387,
+          "within_median": 0.08918345746668006
+        },
+        {
+          "cycle": 16,
+          "cross_median": 0.08801862053697483,
+          "within_median": 0.09365545304136405
+        },
+        {
+          "cycle": 17,
+          "cross_median": 0.09722760362123789,
+          "within_median": 0.11782945741867525
+        },
+        {
+          "cycle": 18,
+          "cross_median": 0.07178032064689228,
+          "within_median": 0.09352229507686524
+        },
+        {
+          "cycle": 19,
+          "cross_median": 0.08853190506052988,
+          "within_median": 0.11234457081125775
+        },
+        {
+          "cycle": 20,
+          "cross_median": 0.08254935906163086,
+          "within_median": 0.09858860013378848
+        },
+        {
+          "cycle": 21,
+          "cross_median": 0.08986839965960758,
+          "within_median": 0.0972226522089668
+        },
+        {
+          "cycle": 22,
+          "cross_median": 0.09427739356706182,
+          "within_median": 0.10976465351864795
+        },
+        {
+          "cycle": 23,
+          "cross_median": 0.10245354359312367,
+          "within_median": 0.10065534690043493
+        },
+        {
+          "cycle": 24,
+          "cross_median": 0.08701242495950584,
+          "within_median": 0.08514501967842586
+        },
+        {
+          "cycle": 25,
+          "cross_median": 0.0889933703162441,
+          "within_median": 0.09332537817573433
+        },
+        {
+          "cycle": 26,
+          "cross_median": 0.08314612750735231,
+          "within_median": 0.1155678062067288
+        },
+        {
+          "cycle": 27,
+          "cross_median": 0.09398359165971573,
+          "within_median": 0.09555293029440047
+        },
+        {
+          "cycle": 28,
+          "cross_median": 0.10899313593693592,
+          "within_median": 0.10044962880172101
+        },
+        {
+          "cycle": 29,
+          "cross_median": 0.09080955396704907,
+          "within_median": 0.09216805198491518
+        },
+        {
+          "cycle": 30,
+          "cross_median": 0.10722430522193938,
+          "within_median": 0.08656727633889577
+        },
+        {
+          "cycle": 31,
+          "cross_median": 0.16971115311281598,
+          "within_median": 0.11845555395601437
+        },
+        {
+          "cycle": 32,
+          "cross_median": 0.10981819421277177,
+          "within_median": 0.10012195374867505
+        }
+      ]
+    }
+  }
+}
