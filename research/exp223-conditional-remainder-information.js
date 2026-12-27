@@ -22,7 +22,7 @@ function stateData(x){
  if(m===0n&&b===0)z=ratio(P*r-A,P*C-A);
  else if(m===0n&&b===1)z=ratio(P*r,A);
  else z=ratio(r,C);
- return{state:m===0?(b===0?0:1):Number(m)+1,z,u:ratio(x,P)};
+ return{state:m===0n?(b===0?0:1):Number(m)+1,z,u:ratio(x,P)};
 }
 function mi(table){
  const rows=table.length,cols=table[0].length,total=table.flat().reduce((a,b)=>a+b,0);
@@ -55,7 +55,7 @@ for(let s=0;s<N;s++){
   miCurrentUToNextStateNat:mi(tables[1][s])
  });
 }
-const total=counts.reduce((a,b)=>a+b,0);
+const total=counts.reduce((a,b)=>a+b,0);\nif(total!==seeds.length*steps||counts.some(n=>n===0)||joint.some(row=>row.some(v=>!Number.isFinite(v))))throw Error('state coverage / transition matrix validation failed');
 const weighted=(k)=>conditional.reduce((sum,row)=>sum+row.samples* (k===0?row.miNormalizedRemainderToNextStateNat:row.miCurrentUToNextStateNat),0)/total;
 const transitionMatrix=joint.map(row=>{const n=row.reduce((a,b)=>a+b,0);return row.map(v=>v/n);});
 const report={
