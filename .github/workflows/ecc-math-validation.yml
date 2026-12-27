@@ -539,3 +539,20 @@ jobs:
           done
           echo "Unable to push progress report after three rebased attempts"
           exit 1
+
+  exp219-independent-full-state-transition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run independent seed-set full-state transition audit
+        run: node research/exp219-independent-full-state-transition.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp219-independent-full-state-transition
+          path: exp219-full-state-joint-transition.json
+          if-no-files-found: error
+          retention-days: 30
