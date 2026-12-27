@@ -776,3 +776,21 @@ jobs:
           path: research/ecc-gallery/data/exp-238-normalized-cloud-shape-comparison.json
           if-no-files-found: error
           retention-days: 30
+
+  exp239-leave-one-cycle-out-density-template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-239 leave-one-cycle-out density comparison
+        run: python research/ecc-gallery/scripts/exp239_leave_one_cycle_out_density_template.py
+      - name: Upload EXP-239 density comparison metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp239-leave-one-cycle-out-density-template-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-239-leave-one-cycle-out-density-template.json
+          if-no-files-found: error
+          retention-days: 30
