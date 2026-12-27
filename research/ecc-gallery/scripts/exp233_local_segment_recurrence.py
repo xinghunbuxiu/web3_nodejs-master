@@ -85,5 +85,5 @@ out={"schema":"ecc-exp233-local-segment-recurrence/v1","experiment":"EXP-233",
  "random_baseline":"first eligible cross-window candidate in deterministic enumeration"},
  "summary":{k:stats(k) for k in keys},"anchors":anchors}
 path=ROOT/"data"/"exp-233-local-segment-recurrence.json"
-path.write_text(json.dumps(out,indent=2)+"\\n")
+path.write_text(json.dumps(out,indent=2)+"\n")
 print(json.dumps({"output":str(path),"summary":out["summary"],"anchors":len(anchors)},indent=2))
