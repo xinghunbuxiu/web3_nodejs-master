@@ -1,9 +1,9 @@
-name: EXP-219 Full-state joint transition audit
+name: EXP-218 Full-state joint transition audit
 on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/exp219-full-state-joint-transition.yml"
+      - ".github/workflows/exp218-full-state-joint-transition.yml"
 jobs:
   analyze:
     runs-on: ubuntu-latest
@@ -24,12 +24,12 @@ jobs:
           function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let slope;if(P.x===Q.x&&P.y===Q.y)slope=fp(3n*P.x*P.x*inv(2n*P.y,p));else slope=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(slope*slope-P.x-Q.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
           function scalar(k){let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=dbl(Q);k>>=1n;}return R;}
           function corr(xs,ys){const n=xs.length;if(n<3)return null;const mx=xs.reduce((s,v)=>s+v,0)/n,my=ys.reduce((s,v)=>s+v,0)/n;let c=0,vx=0,vy=0;for(let i=0;i<n;i++){c+=(xs[i]-mx)*(ys[i]-my);vx+=(xs[i]-mx)**2;vy+=(ys[i]-my)**2;}return vx&&vy?c/Math.sqrt(vx*vy):null;}
-          const seeds=Array.from({length:64},(_,i)=>BigInt(193+i)),L=16384,split=8192;
+          const seeds=Array.from({length:64},(_,i)=>BigInt(129+i)),L=16384,split=8192;
           const labels=['m0-b0','m0-b1','m1','m2','m3'];
           const transition=Array.from({length:5},()=>Array(5).fill(0));
           const zPairs=Array.from({length:5},()=>Array.from({length:5},()=>({x:[],y:[]})));
           const orbitMatrices=[],occupancy=Array(5).fill(0);
-          let points=0,boundFailures=0,transitionCount=0;
+          let points=0,boundFailures=0,identityFailures=0,transitionCount=0;
           for(let oi=0;oi<seeds.length;oi++){
             let P0=scalar(seeds[oi]),states=[];
             for(let i=0;i<L;i++){
@@ -61,34 +61,23 @@ jobs:
             if(expected>0)chiSquare+=(c-expected)**2/expected;
           }
           const conditional=zPairs.map((r,i)=>r.map((v,j)=>({from:labels[i],to:labels[j],n:v.x.length,corr:v.x.length>=3?corr(v.x,v.y):null,meanFrom:v.x.length?v.x.reduce((s,x)=>s+x,0)/v.x.length:null,meanTo:v.y.length?v.y.reduce((s,x)=>s+x,0)/v.y.length:null})).filter(x=>x.n>=100));
-          const perOrbitRows=Array.from({length:5},()=>Array.from({length:5},()=>[]));
-          for(const o of orbitMatrices)for(let i=0;i<5;i++){
-            const total=o.transitions[i].reduce((a,b)=>a+b,0);
-            if(total)for(let j=0;j<5;j++)perOrbitRows[i][j].push(o.transitions[i][j]/total);
-          }
-          const perOrbitTransitionSummary=perOrbitRows.map((r,i)=>r.map((values,j)=>{
-            const a=[...values].sort((x,y)=>x-y),n=a.length;
-            return {from:labels[i],to:labels[j],orbits:n,median:n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2,min:n?a[0]:null,max:n?a[n-1]:null};
-          }));
-
           const out={
-            experiment:'EXP-219',seedSet:'193-256 (64 new seeds, independent seed-set audit)',points,holdoutStart:split,holdoutPoints:points-seeds.length*split,
+            experiment:'EXP-218',seedSet:'129-192 (64 seeds, disjoint from prior sets)',points,holdoutStart:split,holdoutPoints:points-seeds.length*split,
             stateDefinition:{labels,rule:'m=0 uses exact branch b=(p*r<=A), Z=W_b; m=1,2,3 use Z=R=r/C; all adjacent original orbit points are retained.'},
-            checks:{boundFailures,transitionCount},
+            checks:{boundFailures,identityFailures,transitionCount},
             occupancy:labels.map((label,i)=>({state:label,n:occupancy[i],share:occupancy[i]/occupancy.reduce((s,v)=>s+v,0)})),
             transitionMatrix:{labels,counts:transition,rowTotals:row,columnTotals:col},
             categoricalDependence:{mutualInformationNats:stateMI,pearsonChiSquare:chiSquare,degreesOfFreedom:16},
             conditionalContinuousTransitions:conditional,
-            perOrbitTransitionSummary,
             perOrbitTransitionMatrices:orbitMatrices,
-            interpretation:'This is an independent-seed descriptive joint-state audit. The categorical chi-square is not a formal p-value because sequential states and orbit samples may be dependent. Conditional Z correlations are descriptive, not exact transition laws.'
+            interpretation:'This is a descriptive joint-state audit. The categorical chi-square is not a formal p-value because sequential states and orbit samples may be dependent. Conditional Z correlations are descriptive, not exact transition laws.'
           };
           console.log(JSON.stringify(out,null,2));
-          fs.writeFileSync('exp219-full-state-joint-transition.json',JSON.stringify(out,null,2)+'\n');
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-219 Full-state joint transition audit\n\n'+JSON.stringify(out,null,2)+'\n');
+          fs.writeFileSync('exp218-full-state-joint-transition.json',JSON.stringify(out,null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-218 Full-state joint transition audit\n\n'+JSON.stringify(out,null,2)+'\n');
           if(boundFailures)process.exit(1);
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: exp219-full-state-joint-transition
-          path: exp219-full-state-joint-transition.json
+          name: exp218-full-state-joint-transition
+          path: exp218-full-state-joint-transition.json
