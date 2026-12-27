@@ -15070,5 +15070,10 @@
         "turn": 1.1275915110346233
       }
     }
-  ]
+  ],
+  "paired_comparison": {
+    "normal_holdout_better_than_shuffled_count": 394,
+    "anchor_count": 576,
+    "normal_holdout_better_than_shuffled_fraction": 0.6840277777777778
+  }
 }
