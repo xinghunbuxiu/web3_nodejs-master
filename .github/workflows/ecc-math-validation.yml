@@ -702,3 +702,21 @@ jobs:
           path: research/ecc-gallery/data/exp-234-intrinsic-geometry-recurrence.json
           if-no-files-found: error
           retention-days: 30
+
+  exp235-full-cycle-template-holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute EXP-235 full-cycle template holdout
+        run: python research/ecc-gallery/scripts/exp235_full_cycle_template_holdout.py
+      - name: Upload EXP-235 full-cycle holdout result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-235-full-cycle-template-holdout-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-235-full-cycle-template-holdout.json
+          if-no-files-found: error
+          retention-days: 30
