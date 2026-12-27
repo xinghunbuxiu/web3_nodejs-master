@@ -647,3 +647,21 @@ jobs:
           path: research/ecc-gallery/data/exp-231-curvature-cross-cycle.json
           if-no-files-found: error
           retention-days: 30
+
+  exp232-local-window-similarity-alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute EXP-232 held-out similarity alignment and controls
+        run: python research/ecc-gallery/scripts/exp232_local_window_similarity_alignment.py
+      - name: Upload EXP-232 reproducible metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp232-local-window-similarity-alignment-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-232-local-window-similarity-alignment.json
+          if-no-files-found: error
+          retention-days: 30
