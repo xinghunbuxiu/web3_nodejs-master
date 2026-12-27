@@ -1,6 +1,6 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-27 15:08 UTC  
+> 生成时间：2026-12-27 15:10 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
@@ -8,8 +8,8 @@
 
 - 匹配的 Actions 运行：**48**
 - 成功运行：**40**
-- JSON 文件：**105**
-- 原始记录：**27521**
+- JSON 文件：**124**
+- 原始记录：**40769**
 - 有效记录：**10552**
 - 跳过记录：**1195**
 
@@ -44,18 +44,18 @@
 
 | Workflow | Run | 结论 | 更新时间 |
 |---|---:|---|---|
+| ECC math validation and experiments | [52126782615](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126782615) | in_progress | 2026-12-27T15:06:35Z |
 | ECC affine segment distortion audit | [52126782591](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126782591) | success | 2026-12-27T15:02:30Z |
 | ECC missing boundary observations audit | [52126782617](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126782617) | success | 2026-12-27T15:02:31Z |
 | ECC full-window boundary consensus audit | [52126782631](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126782631) | success | 2026-12-27T15:02:51Z |
 | ECC full-window consensus independent holdout | [52126782597](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126782597) | success | 2026-12-27T15:02:55Z |
 | ECC boundary discovery with spurious observations | [52126782588](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126782588) | success | 2026-12-27T15:02:46Z |
-| ECC math validation and experiments | [52126782615](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126782615) | in_progress | 2026-12-27T15:06:35Z |
+| ECC math validation and experiments | [52126726774](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126726774) | in_progress | 2026-12-27T15:05:44Z |
 | ECC full-window consensus independent holdout | [52126726723](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126726723) | success | 2026-12-27T15:02:04Z |
 | ECC missing boundary observations audit | [52126726832](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126726832) | success | 2026-12-27T15:01:49Z |
 | ECC affine segment distortion audit | [52126726730](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126726730) | success | 2026-12-27T15:01:43Z |
 | ECC full-window boundary consensus audit | [52126726754](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126726754) | success | 2026-12-27T15:01:45Z |
 | ECC boundary discovery with spurious observations | [52126726702](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126726702) | success | 2026-12-27T15:01:42Z |
-| ECC math validation and experiments | [52126726774](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126726774) | in_progress | 2026-12-27T15:05:44Z |
 | ECC full-window boundary consensus audit | [52126719059](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126719059) | success | 2026-12-27T15:00:54Z |
 | ECC boundary discovery with spurious observations | [52126719179](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126719179) | success | 2026-12-27T15:01:22Z |
 | ECC math validation and experiments | [52126719037](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126719037) | in_progress | 2026-12-27T15:04:52Z |
@@ -91,7 +91,7 @@
 | ECC missing boundary observations audit | [52126502733](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126502733) | success | 2026-12-27T14:59:27Z |
 | ECC full-window boundary consensus audit | [52126502704](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126502704) | success | 2026-12-27T14:59:11Z |
 | ECC full-window consensus independent holdout | [52126502710](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126502710) | success | 2026-12-27T14:59:46Z |
-| ECC math validation and experiments | [52126502774](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126502774) | in_progress | 2026-12-27T15:01:19Z |
+| ECC math validation and experiments | [52126502774](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52126502774) | in_progress | 2026-12-27T15:09:17Z |
 
 ## 5. 已确认的研究边界
 
@@ -119,15 +119,17 @@
 - Artifact contained no JSON run=52126719037 name=ecc-source-seven-piece-visualization-52126719037
 - JSON parse run=52126713120 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=52126713120 name=ecc-source-seven-piece-visualization-52126713120
+- JSON parse run=52126707511 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=52126707511 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=52126707511 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=52126707511 name=ecc-trajectory-scale-audit-52126707511
 - JSON parse run=52126707511 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=52126707511 name=ecc-source-seven-piece-visualization-52126707511
 - JSON parse run=52126549210 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=52126549210 name=ecc-source-seven-piece-visualization-52126549210
 - JSON parse run=52126507516 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=52126507516 name=ecc-source-seven-piece-visualization-52126507516
-- JSON parse run=52126502774 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
 - JSON parse run=52126502774 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=52126502774 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
 - JSON parse run=52126502774 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
 - Artifact contained no JSON run=52126502774 name=ecc-trajectory-scale-audit-52126502774
-- JSON parse run=52126502774 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=52126502774 name=ecc-source-seven-piece-visualization-52126502774
