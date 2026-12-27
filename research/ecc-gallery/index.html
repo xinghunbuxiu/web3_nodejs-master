@@ -2341,4 +2341,20 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp240";b.innerHTML='<span class="num">240</span><span><strong>径向与角向分解</strong><small>径向分位数 / Fourier 密度</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp240");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 240 · 径向与角向分解";});if(location.hash==="#exp240"&&typeof show==="function")show("exp240");})();
 </script>
 
+
+<section class="experiment" id="exp241"><div class="panel">
+<h2>实验 241 · 径向 CDF 等样本量留出验证</h2>
+<p>32 折整周期留出。每次跨周期比较 31 对 31 个半径，并与同周期 31/32 随机拆分对照；两种条件各 1,600 次。</p>
+<div class="grid">
+<div class="metric"><b>0.09521</b><span>跨周期 W1 中位数</span></div>
+<div class="metric"><b>0.09566</b><span>同周期 W1 中位数</span></div>
+<div class="metric"><b>0.9953</b><span>跨周期 / 同周期距离比</span></div>
+<div class="metric"><b>17 / 32</b><span>跨周期误差更低的折数</span></div>
+</div>
+<div class="callout">等样本量后，两组 W1 距离几乎重合。q75 仍较稳定，但整条径向 CDF 尚未显示超出周期内抽样波动的共同模板。</div>
+<p><a href="./data/exp-241-radial-cdf-holdout.json">完整实验数据</a> · <a href="./reports/exp-241-radial-cdf-holdout.md">实验报告</a> · <a href="./scripts/exp241_radial_cdf_holdout.py">复现脚本</a></p>
+</div></section>
+<script id="EXP241_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp241";b.innerHTML='<span class="num">241</span><span><strong>径向 CDF 留出</strong><small>等样本量 / Wasserstein-1</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp241");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 241 · 径向 CDF 留出验证";});if(location.hash==="#exp241"&&typeof show==="function")show("exp241");})();
+</script>
 </body></html>
