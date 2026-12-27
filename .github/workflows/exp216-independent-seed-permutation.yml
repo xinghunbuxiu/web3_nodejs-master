@@ -1,0 +1,40 @@
+name: EXP-216 Permutation-calibrated dependence audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp216-independent-seed-permutation.yml"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare observed dependence against within-orbit permutation null
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const ratio=(a,b)=>Number((a*1000000000000000000000000n)/b)/1e24;
+          const fp=a=>mod(a,p),G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const slope=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(slope*slope-2n*P.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let slope;if(P.x===Q.x&&P.y===Q.y)slope=fp(3n*P.x*P.x*inv(2n*P.y,p));else slope=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(slope*slope-P.x-Q.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=dbl(Q);k>>=1n;}return R;}
+          function corrLag(a){const n=a.length-1,x=a.slice(0,n),y=a.slice(1),mx=x.reduce((s,v)=>s+v,0)/n,my=y.reduce((s,v)=>s+v,0)/n;let c=0,vx=0,vy=0;for(let i=0;i<n;i++){c+=(x[i]-mx)*(y[i]-my);vx+=(x[i]-mx)**2;vy+=(y[i]-my)**2;}return c/Math.sqrt(vx*vy);}
+          function transitionMI(arrays){const m=Array.from({length:10},()=>Array(10).fill(0));let n=0;for(const a of arrays)for(let i=0;i+1<a.length;i++){m[Math.min(9,Math.floor(a[i]*10))][Math.min(9,Math.floor(a[i+1]*10))]++;n++;}const row=m.map(r=>r.reduce((s,v)=>s+v,0)),col=Array(10).fill(0);for(const r of m)r.forEach((v,j)=>col[j]+=v);let mi=0;for(let i=0;i<10;i++)for(let j=0;j<10;j++){const c=m[i][j];if(c)mi+=(c/n)*Math.log((c*n)/(row[i]*col[j]));}return mi;}
+          function pooledLag(arrays){const xs=[],ys=[];for(const a of arrays)for(let i=0;i+1<a.length;i++){xs.push(a[i]);ys.push(a[i+1]);}const mx=xs.reduce((s,v)=>s+v,0)/xs.length,my=ys.reduce((s,v)=>s+v,0)/ys.length;let c=0,vx=0,vy=0;for(let i=0;i<xs.length;i++){c+=(xs[i]-mx)*(ys[i]-my);vx+=(xs[i]-mx)**2;vy+=(ys[i]-my)**2;}return c/Math.sqrt(vx*vy);}
+          const seeds=[2n,4n,6n,8n,10n,12n,14n,16n,18n,20n,22n,24n,26n,28n,30n,32n,34n,36n,38n,40n,42n,44n,46n,48n,50n,52n,54n,56n,58n,60n,62n,64n],L=16384,split=8192;
+          const data=[Array.from({length:32},()=>[]),Array.from({length:32},()=>[])];let points=0,boundFailures=0;
+          for(let oi=0;oi<32;oi++){let P0=scalar(seeds[oi]);for(let i=0;i<L;i++){const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,r=mod(-63n*x*inv(p,C),C),q=mod(A*inv(p,4n*C),4n*C),m=q/C;if(i>=split&&m===0n){const b=p*r<=A,W=b?ratio(p*r,A):ratio(p*r-A,p*C-A);if(!Number.isFinite(W)||W<0||W>1)boundFailures++;data[b?1:0][oi].push(W);}P0=dbl(P0);points++;}}
+          let state=0x214213;function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;}
+          const reps=1999,results=[];
+          for(let k=0;k<2;k++){const arrays=data[k],observed={lag1:pooledLag(arrays),transitionMI:transitionMI(arrays)},nulls=[];for(let rep=0;rep<reps;rep++){const shuffled=arrays.map(a=>{const v=a.slice();for(let i=v.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;});nulls.push({lag1:pooledLag(shuffled),transitionMI:transitionMI(shuffled)});}const mean=key=>nulls.reduce((s,z)=>s+z[key],0)/reps,sd=key=>Math.sqrt(nulls.reduce((s,z)=>s+(z[key]-mean(key))**2,0)/reps),tail=key=>({lower: (1+nulls.filter(z=>z[key]<=observed[key]).length)/(reps+1),upper:(1+nulls.filter(z=>z[key]>=observed[key]).length)/(reps+1)});results.push({branch:k,orbits:arrays.length,totalN:arrays.reduce((s,a)=>s+a.length,0),observed,null:{reps,lag1Mean:mean('lag1'),lag1SD:sd('lag1'),miMean:mean('transitionMI'),miSD:sd('transitionMI'),lag1EmpiricalTail:tail('lag1'),miEmpiricalTail:tail('transitionMI')}});}
+          const out={experiment:'EXP-216',points,holdoutStart:split,boundFailures,seed:'fixed LCG 0x214213',results,interpretation:'Within each orbit and branch, permutation preserves each branch marginal distribution and sample count while destroying temporal order. Empirical tails compare observed lag-1 correlation and 10-bin transition mutual information with this permutation null; they are calibration diagnostics, not proofs of independence.'};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('exp216-independent-seed-permutation.json',JSON.stringify(out,null,2)+'\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-216\n\n'+JSON.stringify(out,null,2)+'\n');if(boundFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp216-independent-seed-permutation
+          path: exp216-independent-seed-permutation.json
