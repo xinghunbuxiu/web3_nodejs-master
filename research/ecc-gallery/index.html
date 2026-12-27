@@ -2124,4 +2124,37 @@ init();})();
 </div></section>
 <script id="EXP163_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp163";b.innerHTML='<span class="num">163</span><span><strong>精度边界扩展</strong><small>16 条轨道 / 480,000 个状态</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp163");document.getElementById("pageTitle").textContent="实验 163 · 精度边界扩展";});if(location.hash==="#exp163"&&typeof show==="function")show("exp163");})();</script>
 
+
+<section class="experiment" id="exp227"><div class="panel">
+<h2>实验 227 · 模 B 剩余类的二分支规范提升</h2>
+<p>EXP-159 已证明 q 的反向同余表达。本实验检查 EXP-144 的 2,016 条真实转移中，规范代表元相对 q₀=(A·p⁻¹ mod B) 是否只需两个相邻提升分支。</p>
+<div class="grid">
+<div class="metric"><b>2,016</b><span>真实转移</span></div>
+<div class="metric"><b>230</b><span>k = 0，q 正</span></div>
+<div class="metric"><b>1,786</b><span>k = 1，q 负</span></div>
+<div class="metric"><b>0</b><span>其他提升分支</span></div>
+</div>
+<div class="callout">q = q₀ − kB。当前样本只出现 k=0 或 k=1。颜色表示规范提升分支；直线 v=u/4 是商符号的主导几何边界。</div>
+<div class="renderer-legend"><span><i class="dot" style="background:#ff9b54"></i>k=0（q 正）</span><span><i class="dot" style="background:#69a7d8"></i>k=1（q 负）</span><span>— v=u/4 边界</span></div>
+<div class="renderer-frame"><div class="muted" id="exp227-status">正在加载 2,016 条转移…</div><svg id="exp227-svg" viewBox="0 0 1000 760" role="img" aria-label="EXP-227 quotient lift branches in normalized plane"></svg></div>
+<p class="muted">每个散点对应一次公开测试转移。此图显示的是已知点的分支分类，不是由输入 u 独立预测 v 的模型。</p>
+<p><a href="./data/exp-227-quotient-residue-lift.json">完整 2,016 条分支数据</a> · <a href="./reports/exp-227-quotient-residue-lift.md">完整推导与验证边界</a> · <a href="#exp226">查看 EXP-226 符号边界</a></p>
+</div></section>
+<script id="EXP227_RENDERER">
+(()=>{const svg=document.getElementById("exp227-svg"),status=document.getElementById("exp227-status");if(!svg||!status)return;
+const ns="http://www.w3.org/2000/svg",add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};
+async function init(){try{const r=await fetch("./data/exp-227-quotient-residue-lift.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.schema!=="ecc-exp227-quotient-residue-lift/v1"||d.transition_count!==2016)throw Error("数据校验失败");
+const L=72,T=30,W=880,H=650;
+for(let i=0;i<=10;i++){const x=L+i*W/10,y=T+i*H/10;add("line",{x1:x,y1:T,x2:x,y2:T+H,stroke:"#fff","stroke-opacity":".08"});add("line",{x1:L,y1:y,x2:L+W,y2:y,stroke:"#fff","stroke-opacity":".08"});}
+add("rect",{x:L,y:T,width:W,height:H,fill:"none",stroke:"#8193aa"});
+add("text",{x:L+W/2,y:735,fill:"#aab8cc","text-anchor":"middle","font-size":14}).textContent="u = x / (p − 1)";
+const yl=add("text",{x:20,y:T+H/2,fill:"#aab8cc","text-anchor":"middle","font-size":14,transform:"rotate(-90 20 "+(T+H/2)+")"});yl.textContent="v = x′ / (p − 1)";
+add("line",{x1:L,y1:T+H,x2:L+W,y2:T+H-H*.25,stroke:"#ffcf7a","stroke-width":2,"stroke-dasharray":"8 6"});
+for(const p of d.points){const c=add("circle",{cx:L+p.u*W,cy:T+(1-p.v)*H,r:3.1,fill:p.lift_k===0?"#ff9b54":"#69a7d8","fill-opacity":".88"});const t=add("title",{});t.textContent="cycle "+p.cycle+", step "+p.step+", k="+p.lift_k+", q sign="+p.q_sign+", q₀/B="+p.q0_over_B.toFixed(6);c.appendChild(t);}
+status.textContent="已加载 "+d.transition_count+" 条转移；k=0："+d.counts.k0+"，k=1："+d.counts.k1+"，其他："+d.counts.other+"。";
+}catch(e){status.textContent="加载失败："+e.message;}}
+init();})();
+</script>
+<script id="EXP227_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp227";b.innerHTML='<span class="num">227</span><span><strong>模 B 商值二分支</strong><small>2,016 次转移 / 规范提升</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp227");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 227 · 模 B 商值二分支";});if(location.hash==="#exp227"&&typeof show==="function")show("exp227");})();</script>
+
 </body></html>
