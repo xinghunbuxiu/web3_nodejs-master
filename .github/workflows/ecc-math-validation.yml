@@ -593,3 +593,21 @@ jobs:
           path: research/ecc-gallery/data/exp-228-geometric-offset-quotient.json
           if-no-files-found: error
           retention-days: 30
+
+  exp229-cross-cycle-polynomial-holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute EXP-229 leave-one-cycle-out polynomial test
+        run: python research/ecc-gallery/scripts/exp229_cross_cycle_polynomial_holdout.py
+      - name: Upload EXP-229 holdout metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp229-cross-cycle-polynomial-holdout-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-229-cross-cycle-polynomial-holdout.json
+          if-no-files-found: error
+          retention-days: 30
