@@ -1,0 +1,463 @@
+{
+  "schema": "ecc-exp231-curvature-cross-cycle/v1",
+  "source": "EXP-144 public normalized x-coordinate windows",
+  "sample_count": 1952,
+  "cycle_count": 32,
+  "windows_per_cycle": 61,
+  "state_coordinate": "x=u_(i+1)",
+  "direction": "delta=u_(i+1)-u_i",
+  "local_curvature": "c=u_(i+1)-2*u_i+u_(i-1)",
+  "target": "delta_next=u_(i+2)-u_(i+1)",
+  "validation": "leave one complete cycle out",
+  "baseline": {
+    "name": "training target mean",
+    "rmse": 0.39958196712797367
+  },
+  "models": {
+    "coordinate_quadratic": {
+      "rmse": 0.2868359025513518,
+      "relative_mse_to_training_mean": 0.5152942054834243,
+      "mse_improvement_over_training_mean": 0.4847057945165757
+    },
+    "coordinate_plus_curvature": {
+      "rmse": 0.2869975988445625,
+      "relative_mse_to_training_mean": 0.5158753366965638,
+      "mse_improvement_over_training_mean": 0.4841246633034362
+    },
+    "coordinate_plus_curvature_squared": {
+      "rmse": 0.2871046509843143,
+      "relative_mse_to_training_mean": 0.5162602587908492,
+      "mse_improvement_over_training_mean": 0.48373974120915075
+    },
+    "coordinate_direction_curvature": {
+      "rmse": 0.2869114103134278,
+      "relative_mse_to_training_mean": 0.5155655371623288,
+      "mse_improvement_over_training_mean": 0.4844344628376712
+    },
+    "coordinate_curvature_interaction": {
+      "rmse": 0.28714841222244186,
+      "relative_mse_to_training_mean": 0.5164176502494922,
+      "mse_improvement_over_training_mean": 0.48358234975050784
+    }
+  },
+  "conclusion": "Local curvature and direction features do not improve cross-cycle prediction beyond the current-coordinate quadratic model in this finite sample.",
+  "limitations": "Finite-sample model-family result only.",
+  "folds": [
+    {
+      "held_out_cycle": 1,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 11.240421025001087,
+      "models": {
+        "coordinate_quadratic": 6.3856833205403065,
+        "coordinate_plus_curvature": 6.384838922563837,
+        "coordinate_plus_curvature_squared": 6.3708325653909705,
+        "coordinate_direction_curvature": 6.378339556532509,
+        "coordinate_curvature_interaction": 6.333168536844878
+      }
+    },
+    {
+      "held_out_cycle": 2,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 10.175590098016874,
+      "models": {
+        "coordinate_quadratic": 4.756603533984653,
+        "coordinate_plus_curvature": 4.803976609040027,
+        "coordinate_plus_curvature_squared": 4.795355697254193,
+        "coordinate_direction_curvature": 4.782018398674022,
+        "coordinate_curvature_interaction": 4.803113505257741
+      }
+    },
+    {
+      "held_out_cycle": 3,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 10.63836928776438,
+      "models": {
+        "coordinate_quadratic": 5.17457035931212,
+        "coordinate_plus_curvature": 5.1794010983737,
+        "coordinate_plus_curvature_squared": 5.167740932531347,
+        "coordinate_direction_curvature": 5.133230993128501,
+        "coordinate_curvature_interaction": 5.161346575661759
+      }
+    },
+    {
+      "held_out_cycle": 4,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 12.686537523502233,
+      "models": {
+        "coordinate_quadratic": 5.4658080896440975,
+        "coordinate_plus_curvature": 5.532355421206958,
+        "coordinate_plus_curvature_squared": 5.5195868352734925,
+        "coordinate_direction_curvature": 5.477965490393046,
+        "coordinate_curvature_interaction": 5.564400773686607
+      }
+    },
+    {
+      "held_out_cycle": 5,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 13.121010945842555,
+      "models": {
+        "coordinate_quadratic": 6.124551744256135,
+        "coordinate_plus_curvature": 6.119807691167766,
+        "coordinate_plus_curvature_squared": 6.160091896672472,
+        "coordinate_direction_curvature": 6.227214213926002,
+        "coordinate_curvature_interaction": 6.129706740115643
+      }
+    },
+    {
+      "held_out_cycle": 6,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.679215489197977,
+      "models": {
+        "coordinate_quadratic": 5.071569458756077,
+        "coordinate_plus_curvature": 5.066825280298919,
+        "coordinate_plus_curvature_squared": 5.060777567582211,
+        "coordinate_direction_curvature": 5.065135700081231,
+        "coordinate_curvature_interaction": 5.0880901068647315
+      }
+    },
+    {
+      "held_out_cycle": 7,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 11.767899291037097,
+      "models": {
+        "coordinate_quadratic": 5.720631853378089,
+        "coordinate_plus_curvature": 5.71778880313193,
+        "coordinate_plus_curvature_squared": 5.713418040313525,
+        "coordinate_direction_curvature": 5.633912296219547,
+        "coordinate_curvature_interaction": 5.7161614042741675
+      }
+    },
+    {
+      "held_out_cycle": 8,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 8.779770772718468,
+      "models": {
+        "coordinate_quadratic": 4.704105856601991,
+        "coordinate_plus_curvature": 4.709054806388518,
+        "coordinate_plus_curvature_squared": 4.703764290956003,
+        "coordinate_direction_curvature": 4.634216286662895,
+        "coordinate_curvature_interaction": 4.681224366522487
+      }
+    },
+    {
+      "held_out_cycle": 9,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 12.465805294313029,
+      "models": {
+        "coordinate_quadratic": 6.082685198975836,
+        "coordinate_plus_curvature": 6.09236358863516,
+        "coordinate_plus_curvature_squared": 6.147781835159136,
+        "coordinate_direction_curvature": 6.282299823260271,
+        "coordinate_curvature_interaction": 6.21270228747737
+      }
+    },
+    {
+      "held_out_cycle": 10,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.186393405326692,
+      "models": {
+        "coordinate_quadratic": 4.183335179017314,
+        "coordinate_plus_curvature": 4.178874379016,
+        "coordinate_plus_curvature_squared": 4.177991967548988,
+        "coordinate_direction_curvature": 4.175386939001676,
+        "coordinate_curvature_interaction": 4.137192200112025
+      }
+    },
+    {
+      "held_out_cycle": 11,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.554019635559984,
+      "models": {
+        "coordinate_quadratic": 4.481054676981232,
+        "coordinate_plus_curvature": 4.47634557876731,
+        "coordinate_plus_curvature_squared": 4.509453467746782,
+        "coordinate_direction_curvature": 4.513887366466684,
+        "coordinate_curvature_interaction": 4.51506470966474
+      }
+    },
+    {
+      "held_out_cycle": 12,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 8.931363062086248,
+      "models": {
+        "coordinate_quadratic": 5.246281821959412,
+        "coordinate_plus_curvature": 5.254579474068543,
+        "coordinate_plus_curvature_squared": 5.247219206992589,
+        "coordinate_direction_curvature": 5.250674924661984,
+        "coordinate_curvature_interaction": 5.289431453236164
+      }
+    },
+    {
+      "held_out_cycle": 13,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 8.630187352012575,
+      "models": {
+        "coordinate_quadratic": 4.8379646883217715,
+        "coordinate_plus_curvature": 4.837211662589584,
+        "coordinate_plus_curvature_squared": 4.866591287613255,
+        "coordinate_direction_curvature": 4.768326290194092,
+        "coordinate_curvature_interaction": 4.8441893725746885
+      }
+    },
+    {
+      "held_out_cycle": 14,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 7.723475942639984,
+      "models": {
+        "coordinate_quadratic": 4.858623752186518,
+        "coordinate_plus_curvature": 4.8662859676746635,
+        "coordinate_plus_curvature_squared": 4.853973887746989,
+        "coordinate_direction_curvature": 4.765278575494252,
+        "coordinate_curvature_interaction": 4.848003798204492
+      }
+    },
+    {
+      "held_out_cycle": 15,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 7.061871065477909,
+      "models": {
+        "coordinate_quadratic": 4.908504940106129,
+        "coordinate_plus_curvature": 4.926419837579284,
+        "coordinate_plus_curvature_squared": 4.932522330388006,
+        "coordinate_direction_curvature": 4.933431638766947,
+        "coordinate_curvature_interaction": 4.914371367982401
+      }
+    },
+    {
+      "held_out_cycle": 16,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 11.065741158307008,
+      "models": {
+        "coordinate_quadratic": 5.425621632801103,
+        "coordinate_plus_curvature": 5.421994096994701,
+        "coordinate_plus_curvature_squared": 5.4193865521159665,
+        "coordinate_direction_curvature": 5.464073647073256,
+        "coordinate_curvature_interaction": 5.49177993834687
+      }
+    },
+    {
+      "held_out_cycle": 17,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 10.312589661045678,
+      "models": {
+        "coordinate_quadratic": 4.6415977634632,
+        "coordinate_plus_curvature": 4.640438161818842,
+        "coordinate_plus_curvature_squared": 4.647133948485212,
+        "coordinate_direction_curvature": 4.5986475918565,
+        "coordinate_curvature_interaction": 4.656568147212495
+      }
+    },
+    {
+      "held_out_cycle": 18,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 8.305968140425943,
+      "models": {
+        "coordinate_quadratic": 4.8743922398247355,
+        "coordinate_plus_curvature": 4.870114180469814,
+        "coordinate_plus_curvature_squared": 4.863740387827784,
+        "coordinate_direction_curvature": 4.806861382067017,
+        "coordinate_curvature_interaction": 4.852199351309809
+      }
+    },
+    {
+      "held_out_cycle": 19,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.285847370097432,
+      "models": {
+        "coordinate_quadratic": 5.120971961419233,
+        "coordinate_plus_curvature": 5.119914772483186,
+        "coordinate_plus_curvature_squared": 5.117182918011963,
+        "coordinate_direction_curvature": 5.123394414822331,
+        "coordinate_curvature_interaction": 5.129314563666532
+      }
+    },
+    {
+      "held_out_cycle": 20,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.848029209931289,
+      "models": {
+        "coordinate_quadratic": 5.080102728764962,
+        "coordinate_plus_curvature": 5.083330195138223,
+        "coordinate_plus_curvature_squared": 5.096046460347476,
+        "coordinate_direction_curvature": 5.006326396709258,
+        "coordinate_curvature_interaction": 5.099335897188417
+      }
+    },
+    {
+      "held_out_cycle": 21,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 6.974810183356959,
+      "models": {
+        "coordinate_quadratic": 3.7876937954458127,
+        "coordinate_plus_curvature": 3.7954884891219787,
+        "coordinate_plus_curvature_squared": 3.7908961745423424,
+        "coordinate_direction_curvature": 3.7497043776665997,
+        "coordinate_curvature_interaction": 3.777562879724069
+      }
+    },
+    {
+      "held_out_cycle": 22,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.993638110680537,
+      "models": {
+        "coordinate_quadratic": 5.118889438355687,
+        "coordinate_plus_curvature": 5.117415151530715,
+        "coordinate_plus_curvature_squared": 5.122055100445765,
+        "coordinate_direction_curvature": 5.17821811285776,
+        "coordinate_curvature_interaction": 5.128383368000643
+      }
+    },
+    {
+      "held_out_cycle": 23,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 8.415298729446468,
+      "models": {
+        "coordinate_quadratic": 4.850400674063973,
+        "coordinate_plus_curvature": 4.8459372211590175,
+        "coordinate_plus_curvature_squared": 4.844527190062072,
+        "coordinate_direction_curvature": 4.930126022477057,
+        "coordinate_curvature_interaction": 4.809708145586486
+      }
+    },
+    {
+      "held_out_cycle": 24,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 12.520879029910965,
+      "models": {
+        "coordinate_quadratic": 5.490084094692997,
+        "coordinate_plus_curvature": 5.4852915979825365,
+        "coordinate_plus_curvature_squared": 5.495153725564638,
+        "coordinate_direction_curvature": 5.475478566813352,
+        "coordinate_curvature_interaction": 5.463941057851041
+      }
+    },
+    {
+      "held_out_cycle": 25,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.971097515873787,
+      "models": {
+        "coordinate_quadratic": 5.106840730169112,
+        "coordinate_plus_curvature": 5.116730506727808,
+        "coordinate_plus_curvature_squared": 5.102728784523358,
+        "coordinate_direction_curvature": 5.099677590410465,
+        "coordinate_curvature_interaction": 5.12810472003123
+      }
+    },
+    {
+      "held_out_cycle": 26,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 10.051992453936263,
+      "models": {
+        "coordinate_quadratic": 4.6337751048147675,
+        "coordinate_plus_curvature": 4.629409034394818,
+        "coordinate_plus_curvature_squared": 4.640180109533911,
+        "coordinate_direction_curvature": 4.7453823701000575,
+        "coordinate_curvature_interaction": 4.641525631326433
+      }
+    },
+    {
+      "held_out_cycle": 27,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.969492025863044,
+      "models": {
+        "coordinate_quadratic": 5.251580377402217,
+        "coordinate_plus_curvature": 5.267955386610682,
+        "coordinate_plus_curvature_squared": 5.258362676217815,
+        "coordinate_direction_curvature": 5.243736522482047,
+        "coordinate_curvature_interaction": 5.208371931693943
+      }
+    },
+    {
+      "held_out_cycle": 28,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 10.32168854557068,
+      "models": {
+        "coordinate_quadratic": 5.3525277194352086,
+        "coordinate_plus_curvature": 5.349142929729895,
+        "coordinate_plus_curvature_squared": 5.364103894500724,
+        "coordinate_direction_curvature": 5.4084275330069,
+        "coordinate_curvature_interaction": 5.3735036527539055
+      }
+    },
+    {
+      "held_out_cycle": 29,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.304997681855115,
+      "models": {
+        "coordinate_quadratic": 4.983665633263518,
+        "coordinate_plus_curvature": 4.989743695369133,
+        "coordinate_plus_curvature_squared": 5.040994077936799,
+        "coordinate_direction_curvature": 5.034245842780482,
+        "coordinate_curvature_interaction": 5.036876492766524
+      }
+    },
+    {
+      "held_out_cycle": 30,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 9.044227680607666,
+      "models": {
+        "coordinate_quadratic": 5.317933474720111,
+        "coordinate_plus_curvature": 5.318083862714946,
+        "coordinate_plus_curvature_squared": 5.307378517567944,
+        "coordinate_direction_curvature": 5.258093962291356,
+        "coordinate_curvature_interaction": 5.332008025224569
+      }
+    },
+    {
+      "held_out_cycle": 31,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 7.145284324838179,
+      "models": {
+        "coordinate_quadratic": 3.8942549849703276,
+        "coordinate_plus_curvature": 3.8913204524159464,
+        "coordinate_plus_curvature_squared": 3.878750410123207,
+        "coordinate_direction_curvature": 3.8292207328661614,
+        "coordinate_curvature_interaction": 3.908834736962615
+      }
+    },
+    {
+      "held_out_cycle": 32,
+      "train_count": 1891,
+      "test_count": 61,
+      "baseline_sse": 7.49402896969259,
+      "models": {
+        "coordinate_quadratic": 3.6681710776310266,
+        "coordinate_plus_curvature": 3.69315878628224,
+        "coordinate_plus_curvature_squared": 3.6858426270653153,
+        "coordinate_direction_curvature": 3.712109622670071,
+        "coordinate_curvature_interaction": 3.674433434803641
+      }
+    }
+  ]
+}
