@@ -665,3 +665,21 @@ jobs:
           path: research/ecc-gallery/data/exp-232-local-window-similarity-alignment.json
           if-no-files-found: error
           retention-days: 30
+
+  exp233-local-segment-recurrence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute EXP-233 cross-window local segment matches
+        run: python research/ecc-gallery/scripts/exp233_local_segment_recurrence.py
+      - name: Upload EXP-233 reproducible metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp233-local-segment-recurrence-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-233-local-segment-recurrence.json
+          if-no-files-found: error
+          retention-days: 30
