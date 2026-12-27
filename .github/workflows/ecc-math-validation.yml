@@ -830,3 +830,21 @@ jobs:
           path: research/ecc-gallery/data/exp-241-radial-cdf-holdout.json
           if-no-files-found: error
           retention-days: 30
+
+  exp242-outer-radial-quantile-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-242 outer radial quantile models
+        run: python research/ecc-gallery/scripts/exp242_outer_radial_quantile_models.py
+      - name: Upload EXP-242 radial model results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-242-outer-radial-quantile-models-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-242-outer-radial-quantile-models.json
+          if-no-files-found: error
+          retention-days: 30
