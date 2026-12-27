@@ -720,3 +720,21 @@ jobs:
           path: research/ecc-gallery/data/exp-235-full-cycle-template-holdout.json
           if-no-files-found: error
           retention-days: 30
+
+  exp236-descriptor-distribution-consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute EXP-236 descriptor distribution consistency
+        run: python research/ecc-gallery/scripts/exp236_descriptor_distribution_consistency.py
+      - name: Upload EXP-236 distribution consistency result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-236-descriptor-distribution-consistency-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-236-descriptor-distribution-consistency.json
+          if-no-files-found: error
+          retention-days: 30
