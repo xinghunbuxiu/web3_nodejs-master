@@ -15,6 +15,7 @@ checks = {
     "residue_congruence": 0,
     "canonical_lift": 0,
     "fundamental_interval": 0,
+    "two_branch_bound": 0,
 }
 for cycle in src["cycles"]:
     pts = cycle["points"]
@@ -23,6 +24,8 @@ for cycle in src["cycles"]:
         xp = int(pts[i + 1]["x"], 16)
         A = x**4 - 56*x
         B = 4*(x**3 + 7)
+        assert A + B > 0  # gives -B < q < B/4 for this sample
+        checks["two_branch_bound"] += 1
         assert B % p != 0
         assert (A * pow(B, -1, p)) % p == xp
         checks["finite_field_map"] += 1
