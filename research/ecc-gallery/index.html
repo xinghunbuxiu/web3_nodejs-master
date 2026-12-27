@@ -2357,4 +2357,20 @@ init();})();
 <script id="EXP241_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp241";b.innerHTML='<span class="num">241</span><span><strong>径向 CDF 留出</strong><small>等样本量 / Wasserstein-1</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp241");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 241 · 径向 CDF 留出验证";});if(location.hash==="#exp241"&&typeof show==="function")show("exp241");})();
 </script>
+
+<section class="experiment" id="exp242"><div class="panel">
+<h2>实验 242 · 外缘径向分位函数模型</h2>
+<p>32 折整周期留出，仅用训练周期拟合 q60–q95 的 36 个分位水平，比较 Weibull、Lognormal 与经验分位函数。</p>
+<div class="grid">
+<div class="metric"><b>0.04482</b><span>Weibull RMSE 均值</span></div>
+<div class="metric"><b>0.04514</b><span>经验基线 RMSE 均值</span></div>
+<div class="metric"><b>0.077%</b><span>Weibull 尺度参数 CV</span></div>
+<div class="metric"><b>0.784%</b><span>Weibull 形状参数 CV</span></div>
+</div>
+<div class="callout">参数稳定，但留出误差没有稳定优于经验分位函数。当前支持低维描述近似，不支持精确闭式定律。</div>
+<p><a href="./data/exp-242-outer-radial-quantile-models.json">完整实验数据</a> · <a href="./reports/exp-242-outer-radial-quantile-models.md">实验报告</a> · <a href="./scripts/exp242_outer_radial_quantile_models.py">复现脚本</a></p>
+</div></section>
+<script id="EXP242_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp242";b.innerHTML='<span class="num">242</span><span><strong>外缘分位模型</strong><small>Weibull / Lognormal / Holdout</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp242");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 242 · 外缘径向分位模型";});if(location.hash==="#exp242"&&typeof show==="function")show("exp242");})();
+</script>
 </body></html>
