@@ -2390,4 +2390,21 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp243";b.innerHTML='<span class="num">243</span><span><strong>Weibull 残差修正</strong><small>嵌套留一周期 / 交叉验证</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp243");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 243 · Weibull 残差结构";});if(location.hash==="#exp243"&&typeof show==="function")show("exp243");})();
 </script>
 
+
+<section class="experiment" id="exp244"><div class="panel">
+<h2>实验 244 · 极坐标半径—角度耦合</h2>
+<p>将每周期 63 个 delay-coordinate 点转为极坐标，用低阶 Fourier 函数从角度预测半径，并进行 32 折整周期留出。</p>
+<div class="grid">
+<div class="metric"><b>0.34992</b><span>常数半径 RMSE</span></div>
+<div class="metric"><b>0.34305</b><span>K=4 Fourier RMSE</span></div>
+<div class="metric"><b>1.96%</b><span>平均 RMSE 改善</span></div>
+<div class="metric"><b>22/32</b><span>K=4 胜出折数</span></div>
+</div>
+<div class="callout">存在弱的半径—角度耦合，但跨周期预测增益有限。尚未发现可稳定复现二维轨迹的统一 Fourier 公式。</div>
+<p><a href="./data/exp-244-polar-radial-angular-coupling.json">完整逐折数据</a> · <a href="./reports/exp-244-polar-radial-angular-coupling.md">实验报告</a> · <a href="./scripts/exp244_polar_radial_angular_coupling.py">复现脚本</a></p>
+</div></section>
+<script id="EXP244_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp244";b.innerHTML='<span class="num">244</span><span><strong>极坐标耦合</strong><small>Fourier 半径模型 / 留一周期</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp244");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 244 · 极坐标耦合";});if(location.hash==="#exp244"&&typeof show==="function")show("exp244");})();
+</script>
+
 </body></html>
