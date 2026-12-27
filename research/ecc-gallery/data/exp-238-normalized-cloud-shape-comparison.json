@@ -1,0 +1,84 @@
+{
+  "schema": "ecc-exp238-normalized-cloud-shape-comparison/v1",
+  "source": "exp-237-coordinate-archive.json",
+  "sample_design": {
+    "cycle_count": 32,
+    "points_per_cycle": {
+      "xy": 64,
+      "delay": 63
+    },
+    "sample_size_per_cloud": 32,
+    "between_cycle_pairs": 496,
+    "repeats_per_pair": 5,
+    "between_comparisons": 2480,
+    "within_cycle_splits_per_cycle": 50,
+    "within_comparisons": 1600,
+    "rng": "xorshift32 deterministic"
+  },
+  "distance_definition": "symmetric Chamfer distance: mean of directed nearest-neighbor Euclidean distances in both directions",
+  "alignment_definition": "independently center each sample, rotate its principal covariance axis onto the x-axis, divide by RMS radius; allow 180-degree axis-sign ambiguity only; no reflection, shear, or independent x/y scaling",
+  "results": {
+    "xy": {
+      "label": "original normalized curve projection (X=x/(p-1), Y=y/(p-1))",
+      "between": {
+        "raw": {
+          "median": 0.093504724242482,
+          "mean": 0.09390509503205559
+        },
+        "similarity_aligned": {
+          "median": 0.22584468364284943,
+          "mean": 0.22647046001729193
+        }
+      },
+      "within": {
+        "raw": {
+          "median": 0.04642861385270046,
+          "mean": 0.046851799857524155
+        },
+        "similarity_aligned": {
+          "median": 0.2158826283901416,
+          "mean": 0.214238366168254
+        }
+      },
+      "median_ratio_between_to_within": {
+        "raw": 2.0139460665169833,
+        "similarity_aligned": 1.0461457011478685
+      }
+    },
+    "delay": {
+      "label": "x-coordinate delay cloud (u_i,u_{i+1})",
+      "between": {
+        "raw": {
+          "median": 0.09221258913601453,
+          "mean": 0.09303733883298697
+        },
+        "similarity_aligned": {
+          "median": 0.2252414667949546,
+          "mean": 0.22693905570025136
+        }
+      },
+      "within": {
+        "raw": {
+          "median": 0.0462454591203557,
+          "mean": 0.04670724760414375
+        },
+        "similarity_aligned": {
+          "median": 0.2181378124751333,
+          "mean": 0.21691734690279957
+        }
+      },
+      "median_ratio_between_to_within": {
+        "raw": 1.9939814825068012,
+        "similarity_aligned": 1.0325649837559963
+      }
+    }
+  },
+  "interpretation": "After independent translation, rotation and uniform-scale normalization, between-cycle shape distances are only about 3.3%-4.6% above within-cycle split distances in this finite-sample Chamfer comparison. Raw between-cycle distances are about 2x within-cycle split distances, indicating that location/scale/orientation account for much of the apparent difference. This is descriptive evidence of similar normalized cloud shapes, not proof of a common exact template or generative formula.",
+  "limitations": [
+    "Only 32 cycles and 63-64 points per cycle.",
+    "Resamples overlap and are not independent observations.",
+    "PCA orientation can be unstable for nearly isotropic clouds; the same procedure is applied to both between- and within-cycle controls.",
+    "Chamfer distance is a set-shape metric and discards iteration order.",
+    "The result does not imply a pointwise correspondence or a formula for generating individual points."
+  ]
+}
