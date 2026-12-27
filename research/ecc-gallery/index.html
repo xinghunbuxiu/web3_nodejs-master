@@ -2157,4 +2157,39 @@ init();})();
 </script>
 <script id="EXP227_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp227";b.innerHTML='<span class="num">227</span><span><strong>模 B 商值二分支</strong><small>2,016 次转移 / 规范提升</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp227");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 227 · 模 B 商值二分支";});if(location.hash==="#exp227"&&typeof show==="function")show("exp227");})();</script>
 
+
+<section class="experiment" id="exp234"><div class="panel">
+<h2>实验 234 · 局部内在几何描述符能否跨周期复现？</h2>
+<p>EXP-233 的坐标相似变换没有显示稳定的留出泛化。本实验改用不受平移、旋转、统一缩放影响的局部描述符：相邻边长比的对数，以及有向转角。只用片段前半段选候选，后半段独立盲测。</p>
+<div class="grid">
+<div class="metric"><b>576</b><span>跨周期局部片段 anchor</span></div>
+<div class="metric"><b>558</b><span>每个 anchor 的跨周期候选</span></div>
+<div class="metric"><b>0.86515</b><span>真实顺序留出误差中位数</span></div>
+<div class="metric"><b>394 / 576</b><span>真实顺序优于乱序控制</span></div>
+</div>
+<h3>逐 anchor 对照：真实顺序 vs 随机打乱候选</h3>
+<p>横轴是乱序控制的留出描述符距离，纵轴是真实顺序候选的留出距离。每个点代表一个 anchor；点落在对角线下方，表示真实顺序匹配更好。</p>
+<div class="renderer-legend"><span><i class="dot" style="background:#69c5a4"></i>真实顺序留出误差更低</span><span><i class="dot" style="background:#e5a35b"></i>乱序控制更低或相同</span><span>— 相同误差参考线</span></div>
+<div class="renderer-frame"><div class="muted" id="exp234-status">正在加载 576 组对照…</div><svg id="exp234-svg" viewBox="0 0 1000 760" role="img" aria-label="EXP-234 held-out intrinsic descriptor comparison"></svg></div>
+<div class="callout">中位数：真实顺序 0.86515；乱序控制 1.10255；首个候选 1.20466。逐项配对中，真实顺序有 394/576（68.4%）的留出误差更低。这是局部结构的正向信号，但仍不是统一模板或可外推公式。</div>
+<p><a href="./data/exp-234-intrinsic-geometry-recurrence.json">EXP-234 完整匹配数据</a> · <a href="./reports/exp-234-intrinsic-geometry-recurrence.md">完整实验报告</a> · <a href="./scripts/exp234_intrinsic_geometry_recurrence.py">复现脚本</a> · <a href="#exp227">返回 EXP-227</a></p>
+</div></section>
+<script id="EXP234_RENDERER">
+(()=>{const svg=document.getElementById("exp234-svg"),status=document.getElementById("exp234-status");if(!svg||!status)return;
+const ns="http://www.w3.org/2000/svg",add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};
+async function init(){try{const r=await fetch("./data/exp-234-intrinsic-geometry-recurrence.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.experiment!=="EXP-234"||d.matched_pairs.length!==576)throw Error("数据校验失败");
+const L=76,T=34,W=850,H=620,max=Math.max(1.8,...d.matched_pairs.map(p=>Math.max(p.test.combined,p.shuffled_test.combined))),lim=Math.ceil(max*10)/10;
+for(let i=0;i<=8;i++){const x=L+i*W/8,y=T+i*H/8;add("line",{x1:x,y1:T,x2:x,y2:T+H,stroke:"#fff","stroke-opacity":".08"});add("line",{x1:L,y1:y,x2:L+W,y2:y,stroke:"#fff","stroke-opacity":".08"});add("text",{x,y:T+H+24,fill:"#aab8cc","text-anchor":"middle","font-size":12}).textContent=(lim*i/8).toFixed(1);add("text",{x:L-12,y:y+4,fill:"#aab8cc","text-anchor":"end","font-size":12}).textContent=(lim*(1-i/8)).toFixed(1);}
+add("rect",{x:L,y:T,width:W,height:H,fill:"none",stroke:"#8193aa"});
+add("line",{x1:L,y1:T+H,x2:L+W,y2:T,stroke:"#ffcf7a","stroke-width":2,"stroke-dasharray":"8 6"});
+add("text",{x:L+W/2,y:730,fill:"#aab8cc","text-anchor":"middle","font-size":14}).textContent="乱序控制：留出描述符距离";
+const yl=add("text",{x:19,y:T+H/2,fill:"#aab8cc","text-anchor":"middle","font-size":14,transform:"rotate(-90 19 "+(T+H/2)+")"});yl.textContent="真实顺序：留出描述符距离";
+let wins=0;
+for(const p of d.matched_pairs){const x=p.shuffled_test.combined,y=p.test.combined,better=y<x;if(better)wins++;const c=add("circle",{cx:L+x/lim*W,cy:T+(1-y/lim)*H,r:3.4,fill:better?"#69c5a4":"#e5a35b","fill-opacity":".78"});const title=add("title",{});title.textContent="anchor cycle "+p.anchor_cycle+", start "+p.anchor_start+"; true="+y.toFixed(5)+", shuffled="+x.toFixed(5);c.appendChild(title);}
+status.textContent="已加载 "+d.matched_pairs.length+" 组配对；真实顺序更优："+wins+"（"+(100*wins/d.matched_pairs.length).toFixed(1)+"%）；其余 "+(d.matched_pairs.length-wins)+" 组。";
+}catch(e){status.textContent="加载失败："+e.message;}}
+init();})();
+</script>
+<script id="EXP234_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp234";b.innerHTML='<span class="num">234</span><span><strong>局部内在几何复现</strong><small>转角 / 边长比 / 留出盲测</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp234");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 234 · 局部内在几何复现";});if(location.hash==="#exp234"&&typeof show==="function")show("exp234");})();</script>
+
 </body></html>
