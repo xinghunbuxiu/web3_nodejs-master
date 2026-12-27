@@ -2407,4 +2407,20 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp244";b.innerHTML='<span class="num">244</span><span><strong>极坐标耦合</strong><small>Fourier 半径模型 / 留一周期</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp244");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 244 · 极坐标耦合";});if(location.hash==="#exp244"&&typeof show==="function")show("exp244");})();
 </script>
 
+
+<section class="experiment" id="exp245"><div class="panel">
+<h2>实验 245 · 极坐标谐波相位稳定性</h2>
+<p>检验 32 个周期的 Fourier 角向谐波是否共享相位，并区分 PCA 规范化造成的机械稳定。</p>
+<div class="grid">
+<div class="metric"><b>0.960</b><span>k=2 相位集中度（PCA 固定）</span></div>
+<div class="metric"><b>0.662</b><span>k=4 相位集中度</span></div>
+<div class="metric"><b>18/32</b><span>k=4 落在 ±30°</span></div>
+<div class="metric"><b>38.8%</b><span>k=4 相对幅度 CV</span></div>
+</div>
+<div class="callout">二阶相位稳定由 PCA 主轴对齐机械产生；四阶只有中等相位聚集且幅度波动明显。未发现统一的有方向极坐标轨迹公式。</div>
+<p><a href="./data/exp-245-polar-harmonic-phase-stability.json">完整结果</a> · <a href="./reports/exp-245-polar-harmonic-phase-stability.md">实验报告</a> · <a href="./scripts/exp245_polar_harmonic_phase_stability.py">复现脚本</a></p>
+</div></section>
+<script id="EXP245_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp245";b.innerHTML='<span class="num">245</span><span><strong>谐波相位稳定性</strong><small>PCA 伪稳定排除 / 32 周期</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp245");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 245 · 谐波相位稳定性";});if(location.hash==="#exp245"&&typeof show==="function")show("exp245");})();
+</script>
 </body></html>
