@@ -1,0 +1,1035 @@
+{
+  "experiment": "EXP-235",
+  "source": "EXP-144",
+  "path_definition": "P_i=(u_i,u_{i+1}), u_i=x_i/(p-1)",
+  "cycles": 32,
+  "points_per_cycle": 63,
+  "edge_count": 62,
+  "ratio_descriptor_count": 61,
+  "turn_descriptor_count": 61,
+  "folds": [
+    {
+      "heldout_cycle": 0,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.8532246247099623,
+        "ratio": 1.0770179410359102,
+        "turn": 0.5440743286626197
+      },
+      "early_reflected": {
+        "combined": 1.1050780851540227,
+        "ratio": 1.0770179410359102,
+        "turn": 1.1324431567465674
+      },
+      "aligned_direct": {
+        "combined": 0.9610777370894695,
+        "ratio": 1.2071654588196676,
+        "turn": 0.6245737654518739
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.9610777370894695,
+        "ratio": 1.2071654588196676,
+        "turn": 0.6245737654518739
+      },
+      "pooled_baseline": {
+        "combined": 0.9595757805582226,
+        "ratio": 1.2199286385030015,
+        "turn": 0.5944286956633719
+      }
+    },
+    {
+      "heldout_cycle": 1,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.670904935011437,
+        "ratio": 0.7803217547080693,
+        "turn": 0.539745146133544
+      },
+      "early_reflected": {
+        "combined": 0.9325753640484743,
+        "ratio": 0.7803217547080693,
+        "turn": 1.0632457751571873
+      },
+      "aligned_direct": {
+        "combined": 0.7723867765671669,
+        "ratio": 0.8909365186964107,
+        "turn": 0.6319768863532569
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7723867765671669,
+        "ratio": 0.8909365186964107,
+        "turn": 0.6319768863532569
+      },
+      "pooled_baseline": {
+        "combined": 0.7838840181415214,
+        "ratio": 0.9128134430964547,
+        "turn": 0.629062736058805
+      }
+    },
+    {
+      "heldout_cycle": 2,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.5925886014631038,
+        "ratio": 0.5804013444648137,
+        "turn": 0.6045302147216722
+      },
+      "early_reflected": {
+        "combined": 0.9373248518553886,
+        "ratio": 0.5804013444648137,
+        "turn": 1.191759218615442
+      },
+      "aligned_direct": {
+        "combined": 0.9409034739718509,
+        "ratio": 1.1623475252239095,
+        "turn": 0.647724420776651
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.9409034739718509,
+        "ratio": 1.1623475252239095,
+        "turn": 0.647724420776651
+      },
+      "pooled_baseline": {
+        "combined": 0.918703000528327,
+        "ratio": 1.1285254860945675,
+        "turn": 0.64378617070773
+      }
+    },
+    {
+      "heldout_cycle": 3,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.6853238901762341,
+        "ratio": 0.7329755895160189,
+        "turn": 0.63410129637639
+      },
+      "early_reflected": {
+        "combined": 0.8508554703167406,
+        "ratio": 0.7329755895160189,
+        "turn": 0.9542834211645344
+      },
+      "aligned_direct": {
+        "combined": 0.7684758566144079,
+        "ratio": 0.8604653998545012,
+        "turn": 0.6638596086912723
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7684758566144079,
+        "ratio": 0.8604653998545012,
+        "turn": 0.6638596086912723
+      },
+      "pooled_baseline": {
+        "combined": 0.7681474039239942,
+        "ratio": 0.8788817527415551,
+        "turn": 0.6384886318551615
+      }
+    },
+    {
+      "heldout_cycle": 4,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.6878748817975209,
+        "ratio": 0.8222238216094256,
+        "turn": 0.5198958484099466
+      },
+      "early_reflected": {
+        "combined": 0.9665882635615772,
+        "ratio": 0.8222238216094256,
+        "turn": 1.092031927046074
+      },
+      "aligned_direct": {
+        "combined": 0.5891696778752361,
+        "ratio": 0.7005355059160063,
+        "turn": 0.45110068012165977
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.5891696778752361,
+        "ratio": 0.7005355059160063,
+        "turn": 0.45110068012165977
+      },
+      "pooled_baseline": {
+        "combined": 0.5853101566857536,
+        "ratio": 0.6978553466004721,
+        "turn": 0.44516724302236976
+      }
+    },
+    {
+      "heldout_cycle": 5,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.8885537018055456,
+        "ratio": 1.150249666881844,
+        "turn": 0.5059457143042958
+      },
+      "early_reflected": {
+        "combined": 1.1429699099164068,
+        "ratio": 1.150249666881844,
+        "turn": 1.1356434888585614
+      },
+      "aligned_direct": {
+        "combined": 0.6022175360905296,
+        "ratio": 0.7217606844220684,
+        "turn": 0.4520989227729746
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.6022175360905296,
+        "ratio": 0.7217606844220684,
+        "turn": 0.4520989227729746
+      },
+      "pooled_baseline": {
+        "combined": 0.6005323292570014,
+        "ratio": 0.7081037152044118,
+        "turn": 0.4689000804855853
+      }
+    },
+    {
+      "heldout_cycle": 6,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 1.1174746123742039,
+        "ratio": 1.4505369444195195,
+        "turn": 0.6272492259667112
+      },
+      "early_reflected": {
+        "combined": 1.2937895365543115,
+        "ratio": 1.4505369444195195,
+        "turn": 1.1152243284061392
+      },
+      "aligned_direct": {
+        "combined": 1.0912974432237637,
+        "ratio": 1.3896400030903284,
+        "turn": 0.6713872809225384
+      },
+      "aligned_reflection_selected": {
+        "combined": 1.0912974432237637,
+        "ratio": 1.3896400030903284,
+        "turn": 0.6713872809225384
+      },
+      "pooled_baseline": {
+        "combined": 1.099573735605615,
+        "ratio": 1.4024242547071544,
+        "turn": 0.6718117369296671
+      }
+    },
+    {
+      "heldout_cycle": 7,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.7144400884113198,
+        "ratio": 0.7573975487126021,
+        "turn": 0.6687288187767073
+      },
+      "early_reflected": {
+        "combined": 0.9719054314797595,
+        "ratio": 0.7573975487126021,
+        "turn": 1.1469739703602067
+      },
+      "aligned_direct": {
+        "combined": 0.7432460617957382,
+        "ratio": 0.8201939596889195,
+        "turn": 0.6573517211048887
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7432460617957382,
+        "ratio": 0.8201939596889195,
+        "turn": 0.6573517211048887
+      },
+      "pooled_baseline": {
+        "combined": 0.7389592768551838,
+        "ratio": 0.8112743286301581,
+        "turn": 0.6587530564683236
+      }
+    },
+    {
+      "heldout_cycle": 8,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.5895565982177196,
+        "ratio": 0.6756186643744102,
+        "turn": 0.4885625705608619
+      },
+      "early_reflected": {
+        "combined": 1.0393672844795065,
+        "ratio": 0.6756186643744102,
+        "turn": 1.3054149242449873
+      },
+      "aligned_direct": {
+        "combined": 0.6475814663725766,
+        "ratio": 0.7827087589908025,
+        "turn": 0.47548975780514036
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.6475814663725766,
+        "ratio": 0.7827087589908025,
+        "turn": 0.47548975780514036
+      },
+      "pooled_baseline": {
+        "combined": 0.6434938901527224,
+        "ratio": 0.7777171804039998,
+        "turn": 0.4725724924625008
+      }
+    },
+    {
+      "heldout_cycle": 9,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.8018238051358584,
+        "ratio": 1.0007613174125523,
+        "turn": 0.5332162924515591
+      },
+      "early_reflected": {
+        "combined": 1.142573647601418,
+        "ratio": 1.0007613174125523,
+        "turn": 1.2686314933648433
+      },
+      "aligned_direct": {
+        "combined": 0.6892780251399072,
+        "ratio": 0.8137914527235859,
+        "turn": 0.536611464055304
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.6892780251399072,
+        "ratio": 0.8137914527235859,
+        "turn": 0.536611464055304
+      },
+      "pooled_baseline": {
+        "combined": 0.6748847961586434,
+        "ratio": 0.7978846975057781,
+        "turn": 0.5237546998913712
+      }
+    },
+    {
+      "heldout_cycle": 10,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.876364530062631,
+        "ratio": 1.0913469719245965,
+        "turn": 0.5873596564072192
+      },
+      "early_reflected": {
+        "combined": 1.1172849895631265,
+        "ratio": 1.0913469719245965,
+        "turn": 1.142634360885916
+      },
+      "aligned_direct": {
+        "combined": 0.9802746495221678,
+        "ratio": 1.275800904530867,
+        "turn": 0.542410203618848
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.9802746495221678,
+        "ratio": 1.275800904530867,
+        "turn": 0.542410203618848
+      },
+      "pooled_baseline": {
+        "combined": 0.98916722372725,
+        "ratio": 1.2985556199008386,
+        "turn": 0.5202469557974365
+      }
+    },
+    {
+      "heldout_cycle": 11,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.9858007950507605,
+        "ratio": 1.2279743271430283,
+        "turn": 0.6600647444933332
+      },
+      "early_reflected": {
+        "combined": 1.1909508905647908,
+        "ratio": 1.2279743271430283,
+        "turn": 1.152738955423891
+      },
+      "aligned_direct": {
+        "combined": 0.9396088621185067,
+        "ratio": 1.2117145257434423,
+        "turn": 0.5454150123031215
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.9396088621185067,
+        "ratio": 1.2117145257434423,
+        "turn": 0.5454150123031215
+      },
+      "pooled_baseline": {
+        "combined": 0.9273984662278999,
+        "ratio": 1.1911881500882753,
+        "turn": 0.5488229417699256
+      }
+    },
+    {
+      "heldout_cycle": 12,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.6587868797145247,
+        "ratio": 0.7667190886285907,
+        "turn": 0.5292845594767923
+      },
+      "early_reflected": {
+        "combined": 0.9780589451418527,
+        "ratio": 0.7667190886285907,
+        "turn": 1.151234311283559
+      },
+      "aligned_direct": {
+        "combined": 0.613335188706174,
+        "ratio": 0.5868180322359031,
+        "turn": 0.6387524594498707
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.613335188706174,
+        "ratio": 0.5868180322359031,
+        "turn": 0.6387524594498707
+      },
+      "pooled_baseline": {
+        "combined": 0.6117622331711496,
+        "ratio": 0.5946500516660193,
+        "turn": 0.6284086058630202
+      }
+    },
+    {
+      "heldout_cycle": 13,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.8631771974818708,
+        "ratio": 1.049815972892885,
+        "turn": 0.6229254943926106
+      },
+      "early_reflected": {
+        "combined": 1.2075358081119325,
+        "ratio": 1.049815972892885,
+        "turn": 1.346911978862777
+      },
+      "aligned_direct": {
+        "combined": 0.9062235930405753,
+        "ratio": 1.1035110065273979,
+        "turn": 0.6517252946139426
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.9062235930405753,
+        "ratio": 1.1035110065273979,
+        "turn": 0.6517252946139426
+      },
+      "pooled_baseline": {
+        "combined": 0.8870017404255109,
+        "ratio": 1.0814379015698217,
+        "turn": 0.6356384507595744
+      }
+    },
+    {
+      "heldout_cycle": 14,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.898189179701247,
+        "ratio": 1.1299693149063224,
+        "turn": 0.5802214684367809
+      },
+      "early_reflected": {
+        "combined": 1.1964924910672727,
+        "ratio": 1.1299693149063224,
+        "turn": 1.259507010592189
+      },
+      "aligned_direct": {
+        "combined": 0.9805782238509761,
+        "ratio": 1.1977153723786884,
+        "turn": 0.6989600796535165
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.9805782238509761,
+        "ratio": 1.1977153723786884,
+        "turn": 0.6989600796535165
+      },
+      "pooled_baseline": {
+        "combined": 0.9660415521450508,
+        "ratio": 1.187409454263298,
+        "turn": 0.675671035984061
+      }
+    },
+    {
+      "heldout_cycle": 15,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 1.0550725967681427,
+        "ratio": 1.3580916174233875,
+        "turn": 0.6180157988162363
+      },
+      "early_reflected": {
+        "combined": 1.2213133237304534,
+        "ratio": 1.3580916174233875,
+        "turn": 1.0671455515192771
+      },
+      "aligned_direct": {
+        "combined": 0.5579019620237736,
+        "ratio": 0.6922108109128382,
+        "turn": 0.37862037942422394
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.5579019620237736,
+        "ratio": 0.6922108109128382,
+        "turn": 0.37862037942422394
+      },
+      "pooled_baseline": {
+        "combined": 0.5352929131264309,
+        "ratio": 0.6417091597688237,
+        "turn": 0.40160473099249183
+      }
+    },
+    {
+      "heldout_cycle": 16,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.8858008446494566,
+        "ratio": 1.0375371244552494,
+        "turn": 0.7019992793019904
+      },
+      "early_reflected": {
+        "combined": 1.0933021253472262,
+        "ratio": 1.0375371244552494,
+        "turn": 1.1463576187013613
+      },
+      "aligned_direct": {
+        "combined": 0.7363760734982951,
+        "ratio": 0.884527483757927,
+        "turn": 0.549645862095225
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7363760734982951,
+        "ratio": 0.884527483757927,
+        "turn": 0.549645862095225
+      },
+      "pooled_baseline": {
+        "combined": 0.7071446219457537,
+        "ratio": 0.8431602229284888,
+        "turn": 0.5377619093658332
+      }
+    },
+    {
+      "heldout_cycle": 17,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.7113214344815274,
+        "ratio": 0.7844345323476067,
+        "turn": 0.6297768102798859
+      },
+      "early_reflected": {
+        "combined": 1.0433709875041932,
+        "ratio": 0.7844345323476067,
+        "turn": 1.2497633774405226
+      },
+      "aligned_direct": {
+        "combined": 0.7904235895999765,
+        "ratio": 0.9834004950300169,
+        "turn": 0.5314718885951937
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7904235895999765,
+        "ratio": 0.9834004950300169,
+        "turn": 0.5314718885951937
+      },
+      "pooled_baseline": {
+        "combined": 0.7591067515483353,
+        "ratio": 0.9481669743392462,
+        "turn": 0.5034535820360118
+      }
+    },
+    {
+      "heldout_cycle": 18,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.6758294979753173,
+        "ratio": 0.7039563864169518,
+        "turn": 0.6464800280673225
+      },
+      "early_reflected": {
+        "combined": 0.9964749893359396,
+        "ratio": 0.7039563864169518,
+        "turn": 1.220807198032068
+      },
+      "aligned_direct": {
+        "combined": 0.6644600383418268,
+        "ratio": 0.7801327027626604,
+        "turn": 0.5238389553924664
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.6644600383418268,
+        "ratio": 0.7801327027626604,
+        "turn": 0.5238389553924664
+      },
+      "pooled_baseline": {
+        "combined": 0.6695169485178691,
+        "ratio": 0.7874465258478539,
+        "turn": 0.5257697762666691
+      }
+    },
+    {
+      "heldout_cycle": 19,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.7209671879524264,
+        "ratio": 0.7561631564480498,
+        "turn": 0.6839624646415775
+      },
+      "early_reflected": {
+        "combined": 1.0196259531950869,
+        "ratio": 0.7561631564480498,
+        "turn": 1.2277994338199139
+      },
+      "aligned_direct": {
+        "combined": 1.167996010730806,
+        "ratio": 1.5339260365998153,
+        "turn": 0.6127807735294382
+      },
+      "aligned_reflection_selected": {
+        "combined": 1.167996010730806,
+        "ratio": 1.5339260365998153,
+        "turn": 0.6127807735294382
+      },
+      "pooled_baseline": {
+        "combined": 1.1879622851735094,
+        "ratio": 1.5635150873322101,
+        "turn": 0.6147595901438905
+      }
+    },
+    {
+      "heldout_cycle": 20,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 1.0055865846034757,
+        "ratio": 1.267376747225278,
+        "turn": 0.6451084706168727
+      },
+      "early_reflected": {
+        "combined": 1.29212690516469,
+        "ratio": 1.267376747225278,
+        "turn": 1.316411811969808
+      },
+      "aligned_direct": {
+        "combined": 1.0417051364904206,
+        "ratio": 1.3547267445214333,
+        "turn": 0.578804483793458
+      },
+      "aligned_reflection_selected": {
+        "combined": 1.0417051364904206,
+        "ratio": 1.3547267445214333,
+        "turn": 0.578804483793458
+      },
+      "pooled_baseline": {
+        "combined": 1.0542982387647823,
+        "ratio": 1.3757985507374355,
+        "turn": 0.57468939464185
+      }
+    },
+    {
+      "heldout_cycle": 21,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.9342539596538761,
+        "ratio": 1.1894381608197693,
+        "turn": 0.5752371544359571
+      },
+      "early_reflected": {
+        "combined": 1.1259204988445202,
+        "ratio": 1.1894381608197693,
+        "turn": 1.0585985079444757
+      },
+      "aligned_direct": {
+        "combined": 0.7653243712818003,
+        "ratio": 0.9659195988924105,
+        "turn": 0.48830535019728244
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7653243712818003,
+        "ratio": 0.9659195988924105,
+        "turn": 0.48830535019728244
+      },
+      "pooled_baseline": {
+        "combined": 0.7535410943367554,
+        "ratio": 0.9537594629088233,
+        "turn": 0.47538536853834984
+      }
+    },
+    {
+      "heldout_cycle": 22,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.6959376465129369,
+        "ratio": 0.7882376192992174,
+        "turn": 0.5893554709930442
+      },
+      "early_reflected": {
+        "combined": 0.9676893497033081,
+        "ratio": 0.7882376192992174,
+        "turn": 1.1187165908217882
+      },
+      "aligned_direct": {
+        "combined": 0.47849098719655453,
+        "ratio": 0.5759564779899344,
+        "turn": 0.3552201924413881
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.47849098719655453,
+        "ratio": 0.5759564779899344,
+        "turn": 0.3552201924413881
+      },
+      "pooled_baseline": {
+        "combined": 0.46423552939873663,
+        "ratio": 0.5596070600833922,
+        "turn": 0.3433208292793683
+      }
+    },
+    {
+      "heldout_cycle": 23,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.8590657606313568,
+        "ratio": 1.0210985806446462,
+        "turn": 0.6582899443131058
+      },
+      "early_reflected": {
+        "combined": 1.0707514568528669,
+        "ratio": 1.0210985806446462,
+        "turn": 1.1182017051098443
+      },
+      "aligned_direct": {
+        "combined": 0.7012112094982997,
+        "ratio": 0.8327390192642944,
+        "turn": 0.5384608123595234
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7012112094982997,
+        "ratio": 0.8327390192642944,
+        "turn": 0.5384608123595234
+      },
+      "pooled_baseline": {
+        "combined": 0.7161649444388042,
+        "ratio": 0.8510181879252813,
+        "turn": 0.5491379599940633
+      }
+    },
+    {
+      "heldout_cycle": 24,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 1.1744083440707802,
+        "ratio": 1.4792438986142789,
+        "turn": 0.7551870004565585
+      },
+      "early_reflected": {
+        "combined": 1.285304751524292,
+        "ratio": 1.4792438986142789,
+        "turn": 1.0563399533267086
+      },
+      "aligned_direct": {
+        "combined": 0.891164592109288,
+        "ratio": 1.0891899613968836,
+        "turn": 0.634045651708836
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.891164592109288,
+        "ratio": 1.0891899613968836,
+        "turn": 0.634045651708836
+      },
+      "pooled_baseline": {
+        "combined": 0.9033844917821561,
+        "ratio": 1.1104275344440655,
+        "turn": 0.631789340471555
+      }
+    },
+    {
+      "heldout_cycle": 25,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.6113210131161194,
+        "ratio": 0.678229078929997,
+        "turn": 0.5361269240099823
+      },
+      "early_reflected": {
+        "combined": 0.9333147808891671,
+        "ratio": 0.678229078929997,
+        "turn": 1.1323242808251335
+      },
+      "aligned_direct": {
+        "combined": 0.7162882971211134,
+        "ratio": 0.8594112730540475,
+        "turn": 0.5362369932529369
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7162882971211134,
+        "ratio": 0.8594112730540475,
+        "turn": 0.5362369932529369
+      },
+      "pooled_baseline": {
+        "combined": 0.682408802861888,
+        "ratio": 0.8134249477469948,
+        "turn": 0.5193297630885303
+      }
+    },
+    {
+      "heldout_cycle": 26,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.911283136895774,
+        "ratio": 1.0650117465629447,
+        "turn": 0.7256885632722553
+      },
+      "early_reflected": {
+        "combined": 1.0577479478028642,
+        "ratio": 1.0650117465629447,
+        "turn": 1.0504339207419415
+      },
+      "aligned_direct": {
+        "combined": 0.7418511731836093,
+        "ratio": 0.9112000298377158,
+        "turn": 0.5200007999335586
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7418511731836093,
+        "ratio": 0.9112000298377158,
+        "turn": 0.5200007999335586
+      },
+      "pooled_baseline": {
+        "combined": 0.7232545728427349,
+        "ratio": 0.8928973575470339,
+        "turn": 0.49892751293286886
+      }
+    },
+    {
+      "heldout_cycle": 27,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.8751460413588366,
+        "ratio": 1.1116543359889326,
+        "turn": 0.5440457928236286
+      },
+      "early_reflected": {
+        "combined": 1.201827249111048,
+        "ratio": 1.1116543359889326,
+        "turn": 1.2856912968083216
+      },
+      "aligned_direct": {
+        "combined": 0.6554713064139637,
+        "ratio": 0.7529158681973859,
+        "turn": 0.5407429726595003
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.6554713064139637,
+        "ratio": 0.7529158681973859,
+        "turn": 0.5407429726595003
+      },
+      "pooled_baseline": {
+        "combined": 0.659619061875924,
+        "ratio": 0.7602282164885694,
+        "turn": 0.5405993640717283
+      }
+    },
+    {
+      "heldout_cycle": 28,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.7087136223034431,
+        "ratio": 0.8278270176703971,
+        "turn": 0.5650242700025115
+      },
+      "early_reflected": {
+        "combined": 0.9216821241645891,
+        "ratio": 0.8278270176703971,
+        "turn": 1.0068258562552086
+      },
+      "aligned_direct": {
+        "combined": 0.9367043658897637,
+        "ratio": 1.1769983964524136,
+        "turn": 0.6078691577159805
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.9367043658897637,
+        "ratio": 1.1769983964524136,
+        "turn": 0.6078691577159805
+      },
+      "pooled_baseline": {
+        "combined": 0.9538419082091389,
+        "ratio": 1.2001755071216216,
+        "turn": 0.6157982817591009
+      }
+    },
+    {
+      "heldout_cycle": 29,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.9299276846563258,
+        "ratio": 1.1545367216973461,
+        "turn": 0.629742769416922
+      },
+      "early_reflected": {
+        "combined": 1.2014134564663506,
+        "ratio": 1.1545367216973461,
+        "turn": 1.2465285977502452
+      },
+      "aligned_direct": {
+        "combined": 0.7755973718917449,
+        "ratio": 0.9049332582103752,
+        "turn": 0.6198373696023161
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.7755973718917449,
+        "ratio": 0.9049332582103752,
+        "turn": 0.6198373696023161
+      },
+      "pooled_baseline": {
+        "combined": 0.7367795434676417,
+        "ratio": 0.8535275167734189,
+        "turn": 0.597644517631823
+      }
+    },
+    {
+      "heldout_cycle": 30,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 0.7341601903139222,
+        "ratio": 0.8346507570780828,
+        "turn": 0.6175277190479243
+      },
+      "early_reflected": {
+        "combined": 0.9832729212271163,
+        "ratio": 0.8346507570780828,
+        "turn": 1.1122092379341204
+      },
+      "aligned_direct": {
+        "combined": 0.732264301137917,
+        "ratio": 0.8602508578702619,
+        "turn": 0.5765331516708145
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.732264301137917,
+        "ratio": 0.8602508578702619,
+        "turn": 0.5765331516708145
+      },
+      "pooled_baseline": {
+        "combined": 0.7563584148731929,
+        "ratio": 0.8821534710205039,
+        "turn": 0.6049474002468767
+      }
+    },
+    {
+      "heldout_cycle": 31,
+      "orientation": "direct",
+      "early_direct": {
+        "combined": 1.3035887019535533,
+        "ratio": 1.6688583321680193,
+        "turn": 0.7833255229310976
+      },
+      "early_reflected": {
+        "combined": 1.3852737270699251,
+        "ratio": 1.6688583321680193,
+        "turn": 1.0260986623974224
+      },
+      "aligned_direct": {
+        "combined": 0.5473876296560074,
+        "ratio": 0.6284725713571713,
+        "turn": 0.45198303204052886
+      },
+      "aligned_reflection_selected": {
+        "combined": 0.5473876296560074,
+        "ratio": 0.6284725713571713,
+        "turn": 0.45198303204052886
+      },
+      "pooled_baseline": {
+        "combined": 0.5436582441962392,
+        "ratio": 0.6338598785638602,
+        "turn": 0.4351439156326144
+      }
+    }
+  ],
+  "train_cycles_per_fold": 31,
+  "split": "select one global reflection sign using indices 0-29; evaluate blind indices 30-60",
+  "template": "per-position median log edge-length ratio and per-position circular mean signed turn; fold-specific scales computed only on training cycles",
+  "null_control": "50 replicates; independently circular-shift each training cycle's descriptor index sequence, then rebuild per-position templates",
+  "results": {
+    "step_aligned_direct": {
+      "median": 0.7542852165387692,
+      "mean": 0.7851960308763816,
+      "min": 0.47849098719655453,
+      "max": 1.167996010730806,
+      "p10": 0.5891696778752361,
+      "p90": 0.9802746495221678
+    },
+    "step_aligned_reflection_selected": {
+      "median": 0.7542852165387692,
+      "mean": 0.7851960308763816,
+      "min": 0.47849098719655453,
+      "max": 1.167996010730806,
+      "p10": 0.5891696778752361,
+      "p90": 0.9802746495221678
+    },
+    "pooled_position_independent_baseline": {
+      "median": 0.7462501855959696,
+      "mean": 0.7800313740913667,
+      "min": 0.46423552939873663,
+      "max": 1.1879622851735094,
+      "p10": 0.5853101566857536,
+      "p90": 0.9660415521450508
+    },
+    "random_phase_shift_null_mean": {
+      "median": 0.7884011545099201,
+      "mean": 0.7882670658329691,
+      "min": 0.7790024485300056,
+      "max": 0.7950675984207131,
+      "p10": 0.7840996396861375,
+      "p90": 0.791669949921427
+    },
+    "aligned_beats_pooled_count": 11,
+    "orientation_selection": {
+      "direct": 32,
+      "reflected": 0
+    }
+  },
+  "null_replicates": [
+    0.7878859567298763,
+    0.7900622715614657,
+    0.7898174243078585,
+    0.788382882611448,
+    0.7841656199457817,
+    0.7891994426615125,
+    0.7879243488644202,
+    0.7876906560385528,
+    0.7887404934039229,
+    0.7873933954238258,
+    0.791669949921427,
+    0.7884373500728695,
+    0.7882131132213538,
+    0.7879056390794363,
+    0.7835513484780845,
+    0.7848952310561282,
+    0.7907958374677642,
+    0.7922711652750352,
+    0.7867025029009325,
+    0.7888871370869462,
+    0.7790024485300056,
+    0.7887552623992329,
+    0.7869781474824927,
+    0.7884194264083922,
+    0.7860598391051264,
+    0.7882796478538744,
+    0.7936887847787574,
+    0.790331689369428,
+    0.789021654034185,
+    0.7906295752760364,
+    0.784344680534748,
+    0.7847620012247,
+    0.7865643985499365,
+    0.7880088423599411,
+    0.7888946426461266,
+    0.7865389642745855,
+    0.7896262345485069,
+    0.7840557035065251,
+    0.7824608846431017,
+    0.7872845185480408,
+    0.7893747116155214,
+    0.7840996396861375,
+    0.7939294702807502,
+    0.7950675984207131,
+    0.7940991819616681,
+    0.7902146371558157,
+    0.7906038061230938,
+    0.7910809772805398,
+    0.7896734069866908,
+    0.7869107499551391
+  ]
+}
