@@ -55,7 +55,9 @@ for(let s=0;s<N;s++){
   miCurrentUToNextStateNat:mi(tables[1][s])
  });
 }
-const total=counts.reduce((a,b)=>a+b,0);\nif(total!==seeds.length*steps||counts.some(n=>n===0)||joint.some(row=>row.some(v=>!Number.isFinite(v))))throw Error('state coverage / transition matrix validation failed');
+const total=counts.reduce((a,b)=>a+b,0);
+if(total!==seeds.length*steps||counts.some(n=>n===0)||joint.some(row=>row.some(v=>!Number.isFinite(v)))) throw Error('state coverage / transition matrix validation failed');
+if(joint.some(row=>row.reduce((a,b)=>a+b,0)===0)) throw Error('empty current-state row');
 const weighted=(k)=>conditional.reduce((sum,row)=>sum+row.samples* (k===0?row.miNormalizedRemainderToNextStateNat:row.miCurrentUToNextStateNat),0)/total;
 const transitionMatrix=joint.map(row=>{const n=row.reduce((a,b)=>a+b,0);return row.map(v=>v/n);});
 const report={
