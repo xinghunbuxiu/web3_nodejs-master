@@ -2223,4 +2223,38 @@ init();})();
 </script>
 <script id="EXP235_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp235";b.innerHTML='<span class="num">235</span><span><strong>整周期模板留一</strong><small>逐位置预测 / 镜像 / 相位控制</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp235");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 235 · 整周期模板留一";});if(location.hash==="#exp235"&&typeof show==="function")show("exp235");})();</script>
 
+
+<section class="experiment" id="exp236"><div class="panel">
+<h2>实验 236 · 跨周期描述符分布是否一致？</h2>
+<p>EXP-235 没有找到按步数对齐的全局模板。本实验不再要求第 i 步对应第 i 步，而是比较 32 条周期的局部几何描述符联合分布：对数边长比与有向转角。</p>
+<div class="grid">
+<div class="metric"><b>496</b><span>跨周期配对</span></div>
+<div class="metric"><b>2,480</b><span>跨周期等样本量比较</span></div>
+<div class="metric"><b>1,600</b><span>同周期随机拆分基线</span></div>
+<div class="metric"><b>0.916</b><span>跨周期 / 同周期距离中位数比</span></div>
+</div>
+<h3>能量距离分布对照</h3>
+<p>每次比较使用 30 对 31 个描述符样本，控制样本量偏差。横轴为二维 energy distance，越小表示两个描述符样本分布越接近。</p>
+<div class="renderer-legend"><span><i class="dot" style="background:#69c5a4"></i>不同周期之间</span><span><i class="dot" style="background:#e5a35b"></i>同一周期随机拆分</span></div>
+<div class="renderer-frame"><div class="muted" id="exp236-status">正在加载分布距离数据…</div><svg id="exp236-svg" viewBox="0 0 1000 520" role="img" aria-label="EXP-236 energy distance distribution comparison"></svg></div>
+<div class="callout">跨周期距离中位数 0.08426、均值 0.09989；同周期拆分中位数 0.09198、均值 0.10989。跨周期距离没有高于同周期抽样波动。这与统计分布相近相容，但不证明分布严格相等，也不提供逐点预测公式。</div>
+<p><a href="./data/exp-236-descriptor-distribution-consistency.json">EXP-236 完整比较数据</a> · <a href="./reports/exp-236-descriptor-distribution-consistency.md">完整实验报告</a> · <a href="./scripts/exp236_descriptor_distribution_consistency.py">复现脚本</a> · <a href="#exp235">返回 EXP-235</a></p>
+</div></section>
+<script id="EXP236_RENDERER">
+(()=>{const svg=document.getElementById("exp236-svg"),status=document.getElementById("exp236-status");if(!svg||!status)return;
+const ns="http://www.w3.org/2000/svg",add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};
+async function init(){try{const r=await fetch("./data/exp-236-descriptor-distribution-consistency.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.experiment!=="EXP-236"||d.between_cycle.length!==2480||d.within_cycle_splits.length!==1600)throw Error("数据校验失败");
+const vals=[...d.between_cycle.map(x=>x.energy),...d.within_cycle_splits.map(x=>x.energy)],lo=Math.min(0,...vals),hi=Math.max(...vals),bins=24,left=70,top=28,width=870,height=360,binw=(hi-lo)/bins;
+const hist=a=>{const h=Array(bins).fill(0);for(const x of a){const i=Math.max(0,Math.min(bins-1,Math.floor((x-lo)/binw)));h[i]++;}return h;};
+const ha=hist(d.between_cycle.map(x=>x.energy)),hb=hist(d.within_cycle_splits.map(x=>x.energy)),max=Math.max(...ha,...hb);
+for(let i=0;i<=4;i++){const y=top+height-i*height/4;add("line",{x1:left,y1:y,x2:left+width,y2:y,stroke:"#fff","stroke-opacity":".09"});add("text",{x:left-10,y:y+4,fill:"#aab8cc","text-anchor":"end","font-size":12}).textContent=String(Math.round(max*i/4));}
+for(let i=0;i<bins;i++){const x=left+i*width/bins+2,bw=width/bins*.38;add("rect",{x,y:top+height-ha[i]/max*height,width:bw,height:ha[i]/max*height,fill:"#69c5a4","fill-opacity":".85"});add("rect",{x:x+bw+1,y:top+height-hb[i]/max*height,width:bw,height:hb[i]/max*height,fill:"#e5a35b","fill-opacity":".85"});}
+for(let i=0;i<=6;i++){const x=left+i*width/6;add("text",{x,y:top+height+23,fill:"#aab8cc","text-anchor":"middle","font-size":12}).textContent=(lo+(hi-lo)*i/6).toFixed(2);}
+add("text",{x:left+width/2,y:455,fill:"#aab8cc","text-anchor":"middle","font-size":14}).textContent="二维 energy distance";
+status.textContent="已加载 2,480 次跨周期比较与 1,600 次同周期拆分；中位数比 "+d.results.between_to_within_median_ratio.toFixed(3)+"。";
+}catch(e){status.textContent="加载失败："+e.message;}}
+init();})();
+</script>
+<script id="EXP236_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp236";b.innerHTML='<span class="num">236</span><span><strong>跨周期分布一致性</strong><small>二维描述符 / 能量距离</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp236");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 236 · 跨周期描述符分布";});if(location.hash==="#exp236"&&typeof show==="function")show("exp236");})();</script>
+
 </body></html>
