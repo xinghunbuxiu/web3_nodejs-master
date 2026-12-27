@@ -56,7 +56,7 @@ result={
  "harmonics":harmonics
 }
 out=DATA/"exp-245-polar-harmonic-phase-stability.json"
-out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n")
+out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
 print("EXP-245 reproduced:",len(harmonics),"harmonics across",len(polar),"cycles")
 for row in harmonics:
     print("k={k} R={phase_concentration:.6f} within30={within_30deg}/32 ampCV={relative_amplitude_cv:.3f}".format(**row))
