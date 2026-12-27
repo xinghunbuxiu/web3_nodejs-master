@@ -1,0 +1,81 @@
+{
+  "schema": "ecc-exp242-outer-radial-quantile-models/v1",
+  "source": "research/ecc-gallery/data/exp-237-coordinate-archive.json",
+  "normalization": "Per cycle: center delay-coordinate points, rotate covariance principal axis to horizontal, divide both axes by RMS radius; no axis-wise whitening.",
+  "target": "Radial quantile function on t=0.60,0.61,...,0.95 (36 quantile levels).",
+  "validation": "32-fold leave-one-cycle-out. Fit each model on pooled 31 training cycles; evaluate quantile predictions on the held-out cycle. The empirical model is the pooled training empirical quantile function.",
+  "models": {
+    "weibull": {
+      "rmse": {
+        "mean": 0.044815142181920065,
+        "median": 0.03985909143505261
+      },
+      "mae": {
+        "mean": 0.037389372303195556,
+        "median": 0.03312427931371782
+      },
+      "parameters": {
+        "scale": {
+          "mean": 1.093043239256093,
+          "sd": 0.0008446016406540206,
+          "cv": 0.0007727065227802355,
+          "min": 1.0912833324141546,
+          "max": 1.095062098746006
+        },
+        "shape": {
+          "mean": 3.7015440905029995,
+          "sd": 0.029021456588357433,
+          "cv": 0.007840364960886833,
+          "min": 3.6435228304213423,
+          "max": 3.7822015300943446
+        }
+      }
+    },
+    "lognormal": {
+      "rmse": {
+        "mean": 0.045606198497836266,
+        "median": 0.040144984295364734
+      },
+      "mae": {
+        "mean": 0.03761607303856466,
+        "median": 0.032305321207207825
+      },
+      "parameters": {
+        "mu": {
+          "mean": 0.015965189071631407,
+          "sd": 0.0012075016858197442,
+          "cv": 0.07563340968916915,
+          "min": 0.013269992494894162,
+          "max": 0.018215027054996502
+        },
+        "sigma": {
+          "mean": 0.23288825579683584,
+          "sd": 0.0018094980990377978,
+          "cv": 0.0077698125774807005,
+          "min": 0.22789753246377592,
+          "max": 0.2364915826471602
+        }
+      }
+    },
+    "pooled_empirical": {
+      "rmse": {
+        "mean": 0.04514142850883562,
+        "median": 0.039757992253472214
+      },
+      "mae": {
+        "mean": 0.037366086663760935,
+        "median": 0.03246331892789346
+      }
+    }
+  },
+  "quantile_levels": 36,
+  "cycles": 32,
+  "folds": 32,
+  "global_training_reference_quantiles": {
+    "q60": 1.0669445683669605,
+    "q75": 1.192561188221874,
+    "q90": 1.3773756894673075,
+    "q95": 1.476974799841869
+  },
+  "interpretation": "Weibull and lognormal parameter estimates are fairly stable across folds, but neither model materially improves held-out quantile prediction over the pooled empirical quantile baseline. This is evidence for a compact descriptive approximation, not a closed-form law for the 2D trajectory."
+}
