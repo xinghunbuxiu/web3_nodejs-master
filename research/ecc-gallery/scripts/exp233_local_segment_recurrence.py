@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """EXP-233: cross-window local segment recurrence with held-out evaluation."""
-import json, math, random
+import json, math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 src=json.loads((ROOT/"data"/"exp-144-cycle-window-visualization.json").read_text())
@@ -32,15 +32,26 @@ def fit(A,B,perm=None):
         if i<F: tr+=e
         else: te+=e
     return math.sqrt(tr/F),math.sqrt(te/(L-F)),scale
+def make_rng(seed):
+    state=seed & 0xffffffff
+    def draw():
+        nonlocal state
+        state ^= (state << 13) & 0xffffffff
+        state ^= state >> 17
+        state ^= (state << 5) & 0xffffffff
+        state &= 0xffffffff
+        return state / 4294967296.0
+    return draw
+
 anchors=[]
 for a in segments:
     candidates=[b for b in segments if b["cycle"]!=a["cycle"]]
     best=best_shuffled=None; random_base=None
-    rng=random.Random(233000+a["cycle"]*100000+a["start"]*97)
+    rng=make_rng(233000+a["cycle"]*100000+a["start"]*97)
     for b in candidates:
         tr,te,scale=fit(a["points"],b["points"])
         if best is None or tr<best[0]: best=(tr,te,scale,b)
-        perm=list(range(L)); rng.shuffle(perm)
+        perm=list(range(L))\n        for k in range(L-1,0,-1):\n            j=int(rng()*(k+1)); perm[k],perm[j]=perm[j],perm[k]
         str_,ste,sscale=fit(a["points"],b["points"],perm)
         if best_shuffled is None or str_<best_shuffled[0]:
             best_shuffled=(str_,ste,sscale,b)
