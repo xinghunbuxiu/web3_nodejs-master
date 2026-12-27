@@ -81,4 +81,16 @@ q\equiv A p^{-1}\pmod B.
 
 数据：`research/ecc-gallery/data/exp-228-geometric-offset-quotient.json`
 
+## 实际复核结果
+
+已直接读取 EXP-144 原始公开样本，并用独立整数运算逐项复核：
+
+- 有效转移：2,016。
+- 偏移量恒等式：2,016/2,016。
+- 规范提升重建：2,016/2,016。
+- 提升分支：k=0 共 230 条，k=1 共 1,786 条；其他分支 0 条。
+- 商值符号：正 230、负 1,786、零 0。
+
+同时生成了完整数据文件：`research/ecc-gallery/data/exp-228-geometric-offset-quotient.json`。这次复核是对已提交样本的直接整数运算；GitHub Actions 工作流状态仍需单独确认，不能把本地/独立复核与 CI 通过混为一谈。
+
 本报告不把代数恒等式误称为新的轨迹预测公式。
