@@ -2373,4 +2373,21 @@ init();})();
 <script id="EXP242_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp242";b.innerHTML='<span class="num">242</span><span><strong>外缘分位模型</strong><small>Weibull / Lognormal / Holdout</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp242");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 242 · 外缘径向分位模型";});if(location.hash==="#exp242"&&typeof show==="function")show("exp242");})();
 </script>
+
+<section class="experiment" id="exp243"><div class="panel">
+<h2>实验 243 · Weibull 残差结构与嵌套修正</h2>
+<p>32 折外层留一周期；每折在训练集内部再做 31 次留一周期，生成不接触外层测试周期的残差修正函数。</p>
+<div class="grid">
+<div class="metric"><b>0.04482</b><span>Weibull RMSE 均值</span></div>
+<div class="metric"><b>0.04444</b><span>嵌套修正 RMSE 均值</span></div>
+<div class="metric"><b>0.83%</b><span>平均 RMSE 改善</span></div>
+<div class="metric"><b>18/32</b><span>RMSE 改善折数</span></div>
+</div>
+<div class="callout">修正仅带来小幅平均改善；没有任何分位水平达到 30/32 周期残差同号。当前不支持稳定的跨周期残差定律。</div>
+<p><a href="./data/exp-243-weibull-residual-structure.json">完整逐折数据</a> · <a href="./reports/exp-243-weibull-residual-structure.md">实验报告</a> · <a href="./scripts/exp243_weibull_residual_structure.py">复现脚本</a></p>
+</div></section>
+<script id="EXP243_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp243";b.innerHTML='<span class="num">243</span><span><strong>Weibull 残差修正</strong><small>嵌套留一周期 / 交叉验证</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp243");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 243 · Weibull 残差结构";});if(location.hash==="#exp243"&&typeof show==="function")show("exp243");})();
+</script>
+
 </body></html>
