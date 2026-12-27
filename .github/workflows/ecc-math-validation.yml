@@ -575,3 +575,21 @@ jobs:
           retention-days: 30
 
 # EXP-220 rerun after correcting its JavaScript entrypoint.
+
+  exp228-geometric-offset-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify EXP-228 exact offset identities on EXP-144 transitions
+        run: python research/ecc-gallery/scripts/exp228_geometric_offset_quotient.py
+      - name: Upload EXP-228 reproducible data
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp228-geometric-offset-quotient-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-228-geometric-offset-quotient.json
+          if-no-files-found: error
+          retention-days: 30
