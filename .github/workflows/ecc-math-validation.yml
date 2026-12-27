@@ -812,3 +812,21 @@ jobs:
           path: research/ecc-gallery/data/exp-240-radial-angular-shape-decomposition.json
           if-no-files-found: error
           retention-days: 30
+
+  exp241-radial-cdf-equal-sample-holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-241 equal-sample radial CDF holdout
+        run: python research/ecc-gallery/scripts/exp241_radial_cdf_holdout.py
+      - name: Upload EXP-241 radial CDF validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-241-radial-cdf-equal-sample-holdout-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-241-radial-cdf-holdout.json
+          if-no-files-found: error
+          retention-days: 30
