@@ -848,3 +848,21 @@ jobs:
           path: research/ecc-gallery/data/exp-242-outer-radial-quantile-models.json
           if-no-files-found: error
           retention-days: 30
+
+  exp243-weibull-residual-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-243 nested Weibull residual correction
+        run: python research/ecc-gallery/scripts/exp243_weibull_residual_structure.py
+      - name: Upload EXP-243 residual structure result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-243-weibull-residual-structure-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-243-weibull-residual-structure.json
+          if-no-files-found: error
+          retention-days: 30
