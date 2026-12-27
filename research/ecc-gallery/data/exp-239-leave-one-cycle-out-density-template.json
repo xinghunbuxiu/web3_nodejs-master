@@ -1,0 +1,78 @@
+{
+  "schema": "ecc-exp239-leave-one-cycle-out-density-template/v1",
+  "source": "exp-237-coordinate-archive.json",
+  "protocol": {
+    "cycles": 32,
+    "folds": 32,
+    "train_cycles_per_fold": 31,
+    "heldout_cycles_per_fold": 1,
+    "normalization": "each complete cycle independently centered, rotated by covariance principal axis, and divided by RMS radius; no axis-wise whitening",
+    "sample_size": 32,
+    "repetitions_per_fold": 50,
+    "comparisons_per_condition": 1600,
+    "distance": "biased 2D energy distance: 2*mean_cross_distance - mean_within_A_distance - mean_within_B_distance",
+    "controls": [
+      "same held-out cycle split into two random samples",
+      "uniform random points in [-1,1]^2"
+    ],
+    "rng": "xorshift32; seeds 239001 for xy and 239002 for delay"
+  },
+  "results": {
+    "xy": {
+      "label": "original normalized curve projection (X,Y)",
+      "cross": {
+        "median": 0.057838594503370366,
+        "mean": 0.06812254049516692,
+        "p10": 0.03361296161712479,
+        "p90": 0.11577119221443621
+      },
+      "within": {
+        "median": 0.033331918994261356,
+        "mean": 0.04058213858583759,
+        "p10": 0.017682217230322594,
+        "p90": 0.07171640243107813
+      },
+      "uniform": {
+        "median": 0.07368977645028729,
+        "mean": 0.08061919539149436,
+        "p10": 0.04460206637966668,
+        "p90": 0.12324095866742724
+      },
+      "cross_to_within_median_ratio": 1.735231461270749,
+      "cross_to_uniform_median_ratio": 0.7848930650833078,
+      "folds_cross_median_below_uniform": 31,
+      "folds_cross_median_above_within": 32
+    },
+    "delay": {
+      "label": "x-coordinate delay cloud (u_i,u_{i+1})",
+      "cross": {
+        "median": 0.05760578668096317,
+        "mean": 0.06674067127356693,
+        "p10": 0.03372367510681018,
+        "p90": 0.11254991403750991
+      },
+      "within": {
+        "median": 0.03267840253970089,
+        "mean": 0.03973192368979268,
+        "p10": 0.017431842191523605,
+        "p90": 0.07096799897813666
+      },
+      "uniform": {
+        "median": 0.07253793521826712,
+        "mean": 0.07792302251366057,
+        "p10": 0.045155824674926626,
+        "p90": 0.1177160113172182
+      },
+      "cross_to_within_median_ratio": 1.7628091401034085,
+      "cross_to_uniform_median_ratio": 0.7941470419254023,
+      "folds_cross_median_below_uniform": 30,
+      "folds_cross_median_above_within": 32
+    }
+  },
+  "limitations": [
+    "Resampling repetitions overlap; 1600 comparisons are not 1600 independent cycles.",
+    "Energy distance compares distributions and ignores iteration order.",
+    "The common template is represented by the pooled training-cycle empirical distribution, not a closed-form parametric curve.",
+    "PCA orientation and RMS scaling remove translation, rotation and uniform scale by design; shape anisotropy is retained."
+  ]
+}
