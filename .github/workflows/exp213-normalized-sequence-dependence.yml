@@ -1,0 +1,40 @@
+name: EXP-213 Normalized remainder sequence-dependence audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/exp213-normalized-sequence-dependence.yml"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure within-orbit lag dependence and bin transitions
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const p=(1n<<256n)-(1n<<32n)-977n,mod=(a,m)=>((a%m)+m)%m;
+          function egcd(a,b){if(!b)return[a,1n,0n];const[g,x,y]=egcd(b,a%b);return[g,y,x-(a/b)*y];}
+          function inv(a,m){const[g,x]=egcd(mod(a,m),m);if(g!==1n)throw Error('non-invertible');return mod(x,m);}
+          const ratio=(a,b)=>Number((a*1000000000000000000000000n)/b)/1e24;
+          const fp=a=>mod(a,p),G={x:BigInt('0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798'),y:BigInt('0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8')};
+          function dbl(P){const slope=fp(3n*P.x*P.x*inv(2n*P.y,p)),x=fp(slope*slope-2n*P.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function add(P,Q){if(!P)return Q;if(!Q)return P;if(P.x===Q.x&&fp(P.y+Q.y)===0n)return null;let slope;if(P.x===Q.x&&P.y===Q.y)slope=fp(3n*P.x*P.x*inv(2n*P.y,p));else slope=fp((Q.y-P.y)*inv(Q.x-P.x,p));const x=fp(slope*slope-P.x-Q.x);return{x,y:fp(slope*(P.x-x)-P.y)};}
+          function scalar(k){let R=null,Q=G;while(k){if(k&1n)R=add(R,Q);Q=dbl(Q);k>>=1n;}return R;}
+          function corrPairs(a,b){const n=a.length;if(n<3)return null;const ma=a.reduce((s,x)=>s+x,0)/n,mb=b.reduce((s,x)=>s+x,0)/n;let c=0,va=0,vb=0;for(let i=0;i<n;i++){c+=(a[i]-ma)*(b[i]-mb);va+=(a[i]-ma)**2;vb+=(b[i]-mb)**2;}return c/Math.sqrt(va*vb);}
+          const seeds=[1n,3n,5n,7n,9n,11n,13n,15n,17n,19n,21n,23n,25n,27n,29n,31n,33n,35n,37n,39n,41n,43n,45n,47n,49n,51n,53n,55n,57n,59n,61n,63n],L=16384,split=8192,maxLag=16;
+          const perOrbit=Array.from({length:32},()=>[[],[]]);let points=0,boundFailures=0;
+          for(let oi=0;oi<seeds.length;oi++){let P0=scalar(seeds[oi]);for(let i=0;i<L;i++){const x=P0.x,C=x**3n+7n,A=x**4n-56n*x,r=mod(-63n*x*inv(p,C),C),q=mod(A*inv(p,4n*C),4n*C),m=q/C;
+            if(i>=split&&m===0n){const b=p*r<=A,W=b?ratio(p*r,A):ratio(p*r-A,p*C-A),k=b?1:0;if(!Number.isFinite(W)||W<0||W>1)boundFailures++;perOrbit[oi][k].push(W);}
+            P0=dbl(P0);points++;}}
+          const lagSummary=[0,1].map(k=>{const pooled=Array.from({length:maxLag},()=>({a:[],b:[]})),orbitStats=Array.from({length:maxLag},()=>[]);for(const g of perOrbit){const a=g[k];for(let lag=1;lag<=maxLag;lag++){const left=a.slice(0,a.length-lag),right=a.slice(lag);const c=corrPairs(left,right);if(c!==null){orbitStats[lag-1].push(c);pooled[lag-1].a.push(...left);pooled[lag-1].b.push(...right);}}}return{branch:k,lag:orbitStats.map((v,i)=>({lag:i+1,medianOrbitCorr:v.slice().sort((a,b)=>a-b)[Math.floor(v.length/2)],minOrbitCorr:Math.min(...v),maxOrbitCorr:Math.max(...v),pooledCorr:corrPairs(pooled[i].a,pooled[i].b)}))};});
+          const transitionSummary=[0,1].map(k=>{const matrix=Array.from({length:10},()=>Array(10).fill(0));let n=0;for(const g of perOrbit){const a=g[k];for(let i=0;i+1<a.length;i++){const u=Math.min(9,Math.floor(a[i]*10)),v=Math.min(9,Math.floor(a[i+1]*10));matrix[u][v]++;n++;}}const rowTotals=matrix.map(r=>r.reduce((s,x)=>s+x,0));return{branch:k,pairs:n,rowTotals,matrix};});
+          const counts=perOrbit.map((g,i)=>({orbit:i,b0:g[0].length,b1:g[1].length}));
+          const out={experiment:'EXP-213',points,holdoutStart:split,boundFailures,counts,lagSummary,transitionSummary,interpretation:'Measures serial dependence among successive occurrences of each m=0 branch within each orbit. This is a distribution/sequence audit, not a predictor.'};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('exp213-sequence-dependence.json',JSON.stringify(out,null,2)+'\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EXP-213\n\n'+JSON.stringify(out,null,2)+'\n');if(boundFailures)process.exit(1);
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp213-sequence-dependence
+          path: exp213-sequence-dependence.json
