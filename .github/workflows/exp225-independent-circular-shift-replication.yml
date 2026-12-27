@@ -1,0 +1,31 @@
+name: EXP-225 independent circular-shift replication
+on:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - 'research/exp225-independent-circular-shift-replication.js'
+      - '.github/workflows/exp225-independent-circular-shift-replication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exp225:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ecc-math-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run EXP-225
+        run: |
+          mkdir -p artifacts/exp225
+          node research/exp225-independent-circular-shift-replication.js | tee artifacts/exp225/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp225-independent-circular-shift-replication-${{ github.run_id }}
+          path: artifacts/exp225/report.json
+          if-no-files-found: error
+          retention-days: 30
