@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/exp219-full-state-joint-transition.yml"
+      - ".github/workflows/exp219-independent-full-state-transition.yml"
 jobs:
   analyze:
     runs-on: ubuntu-latest
