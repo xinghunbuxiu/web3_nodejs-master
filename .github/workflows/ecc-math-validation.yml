@@ -611,3 +611,21 @@ jobs:
           path: research/ecc-gallery/data/exp-229-cross-cycle-polynomial-holdout.json
           if-no-files-found: error
           retention-days: 30
+
+  exp230-local-direction-cross-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute EXP-230 leave-one-cycle-out local direction test
+        run: python research/ecc-gallery/scripts/exp230_local_direction_cross_cycle.py
+      - name: Upload EXP-230 reproducible metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp230-local-direction-cross-cycle-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-230-local-direction-cross-cycle.json
+          if-no-files-found: error
+          retention-days: 30
