@@ -2297,4 +2297,26 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;for(const [id,num,title,small] of [["exp237","237","完整坐标与全局形状","2048 原始点 / 2016 延迟点"],["exp238","238","缩放后形状比较","Chamfer / 周期内基线"]]){const b=document.createElement("button");b.className="nav";b.dataset.id=id;b.innerHTML='<span class="num">'+num+'</span><span><strong>'+title+'</strong><small>'+small+'</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show(id);const t=document.getElementById("pageTitle");if(t)t.textContent="实验 "+num+" · "+title;});if(location.hash==="#"+id&&typeof show==="function")show(id);}})();
 </script>
 
+
+<section class="experiment" id="exp239"><div class="panel">
+<h2>实验 239 · 留一周期公共点云分布模板</h2>
+<p>每次用 31 个周期构造训练分布，剩余 1 个周期完全留出。各周期独立做平移、旋转和统一尺度归一化，再用能量距离比较留出点云、同周期拆分和均匀随机对照。</p>
+<div class="grid">
+<div class="metric"><b>32</b><span>整周期留出折数</span></div>
+<div class="metric"><b>1,600</b><span>每类比较次数</span></div>
+<div class="metric"><b>1.735</b><span>原始投影跨/周期内距离比</span></div>
+<div class="metric"><b>1.763</b><span>延迟点云跨/周期内距离比</span></div>
+</div>
+<h3>能量距离中位数</h3>
+<div class="renderer-frame"><div class="muted" id="exp239-status">正在加载实验数据…</div><svg id="exp239-svg" viewBox="0 0 900 430" role="img" aria-label="EXP-239 heldout cycle template comparison"></svg></div>
+<div class="callout">留出周期比均匀随机点云更接近训练模板，但跨周期差异仍比同周期抽样波动高约 74%–76%。目前支持“存在共同统计形状倾向”，不支持“已经重合为同一分布”或“已找到闭式公式”。</div>
+<p><a href="./data/exp-239-leave-one-cycle-out-density-template.json">完整数据</a> · <a href="./reports/exp-239-leave-one-cycle-out-density-template.md">实验报告</a> · <a href="./scripts/exp239_leave_one_cycle_out_density_template.py">复现脚本</a></p>
+</div></section>
+<script id="EXP239_RENDERER">
+(()=>{const svg=document.getElementById("exp239-svg"),status=document.getElementById("exp239-status");if(!svg||!status)return;const ns="http://www.w3.org/2000/svg",add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};async function init(){try{const r=await fetch("./data/exp-239-leave-one-cycle-out-density-template.json");if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json(),sets=[["原始投影",d.results.xy],["延迟点云",d.results.delay]],L=100,T=30,W=740,H=310,max=.09;add("rect",{x:L,y:T,width:W,height:H,fill:"#0b1220",stroke:"#34445c"});for(let v=0;v<=.09;v+=.015){const y=T+H-v/max*H;add("line",{x1:L,y1:y,x2:L+W,y2:y,stroke:"#26354a"});add("text",{x:L-12,y:y+4,fill:"#aab8cc","text-anchor":"end","font-size":12}).textContent=v.toFixed(3);}sets.forEach((s,i)=>{const x=L+90+i*350;[["cross","跨周期模板","#e5a35b"],["within","同周期拆分","#69c5a4"],["uniform","均匀随机","#91a9d8"]].forEach((m,j)=>{const v=s[1][m].median,h=v/max*H,bx=x+j*76;add("rect",{x:bx,y:T+H-h,width:52,height:h,rx:4,fill:m[2]});add("text",{x:bx+26,y:T+H-h-8,fill:"#e6edf7","text-anchor":"middle","font-size":12}).textContent=v.toFixed(4);add("text",{x:bx+26,y:T+H+20,fill:"#aab8cc","text-anchor":"middle","font-size":11}).textContent=m[0];});add("text",{x:x+78,y:T+H+48,fill:"#d2dbea","text-anchor":"middle","font-size":14}).textContent=s[0];});status.textContent="32 折留一周期验证；显示跨周期模板、同周期抽样和均匀随机三种能量距离中位数。";}catch(e){status.textContent="加载失败："+e.message;}}init();})();
+</script>
+<script id="EXP239_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp239";b.innerHTML='<span class="num">239</span><span><strong>公共分布模板</strong><small>整周期留出 / 能量距离</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp239");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 239 · 公共分布模板";});if(location.hash==="#exp239"&&typeof show==="function")show("exp239");})();
+</script>
+
 </body></html>
