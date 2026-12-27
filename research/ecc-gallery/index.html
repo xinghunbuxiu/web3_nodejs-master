@@ -2192,4 +2192,35 @@ init();})();
 </script>
 <script id="EXP234_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp234";b.innerHTML='<span class="num">234</span><span><strong>局部内在几何复现</strong><small>转角 / 边长比 / 留出盲测</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp234");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 234 · 局部内在几何复现";});if(location.hash==="#exp234"&&typeof show==="function")show("exp234");})();</script>
 
+
+<section class="experiment" id="exp235"><div class="panel">
+<h2>实验 235 · 整周期留一：内在几何模板能否跨周期预测？</h2>
+<p>每次完整留出一条周期，用另外 31 条建立逐位置模板。只用留出周期前半段选择方向（原向或镜像），后半段作为盲测；另与不区分位置的整体模板及随机相位平移控制比较。</p>
+<div class="grid">
+<div class="metric"><b>32</b><span>整周期留一折数</span></div>
+<div class="metric"><b>31</b><span>每折训练周期</span></div>
+<div class="metric"><b>0.78520</b><span>逐位置模板留出均值误差</span></div>
+<div class="metric"><b>0.78003</b><span>整体模板基线留出均值误差</span></div>
+</div>
+<h3>每条留出周期的误差对照</h3>
+<p>每个周期两根柱：逐位置模板与不区分位置的整体模板。误差越低越好。逐位置模板仅在 11/32 条周期上胜出。</p>
+<div class="renderer-legend"><span><i class="dot" style="background:#69c5a4"></i>逐位置模板</span><span><i class="dot" style="background:#e5a35b"></i>整体模板基线</span></div>
+<div class="renderer-frame"><div class="muted" id="exp235-status">正在加载 32 折结果…</div><svg id="exp235-svg" viewBox="0 0 1000 570" role="img" aria-label="EXP-235 full cycle holdout comparison"></svg></div>
+<div class="callout">逐位置模板中位数 0.75429、均值 0.78520；整体模板中位数 0.74625、均值 0.78003。50 次随机相位平移控制的均值中位数为 0.78840。镜像方向选择为 32/32 原方向，未观察到镜像改善。</div>
+<p><a href="./data/exp-235-full-cycle-template-holdout.json">EXP-235 完整逐周期数据</a> · <a href="./reports/exp-235-full-cycle-template-holdout.md">完整实验报告</a> · <a href="./scripts/exp235_full_cycle_template_holdout.py">复现脚本</a> · <a href="#exp234">返回 EXP-234</a></p>
+</div></section>
+<script id="EXP235_RENDERER">
+(()=>{const svg=document.getElementById("exp235-svg"),status=document.getElementById("exp235-status");if(!svg||!status)return;
+const ns="http://www.w3.org/2000/svg",add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};
+async function init(){try{const r=await fetch("./data/exp-235-full-cycle-template-holdout.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.experiment!=="EXP-235"||d.folds.length!==32)throw Error("数据校验失败");
+const left=65,top=28,width=900,height=430,max=Math.max(1.3,...d.folds.map(f=>Math.max(f.aligned_direct.combined,f.pooled_baseline.combined))),step=width/32;
+for(let i=0;i<=5;i++){const y=top+height-i*height/5;add("line",{x1:left,y1:y,x2:left+width,y2:y,stroke:"#fff","stroke-opacity":".09"});add("text",{x:left-10,y:y+4,fill:"#aab8cc","text-anchor":"end","font-size":12}).textContent=(max*i/5).toFixed(2);}
+d.folds.forEach((f,i)=>{const x=left+i*step+2,bw=step*.34,a=f.aligned_direct.combined,p=f.pooled_baseline.combined;add("rect",{x,y:top+height-a/max*height,width:bw,height:a/max*height,fill:"#69c5a4","fill-opacity":".85"});add("rect",{x:x+bw+2,y:top+height-p/max*height,width:bw,height:p/max*height,fill:"#e5a35b","fill-opacity":".85"});add("text",{x:left+i*step+step/2,y:top+height+19,fill:"#aab8cc","text-anchor":"middle","font-size":10}).textContent=String(i+1);});
+add("text",{x:left+width/2,y:520,fill:"#aab8cc","text-anchor":"middle","font-size":14}).textContent="留出周期编号";
+status.textContent="已加载 32 折；逐位置模板胜出 "+d.results.aligned_beats_pooled_count+"/32；方向选择：原向 "+d.results.orientation_selection.direct+", 镜像 "+d.results.orientation_selection.reflected+"。";
+}catch(e){status.textContent="加载失败："+e.message;}}
+init();})();
+</script>
+<script id="EXP235_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp235";b.innerHTML='<span class="num">235</span><span><strong>整周期模板留一</strong><small>逐位置预测 / 镜像 / 相位控制</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp235");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 235 · 整周期模板留一";});if(location.hash==="#exp235"&&typeof show==="function")show("exp235");})();</script>
+
 </body></html>
