@@ -1,0 +1,84 @@
+{
+  "schema": "ecc-exp245-polar-harmonic-phase-stability/v1",
+  "source": "exp-237-coordinate-archive.json",
+  "cycles": 32,
+  "points_per_cycle": 63,
+  "normalization": "per-cycle centering, deterministic PCA rotation to major-axis horizontal, RMS-radius scaling; no reflection or whitening",
+  "phase_definition": "arg(mean(r * exp(i*k*theta)))",
+  "phase_concentration_definition": "magnitude of mean unit phase vector across cycles",
+  "pca_caveat": "k=2 phase is mechanically pinned near zero by PCA covariance diagonalization; it is not independent evidence of a shared orientation law",
+  "harmonics": [
+    {
+      "k": 1,
+      "phase_concentration": 0.008359433563684656,
+      "mean_phase_rad": -2.071942676186313,
+      "mean_phase_deg": -118.71357073851671,
+      "within_30deg": 4,
+      "relative_amplitude_mean": 4.0475407593847644e-16,
+      "relative_amplitude_cv": 0.7257895322817395
+    },
+    {
+      "k": 2,
+      "phase_concentration": 0.960466604789294,
+      "mean_phase_rad": 0.002264114552324004,
+      "mean_phase_deg": 0.12972420818231786,
+      "within_30deg": 28,
+      "relative_amplitude_mean": 0.07753103362306428,
+      "relative_amplitude_cv": 0.5775822086229491
+    },
+    {
+      "k": 3,
+      "phase_concentration": 0.11114095034948226,
+      "mean_phase_rad": -2.3573594240228433,
+      "mean_phase_deg": -135.06674579189956,
+      "within_30deg": 7,
+      "relative_amplitude_mean": 0.1267053766059509,
+      "relative_amplitude_cv": 0.636766425095377
+    },
+    {
+      "k": 4,
+      "phase_concentration": 0.6615885561137219,
+      "mean_phase_rad": -0.025047680200983812,
+      "mean_phase_deg": -1.435126362109766,
+      "within_30deg": 18,
+      "relative_amplitude_mean": 0.23676607929189913,
+      "relative_amplitude_cv": 0.38813149678152836
+    },
+    {
+      "k": 5,
+      "phase_concentration": 0.1407925162634068,
+      "mean_phase_rad": -1.517558928171455,
+      "mean_phase_deg": -86.94972174662122,
+      "within_30deg": 3,
+      "relative_amplitude_mean": 0.09859188205736732,
+      "relative_amplitude_cv": 0.44388039407122104
+    },
+    {
+      "k": 6,
+      "phase_concentration": 0.17676651064157725,
+      "mean_phase_rad": 0.3746182936077989,
+      "mean_phase_deg": 21.464047152119583,
+      "within_30deg": 9,
+      "relative_amplitude_mean": 0.11229431176814117,
+      "relative_amplitude_cv": 0.52639492455952
+    },
+    {
+      "k": 7,
+      "phase_concentration": 0.14592836406715406,
+      "mean_phase_rad": 2.9293586425963207,
+      "mean_phase_deg": 167.8398869009409,
+      "within_30deg": 5,
+      "relative_amplitude_mean": 0.11668156765988598,
+      "relative_amplitude_cv": 0.6054276948496952
+    },
+    {
+      "k": 8,
+      "phase_concentration": 0.19129177369988284,
+      "mean_phase_rad": -0.405605973390612,
+      "mean_phase_deg": -23.23951042057664,
+      "within_30deg": 11,
+      "relative_amplitude_mean": 0.14845611799260755,
+      "relative_amplitude_cv": 0.6200955472461955
+    }
+  ]
+}
