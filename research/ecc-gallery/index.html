@@ -2257,4 +2257,44 @@ init();})();
 </script>
 <script id="EXP236_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp236";b.innerHTML='<span class="num">236</span><span><strong>跨周期分布一致性</strong><small>二维描述符 / 能量距离</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp236");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 236 · 跨周期描述符分布";});if(location.hash==="#exp236"&&typeof show==="function")show("exp236");})();</script>
 
+
+<section class="experiment" id="exp237"><div class="panel">
+<h2>实验 237 · 完整坐标档案与全局形状</h2>
+<p>完整保存 32 个周期的原始整数坐标、归一化坐标，以及横坐标延迟点云。下面分别显示原始曲线投影 (X,Y) 和延迟点云 (uᵢ,uᵢ₊₁)，每种颜色代表一个周期。</p>
+<div class="grid">
+<div class="metric"><b>2,048</b><span>原始坐标点</span></div>
+<div class="metric"><b>2,016</b><span>延迟坐标点</span></div>
+<div class="metric"><b>32</b><span>独立周期样本</span></div>
+<div class="metric"><b>p−1</b><span>统一归一化分母</span></div>
+</div>
+<h3>原始曲线投影 (X,Y)</h3>
+<div class="renderer-frame"><div class="muted" id="exp237-xy-status">正在加载完整坐标…</div><svg id="exp237-xy" viewBox="0 0 760 520" role="img" aria-label="EXP-237 normalized curve projection point cloud"></svg></div>
+<h3>横坐标延迟点云 (uᵢ,uᵢ₊₁)</h3>
+<div class="renderer-frame"><div class="muted" id="exp237-delay-status">正在加载延迟坐标…</div><svg id="exp237-delay" viewBox="0 0 760 520" role="img" aria-label="EXP-237 normalized delay coordinate point cloud"></svg></div>
+<p><a href="./data/exp-237-coordinate-archive.json">完整坐标档案（含精确十六进制整数）</a> · <a href="./data/exp-237-global-shape-fingerprint.json">逐周期形状指纹</a> · <a href="./reports/exp-237-coordinate-archive-global-shape.md">实验报告</a></p>
+</div></section>
+<script id="EXP237_RENDERER">
+(()=>{const ns="http://www.w3.org/2000/svg";function draw(svg,status,cycles,kind){if(!svg||!status)return;const add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};const L=58,T=20,W=660,H=430;add("rect",{x:L,y:T,width:W,height:H,fill:"#0b1220",stroke:"#34445c","stroke-width":1});for(let i=0;i<=5;i++){const x=L+i*W/5,y=T+H-i*H/5;add("line",{x1:x,y1:T,x2:x,y2:T+H,stroke:"#26354a","stroke-width":1});add("line",{x1:L,y1:y,x2:L+W,y2:y,stroke:"#26354a","stroke-width":1});}cycles.forEach((c,ci)=>{const pts=kind==="xy"?c.points.map(p=>[Number(p.X),Number(p.Y)]):c.delay_coordinates.map(p=>[Number(p.x),Number(p.y)]);pts.forEach(([x,y])=>add("circle",{cx:L+x*W,cy:T+(1-y)*H,r:2.1,fill:"hsl("+((ci*137.508)%360)+",72%,68%)","fill-opacity":".72"}));});add("text",{x:L+W/2,y:490,fill:"#aab8cc","text-anchor":"middle","font-size":13}).textContent=kind==="xy"?"X = x/(p−1)":"uᵢ = xᵢ/(p−1)";add("text",{x:18,y:T+H/2,fill:"#aab8cc","text-anchor":"middle","font-size":13,transform:"rotate(-90 18 "+(T+H/2)+")"}).textContent=kind==="xy"?"Y = y/(p−1)":"uᵢ₊₁";status.textContent="已绘制 "+ptsCount(cycles,kind)+" 个点；颜色区分 32 个周期。";}function ptsCount(c,k){return c.reduce((s,x)=>s+(k==="xy"?x.points.length:x.delay_coordinates.length),0);}async function init(){try{const r=await fetch("./data/exp-237-coordinate-archive.json");if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();draw(document.getElementById("exp237-xy"),document.getElementById("exp237-xy-status"),d.cycles,"xy");draw(document.getElementById("exp237-delay"),document.getElementById("exp237-delay-status"),d.cycles,"delay");}catch(e){for(const id of ["exp237-xy-status","exp237-delay-status"]){const el=document.getElementById(id);if(el)el.textContent="加载失败："+e.message;}}}init();})();
+</script>
+<section class="experiment" id="exp238"><div class="panel">
+<h2>实验 238 · 缩放对齐后的跨周期形状比较</h2>
+<p>用对称 Chamfer 距离比较点云。对齐仅允许独立平移、旋转和统一缩放，不允许镜像、剪切或横纵轴独立拉伸；同周期随机拆分作为抽样波动基线。</p>
+<div class="grid">
+<div class="metric"><b>2,480</b><span>跨周期比较</span></div>
+<div class="metric"><b>1,600</b><span>同周期拆分基线</span></div>
+<div class="metric"><b>1.046</b><span>原始曲线投影对齐后比值</span></div>
+<div class="metric"><b>1.033</b><span>延迟点云对齐后比值</span></div>
+</div>
+<h3>跨周期 / 同周期拆分距离中位数比</h3>
+<div class="renderer-frame"><div class="muted" id="exp238-status">正在加载比较结果…</div><svg id="exp238-svg" viewBox="0 0 900 430" role="img" aria-label="EXP-238 raw and aligned between within ratios"></svg></div>
+<div class="callout">原始坐标中，跨周期距离约为同周期拆分的 2 倍；独立平移、旋转和统一缩放后，差距缩小至约 3.3%–4.6%。这支持归一化后的点云形状相近，但不证明点序列对应或存在精确公共公式。</div>
+<p><a href="./data/exp-238-normalized-cloud-shape-comparison.json">完整比较数据</a> · <a href="./reports/exp-238-normalized-cloud-shape-comparison.md">实验报告</a> · <a href="./scripts/exp238_normalized_cloud_shape_comparison.py">复现脚本</a></p>
+</div></section>
+<script id="EXP238_RENDERER">
+(()=>{const svg=document.getElementById("exp238-svg"),status=document.getElementById("exp238-status");if(!svg||!status)return;const ns="http://www.w3.org/2000/svg",add=(tag,a)=>{const e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,String(v)));svg.appendChild(e);return e;};async function init(){try{const r=await fetch("./data/exp-238-normalized-cloud-shape-comparison.json");if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json(),groups=[["原始投影",d.results.xy.median_ratio_between_to_within.raw,d.results.xy.median_ratio_between_to_within.similarity_aligned],["延迟点云",d.results.delay.median_ratio_between_to_within.raw,d.results.delay.median_ratio_between_to_within.similarity_aligned]],L=100,T=35,W=730,H=300,max=2.2;add("rect",{x:L,y:T,width:W,height:H,fill:"#0b1220",stroke:"#34445c"});for(let v=0;v<=2;v+=.5){const y=T+H-v/max*H;add("line",{x1:L,y1:y,x2:L+W,y2:y,stroke:"#26354a"});add("text",{x:L-12,y:y+4,fill:"#aab8cc","text-anchor":"end","font-size":12}).textContent=v.toFixed(1);}groups.forEach((g,i)=>{const x=L+120+i*330;[[g[1],"#e5a35b",0],[g[2],"#69c5a4",1]].forEach(([v,color,j])=>{const h=v/max*H;add("rect",{x:x+j*92,y:T+H-h,width:62,height:h,rx:5,fill:color});add("text",{x:x+31+j*92,y:T+H-h-9,fill:"#e6edf7","text-anchor":"middle","font-size":13}).textContent=Number(v).toFixed(3);});add("text",{x:x+77,y:T+H+28,fill:"#d2dbea","text-anchor":"middle","font-size":14}).textContent=g[0];});add("rect",{x:590,y:16,width:12,height:12,fill:"#e5a35b"});add("text",{x:609,y:27,fill:"#aab8cc","font-size":12}).textContent="原始坐标";add("rect",{x:710,y:16,width:12,height:12,fill:"#69c5a4"});add("text",{x:729,y:27,fill:"#aab8cc","font-size":12}).textContent="相似变换对齐";status.textContent="已加载两类点云的跨周期 / 同周期距离比；越接近 1，表示跨周期差异越接近同周期抽样波动。";}catch(e){status.textContent="加载失败："+e.message;}}init();})();
+</script>
+<script id="EXP237_238_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;for(const [id,num,title,small] of [["exp237","237","完整坐标与全局形状","2048 原始点 / 2016 延迟点"],["exp238","238","缩放后形状比较","Chamfer / 周期内基线"]]){const b=document.createElement("button");b.className="nav";b.dataset.id=id;b.innerHTML='<span class="num">'+num+'</span><span><strong>'+title+'</strong><small>'+small+'</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show(id);const t=document.getElementById("pageTitle");if(t)t.textContent="实验 "+num+" · "+title;});if(location.hash==="#"+id&&typeof show==="function")show(id);}})();
+</script>
+
 </body></html>
