@@ -1,0 +1,145 @@
+{
+  "experiment": "EXP-250",
+  "title": "Structured raster defects and synthetic maze topology",
+  "scope": "Procedurally generated 8x8 perfect mazes only; no ECC coordinates, cryptographic sequence data, or real-world image claims.",
+  "raster": {
+    "width": 81,
+    "height": 81,
+    "corridor_width_pixels": 3,
+    "probe": "3x3 midpoint patch; at least 5 dark pixels means open"
+  },
+  "generator": {
+    "nodes": 64,
+    "true_passages": 63,
+    "trials_per_condition": 120,
+    "defect_counts": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "seed_scheme": "xorshift32 with deterministic condition-specific seeds"
+  },
+  "defects": {
+    "corridor_occlusion": "Overwrite selected true passage midpoint probes with white 3x3 patches; creates missed passages.",
+    "wall_gap": "Overwrite selected true wall midpoint probes with black 3x3 patches; creates false-open passages."
+  },
+  "results": {
+    "corridor_occlusion": [
+      {
+        "defect_count": 0,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 0,
+        "mean_missed_passages_per_maze": 0,
+        "reach_rate": 1,
+        "true_legal_route_rate": 1,
+        "legal_shortest_rate": 1,
+        "mean_route_edges_when_reached": 16.425,
+        "mean_expanded_nodes": 31.5
+      },
+      {
+        "defect_count": 1,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 0,
+        "mean_missed_passages_per_maze": 1,
+        "reach_rate": 0.8083333333,
+        "true_legal_route_rate": 0.8083333333,
+        "legal_shortest_rate": 0.8083333333,
+        "mean_route_edges_when_reached": 14.9793814433,
+        "mean_expanded_nodes": 29.2166666667
+      },
+      {
+        "defect_count": 2,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 0,
+        "mean_missed_passages_per_maze": 2,
+        "reach_rate": 0.55,
+        "true_legal_route_rate": 0.55,
+        "legal_shortest_rate": 0.55,
+        "mean_route_edges_when_reached": 14.4393939394,
+        "mean_expanded_nodes": 26.3666666667
+      },
+      {
+        "defect_count": 4,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 0,
+        "mean_missed_passages_per_maze": 4,
+        "reach_rate": 0.4583333333,
+        "true_legal_route_rate": 0.4583333333,
+        "legal_shortest_rate": 0.4583333333,
+        "mean_route_edges_when_reached": 7.3818181818,
+        "mean_expanded_nodes": 16.7583333333
+      },
+      {
+        "defect_count": 8,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 0,
+        "mean_missed_passages_per_maze": 8,
+        "reach_rate": 0.225,
+        "true_legal_route_rate": 0.225,
+        "legal_shortest_rate": 0.225,
+        "mean_route_edges_when_reached": 4.5555555556,
+        "mean_expanded_nodes": 12.75
+      }
+    ],
+    "wall_gap": [
+      {
+        "defect_count": 0,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 0,
+        "mean_missed_passages_per_maze": 0,
+        "reach_rate": 1,
+        "true_legal_route_rate": 1,
+        "legal_shortest_rate": 1,
+        "mean_route_edges_when_reached": 18.5083333333,
+        "mean_expanded_nodes": 34.9666666667
+      },
+      {
+        "defect_count": 1,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 1,
+        "mean_missed_passages_per_maze": 0,
+        "reach_rate": 1,
+        "true_legal_route_rate": 0.6666666667,
+        "legal_shortest_rate": 0.6666666667,
+        "mean_route_edges_when_reached": 15.6583333333,
+        "mean_expanded_nodes": 34.9083333333
+      },
+      {
+        "defect_count": 2,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 2,
+        "mean_missed_passages_per_maze": 0,
+        "reach_rate": 1,
+        "true_legal_route_rate": 0.5416666667,
+        "legal_shortest_rate": 0.5416666667,
+        "mean_route_edges_when_reached": 13.4916666667,
+        "mean_expanded_nodes": 32.7166666667
+      },
+      {
+        "defect_count": 4,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 4,
+        "mean_missed_passages_per_maze": 0,
+        "reach_rate": 1,
+        "true_legal_route_rate": 0.425,
+        "legal_shortest_rate": 0.425,
+        "mean_route_edges_when_reached": 11.975,
+        "mean_expanded_nodes": 33.4916666667
+      },
+      {
+        "defect_count": 8,
+        "mazes": 120,
+        "mean_false_open_edges_per_maze": 8,
+        "mean_missed_passages_per_maze": 0,
+        "reach_rate": 1,
+        "true_legal_route_rate": 0.2916666667,
+        "legal_shortest_rate": 0.2916666667,
+        "mean_route_edges_when_reached": 8.025,
+        "mean_expanded_nodes": 29.0666666667
+      }
+    ]
+  },
+  "interpretation": "Missed passages reduce reachability; false-open passages leave the observed graph connected but cause invalid routes. These controlled defects do not model arbitrary camera noise."
+}
