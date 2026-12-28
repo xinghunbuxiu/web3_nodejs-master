@@ -66,7 +66,7 @@ result={
  "limitations":["Nearest-neighbor Hamiltonian heuristic, not globally optimal path solver.","Synthetic curves are deliberately smooth and have no missing or duplicated points.","Random cloud control does not reproduce structured branching mazes.","This experiment does not test or infer any cryptographic point order."]
 }
 out=Path(__file__).resolve().parents[1]/"data"/"exp-246-synthetic-geometric-pathfinding.json"
-out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n")
+out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
 print("EXP-246 synthetic pathfinding reproduced")
 for x in spiral_results: print("pitch={pitch:.3f} recovery={recovered_edges}/{total_edges} ({edge_recovery:.3f})".format(**x))
 print("random mean edge recovery={:.4f}".format(control["mean_edge_recovery"]))
