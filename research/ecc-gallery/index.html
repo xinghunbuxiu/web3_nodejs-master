@@ -2504,7 +2504,14 @@ init();})();
 <div class="metric"><b>1,200</b><span>总迷宫试验数</span></div>
 <div class="metric"><b>3×3</b><span>局部通道探针</span></div>
 </div>
-<div class="callout">本实验将假通道和漏通道从独立像素噪声中拆开，比较“图上可达”与“真实路径合法”。结果只适用于受控合成图像缺陷。</div>
+<div class="callout">实测（每档 120 个迷宫）：通道遮挡 8 处时可达率降至 22.5%；墙体缺口 8 处时图仍 100% 可达，但真实路径合法率仅 29.2%。这说明可达不等于合法。</div>
+<div class="table-wrap"><table><thead><tr><th>缺陷数</th><th>遮挡可达率</th><th>遮挡合法率</th><th>墙缺口可达率</th><th>墙缺口合法率</th></tr></thead><tbody>
+<tr><td>0</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr>
+<tr><td>1</td><td>80.8%</td><td>80.8%</td><td>100.0%</td><td>66.7%</td></tr>
+<tr><td>2</td><td>55.0%</td><td>55.0%</td><td>100.0%</td><td>54.2%</td></tr>
+<tr><td>4</td><td>45.8%</td><td>45.8%</td><td>100.0%</td><td>42.5%</td></tr>
+<tr><td>8</td><td>22.5%</td><td>22.5%</td><td>100.0%</td><td>29.2%</td></tr>
+</tbody></table></div>
 <p><a href="./data/exp-250-structured-raster-defects.json">完整数据（CI 生成）</a> · <a href="./reports/exp-250-structured-raster-defects.md">实验报告</a> · <a href="./scripts/exp250_structured_raster_defects.py">复现脚本</a></p>
 </div></section>
 <script id="EXP250_NAV">
