@@ -82,8 +82,8 @@ def classify(im,a,b,method):
     else:
         dx,dy=1,0
     return (patch_majority(im,x,y,2)
-            and patch_majority(im,x-3*dx,y-3*dy,1)
-            and patch_majority(im,x+3*dx,y+3*dy,1))
+            and patch_majority(im,x-2*dx,y-2*dy,1)
+            and patch_majority(im,x+2*dx,y+2*dy,1))
 
 def bfs(start,goal,graph):
     q,head,parent=[start],0,{start:None}
@@ -151,7 +151,7 @@ def main():
             "scope":"Synthetic 8x8 perfect mazes only; no ECC data or cryptographic sequence inference.",
             "design":{"trials_per_scenario":TRIALS,"methods":METHODS,"pixel_noise_levels":NOISE_LEVELS,
                       "structured_defect_counts":DEFECT_COUNTS,
-                      "continuity_rule":"5x5 midpoint majority AND 3x3 majority at both +/-3-pixel longitudinal offsets."},
+                      "continuity_rule":"5x5 midpoint majority AND 3x3 majority at both +/-2-pixel longitudinal offsets."},
             "scenarios":scenarios,
             "interpretation":"Tests whether continuity evidence outside a midpoint defect can reject a wall gap without sacrificing pixel-noise and corridor-occlusion robustness."}
     out=Path(__file__).resolve().parents[1]/"data"/"exp-252-longitudinal-continuity-gate.json"
