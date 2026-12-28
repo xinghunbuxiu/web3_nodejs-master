@@ -2423,4 +2423,20 @@ init();})();
 <script id="EXP245_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp245";b.innerHTML='<span class="num">245</span><span><strong>谐波相位稳定性</strong><small>PCA 伪稳定排除 / 32 周期</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp245");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 245 · 谐波相位稳定性";});if(location.hash==="#exp245"&&typeof show==="function")show("exp245");})();
 </script>
+
+<section class="experiment" id="exp246"><div class="panel">
+<h2>实验 246 · 64 节点合成几何路径搜索</h2>
+<p>使用人工生成的 64 点螺旋与随机点云，检验最近邻路径在不同通道间距下的恢复能力；不使用 ECC 轨道数据。</p>
+<div class="grid">
+<div class="metric"><b>100%</b><span>宽间距螺旋恢复率</span></div>
+<div class="metric"><b>28.6%</b><span>紧密螺旋最低恢复率</span></div>
+<div class="metric"><b>2.80%</b><span>随机点云平均恢复率</span></div>
+<div class="metric"><b>64</b><span>每组节点数</span></div>
+</div>
+<div class="callout">路径能生成，不代表真实通道能识别。相邻螺旋圈靠近时，最近邻会跨通道跳转。下一步需要显式通道和转向约束。</div>
+<p><a href="./data/exp-246-synthetic-geometric-pathfinding.json">完整数据</a> · <a href="./reports/exp-246-synthetic-geometric-pathfinding.md">实验报告</a> · <a href="./scripts/exp246_synthetic_geometric_pathfinding.py">复现脚本</a></p>
+</div></section>
+<script id="EXP246_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp246";b.innerHTML='<span class="num">246</span><span><strong>合成几何路径搜索</strong><small>64 节点 / 通道间距控制</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp246");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 246 · 合成几何路径搜索";});if(location.hash==="#exp246"&&typeof show==="function")show("exp246");})();
+</script>
 </body></html>
