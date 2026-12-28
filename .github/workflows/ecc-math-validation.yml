@@ -940,3 +940,21 @@ jobs:
           path: research/ecc-gallery/data/exp-247-synthetic-maze-navigation.json
           if-no-files-found: error
           retention-days: 30
+\n
+  exp248-asymmetric-maze-observation-errors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-248 false-open vs missed-passage error sweep
+        run: python research/ecc-gallery/scripts/exp248_asymmetric_maze_observation_errors.py
+      - name: Upload EXP-248 asymmetric maze error matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-248-asymmetric-maze-observation-errors-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-248-asymmetric-maze-observation-errors.json
+          if-no-files-found: error
+          retention-days: 30
