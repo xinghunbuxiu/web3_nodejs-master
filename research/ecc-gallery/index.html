@@ -2586,8 +2586,8 @@ init();})();
 <div class="metric"><b>1,560</b><span>配对合成迷宫图像</span></div>
 <div class="metric"><b>4,680</b><span>分类器评估</span></div>
 </div>
-<div class="callout">实验采用预注册固定权重：0.25×5×5暗像素比例 + 0.25×横截面暗像素比例 + 0.50×两侧纵向探针支持度；置信度阈值 0.55。CI 实测数据完成后再更新结果，不预填结论。</div>
-<p><a href="./reports/exp-254-confidence-fusion.md">实验设计与报告</a> · <a href="./scripts/exp254_confidence_fusion.py">复现脚本</a></p>
+<div class="callout">CI 实测：4 处真实通道遮挡时，融合合法路线率 100%（硬宽度门控 35.83%）；4 处墙体缺口时，融合与硬门控均为 100%（5×5 基线 44.17%）。但 1%–5% 独立像素噪声下，融合低于 5×5 基线，说明它改善结构缺陷权衡，却不是通用最优解。</div>
+<p><a href="./reports/exp-254-confidence-fusion.md">实验设计与报告</a> · <a href="./scripts/exp254_confidence_fusion.py">复现脚本</a> · <a href="./exp253-demo.html">打开像素级演示（可选 C 融合算法）</a></p>
 </div></section>
 <script id="EXP254_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp254";b.innerHTML='<span class="num">254</span><span><strong>置信度融合</strong><small>局部像素 / 横截面 / 连续性</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp254");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 254 · 置信度融合";});if(location.hash==="#exp254"&&typeof show==="function")show("exp254");})();
