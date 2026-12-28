@@ -1,0 +1,23 @@
+name: EXP-253 Transverse corridor width gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - "research/ecc-gallery/scripts/exp253_transverse_corridor_width.py"
+      - ".github/workflows/exp253-transverse-corridor-width.yml"
+jobs:
+  exp253-transverse-corridor-width:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-253 paired width-gate comparison
+        run: python research/ecc-gallery/scripts/exp253_transverse_corridor_width.py
+      - name: Upload EXP-253 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-253-transverse-corridor-width
+          path: research/ecc-gallery/data/exp-253-transverse-corridor-width.json
