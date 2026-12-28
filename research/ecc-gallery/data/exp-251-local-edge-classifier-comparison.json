@@ -1,0 +1,60 @@
+{
+  "experiment": "EXP-251",
+  "title": "局部栅格边分类器对照：实测摘要",
+  "scope": "仅合成8x8迷宫；完整15场景×4分类器结果见GitHub Actions artifact。",
+  "trials_per_scenario": 120,
+  "classifiers": [
+    "center_pixel",
+    "majority_3x3",
+    "majority_5x5",
+    "three_probe_consensus"
+  ],
+  "metrics": "true_legal_route_rate",
+  "selected_scenarios": {
+    "pixel_noise_0.10": {
+      "center_pixel": 0.233333,
+      "majority_3x3": 0.983333,
+      "majority_5x5": 0.991667,
+      "three_probe_consensus": 0.425
+    },
+    "corridor_occlusion_1": {
+      "center_pixel": 0.775,
+      "majority_3x3": 0.775,
+      "majority_5x5": 1,
+      "three_probe_consensus": 1
+    },
+    "corridor_occlusion_2": {
+      "center_pixel": 0.608333,
+      "majority_3x3": 0.608333,
+      "majority_5x5": 1,
+      "three_probe_consensus": 1
+    },
+    "corridor_occlusion_4": {
+      "center_pixel": 0.391667,
+      "majority_3x3": 0.391667,
+      "majority_5x5": 1,
+      "three_probe_consensus": 1
+    },
+    "wall_gap_1": {
+      "center_pixel": 0.716667,
+      "majority_3x3": 0.716667,
+      "majority_5x5": 0.716667,
+      "three_probe_consensus": 0.716667
+    },
+    "wall_gap_2": {
+      "center_pixel": 0.533333,
+      "majority_3x3": 0.533333,
+      "majority_5x5": 0.533333,
+      "three_probe_consensus": 0.533333
+    },
+    "wall_gap_4": {
+      "center_pixel": 0.475,
+      "majority_3x3": 0.475,
+      "majority_5x5": 0.475,
+      "three_probe_consensus": 0.475
+    }
+  },
+  "interpretation": "5x5多数判定在本实验的独立像素噪声与中点走廊遮挡下最佳；墙体缺口对四种分类器均难以区分。三探针在较高像素噪声下假通道增多。",
+  "workflow_run": 52202555160,
+  "workflow_url": "https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52202555160"
+}
