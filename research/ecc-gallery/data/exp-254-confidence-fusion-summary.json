@@ -1,0 +1,150 @@
+{
+  "experiment": "EXP-254",
+  "run_id": 52279452234,
+  "artifact_id": 18044085917,
+  "scope": "Synthetic 8x8 perfect mazes only; 120 trials per scenario; paired inputs.",
+  "fusion": {
+    "formula": "0.25*patch + 0.25*transverse + 0.50*two_centerline_samples",
+    "threshold": 0.55
+  },
+  "scenarios": {
+    "pixel_noise_0_01": {
+      "majority_5x5": {
+        "legal": 1,
+        "precision": 1,
+        "recall": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "hard_width_gate": {
+        "legal": 0.9833,
+        "precision": 1,
+        "recall": 0.9989,
+        "fp": 0,
+        "fn": 0.067
+      },
+      "confidence_fusion": {
+        "legal": 0.95,
+        "precision": 0.9941,
+        "recall": 0.9997,
+        "fp": 0.375,
+        "fn": 0.017
+      }
+    },
+    "pixel_noise_0_03": {
+      "majority_5x5": {
+        "legal": 1,
+        "precision": 1,
+        "recall": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "hard_width_gate": {
+        "legal": 0.8583,
+        "precision": 1,
+        "recall": 0.991,
+        "fp": 0,
+        "fn": 0.567
+      },
+      "confidence_fusion": {
+        "legal": 0.7,
+        "precision": 0.9781,
+        "recall": 0.9989,
+        "fp": 1.408,
+        "fn": 0.067
+      }
+    },
+    "pixel_noise_0_05": {
+      "majority_5x5": {
+        "legal": 1,
+        "precision": 1,
+        "recall": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "hard_width_gate": {
+        "legal": 0.65,
+        "precision": 1,
+        "recall": 0.9767,
+        "fp": 0,
+        "fn": 1.467
+      },
+      "confidence_fusion": {
+        "legal": 0.5583,
+        "precision": 0.9674,
+        "recall": 0.9972,
+        "fp": 2.117,
+        "fn": 0.175
+      }
+    },
+    "pixel_noise_0_10": {
+      "majority_5x5": {
+        "legal": 1,
+        "precision": 0.9999,
+        "recall": 1,
+        "fp": 0.008,
+        "fn": 0
+      },
+      "hard_width_gate": {
+        "legal": 0.4,
+        "precision": 1,
+        "recall": 0.9209,
+        "fp": 0,
+        "fn": 4.983
+      },
+      "confidence_fusion": {
+        "legal": 0.45,
+        "precision": 0.9344,
+        "recall": 0.9885,
+        "fp": 4.375,
+        "fn": 0.725
+      }
+    },
+    "corridor_occlusion_4": {
+      "majority_5x5": {
+        "legal": 1,
+        "precision": 1,
+        "recall": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "hard_width_gate": {
+        "legal": 0.3583,
+        "precision": 1,
+        "recall": 0.9365,
+        "fp": 0,
+        "fn": 4
+      },
+      "confidence_fusion": {
+        "legal": 1,
+        "precision": 1,
+        "recall": 1,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "wall_gap_4": {
+      "majority_5x5": {
+        "legal": 0.4417,
+        "precision": 0.9403,
+        "recall": 1,
+        "fp": 4,
+        "fn": 0
+      },
+      "hard_width_gate": {
+        "legal": 1,
+        "precision": 1,
+        "recall": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "confidence_fusion": {
+        "legal": 1,
+        "precision": 1,
+        "recall": 1,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  }
+}
