@@ -1,0 +1,80 @@
+{
+  "schema": "ecc-exp246-synthetic-geometric-pathfinding/v1",
+  "scope": "synthetic geometry only; no ECC orbit coordinates or cryptographic sequence data",
+  "node_count": 64,
+  "algorithm": "For each of 64 possible start nodes, repeatedly append the nearest unvisited point; retain the shortest resulting Hamiltonian path. Original order is used only after search to score recovered undirected adjacent edges.",
+  "synthetic_curve": "64 samples on a 3-turn Archimedean spiral r=0.3+pitch*t, t in [0,6π], varying pitch to control inter-turn spacing.",
+  "spiral_results": [
+    {
+      "pitch": 0.005,
+      "recovered_edges": 18,
+      "total_edges": 63,
+      "edge_recovery": 0.2857142857142857,
+      "path_length": 3.4801226162816805
+    },
+    {
+      "pitch": 0.01,
+      "recovered_edges": 20,
+      "total_edges": 63,
+      "edge_recovery": 0.31746031746031744,
+      "path_length": 5.0440041337647905
+    },
+    {
+      "pitch": 0.015,
+      "recovered_edges": 21,
+      "total_edges": 63,
+      "edge_recovery": 0.3333333333333333,
+      "path_length": 6.6962153034879215
+    },
+    {
+      "pitch": 0.02,
+      "recovered_edges": 39,
+      "total_edges": 63,
+      "edge_recovery": 0.6190476190476191,
+      "path_length": 8.307750422151967
+    },
+    {
+      "pitch": 0.025,
+      "recovered_edges": 50,
+      "total_edges": 63,
+      "edge_recovery": 0.7936507936507936,
+      "path_length": 9.635594352014841
+    },
+    {
+      "pitch": 0.03,
+      "recovered_edges": 57,
+      "total_edges": 63,
+      "edge_recovery": 0.9047619047619048,
+      "path_length": 10.755121295386111
+    },
+    {
+      "pitch": 0.04,
+      "recovered_edges": 63,
+      "total_edges": 63,
+      "edge_recovery": 1,
+      "path_length": 12.738060732097884
+    },
+    {
+      "pitch": 0.055,
+      "recovered_edges": 63,
+      "total_edges": 63,
+      "edge_recovery": 1,
+      "path_length": 15.408520776405572
+    }
+  ],
+  "random_control": {
+    "distribution": "30 deterministic 64-point uniform clouds in [-0.85,0.85]^2",
+    "runs": 30,
+    "mean_recovered_edges": 1.7666666666666666,
+    "mean_edge_recovery": 0.028042328042328046,
+    "min_edge_recovery": 0,
+    "max_edge_recovery": 0.09523809523809523,
+    "mean_path_length": 11.24302217923655
+  },
+  "limitations": [
+    "Nearest-neighbor Hamiltonian heuristic, not globally optimal path solver.",
+    "Synthetic curves are deliberately smooth and have no missing or duplicated points.",
+    "Random cloud control does not reproduce structured branching mazes.",
+    "This experiment does not test or infer any cryptographic point order."
+  ]
+}
