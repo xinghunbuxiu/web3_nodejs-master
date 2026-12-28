@@ -2462,4 +2462,20 @@ init();})();
 <script id="EXP246_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp246";b.innerHTML='<span class="num">246</span><span><strong>合成几何路径搜索</strong><small>64 节点 / 通道间距控制</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp246");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 246 · 合成几何路径搜索";});if(location.hash==="#exp246"&&typeof show==="function")show("exp246");})();
 </script>
+
+<section class="experiment" id="exp248"><div class="panel">
+<h2>实验 248 · 假通道与漏通道的独立影响</h2>
+<p>将通道观测错误拆成两类：墙被误判为通道（FP，假通道）与真实通道被误判为墙（FN，漏通道）。分别扫描 0%、1%、3%、5%、10%，共 25 种组合，每组 120 个合成迷宫。</p>
+<div class="grid">
+<div class="metric"><b>25</b><span>FP × FN 错误率组合</span></div>
+<div class="metric"><b>3,000</b><span>总导航试验数</span></div>
+<div class="metric"><b>120</b><span>每组迷宫数</span></div>
+<div class="metric"><b>2 类</b><span>假通道 / 漏通道</span></div>
+</div>
+<div class="callout">本实验重点不是只看“能否到达”，而是分开统计观测图可达率与真实路径合法率。假通道可能制造穿墙捷径；漏通道可能造成断连或绕行。</div>
+<p><a href="./data/exp-248-asymmetric-maze-observation-errors.json">完整 25 组数据（CI 生成）</a> · <a href="./reports/exp-248-asymmetric-maze-observation-errors.md">实验报告</a> · <a href="./scripts/exp248_asymmetric_maze_observation_errors.py">复现脚本</a></p>
+</div></section>
+<script id="EXP248_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp248";b.innerHTML='<span class="num">248</span><span><strong>迷宫观测误差拆分</strong><small>假通道 FP / 漏通道 FN</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp248");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 248 · 假通道与漏通道";});if(location.hash==="#exp248"&&typeof show==="function")show("exp248");})();
+</script>
 </body></html>
