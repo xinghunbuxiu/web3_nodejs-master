@@ -100,10 +100,12 @@ def features(im, a, b):
     patch = frac_dark(im, x, y, 2)
     if a % N == b % N:  # vertical edge; transverse direction is horizontal
         cross = sum(im[y][x+dx] < 128 for dx in range(-2, 3)) / 5
-        side = (frac_dark(im, x, y-3, 1) + frac_dark(im, x, y+3, 1)) / 2
+        # Sample the centerline just outside the 3x3 defect patch. A 3x3
+        # window here would overlap the always-dark cell-center footprint.
+        side = ((im[y-2][x] < 128) + (im[y+2][x] < 128)) / 2
     else:
         cross = sum(im[y+dy][x] < 128 for dy in range(-2, 3)) / 5
-        side = (frac_dark(im, x-3, y, 1) + frac_dark(im, x+3, y, 1)) / 2
+        side = ((im[y][x-2] < 128) + (im[y][x+2] < 128)) / 2
     # Fixed, predeclared weights. Side probes can bridge a centered occlusion,
     # while a small isolated wall gap has little longitudinal support.
     score = 0.25 * patch + 0.25 * cross + 0.50 * side
@@ -228,8 +230,8 @@ def main():
             "trials_per_scenario": TRIALS, "scenario_count": len(scenarios),
             "methods": METHODS, "total_raster_images": TRIALS*len(scenarios),
             "features": ["5x5 dark-pixel fraction", "perpendicular 5px cross-section dark fraction",
-                         "two longitudinal 3x3 side-probe dark fractions"],
-            "fusion_score": "0.25*patch_fraction + 0.25*transverse_fraction + 0.50*mean_longitudinal_side_support",
+                         "two longitudinal centerline pixels at offsets +/-2"],
+            "fusion_score": "0.25*patch_fraction + 0.25*transverse_fraction + 0.50*mean_dark_fraction_of_two_centerline_samples_at_offsets_plus_minus_2",
             "fusion_threshold": 0.55,
             "hard_width_threshold": 0.80,
             "thresholds_predeclared": True,
