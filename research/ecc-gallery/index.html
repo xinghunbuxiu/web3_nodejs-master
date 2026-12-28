@@ -2545,14 +2545,14 @@ init();})();
 
 <section class="experiment" id="exp252"><div class="panel">
 <h2>实验 252 · 纵向连续性门控</h2>
-<p>在 EXP-251 的 5×5 中点多数判定上增加沿候选边方向 ±3 像素的双侧 3×3 横截面检查，验证能否识别中点墙体缺口。</p>
+<p>在 EXP-251 的 5×5 中点多数判定上增加沿候选边方向 ±2 像素的双侧 3×3 横截面检查，验证能否识别中点墙体缺口。</p>
 <div class="grid">
 <div class="metric"><b>2 种</b><span>基线 / 连续性门控</span></div>
 <div class="metric"><b>13 组</b><span>噪声与结构缺陷场景</span></div>
 <div class="metric"><b>1,560</b><span>合成迷宫图像</span></div>
 <div class="metric"><b>3,120</b><span>配对分类器评估</span></div>
 </div>
-<div class="callout">待 CI 复现。核心检验：双侧连续性证据能否排除墙体缺口，同时保留对真实通道遮挡和像素噪声的鲁棒性。</div>
+<div class="callout">实测结论：纵向连续性门控没有减少墙体缺口误判。墙体缺口 1/2/4 处时，合法路径率与 5×5 基线完全相同；10% 像素噪声下，门控从 100% 降至 98.33%，并引入平均 0.142 条漏通道。下一轮改测横向截面与侧墙证据。</div>
 <p><a href="./data/exp-252-longitudinal-continuity-gate.json">完整数据（CI artifact）</a> · <a href="./reports/exp-252-longitudinal-continuity-gate.md">实验报告</a> · <a href="./scripts/exp252_longitudinal_continuity_gate.py">复现脚本</a></p>
 </div></section>
 <script id="EXP252_NAV">
