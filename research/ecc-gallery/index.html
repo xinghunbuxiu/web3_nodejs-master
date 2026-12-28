@@ -2593,4 +2593,21 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp254";b.innerHTML='<span class="num">254</span><span><strong>置信度融合</strong><small>局部像素 / 横截面 / 连续性</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp254");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 254 · 置信度融合";});if(location.hash==="#exp254"&&typeof show==="function")show("exp254");})();
 </script>
 
+
+<section class="experiment" id="exp255"><div class="panel">
+<h2>实验 255 · ECC 无序点云空间基线</h2>
+<p>直接回到 EXP237 的 secp256k1 公开曲线点集。仅使用无序仿射 X/Y 坐标，与 10,000 组均匀随机点云比较 16×16 占用、熵和 PCA 各向异性；不读取点序。</p>
+<div class="grid">
+<div class="metric"><b>32 × 64</b><span>ECC 点集 / 每组点数</span></div>
+<div class="metric"><b>10,000</b><span>均匀随机对照点云</span></div>
+<div class="metric"><b>56.59</b><span>ECC 平均占用格数</span></div>
+<div class="metric"><b>56.74</b><span>随机平均占用格数</span></div>
+</div>
+<div class="callout">初步实测：16×16 网格下，ECC 点云占用熵 5.7641 bit，随机对照 5.7662 bit；PCA 特征值比 0.7866 vs 0.7747。当前尺度未发现区别于随机点云的明显迷宫通道结构。下一步检查多尺度和不同投影。</div>
+<p><a href="./reports/exp-255-ecc-point-cloud-baseline.md">实验报告</a> · <a href="./data/exp-255-ecc-point-cloud-baseline.json">结果数据</a> · <a href="./scripts/exp255_ecc_point_cloud_baseline.py">复现脚本</a></p>
+</div></section>
+<script id="EXP255_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp255";b.innerHTML='<span class="num">255</span><span><strong>ECC 点云空间基线</strong><small>无序坐标 / 随机对照 / 多尺度入口</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp255");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 255 · ECC 点云空间基线";});if(location.hash==="#exp255"&&typeof show==="function")show("exp255");})();
+</script>
+
 </body></html>
