@@ -2528,7 +2528,14 @@ init();})();
 <div class="metric"><b>1,800</b><span>合成迷宫图像</span></div>
 <div class="metric"><b>7,200</b><span>配对分类器评估</span></div>
 </div>
-<div class="callout">重点比较边误判、图可达率与真实路径合法率。分类器使用局部像素信息，不借助迷宫全局树结构先验。</div>
+<div class="callout">实测结果：10% 独立像素噪声下，5×5 多数判定的真实合法路径率为 99.17%，3×3 为 98.33%，三探针仅 42.50%。4 处通道遮挡时，5×5 与三探针均达到 100%；墙体缺口则四种方法均无法有效识别。</div>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>中心像素</th><th>3×3 多数</th><th>5×5 多数</th><th>三探针</th></tr></thead><tbody>
+<tr><td>10% 像素噪声</td><td>23.33%</td><td>98.33%</td><td>99.17%</td><td>42.50%</td></tr>
+<tr><td>遮挡 1 处</td><td>77.50%</td><td>77.50%</td><td>100%</td><td>100%</td></tr>
+<tr><td>遮挡 2 处</td><td>60.83%</td><td>60.83%</td><td>100%</td><td>100%</td></tr>
+<tr><td>遮挡 4 处</td><td>39.17%</td><td>39.17%</td><td>100%</td><td>100%</td></tr>
+<tr><td>墙缺口 4 处</td><td>47.50%</td><td>47.50%</td><td>47.50%</td><td>47.50%</td></tr>
+</tbody></table></div>
 <p><a href="./data/exp-251-local-edge-classifier-comparison.json">完整数据（CI 生成）</a> · <a href="./reports/exp-251-local-edge-classifier-comparison.md">实验报告</a> · <a href="./scripts/exp251_local_edge_classifier_comparison.py">复现脚本</a></p>
 </div></section>
 <script id="EXP251_NAV">
