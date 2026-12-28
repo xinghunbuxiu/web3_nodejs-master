@@ -2569,8 +2569,8 @@ init();})();
 <div class="metric"><b>1,560</b><span>合成迷宫图像</span></div>
 <div class="metric"><b>3,120</b><span>配对分类器评估</span></div>
 </div>
-<div class="callout">等待 CI 实测。预期墙体缺口误开边下降，但中点通道遮挡可能增加漏通道；两类错误必须一起评价。</div>
-<p><a href="./data/exp-253-transverse-corridor-width.json">完整数据（CI artifact）</a> · <a href="./reports/exp-253-transverse-corridor-width.md">实验报告</a> · <a href="./scripts/exp253_transverse_corridor_width.py">复现脚本</a></p>
+<div class="callout">CI 已完成：墙体缺口 4 处时，宽度门控把合法路径率从 35.83% 提高到 100%；但真实通道遮挡 4 处时，合法路径率从 100% 降到 37.50%。因此宽度不能作为硬性否决条件，必须结合其他证据判断。</div>
+<p><a href="./exp253-demo.html">打开交互式迷宫识别演示（原图 / 缺陷图 / 识别图 / BFS 路线）</a> · <a href="./data/exp-253-transverse-corridor-width.json">完整数据（CI artifact）</a> · <a href="./reports/exp-253-transverse-corridor-width.md">实验报告</a> · <a href="./scripts/exp253_transverse_corridor_width.py">复现脚本</a></p>
 </div></section>
 <script id="EXP253_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp253";b.innerHTML='<span class="num">253</span><span><strong>横向通道宽度证据</strong><small>横截面 / 墙体缺口 / 遮挡</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp253");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 253 · 横向通道宽度";});if(location.hash==="#exp253"&&typeof show==="function")show("exp253");})();
