@@ -2494,4 +2494,21 @@ init();})();
 <script id="EXP249_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp249";b.innerHTML='<span class="num">249</span><span><strong>栅格图像到迷宫拓扑</strong><small>像素识别 / 图构建 / BFS</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp249");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 249 · 栅格图像到拓扑";});if(location.hash==="#exp249"&&typeof show==="function")show("exp249");})();
 </script>
+
+<section class="experiment" id="exp250"><div class="panel">
+<h2>实验 250 · 结构化栅格缺陷与拓扑识别</h2>
+<p>在合成 8×8 迷宫栅格图上分别注入真实通道遮挡与墙体缺口，观察局部 3×3 探针误判如何影响 BFS 导航。</p>
+<div class="grid">
+<div class="metric"><b>2 类</b><span>通道遮挡 / 墙体缺口</span></div>
+<div class="metric"><b>5 档</b><span>每张图结构缺陷数量</span></div>
+<div class="metric"><b>1,200</b><span>总迷宫试验数</span></div>
+<div class="metric"><b>3×3</b><span>局部通道探针</span></div>
+</div>
+<div class="callout">本实验将假通道和漏通道从独立像素噪声中拆开，比较“图上可达”与“真实路径合法”。结果只适用于受控合成图像缺陷。</div>
+<p><a href="./data/exp-250-structured-raster-defects.json">完整数据（CI 生成）</a> · <a href="./reports/exp-250-structured-raster-defects.md">实验报告</a> · <a href="./scripts/exp250_structured_raster_defects.py">复现脚本</a></p>
+</div></section>
+<script id="EXP250_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp250";b.innerHTML='<span class="num">250</span><span><strong>结构化栅格缺陷</strong><small>遮挡 / 墙体缺口 / BFS</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp250");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 250 · 结构化栅格缺陷";});if(location.hash==="#exp250"&&typeof show==="function")show("exp250");})();
+</script>
+
 </body></html>
