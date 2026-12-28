@@ -903,3 +903,22 @@ jobs:
           path: research/ecc-gallery/data/exp-245-polar-harmonic-phase-stability.json
           if-no-files-found: error
           retention-days: 30
+
+
+  exp246-synthetic-geometric-pathfinding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-246 synthetic geometric pathfinding
+        run: python research/ecc-gallery/scripts/exp246_synthetic_geometric_pathfinding.py
+      - name: Upload EXP-246 pathfinding result
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-246-synthetic-geometric-pathfinding-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-246-synthetic-geometric-pathfinding.json
+          if-no-files-found: error
+          retention-days: 30
