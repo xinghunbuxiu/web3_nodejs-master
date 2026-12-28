@@ -1,0 +1,83 @@
+{
+  "experiment": "EXP-252",
+  "title": "Longitudinal continuity gate for raster edge classification",
+  "scope": "Synthetic 8x8 perfect mazes only; no ECC data or cryptographic sequence inference.",
+  "design": {
+    "trials_per_scenario": 120,
+    "methods": [
+      "majority_5x5",
+      "continuity_gate"
+    ],
+    "pixel_noise_levels": [
+      0,
+      0.01,
+      0.03,
+      0.05,
+      0.1
+    ],
+    "structured_defect_counts": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "continuity_rule": "5x5 midpoint majority AND 3x3 majority at both +/-2-pixel longitudinal offsets."
+  },
+  "measured_summary": {
+    "pixel_noise_0_00": {
+      "baseline_legal_rate": 1,
+      "gate_legal_rate": 1,
+      "gate_false_open_mean": 0,
+      "gate_missed_mean": 0
+    },
+    "pixel_noise_0_05": {
+      "baseline_legal_rate": 1,
+      "gate_legal_rate": 1,
+      "gate_false_open_mean": 0,
+      "gate_missed_mean": 0
+    },
+    "pixel_noise_0_10": {
+      "baseline_legal_rate": 1,
+      "gate_legal_rate": 0.9833333333333333,
+      "baseline_false_open_mean": 0.025,
+      "gate_false_open_mean": 0.025,
+      "gate_missed_mean": 0.14166666666666666
+    },
+    "corridor_occlusion_1": {
+      "baseline_legal_rate": 1,
+      "gate_legal_rate": 1
+    },
+    "corridor_occlusion_2": {
+      "baseline_legal_rate": 1,
+      "gate_legal_rate": 1
+    },
+    "corridor_occlusion_4": {
+      "baseline_legal_rate": 1,
+      "gate_legal_rate": 1
+    },
+    "wall_gap_1": {
+      "baseline_legal_rate": 0.7416666666666667,
+      "gate_legal_rate": 0.7416666666666667,
+      "gate_false_open_mean": 1,
+      "gate_missed_mean": 0
+    },
+    "wall_gap_2": {
+      "baseline_legal_rate": 0.5666666666666667,
+      "gate_legal_rate": 0.5666666666666667,
+      "gate_false_open_mean": 2,
+      "gate_missed_mean": 0
+    },
+    "wall_gap_4": {
+      "baseline_legal_rate": 0.48333333333333334,
+      "gate_legal_rate": 0.48333333333333334,
+      "gate_false_open_mean": 4,
+      "gate_missed_mean": 0
+    }
+  },
+  "ci": {
+    "run_id": 52214725962,
+    "job": "exp252-longitudinal-continuity-gate",
+    "conclusion": "success"
+  },
+  "interpretation": "Longitudinal probes do not reject wall gaps; they can introduce missed passages under 10% pixel noise. Next test should use transverse cross-section and side-wall evidence."
+}
