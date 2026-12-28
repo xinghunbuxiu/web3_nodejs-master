@@ -1,0 +1,112 @@
+{
+  "experiment": "EXP-247",
+  "title": "Synthetic maze navigation under edge-observation noise",
+  "scope": "Synthetic 8x8 perfect mazes only; no ECC coordinates or cryptographic sequence data.",
+  "generator": {
+    "grid": "8x8",
+    "nodes": 64,
+    "passages": 63,
+    "mazesPerNoiseLevel": 120,
+    "noiseLevels": [
+      0,
+      0.01,
+      0.03,
+      0.05,
+      0.1
+    ],
+    "seedScheme": "xorshift32(seed=0x247000 + trial*7919)"
+  },
+  "methods": {
+    "bfs": "Breadth-first search over observed open edges",
+    "astar": "A* over observed open edges with Manhattan heuristic; same edge observations",
+    "evaluation": "Route edges are checked against the original maze; reachability and legality are reported separately."
+  },
+  "results": [
+    {
+      "edge_observation_error_rate": 0,
+      "mazes": 120,
+      "bfs_reachable": 120,
+      "bfs_reach_rate": 1,
+      "bfs_true_passage_valid": 120,
+      "bfs_valid_rate": 1,
+      "bfs_valid_and_true_optimal": 120,
+      "bfs_valid_optimal_rate": 1,
+      "bfs_mean_length_when_reached": 15.475,
+      "bfs_mean_excess_vs_true_shortest_when_reached": 0,
+      "bfs_mean_expanded_nodes": 31.558333333333334,
+      "astar_reachable": 120,
+      "astar_true_passage_valid": 120,
+      "astar_mean_length_when_reached": 15.475,
+      "astar_mean_expanded_nodes": 26.833333333333332
+    },
+    {
+      "edge_observation_error_rate": 0.01,
+      "mazes": 120,
+      "bfs_reachable": 107,
+      "bfs_reach_rate": 0.8916666666666667,
+      "bfs_true_passage_valid": 97,
+      "bfs_valid_rate": 0.8083333333333333,
+      "bfs_valid_and_true_optimal": 97,
+      "bfs_valid_optimal_rate": 0.8083333333333333,
+      "bfs_mean_length_when_reached": 13.94392523364486,
+      "bfs_mean_excess_vs_true_shortest_when_reached": -0.3364485981308411,
+      "bfs_mean_expanded_nodes": 30.116666666666667,
+      "astar_reachable": 107,
+      "astar_true_passage_valid": 97,
+      "astar_mean_length_when_reached": 13.94392523364486,
+      "astar_mean_expanded_nodes": 25.833333333333332
+    },
+    {
+      "edge_observation_error_rate": 0.03,
+      "mazes": 120,
+      "bfs_reachable": 87,
+      "bfs_reach_rate": 0.725,
+      "bfs_true_passage_valid": 67,
+      "bfs_valid_rate": 0.5583333333333333,
+      "bfs_valid_and_true_optimal": 67,
+      "bfs_valid_optimal_rate": 0.5583333333333333,
+      "bfs_mean_length_when_reached": 12.32183908045977,
+      "bfs_mean_excess_vs_true_shortest_when_reached": -1.264367816091954,
+      "bfs_mean_expanded_nodes": 27.125,
+      "astar_reachable": 87,
+      "astar_true_passage_valid": 69,
+      "astar_mean_length_when_reached": 12.32183908045977,
+      "astar_mean_expanded_nodes": 23.108333333333334
+    },
+    {
+      "edge_observation_error_rate": 0.05,
+      "mazes": 120,
+      "bfs_reachable": 77,
+      "bfs_reach_rate": 0.6416666666666667,
+      "bfs_true_passage_valid": 48,
+      "bfs_valid_rate": 0.4,
+      "bfs_valid_and_true_optimal": 48,
+      "bfs_valid_optimal_rate": 0.4,
+      "bfs_mean_length_when_reached": 11.2987012987013,
+      "bfs_mean_excess_vs_true_shortest_when_reached": -1.7402597402597402,
+      "bfs_mean_expanded_nodes": 26.5,
+      "astar_reachable": 77,
+      "astar_true_passage_valid": 50,
+      "astar_mean_length_when_reached": 11.2987012987013,
+      "astar_mean_expanded_nodes": 21.866666666666667
+    },
+    {
+      "edge_observation_error_rate": 0.1,
+      "mazes": 120,
+      "bfs_reachable": 63,
+      "bfs_reach_rate": 0.525,
+      "bfs_true_passage_valid": 24,
+      "bfs_valid_rate": 0.2,
+      "bfs_valid_and_true_optimal": 24,
+      "bfs_valid_optimal_rate": 0.2,
+      "bfs_mean_length_when_reached": 9.428571428571429,
+      "bfs_mean_excess_vs_true_shortest_when_reached": -3.238095238095238,
+      "bfs_mean_expanded_nodes": 24.866666666666667,
+      "astar_reachable": 63,
+      "astar_true_passage_valid": 26,
+      "astar_mean_length_when_reached": 9.428571428571429,
+      "astar_mean_expanded_nodes": 20.716666666666665
+    }
+  ],
+  "conclusion": "With exact passage observations, BFS and A* navigate the maze. Edge-observation errors can create false corridors or erase true passages; a route found in the observed graph is not necessarily legal in the true maze. Geometry alone is not a substitute for reliable wall/topology evidence."
+}
