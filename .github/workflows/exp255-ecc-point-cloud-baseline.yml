@@ -1,0 +1,24 @@
+name: EXP255 ECC point-cloud spatial baseline
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/ecc-gallery/scripts/exp255_ecc_point_cloud_baseline.py'
+      - 'research/ecc-gallery/data/exp-237-coordinate-archive.json'
+      - '.github/workflows/exp255-ecc-point-cloud-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/ecc-gallery/scripts/exp255_ecc_point_cloud_baseline.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp-255-ecc-point-cloud-baseline
+          path: research/ecc-gallery/data/exp-255-ecc-point-cloud-baseline.json
+          if-no-files-found: error
