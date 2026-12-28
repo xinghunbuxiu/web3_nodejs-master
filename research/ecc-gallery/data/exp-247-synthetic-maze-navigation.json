@@ -18,7 +18,7 @@
   },
   "methods": {
     "bfs": "Breadth-first search over observed open edges",
-    "astar": "A* over observed open edges with Manhattan heuristic; same edge observations",
+    "astar": "A* with Manhattan heuristic, best-g relaxation and closed-set handling, over the same observed edges",
     "evaluation": "Route edges are checked against the original maze; reachability and legality are reported separately."
   },
   "results": [
@@ -37,7 +37,7 @@
       "astar_reachable": 120,
       "astar_true_passage_valid": 120,
       "astar_mean_length_when_reached": 15.475,
-      "astar_mean_expanded_nodes": 26.833333333333332
+      "astar_mean_expanded_nodes": 25.333333333333332
     },
     {
       "edge_observation_error_rate": 0.01,
@@ -54,7 +54,7 @@
       "astar_reachable": 107,
       "astar_true_passage_valid": 97,
       "astar_mean_length_when_reached": 13.94392523364486,
-      "astar_mean_expanded_nodes": 25.833333333333332
+      "astar_mean_expanded_nodes": 24.35
     },
     {
       "edge_observation_error_rate": 0.03,
@@ -71,7 +71,7 @@
       "astar_reachable": 87,
       "astar_true_passage_valid": 69,
       "astar_mean_length_when_reached": 12.32183908045977,
-      "astar_mean_expanded_nodes": 23.108333333333334
+      "astar_mean_expanded_nodes": 21.683333333333334
     },
     {
       "edge_observation_error_rate": 0.05,
@@ -88,7 +88,7 @@
       "astar_reachable": 77,
       "astar_true_passage_valid": 50,
       "astar_mean_length_when_reached": 11.2987012987013,
-      "astar_mean_expanded_nodes": 21.866666666666667
+      "astar_mean_expanded_nodes": 20.325
     },
     {
       "edge_observation_error_rate": 0.1,
@@ -105,7 +105,7 @@
       "astar_reachable": 63,
       "astar_true_passage_valid": 26,
       "astar_mean_length_when_reached": 9.428571428571429,
-      "astar_mean_expanded_nodes": 20.716666666666665
+      "astar_mean_expanded_nodes": 19.425
     }
   ],
   "conclusion": "With exact passage observations, BFS and A* navigate the maze. Edge-observation errors can create false corridors or erase true passages; a route found in the observed graph is not necessarily legal in the true maze. Geometry alone is not a substitute for reliable wall/topology evidence."
