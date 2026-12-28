@@ -2559,4 +2559,21 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp252";b.innerHTML='<span class="num">252</span><span><strong>纵向连续性门控</strong><small>墙体缺口 / 双侧局部证据</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp252");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 252 · 纵向连续性门控";});if(location.hash==="#exp252"&&typeof show==="function")show("exp252");})();
 </script>
 
+
+<section class="experiment" id="exp253"><div class="panel">
+<h2>实验 253 · 横向通道宽度证据</h2>
+<p>比较 5×5 中点多数与横截面宽度门控：真实通道宽 5 像素，结构化墙体缺口宽 3 像素；同时测量通道遮挡带来的漏检代价。</p>
+<div class="grid">
+<div class="metric"><b>2 种</b><span>基线 / 横向宽度门控</span></div>
+<div class="metric"><b>13 组</b><span>噪声与结构缺陷场景</span></div>
+<div class="metric"><b>1,560</b><span>合成迷宫图像</span></div>
+<div class="metric"><b>3,120</b><span>配对分类器评估</span></div>
+</div>
+<div class="callout">等待 CI 实测。预期墙体缺口误开边下降，但中点通道遮挡可能增加漏通道；两类错误必须一起评价。</div>
+<p><a href="./data/exp-253-transverse-corridor-width.json">完整数据（CI artifact）</a> · <a href="./reports/exp-253-transverse-corridor-width.md">实验报告</a> · <a href="./scripts/exp253_transverse_corridor_width.py">复现脚本</a></p>
+</div></section>
+<script id="EXP253_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp253";b.innerHTML='<span class="num">253</span><span><strong>横向通道宽度证据</strong><small>横截面 / 墙体缺口 / 遮挡</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp253");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 253 · 横向通道宽度";});if(location.hash==="#exp253"&&typeof show==="function")show("exp253");})();
+</script>
+
 </body></html>
