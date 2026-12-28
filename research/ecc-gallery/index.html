@@ -2478,4 +2478,20 @@ init();})();
 <script id="EXP248_NAV">
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp248";b.innerHTML='<span class="num">248</span><span><strong>迷宫观测误差拆分</strong><small>假通道 FP / 漏通道 FN</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp248");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 248 · 假通道与漏通道";});if(location.hash==="#exp248"&&typeof show==="function")show("exp248");})();
 </script>
+
+<section class="experiment" id="exp249"><div class="panel">
+<h2>实验 249 · 栅格图像识别到迷宫拓扑</h2>
+<p>把 8×8 合成迷宫渲染成灰度栅格图，对像素施加独立噪声，再通过相邻格点中点的 3×3 局部探针识别通道，构建图并运行 BFS。</p>
+<div class="grid">
+<div class="metric"><b>64</b><span>格点节点</span></div>
+<div class="metric"><b>6 档</b><span>像素翻转噪声</span></div>
+<div class="metric"><b>720</b><span>总迷宫样本</span></div>
+<div class="metric"><b>3×3</b><span>局部通道探针</span></div>
+</div>
+<div class="callout">首次把图像像素层、边识别层、拓扑图层和导航层串成同一实验。可达率与真实路径合法率分开统计，避免把“找到路”误当成“识别正确”。当前只模拟独立像素噪声，不代表真实照片鲁棒性。</div>
+<p><a href="./data/exp-249-raster-maze-topology.json">完整数据（CI 生成）</a> · <a href="./reports/exp-249-raster-maze-topology.md">实验报告</a> · <a href="./scripts/exp249_raster_maze_topology.py">复现脚本</a></p>
+</div></section>
+<script id="EXP249_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp249";b.innerHTML='<span class="num">249</span><span><strong>栅格图像到迷宫拓扑</strong><small>像素识别 / 图构建 / BFS</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp249");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 249 · 栅格图像到拓扑";});if(location.hash==="#exp249"&&typeof show==="function")show("exp249");})();
+</script>
 </body></html>
