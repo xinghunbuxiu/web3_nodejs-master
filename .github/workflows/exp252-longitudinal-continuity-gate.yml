@@ -1,0 +1,23 @@
+name: EXP-252 Longitudinal raster continuity gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - "research/ecc-gallery/scripts/exp252_longitudinal_continuity_gate.py"
+      - ".github/workflows/exp252-longitudinal-continuity-gate.yml"
+jobs:
+  exp252-longitudinal-continuity-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-252 paired continuity-gate comparison
+        run: python research/ecc-gallery/scripts/exp252_longitudinal_continuity_gate.py
+      - name: Upload EXP-252 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-252-longitudinal-continuity-gate
+          path: research/ecc-gallery/data/exp-252-longitudinal-continuity-gate.json
