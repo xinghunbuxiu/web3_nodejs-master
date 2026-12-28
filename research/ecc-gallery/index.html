@@ -2424,6 +2424,29 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp245";b.innerHTML='<span class="num">245</span><span><strong>谐波相位稳定性</strong><small>PCA 伪稳定排除 / 32 周期</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp245");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 245 · 谐波相位稳定性";});if(location.hash==="#exp245"&&typeof show==="function")show("exp245");})();
 </script>
 
+<section class="experiment" id="exp247"><div class="panel">
+<h2>实验 247 · 合成迷宫导航与通道观测误差</h2>
+<p>在 8×8 人工迷宫中比较 BFS 与 A*，并人为翻转墙/通道观测，测量“找到路”与“路径真实合法”之间的差异。仅使用合成迷宫，不涉及 ECC 轨道。</p>
+<div class="grid">
+<div class="metric"><b>64</b><span>每个迷宫格点数</span></div>
+<div class="metric"><b>63</b><span>每个完美迷宫通道数</span></div>
+<div class="metric"><b>120 × 5</b><span>迷宫数 × 观测误差档位</span></div>
+<div class="metric"><b>100%</b><span>零观测误差下 BFS 合法路径率</span></div>
+</div>
+<div class="callout">关键观察：通道观测出错时，图上可达不等于真实可走。寻路算法解决给定拓扑上的导航，不能代替墙体/通道识别。</div>
+<div class="table-wrap"><table><thead><tr><th>边观测错误率</th><th>BFS 可达</th><th>真实合法路径</th><th>A* 平均扩展节点</th></tr></thead><tbody>
+<tr><td>0%</td><td>120/120</td><td>120/120</td><td>25.33</td></tr>
+<tr><td>1%</td><td>107/120</td><td>97/120</td><td>24.35</td></tr>
+<tr><td>3%</td><td>87/120</td><td>67/120</td><td>21.68</td></tr>
+<tr><td>5%</td><td>77/120</td><td>48/120</td><td>20.33</td></tr>
+<tr><td>10%</td><td>63/120</td><td>24/120</td><td>19.43</td></tr>
+</tbody></table></div>
+<p><a href="./data/exp-247-synthetic-maze-navigation.json">完整数据</a> · <a href="./reports/exp-247-synthetic-maze-navigation.md">实验报告</a> · <a href="./scripts/exp247_synthetic_maze_navigation.py">复现脚本</a></p>
+</div></section>
+<script id="EXP247_NAV">
+(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp247";b.innerHTML='<span class="num">247</span><span><strong>合成迷宫导航</strong><small>墙体误差 / BFS 与 A*</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp247");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 247 · 合成迷宫导航";});if(location.hash==="#exp247"&&typeof show==="function")show("exp247");})();
+</script>
+
 <section class="experiment" id="exp246"><div class="panel">
 <h2>实验 246 · 64 节点合成几何路径搜索</h2>
 <p>使用人工生成的 64 点螺旋与随机点云，检验最近邻路径在不同通道间距下的恢复能力；不使用 ECC 轨道数据。</p>
