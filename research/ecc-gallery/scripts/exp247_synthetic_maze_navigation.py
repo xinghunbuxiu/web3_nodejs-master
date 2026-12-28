@@ -3,8 +3,7 @@
 import json
 from pathlib import Path
 
-N = 8
-TRIALS = 120
+N, TRIALS = 8, 120
 NOISE_LEVELS = [0.0, 0.01, 0.03, 0.05, 0.10]
 
 def make_rng(seed):
@@ -41,27 +40,32 @@ def make_maze(rand):
     return passages
 
 def search(start, goal, passages, astar=False):
-    frontier = [start]
-    previous = {start: None}
-    distance = {start: 0}
+    frontier, previous, distance, closed = [start], {start: None}, {start: 0}, set()
     expanded = 0
     while frontier:
         if astar:
             def priority(v):
                 h = abs(v % N - goal % N) + abs(v // N - goal // N)
-                return distance[v] + h
+                return (distance[v] + h, h, v)
             current = min(frontier, key=priority)
             frontier.remove(current)
         else:
             current = frontier.pop(0)
+        if current in closed:
+            continue
+        closed.add(current)
         expanded += 1
         if current == goal:
             break
         for nxt in neighbors(current):
-            if edge(current, nxt) in passages and nxt not in previous:
+            if edge(current, nxt) not in passages or nxt in closed:
+                continue
+            candidate = distance[current] + 1
+            if nxt not in distance or candidate < distance[nxt]:
+                distance[nxt] = candidate
                 previous[nxt] = current
-                distance[nxt] = distance[current] + 1
-                frontier.append(nxt)
+                if nxt not in frontier:
+                    frontier.append(nxt)
     if goal not in previous:
         return None, expanded
     path, current = [], goal
@@ -74,8 +78,8 @@ def main():
     all_edges = [(a, b) for a in range(64) for b in neighbors(a) if b > a]
     rows = []
     for noise in NOISE_LEVELS:
-        reached = valid = optimal = total_len = total_excess = 0
-        expanded_b = astar_reached = astar_valid = astar_len = expanded_a = 0
+        reached = valid = optimal = total_len = total_excess = expanded_b = 0
+        astar_reached = astar_valid = astar_len = expanded_a = 0
         for trial in range(TRIALS):
             rand = make_rng(0x247000 + trial * 7919)
             truth = make_maze(rand)
@@ -127,16 +131,15 @@ def main():
         "generator": {"grid": "8x8", "nodes": 64, "passages": 63, "mazesPerNoiseLevel": TRIALS,
                       "noiseLevels": NOISE_LEVELS, "seedScheme": "xorshift32(seed=0x247000 + trial*7919)"},
         "methods": {"bfs": "Breadth-first search over observed open edges",
-                    "astar": "A* over observed open edges with Manhattan heuristic; same edge observations",
+                    "astar": "A* with Manhattan heuristic, best-g relaxation and closed-set handling, over the same observed edges",
                     "evaluation": "Route edges are checked against the original maze; reachability and legality are reported separately."},
         "results": rows,
         "conclusion": "With exact passage observations, BFS and A* navigate the maze. Edge-observation errors can create false corridors or erase true passages; a route found in the observed graph is not necessarily legal in the true maze. Geometry alone is not a substitute for reliable wall/topology evidence."
     }
-    root = Path(__file__).resolve().parents[1]
-    out = root / "data" / "exp-247-synthetic-maze-navigation.json"
+    out = Path(__file__).resolve().parents[1] / "data" / "exp-247-synthetic-maze-navigation.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
-    print(json.dumps({"output": str(out), "noise_levels": rows}, ensure_ascii=False, indent=2))
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"output": str(out), "results": rows}, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
     main()
