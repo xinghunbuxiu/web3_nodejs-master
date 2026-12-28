@@ -1,0 +1,23 @@
+name: EXP-254 Confidence fusion for raster maze inference
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/ecc-math-validation]
+    paths:
+      - "research/ecc-gallery/scripts/exp254_confidence_fusion.py"
+      - ".github/workflows/exp254-confidence-fusion.yml"
+jobs:
+  exp254-confidence-fusion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run paired confidence-fusion experiment
+        run: python research/ecc-gallery/scripts/exp254_confidence_fusion.py
+      - name: Upload EXP-254 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-254-confidence-fusion
+          path: research/ecc-gallery/data/exp-254-confidence-fusion.json
