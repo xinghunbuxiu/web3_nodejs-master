@@ -978,3 +978,21 @@ jobs:
           path: research/ecc-gallery/data/exp-249-raster-maze-topology.json
           if-no-files-found: error
           retention-days: 30
+
+  exp250-structured-raster-defects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce EXP-250 structured raster defect sweep
+        run: python research/ecc-gallery/scripts/exp250_structured_raster_defects.py
+      - name: Upload EXP-250 structured defect results
+        uses: actions/upload-artifact@v4
+        with:
+          name: exp-250-structured-raster-defects-${{ github.run_id }}
+          path: research/ecc-gallery/data/exp-250-structured-raster-defects.json
+          if-no-files-found: error
+          retention-days: 30
