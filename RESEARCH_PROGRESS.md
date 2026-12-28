@@ -1,6 +1,6 @@
 # ECC 研究进展（自动汇总）
 
-> 生成时间：2026-12-28 11:49 UTC  
+> 生成时间：2026-12-28 11:52 UTC  
 > 分支：research/ecc-math-validation  
 > 来源：GitHub Actions runs 与 artifacts；统计仅基于成功解析的逐样本原始 JSON。
 
@@ -8,8 +8,8 @@
 
 - 匹配的 Actions 运行：**43**
 - 成功运行：**36**
-- JSON 文件：**106**
-- 原始记录：**35369**
+- JSON 文件：**133**
+- 原始记录：**37769**
 - 有效记录：**7552**
 - 跳过记录：**1195**
 
@@ -79,13 +79,13 @@
 | ECC affine segment distortion audit | [52287317354](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287317354) | success | 2026-12-28T11:40:33Z |
 | ECC full-window boundary consensus audit | [52287317312](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287317312) | success | 2026-12-28T11:40:52Z |
 | ECC missing boundary observations audit | [52287317282](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287317282) | success | 2026-12-28T11:40:38Z |
-| ECC math validation and experiments | [52287317254](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287317254) | in_progress | 2026-12-28T11:42:10Z |
+| ECC math validation and experiments | [52287317254](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287317254) | in_progress | 2026-12-28T11:51:24Z |
 | ECC missing boundary observations audit | [52287311362](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287311362) | success | 2026-12-28T11:40:28Z |
 | ECC boundary discovery with spurious observations | [52287311488](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287311488) | success | 2026-12-28T11:40:24Z |
 | ECC affine segment distortion audit | [52287311425](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287311425) | success | 2026-12-28T11:40:25Z |
 | ECC full-window boundary consensus audit | [52287311483](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287311483) | success | 2026-12-28T11:40:20Z |
 | ECC full-window consensus independent holdout | [52287311367](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287311367) | success | 2026-12-28T11:40:32Z |
-| ECC math validation and experiments | [52287311351](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287311351) | in_progress | 2026-12-28T11:49:05Z |
+| ECC math validation and experiments | [52287311351](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52287311351) | failure | 2026-12-28T11:49:54Z |
 | ECC affine segment distortion audit | [52279745289](https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52279745289) | success | 2026-12-28T10:57:29Z |
 
 ## 5. 已确认的研究边界
@@ -110,6 +110,14 @@
 - Artifact contained no JSON run=52287457070 name=ecc-source-seven-piece-visualization-52287457070
 - JSON parse run=52287447023 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=52287447023 name=ecc-source-seven-piece-visualization-52287447023
+- JSON parse run=52287447023 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=52287447023 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=52287447023 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=52287447023 name=ecc-trajectory-scale-audit-52287447023
+- JSON parse run=52287440538 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=52287440538 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=52287440538 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=52287440538 name=ecc-trajectory-scale-audit-52287440538
 - JSON parse run=52287440538 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=52287440538 name=ecc-source-seven-piece-visualization-52287440538
 - JSON parse run=52287336221 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
@@ -120,19 +128,11 @@
 - Artifact contained no JSON run=52287336221 name=ecc-source-seven-piece-visualization-52287336221
 - JSON parse run=52287326110 summary.json: Extra data: line 113 column 2 (char 2069)
 - Artifact contained no JSON run=52287326110 name=ecc-source-seven-piece-visualization-52287326110
+- JSON parse run=52287326110 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
+- JSON parse run=52287326110 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
+- JSON parse run=52287326110 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
+- Artifact contained no JSON run=52287326110 name=ecc-trajectory-scale-audit-52287326110
 - JSON parse run=52287317254 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
 - JSON parse run=52287317254 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
 - JSON parse run=52287317254 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
 - Artifact contained no JSON run=52287317254 name=ecc-trajectory-scale-audit-52287317254
-- JSON parse run=52287317254 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=52287317254 name=ecc-source-seven-piece-visualization-52287317254
-- JSON parse run=52287311351 seed-20270151.json: Extra data: line 170014 column 2 (char 4176289)
-- JSON parse run=52287311351 seed-20270152.json: Extra data: line 170014 column 2 (char 4173217)
-- JSON parse run=52287311351 seed-20270153.json: Extra data: line 170014 column 2 (char 4176049)
-- Artifact contained no JSON run=52287311351 name=ecc-seven-piece-quantization-robustness-52287311351
-- JSON parse run=52287311351 seed-20261221.json: Extra data: line 3350 column 2 (char 124399)
-- JSON parse run=52287311351 seed-20261222.json: Extra data: line 3350 column 2 (char 124386)
-- JSON parse run=52287311351 seed-20261220.json: Extra data: line 3350 column 2 (char 124405)
-- Artifact contained no JSON run=52287311351 name=ecc-trajectory-scale-audit-52287311351
-- JSON parse run=52287311351 summary.json: Extra data: line 113 column 2 (char 2069)
-- Artifact contained no JSON run=52287311351 name=ecc-source-seven-piece-visualization-52287311351
