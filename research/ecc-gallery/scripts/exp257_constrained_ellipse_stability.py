@@ -33,7 +33,9 @@ def fit_ellipse(P):
         eigvals,eigvecs=np.linalg.eig(np.linalg.solve(C1,M))
         candidates=[]
         for j in range(eigvecs.shape[1]):
-            v=np.real_if_close(eigvecs[:,j]).astype(float)
+            raw=eigvecs[:,j]
+            if np.max(np.abs(np.imag(raw)))>1e-8: continue
+            v=np.real(raw).astype(float)
             if np.all(np.isfinite(v)) and 4*v[0]*v[2]-v[1]*v[1]>1e-10: candidates.append(v)
         if not candidates: return {"success":False,"reason":"no_ellipse_constraint_solution"}
         best=None
