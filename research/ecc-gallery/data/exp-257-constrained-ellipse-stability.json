@@ -1,0 +1,2608 @@
+{
+  "experiment": "EXP257",
+  "title": "Constrained ellipse fit and cross-window parameter stability",
+  "curve": "secp256k1: y^2=x^3+7 mod p",
+  "policy": "public unordered affine X/Y point sets only; no step/order/delay/sequence fields are read",
+  "method": "Halir-Flusser partitioned direct least-squares ellipse fit; positive-definite quadratic form and real center required",
+  "parameters": {
+    "cycles": 32,
+    "points_per_cycle": 64,
+    "random_trials": 2000,
+    "random_seed": 257,
+    "representations": [
+      "raw",
+      "centered_uniform",
+      "pca_rotated_uniform"
+    ]
+  },
+  "ecc_per_cycle_summary": {
+    "raw": {
+      "fit_success_rate": 1.0,
+      "fit_failures": 0,
+      "residual": {
+        "count": 32,
+        "mean": 1.0894441948799511,
+        "median": 0.77407455505726,
+        "p05": 0.41036045277103217,
+        "p95": 2.0558625701397166
+      },
+      "eccentricity": {
+        "count": 32,
+        "mean": 0.3760527324954368,
+        "median": 0.36932575122119,
+        "p05": 0.19897771444819073,
+        "p95": 0.5969334345460793
+      },
+      "major_minor_ratio": {
+        "count": 32,
+        "mean": 1.094456935296996,
+        "median": 1.0760787692868037,
+        "p05": 1.020403982872455,
+        "p95": 1.246430896632513
+      },
+      "center_offset_rms": {
+        "count": 32,
+        "mean": 0.08681505400516061,
+        "median": 0.0822289443376273,
+        "p05": 0.020128983360680128,
+        "p95": 0.15248845983967615
+      },
+      "orientation": {
+        "axial_resultant_length": 0.1650284913050668,
+        "mean_orientation_rad_mod_pi": 1.2366437687908103
+      }
+    },
+    "centered_uniform": {
+      "fit_success_rate": 1.0,
+      "fit_failures": 0,
+      "residual": {
+        "count": 32,
+        "mean": 1.0894441948799296,
+        "median": 0.7740745550572451,
+        "p05": 0.4103604527710318,
+        "p95": 2.0558625701398077
+      },
+      "eccentricity": {
+        "count": 32,
+        "mean": 0.37605273249543947,
+        "median": 0.3693257512212304,
+        "p05": 0.19897771444815754,
+        "p95": 0.596933434546091
+      },
+      "major_minor_ratio": {
+        "count": 32,
+        "mean": 1.0944569352969982,
+        "median": 1.0760787692868223,
+        "p05": 1.0204039828724478,
+        "p95": 1.2464308966325266
+      },
+      "center_offset_rms": {
+        "count": 32,
+        "mean": 0.08681505400515994,
+        "median": 0.08222894433762691,
+        "p05": 0.020128983360675007,
+        "p95": 0.15248845983967865
+      },
+      "orientation": {
+        "axial_resultant_length": 0.16502849130510186,
+        "mean_orientation_rad_mod_pi": 1.236643768790968
+      }
+    },
+    "pca_rotated_uniform": {
+      "fit_success_rate": 1.0,
+      "fit_failures": 0,
+      "residual": {
+        "count": 32,
+        "mean": 1.0894441948799312,
+        "median": 0.7740745550572465,
+        "p05": 0.41036045277103217,
+        "p95": 2.0558625701398054
+      },
+      "eccentricity": {
+        "count": 32,
+        "mean": 0.3760527324954395,
+        "median": 0.3693257512212304,
+        "p05": 0.19897771444815948,
+        "p95": 0.5969334345460915
+      },
+      "major_minor_ratio": {
+        "count": 32,
+        "mean": 1.0944569352969982,
+        "median": 1.0760787692868223,
+        "p05": 1.0204039828724483,
+        "p95": 1.246430896632527
+      },
+      "center_offset_rms": {
+        "count": 32,
+        "mean": 0.08681505400515996,
+        "median": 0.08222894433762698,
+        "p05": 0.02012898336067497,
+        "p95": 0.15248845983967854
+      },
+      "orientation": {
+        "axial_resultant_length": 0.44863074999430275,
+        "mean_orientation_rad_mod_pi": 0.03928807610022762
+      }
+    }
+  },
+  "random_reference": {
+    "raw": {
+      "fit_success_rate": 1.0,
+      "fit_failures": 0,
+      "residual": {
+        "count": 2000,
+        "mean": 0.8816774495774782,
+        "median": 0.6864811748522959,
+        "p05": 0.4340419155418812,
+        "p95": 1.8361921557039764
+      },
+      "eccentricity": {
+        "count": 2000,
+        "mean": 0.3982258570372866,
+        "median": 0.4003922451634472,
+        "p05": 0.21331515476167995,
+        "p95": 0.5690427347246935
+      },
+      "major_minor_ratio": {
+        "count": 2000,
+        "mean": 1.10286498862855,
+        "median": 1.091293405685501,
+        "p05": 1.0235588011378232,
+        "p95": 1.2160894211799371
+      },
+      "center_offset_rms": {
+        "count": 2000,
+        "mean": 0.09308799016793472,
+        "median": 0.08734325514369362,
+        "p05": 0.024266513617873485,
+        "p95": 0.18100819177944624
+      },
+      "orientation": {
+        "axial_resultant_length": 0.0204602976571518,
+        "mean_orientation_rad_mod_pi": 0.8677157836304159
+      }
+    },
+    "centered_uniform": {
+      "fit_success_rate": 1.0,
+      "fit_failures": 0,
+      "residual": {
+        "count": 2000,
+        "mean": 0.8816774495774615,
+        "median": 0.6864811748522937,
+        "p05": 0.43404191554188043,
+        "p95": 1.836192155703934
+      },
+      "eccentricity": {
+        "count": 2000,
+        "mean": 0.3982258570372863,
+        "median": 0.4003922451634422,
+        "p05": 0.21331515476168672,
+        "p95": 0.569042734724692
+      },
+      "major_minor_ratio": {
+        "count": 2000,
+        "mean": 1.10286498862855,
+        "median": 1.0912934056854984,
+        "p05": 1.0235588011378247,
+        "p95": 1.2160894211799358
+      },
+      "center_offset_rms": {
+        "count": 2000,
+        "mean": 0.09308799016793472,
+        "median": 0.0873432551436926,
+        "p05": 0.024266513617875265,
+        "p95": 0.18100819177944702
+      },
+      "orientation": {
+        "axial_resultant_length": 0.020460297657153573,
+        "mean_orientation_rad_mod_pi": 0.8677157836303636
+      }
+    },
+    "pca_rotated_uniform": {
+      "fit_success_rate": 1.0,
+      "fit_failures": 0,
+      "residual": {
+        "count": 2000,
+        "mean": 0.8816774495774616,
+        "median": 0.6864811748522937,
+        "p05": 0.4340419155418803,
+        "p95": 1.836192155703939
+      },
+      "eccentricity": {
+        "count": 2000,
+        "mean": 0.3982258570372863,
+        "median": 0.40039224516344063,
+        "p05": 0.2133151547616893,
+        "p95": 0.5690427347246922
+      },
+      "major_minor_ratio": {
+        "count": 2000,
+        "mean": 1.10286498862855,
+        "median": 1.0912934056854975,
+        "p05": 1.0235588011378254,
+        "p95": 1.2160894211799358
+      },
+      "center_offset_rms": {
+        "count": 2000,
+        "mean": 0.09308799016793472,
+        "median": 0.08734325514369272,
+        "p05": 0.02426651361787522,
+        "p95": 0.18100819177944708
+      },
+      "orientation": {
+        "axial_resultant_length": 0.6560134227079099,
+        "mean_orientation_rad_mod_pi": 0.006169804017383099
+      }
+    }
+  },
+  "per_cycle": [
+    {
+      "cycle_sample": 1,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.432267947665238,
+          "normalized_sampson_median": 0.2240061275080749,
+          "major_minor_ratio": 1.117938420234914,
+          "eccentricity": 0.4470606401110956,
+          "major_axis": 0.46593897470086204,
+          "minor_axis": 0.41678411464108517,
+          "orientation_rad_mod_pi": 0.7740086905160002,
+          "center_offset_rms": 0.109098465191275,
+          "center": [
+            0.5193128911070407,
+            0.5118069233194519
+          ],
+          "coefficients": [
+            0.6967839078005259,
+            -0.15507523463661965,
+            0.700316969259367,
+            -0.6443291525510951,
+            -0.636321578331834,
+            0.1953241382813414
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.43226794766523896,
+          "normalized_sampson_median": 0.22400612750807467,
+          "major_minor_ratio": 1.1179384202349125,
+          "eccentricity": 0.4470606401110935,
+          "major_axis": 1.0578750972066435,
+          "minor_axis": 0.9462731381790708,
+          "orientation_rad_mod_pi": 0.7740086905159385,
+          "center_offset_rms": 0.1090984651912756,
+          "center": [
+            0.06045755307073725,
+            0.09081497334575905
+          ],
+          "coefficients": [
+            0.6967839078005167,
+            -0.15507523463661788,
+            0.7003169692593769,
+            -0.07016854686925907,
+            -0.11782306456574579,
+            -0.68748159948182
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4322679476652391,
+          "normalized_sampson_median": 0.22400612750807458,
+          "major_minor_ratio": 1.1179384202349127,
+          "eccentricity": 0.44706064011109364,
+          "major_axis": 1.057875097206644,
+          "minor_axis": 0.946273138179071,
+          "orientation_rad_mod_pi": 0.23400412252640912,
+          "center_offset_rms": 0.10909846519127553,
+          "center": [
+            -0.09854642832461999,
+            -0.046808936876973274
+          ],
+          "coefficients": [
+            0.6323676487159602,
+            -0.07031154150378112,
+            0.7714709612090465,
+            0.12134393783001851,
+            0.0652945197661084,
+            -0.6907970847435123
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 2,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6762568477463343,
+          "normalized_sampson_median": 0.23613057002490317,
+          "major_minor_ratio": 1.1152563281579033,
+          "eccentricity": 0.4427302485195857,
+          "major_axis": 0.41538508993066214,
+          "minor_axis": 0.37245705712942606,
+          "orientation_rad_mod_pi": 2.36551922331366,
+          "center_offset_rms": 0.11059251893687994,
+          "center": [
+            0.49352359440267246,
+            0.46301668190488354
+          ],
+          "coefficients": [
+            0.6974891980109705,
+            0.1518508061191802,
+            0.700321462857571,
+            -0.7587642085127076,
+            -0.7234629956470545,
+            0.24723208602397626
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6762568477463348,
+          "normalized_sampson_median": 0.23613057002490365,
+          "major_minor_ratio": 1.1152563281579095,
+          "eccentricity": 0.44273024851959586,
+          "major_axis": 1.0603566006823824,
+          "minor_axis": 0.9507738928805667,
+          "orientation_rad_mod_pi": 2.3655192233137057,
+          "center_offset_rms": 0.11059251893687735,
+          "center": [
+            0.030072818721304524,
+            -0.1064252358181982
+          ],
+          "coefficients": [
+            0.6974891980109628,
+            0.15185080611918728,
+            0.7003214628575772,
+            -0.025790174573285522,
+            0.14449717190122008,
+            -0.6923595823247324
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6762568477463344,
+          "normalized_sampson_median": 0.23613057002490362,
+          "major_minor_ratio": 1.1152563281579095,
+          "eccentricity": 0.44273024851959614,
+          "major_axis": 1.0603566006823824,
+          "minor_axis": 0.9507738928805666,
+          "orientation_rad_mod_pi": 2.7920489865820546,
+          "center_offset_rms": 0.11059251893687738,
+          "center": [
+            -0.07140810915526197,
+            0.08444872522231309
+          ],
+          "coefficients": [
+            0.6429543247213632,
+            0.09806762653647995,
+            0.7596002086279317,
+            0.08354261915651809,
+            -0.12129171481414937,
+            -0.6947093036863767
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 3,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8844704986254002,
+          "normalized_sampson_median": 0.3219594521958896,
+          "major_minor_ratio": 1.068408032199757,
+          "eccentricity": 0.3520744523127016,
+          "major_axis": 0.42913319258052757,
+          "minor_axis": 0.4016566514358569,
+          "orientation_rad_mod_pi": 2.1261529413594684,
+          "center_offset_rms": 0.12079543320499143,
+          "center": [
+            0.5418534089137507,
+            0.5303216768339537
+          ],
+          "coefficients": [
+            0.7250043763139652,
+            0.0833977385503429,
+            0.6836764377468971,
+            -0.8299198141183971,
+            -0.7703262186847983,
+            0.3079700081372209
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8844704986254163,
+          "normalized_sampson_median": 0.3219594521958881,
+          "major_minor_ratio": 1.0684080321997602,
+          "eccentricity": 0.35207445231270934,
+          "major_axis": 1.042382206770243,
+          "minor_axis": 0.9756405561871972,
+          "orientation_rad_mod_pi": 2.1261529413593703,
+          "center_offset_rms": 0.12079543320498846,
+          "center": [
+            0.11204836577438397,
+            0.045129817310406335
+          ],
+          "coefficients": [
+            0.7250043763139743,
+            0.0833977385503384,
+            0.683676437746888,
+            -0.16623483579539242,
+            -0.07105296578373765,
+            -0.7038256309362072
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8844704986254163,
+          "normalized_sampson_median": 0.3219594521958883,
+          "major_minor_ratio": 1.06840803219976,
+          "eccentricity": 0.3520744523127084,
+          "major_axis": 1.042382206770243,
+          "minor_axis": 0.9756405561871976,
+          "orientation_rad_mod_pi": 0.6279148556930503,
+          "center_offset_rms": 0.12079543320498837,
+          "center": [
+            0.05313397250802939,
+            -0.10848187705186867
+          ],
+          "coefficients": [
+            0.6897724614412893,
+            -0.0884780999403067,
+            0.7185997336961502,
+            -0.08289897236554176,
+            0.1606112888504536,
+            -0.7036714342535176
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 4,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 1.8213614220983672,
+          "normalized_sampson_median": 0.19257523032273818,
+          "major_minor_ratio": 1.1730159240593978,
+          "eccentricity": 0.5227217666299081,
+          "major_axis": 0.45491945294955405,
+          "minor_axis": 0.38782035573331086,
+          "orientation_rad_mod_pi": 0.6922651233320805,
+          "center_offset_rms": 0.09221634601965852,
+          "center": [
+            0.46453165710305383,
+            0.5365043836658403
+          ],
+          "coefficients": [
+            0.6700929710572615,
+            -0.2146904121741443,
+            0.7105515020462262,
+            -0.5073764492542223,
+            -0.6626974984049024,
+            0.17535920620414142
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.8213614220984697,
+          "normalized_sampson_median": 0.1925752303227393,
+          "major_minor_ratio": 1.1730159240594003,
+          "eccentricity": 0.5227217666299109,
+          "major_axis": 1.0810545388096495,
+          "minor_axis": 0.9216026113852707,
+          "orientation_rad_mod_pi": 0.6922651233321138,
+          "center_offset_rms": 0.09221634601966046,
+          "center": [
+            -0.0044568964134685946,
+            -0.09210858020606656
+          ],
+          "coefficients": [
+            0.670092971057268,
+            -0.21469041217414916,
+            0.7105515020462186,
+            -0.013801759130424803,
+            0.12993892710550534,
+            -0.673151280998009
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.8213614220984686,
+          "normalized_sampson_median": 0.19257523032273952,
+          "major_minor_ratio": 1.1730159240594003,
+          "eccentricity": 0.522721766629911,
+          "major_axis": 1.0810545388096493,
+          "minor_axis": 0.9216026113852703,
+          "orientation_rad_mod_pi": 2.9233343274343735,
+          "center_offset_rms": 0.09221634601966049,
+          "center": [
+            -0.07548320879412816,
+            -0.05297300881920753
+          ],
+          "coefficients": [
+            0.5969626338049883,
+            0.09324538047934476,
+            0.7968317970938871,
+            0.0950607986220719,
+            0.09145961615356923,
+            -0.6795627150112401
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 5,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.41036045277103217,
+          "normalized_sampson_median": 0.2025775868425887,
+          "major_minor_ratio": 1.0430020706692902,
+          "eccentricity": 0.28418026641015515,
+          "major_axis": 0.4356530967563987,
+          "minor_axis": 0.4176914974644699,
+          "orientation_rad_mod_pi": 2.186482601790263,
+          "center_offset_rms": 0.03862202091777307,
+          "center": [
+            0.515998646781878,
+            0.44420465208380067
+          ],
+          "coefficients": [
+            0.715816974798272,
+            0.056018980182631205,
+            0.6960373067946487,
+            -0.763605072280927,
+            -0.6472717373724637,
+            0.2124273528234001
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4103604527710318,
+          "normalized_sampson_median": 0.20257758684259,
+          "major_minor_ratio": 1.0430020706692955,
+          "eccentricity": 0.28418026641017097,
+          "major_axis": 1.0209722677168127,
+          "minor_axis": 0.9788784667145041,
+          "orientation_rad_mod_pi": 2.1864826017901,
+          "center_offset_rms": 0.038622020917774114,
+          "center": [
+            -0.027911734482948945,
+            -0.026694485908635848
+          ],
+          "coefficients": [
+            0.7158169747982822,
+            0.056018980182631344,
+            0.6960373067946383,
+            0.04145478455501622,
+            0.03872430305709182,
+            -0.703788809962683
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.41036045277103217,
+          "normalized_sampson_median": 0.20257758684259045,
+          "major_minor_ratio": 1.043002070669296,
+          "eccentricity": 0.28418026641017236,
+          "major_axis": 1.0209722677168132,
+          "minor_axis": 0.9788784667145041,
+          "orientation_rad_mod_pi": 2.663835906888001,
+          "center_offset_rms": 0.038622020917774134,
+          "center": [
+            0.012527346937213036,
+            0.03653390313787591
+          ],
+          "coefficients": [
+            0.6889173179507773,
+            0.048523049020694965,
+            0.7232139674683027,
+            -0.019033348878923852,
+            -0.053451523140425464,
+            -0.7039268923382581
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 6,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8572692502004811,
+          "normalized_sampson_median": 0.2618235576781818,
+          "major_minor_ratio": 1.246430896632513,
+          "eccentricity": 0.5969334345460793,
+          "major_axis": 0.4335555845553231,
+          "minor_axis": 0.34783764244505,
+          "orientation_rad_mod_pi": 2.472020183033418,
+          "center_offset_rms": 0.1779689901134974,
+          "center": [
+            0.4323121390382061,
+            0.47043518788545857
+          ],
+          "coefficients": [
+            0.6431283716800448,
+            0.2856132175810735,
+            0.7105005189886637,
+            -0.6904269117496399,
+            -0.7919629513163541,
+            0.2358826009048315
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8572692502004854,
+          "normalized_sampson_median": 0.2618235576781796,
+          "major_minor_ratio": 1.2464308966325266,
+          "eccentricity": 0.596933434546091,
+          "major_axis": 1.1133744570038104,
+          "minor_axis": 0.8932500470036536,
+          "orientation_rad_mod_pi": 2.4720201830334245,
+          "center_offset_rms": 0.17796899011349757,
+          "center": [
+            -0.17773912593691618,
+            -0.009042375417951996
+          ],
+          "coefficients": [
+            0.6431283716800388,
+            0.28561321758108515,
+            0.7105005189886645,
+            0.23120077123298186,
+            0.0636138685035828,
+            -0.6362649055185476
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8572692502004852,
+          "normalized_sampson_median": 0.26182355767817933,
+          "major_minor_ratio": 1.246430896632527,
+          "eccentricity": 0.5969334345460915,
+          "major_axis": 1.1133744570038107,
+          "minor_axis": 0.8932500470036534,
+          "orientation_rad_mod_pi": 0.005158399337388264,
+          "center_offset_rms": 0.17796899011349773,
+          "center": [
+            0.13314340199162536,
+            0.1180923195983322
+          ],
+          "coefficients": [
+            0.5412480993369694,
+            -0.0030911171122157645,
+            0.8408572649142758,
+            -0.14376218934451893,
+            -0.19818600788139737,
+            -0.6496500961704303
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 7,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 6.772728534354327,
+          "normalized_sampson_median": 0.17720982513074882,
+          "major_minor_ratio": 1.0757210592339337,
+          "eccentricity": 0.3685472416943531,
+          "major_axis": 0.43788388194300226,
+          "minor_axis": 0.4070608065020479,
+          "orientation_rad_mod_pi": 0.9460463091428983,
+          "center_offset_rms": 0.09771370261331862,
+          "center": [
+            0.4921531973304501,
+            0.5337977961653967
+          ],
+          "coefficients": [
+            0.7197555502480846,
+            -0.09727974780367372,
+            0.6873780608619471,
+            -0.6565322757127379,
+            -0.6859652491240247,
+            0.21956640328134075
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 6.772728534352934,
+          "normalized_sampson_median": 0.1772098251307514,
+          "major_minor_ratio": 1.0757210592339437,
+          "eccentricity": 0.3685472416943749,
+          "major_axis": 1.0375428810166443,
+          "minor_axis": 0.964509221150242,
+          "orientation_rad_mod_pi": 0.9460463091428606,
+          "center_offset_rms": 0.09771370261332082,
+          "center": [
+            -0.07746726491676006,
+            -0.05955493719853143
+          ],
+          "coefficients": [
+            0.7197555502480819,
+            -0.09727974780368841,
+            0.6873780608619476,
+            0.1057214985016155,
+            0.07433751849841927,
+            -0.6958931893747378
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 6.772728534352973,
+          "normalized_sampson_median": 0.17720982513075137,
+          "major_minor_ratio": 1.0757210592339435,
+          "eccentricity": 0.3685472416943748,
+          "major_axis": 1.0375428810166443,
+          "minor_axis": 0.9645092211502421,
+          "orientation_rad_mod_pi": 0.3285622063345115,
+          "center_offset_rms": 0.0977137026133208,
+          "center": [
+            0.09764343827842166,
+            0.003704947985135576
+          ],
+          "coefficients": [
+            0.6638994145139776,
+            -0.0627143990143756,
+            0.7451875412030609,
+            -0.1294184894220844,
+            0.0006018873906716623,
+            -0.6968592093729719
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 8,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6279334379921784,
+          "normalized_sampson_median": 0.23660990933761034,
+          "major_minor_ratio": 1.1295123647990637,
+          "eccentricity": 0.4649483493296654,
+          "major_axis": 0.4076131680645532,
+          "minor_axis": 0.36087534830755585,
+          "orientation_rad_mod_pi": 0.590604385282886,
+          "center_offset_rms": 0.05800627917002476,
+          "center": [
+            0.5081602367723592,
+            0.48161427569107035
+          ],
+          "coefficients": [
+            0.6655516071224135,
+            -0.15642504916208544,
+            0.7297754875654648,
+            -0.6010771877669618,
+            -0.6234515957025448,
+            0.20098514325962033
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6279334379921817,
+          "normalized_sampson_median": 0.23660990933760861,
+          "major_minor_ratio": 1.1295123647990555,
+          "eccentricity": 0.46494834932965307,
+          "major_axis": 1.0600829605125694,
+          "minor_axis": 0.9385315234695657,
+          "orientation_rad_mod_pi": 0.5906043852829272,
+          "center_offset_rms": 0.05800627917002243,
+          "center": [
+            -0.05782262824885623,
+            0.004612167120251403
+          ],
+          "coefficients": [
+            0.6655516071224225,
+            -0.156425049162082,
+            0.7297754875654573,
+            0.07768934478666635,
+            -0.015776600484337804,
+            -0.6867219067147876
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6279334379921814,
+          "normalized_sampson_median": 0.23660990933760867,
+          "major_minor_ratio": 1.129512364799056,
+          "eccentricity": 0.4649483493296537,
+          "major_axis": 1.0600829605125694,
+          "minor_axis": 0.9385315234695654,
+          "orientation_rad_mod_pi": 0.04881892030075674,
+          "center_offset_rms": 0.05800627917002245,
+          "center": [
+            0.04716347121635056,
+            -0.033768852600806996
+          ],
+          "coefficients": [
+            0.6172635202037892,
+            -0.016584591575722958,
+            0.786581653706653,
+            -0.058784623164434446,
+            0.053906106752454504,
+            -0.6909141506893617
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 9,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5412353419395706,
+          "normalized_sampson_median": 0.20439392632593611,
+          "major_minor_ratio": 1.1573329404610215,
+          "eccentricity": 0.503396396944786,
+          "major_axis": 0.4616334948540428,
+          "minor_axis": 0.39887700307756896,
+          "orientation_rad_mod_pi": 2.6416680201353744,
+          "center_offset_rms": 0.0707974044789135,
+          "center": [
+            0.5140891208129552,
+            0.4685744215275542
+          ],
+          "coefficients": [
+            0.6402552851594502,
+            0.1696175959399397,
+            0.7492016023560991,
+            -0.737775020185391,
+            -0.7893119756342224,
+            0.2479965212535329
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5412353419395697,
+          "normalized_sampson_median": 0.20439392632593267,
+          "major_minor_ratio": 1.1573329404610349,
+          "eccentricity": 0.5033963969448031,
+          "major_axis": 1.072363673280655,
+          "minor_axis": 0.9265818294720518,
+          "orientation_rad_mod_pi": 2.641668020135392,
+          "center_offset_rms": 0.07079740447891317,
+          "center": [
+            0.05292544999223302,
+            -0.04702307118926289
+          ],
+          "coefficients": [
+            0.6402552851594414,
+            0.16961759593994857,
+            0.7492016023561046,
+            -0.05979565786510198,
+            0.06148243297367933,
+            -0.679972801227575
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5412353419395697,
+          "normalized_sampson_median": 0.20439392632593284,
+          "major_minor_ratio": 1.157332940461036,
+          "eccentricity": 0.5033963969448044,
+          "major_axis": 1.0723636732806554,
+          "minor_axis": 0.9265818294720514,
+          "orientation_rad_mod_pi": 0.14072691273922722,
+          "center_offset_rms": 0.0707974044789132,
+          "center": [
+            -0.0705372087615738,
+            0.006064211496724486
+          ],
+          "coefficients": [
+            0.6017673921750958,
+            -0.056355089316295154,
+            0.7966806823457796,
+            0.08523573351605597,
+            -0.013637611006079818,
+            -0.6843729108454464
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 10,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 1.7059240364968333,
+          "normalized_sampson_median": 0.22020654701733913,
+          "major_minor_ratio": 1.0715244794383483,
+          "eccentricity": 0.35922809116146853,
+          "major_axis": 0.4190818487868066,
+          "minor_axis": 0.3911080491660565,
+          "orientation_rad_mod_pi": 0.7346967198498979,
+          "center_offset_rms": 0.15248845983967615,
+          "center": [
+            0.5294507046566442,
+            0.48837361624515346
+          ],
+          "coefficients": [
+            0.6988698644524878,
+            -0.09658501355789345,
+            0.7086975714055912,
+            -0.6928647120489707,
+            -0.6410813880555147,
+            0.22488261012060357
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.7059240364967627,
+          "normalized_sampson_median": 0.22020654701733539,
+          "major_minor_ratio": 1.0715244794383418,
+          "eccentricity": 0.35922809116145415,
+          "major_axis": 1.0468221716819277,
+          "minor_axis": 0.9769465763681272,
+          "orientation_rad_mod_pi": 0.7346967198499832,
+          "center_offset_rms": 0.15248845983967865,
+          "center": [
+            0.03826873939650992,
+            -0.14760838041682928
+          ],
+          "coefficients": [
+            0.6988698644524969,
+            -0.09658501355788679,
+            0.708697571405583,
+            -0.06774649485343079,
+            0.2129155881544918,
+            -0.7010276995265102
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.705924036496769,
+          "normalized_sampson_median": 0.2202065470173351,
+          "major_minor_ratio": 1.0715244794383416,
+          "eccentricity": 0.35922809116145354,
+          "major_axis": 1.0468221716819277,
+          "minor_axis": 0.9769465763681274,
+          "orientation_rad_mod_pi": 2.5617696492262287,
+          "center_offset_rms": 0.15248845983967854,
+          "center": [
+            -0.13308718293625865,
+            -0.07443475077118326
+          ],
+          "coefficients": [
+            0.6846244702687175,
+            0.08902428924913534,
+            0.723439016526593,
+            0.1888559850174251,
+            0.11954599765568384,
+            -0.7012747537269103
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 11,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7787253328504007,
+          "normalized_sampson_median": 0.20804288757399153,
+          "major_minor_ratio": 1.0121040727578063,
+          "eccentricity": 0.15419340906436074,
+          "major_axis": 0.396929728145803,
+          "minor_axis": 0.39218271996894455,
+          "orientation_rad_mod_pi": 2.43808874327908,
+          "center_offset_rms": 0.01656596528417119,
+          "center": [
+            0.4932663092013178,
+            0.49460966875129253
+          ],
+          "coefficients": [
+            0.705618874398136,
+            0.01678405041919436,
+            0.7083927581113696,
+            -0.7044175893724562,
+            -0.7090348214742829,
+            0.23902956203510578
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7787253328504123,
+          "normalized_sampson_median": 0.2080428875739913,
+          "major_minor_ratio": 1.0121040727578068,
+          "eccentricity": 0.15419340906436435,
+          "major_axis": 1.006606302805724,
+          "minor_axis": 0.9945679796178446,
+          "orientation_rad_mod_pi": 2.43808874327866,
+          "center_offset_rms": 0.01656596528417325,
+          "center": [
+            -0.011443614789248309,
+            -0.011978100281419586
+          ],
+          "coefficients": [
+            0.705618874398143,
+            0.01678405041919739,
+            0.7083927581113626,
+            0.016350702212320215,
+            0.017162469198179233,
+            -0.7075631006261094
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7787253328504127,
+          "normalized_sampson_median": 0.20804288757399128,
+          "major_minor_ratio": 1.012104072757807,
+          "eccentricity": 0.1541934090643658,
+          "major_axis": 1.0066063028057242,
+          "minor_axis": 0.9945679796178446,
+          "orientation_rad_mod_pi": 1.4890114745831773,
+          "center_offset_rms": 0.01656596528417334,
+          "center": [
+            -0.016401882782890075,
+            0.002325821784398657
+          ],
+          "coefficients": [
+            0.7154471599538229,
+            -0.00277040106720527,
+            0.6986613530115542,
+            0.023475804368982046,
+            -0.0032953633830693206,
+            -0.7076115790361669
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 12,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5249871981393561,
+          "normalized_sampson_median": 0.21440279305777268,
+          "major_minor_ratio": 1.0779142380525752,
+          "eccentricity": 0.3732828307682078,
+          "major_axis": 0.43762433583835647,
+          "minor_axis": 0.4059917945132583,
+          "orientation_rad_mod_pi": 1.5692285381364355,
+          "center_offset_rms": 0.07655635792396108,
+          "center": [
+            0.48296550551980266,
+            0.5206408088894974
+          ],
+          "coefficients": [
+            0.7579375868976144,
+            -0.00033115127054787454,
+            0.6523269921647098,
+            -0.7319430087515686,
+            -0.679096171081391,
+            0.2286038096453247
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5249871981393555,
+          "normalized_sampson_median": 0.21440279305777232,
+          "major_minor_ratio": 1.0779142380525863,
+          "eccentricity": 0.3732828307682316,
+          "major_axis": 1.0413234845441925,
+          "minor_axis": 0.966054114310151,
+          "orientation_rad_mod_pi": 1.5692285381364364,
+          "center_offset_rms": 0.07655635792396144,
+          "center": [
+            0.07548745839169649,
+            -0.012748316129732758
+          ],
+          "coefficients": [
+            0.7579375868976209,
+            -0.0003311512705476915,
+            0.6523269921647021,
+            -0.11443378572995772,
+            0.01665713919990348,
+            -0.7029281597649701
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5249871981393555,
+          "normalized_sampson_median": 0.21440279305777218,
+          "major_minor_ratio": 1.077914238052586,
+          "eccentricity": 0.3732828307682307,
+          "major_axis": 1.0413234845441923,
+          "minor_axis": 0.9660541143101512,
+          "orientation_rad_mod_pi": 2.85823058316549,
+          "center_offset_rms": 0.0765563579239614,
+          "center": [
+            -0.03323702021371825,
+            -0.06896503770675831
+          ],
+          "coefficients": [
+            0.6600518715303537,
+            0.056654052822606986,
+            0.7490806666761936,
+            0.047783463681465625,
+            0.10520376474430874,
+            -0.7023639086256144
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 13,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6324504988004893,
+          "normalized_sampson_median": 0.2426928405164307,
+          "major_minor_ratio": 1.0492531960307176,
+          "eccentricity": 0.30278525234430753,
+          "major_axis": 0.42454322261820665,
+          "minor_axis": 0.4046146575719154,
+          "orientation_rad_mod_pi": 0.9485281480253418,
+          "center_offset_rms": 0.06545643857270227,
+          "center": [
+            0.5026048634925503,
+            0.48858361999556466
+          ],
+          "coefficients": [
+            0.7164275632119833,
+            -0.0642166622312271,
+            0.6946997674981762,
+            -0.6887847459239533,
+            -0.646562247673999,
+            0.20998389416411192
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6324504988004913,
+          "normalized_sampson_median": 0.24269284051643136,
+          "major_minor_ratio": 1.0492531960307154,
+          "eccentricity": 0.3027852523443013,
+          "major_axis": 1.0259500950873586,
+          "minor_axis": 0.9777907743988661,
+          "orientation_rad_mod_pi": 0.948528148025368,
+          "center_offset_rms": 0.06545643857270193,
+          "center": [
+            -0.033284985184644046,
+            -0.05636182317739483
+          ],
+          "coefficients": [
+            0.7164275632119848,
+            -0.06421666223122359,
+            0.6946997674981751,
+            0.04407319349304438,
+            0.07617164026324533,
+            -0.7040991050532784
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6324504988004913,
+          "normalized_sampson_median": 0.24269284051643109,
+          "major_minor_ratio": 1.0492531960307154,
+          "eccentricity": 0.3027852523443013,
+          "major_axis": 1.0259500950873588,
+          "minor_axis": 0.9777907743988663,
+          "orientation_rad_mod_pi": 2.786759907996726,
+          "center_offset_rms": 0.06545643857270184,
+          "center": [
+            -0.06315411432713294,
+            0.01720764929260542
+          ],
+          "coefficients": [
+            0.6802200586044856,
+            0.04419651080664362,
+            0.7316743403349801,
+            0.08515687263951593,
+            -0.02238959939342238,
+            -0.7044818430543188
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 14,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.42015128309693806,
+          "normalized_sampson_median": 0.2208405560915579,
+          "major_minor_ratio": 1.0834755241202763,
+          "eccentricity": 0.38490599354042127,
+          "major_axis": 0.4325948475771357,
+          "minor_axis": 0.39926591597754774,
+          "orientation_rad_mod_pi": 0.9670612638137723,
+          "center_offset_rms": 0.045253135878594156,
+          "center": [
+            0.5230039375535508,
+            0.46743904819008397
+          ],
+          "coefficients": [
+            0.722889366755054,
+            -0.10512645248213641,
+            0.6829197554771703,
+            -0.7070077615691223,
+            -0.5834651723917131,
+            0.2002343305108991
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4201512830969394,
+          "normalized_sampson_median": 0.22084055609155784,
+          "major_minor_ratio": 1.0834755241202754,
+          "eccentricity": 0.3849059935404197,
+          "major_axis": 1.0427553862746395,
+          "minor_axis": 0.9624171133180894,
+          "orientation_rad_mod_pi": 0.9670612638136729,
+          "center_offset_rms": 0.04525313587859536,
+          "center": [
+            0.028797716346656545,
+            0.03490756135945477
+          ],
+          "coefficients": [
+            0.7228893667550431,
+            -0.10512645248214328,
+            0.6829197554771808,
+            -0.037965417777129584,
+            -0.04465072477669604,
+            -0.7018237893758333
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4201512830969394,
+          "normalized_sampson_median": 0.2208405560915577,
+          "major_minor_ratio": 1.0834755241202754,
+          "eccentricity": 0.3849059935404197,
+          "major_axis": 1.0427553862746395,
+          "minor_axis": 0.9624171133180894,
+          "orientation_rad_mod_pi": 2.605284797156989,
+          "center_offset_rms": 0.04525313587859529,
+          "center": [
+            0.036768517623834165,
+            -0.026380341517735835
+          ],
+          "coefficients": [
+            0.6762524886522642,
+            0.098830133937223,
+            0.7300103945955632,
+            -0.047122430408837464,
+            0.03488200952041943,
+            -0.7020503210367862
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 15,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8302221264322318,
+          "normalized_sampson_median": 0.22482757572473405,
+          "major_minor_ratio": 1.0289492796148667,
+          "eccentricity": 0.23553774253914644,
+          "major_axis": 0.4100383218703539,
+          "minor_axis": 0.39850197671923177,
+          "orientation_rad_mod_pi": 1.2637196715629688,
+          "center_offset_rms": 0.0665692405611168,
+          "center": [
+            0.492243195125979,
+            0.47732429933348736
+          ],
+          "coefficients": [
+            0.7232022851216309,
+            -0.02323867736849741,
+            0.6902451873566481,
+            -0.7008904217090067,
+            -0.6475025200482766,
+            0.2116061994433062
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8302221264321853,
+          "normalized_sampson_median": 0.22482757572473852,
+          "major_minor_ratio": 1.0289492796148472,
+          "eccentricity": 0.23553774253907078,
+          "major_axis": 1.016761224022627,
+          "minor_axis": 0.9881548528837276,
+          "orientation_rad_mod_pi": 1.2637196715631183,
+          "center_offset_rms": 0.0665692405611097,
+          "center": [
+            -0.02038823027818005,
+            -0.06337021267919804
+          ],
+          "coefficients": [
+            0.7232022851216241,
+            -0.02323867736847223,
+            0.6902451873566561,
+            0.028016989526308045,
+            0.08700817314161964,
+            -0.7067262135509301
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8302221264321857,
+          "normalized_sampson_median": 0.2248275757247387,
+          "major_minor_ratio": 1.0289492796148478,
+          "eccentricity": 0.23553774253907267,
+          "major_axis": 1.0167612240226271,
+          "minor_axis": 0.9881548528837274,
+          "orientation_rad_mod_pi": 0.8194718678015298,
+          "center_offset_rms": 0.06656924056110983,
+          "center": [
+            0.04564440548846733,
+            0.048456702699288964
+          ],
+          "coefficients": [
+            0.7079058713033377,
+            -0.04022180238744986,
+            0.7051606086466877,
+            -0.06267486935455442,
+            -0.06650361567923464,
+            -0.7065357166190472
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 16,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7498423038145489,
+          "normalized_sampson_median": 0.23298476817501967,
+          "major_minor_ratio": 1.0760787692868037,
+          "eccentricity": 0.36932575122119,
+          "major_axis": 0.42458923231922313,
+          "minor_axis": 0.39457077347658254,
+          "orientation_rad_mod_pi": 0.9660697312327002,
+          "center_offset_rms": 0.06450965679237564,
+          "center": [
+            0.5166973514140826,
+            0.5290088205822527
+          ],
+          "coefficients": [
+            0.7217877288882533,
+            -0.09634284937776597,
+            0.6853761958224918,
+            -0.6949253984786271,
+            -0.6753600109132373,
+            0.24061346998748542
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7498423038145486,
+          "normalized_sampson_median": 0.23298476817502423,
+          "major_minor_ratio": 1.0760787692868223,
+          "eccentricity": 0.3693257512212304,
+          "major_axis": 1.0348303711315232,
+          "minor_axis": 0.9616678636057128,
+          "orientation_rad_mod_pi": 0.9660697312327251,
+          "center_offset_rms": 0.06450965679237654,
+          "center": [
+            -0.06010041864350917,
+            0.023440040493676213
+          ],
+          "coefficients": [
+            0.7217877288882583,
+            -0.09634284937778675,
+            0.6853761958224834,
+            0.08901776964655551,
+            -0.03792073714787507,
+            -0.6951813815330922
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7498423038145484,
+          "normalized_sampson_median": 0.23298476817502406,
+          "major_minor_ratio": 1.0760787692868223,
+          "eccentricity": 0.3693257512212304,
+          "major_axis": 1.034830371131523,
+          "minor_axis": 0.9616678636057127,
+          "orientation_rad_mod_pi": 0.30408097870587847,
+          "center_offset_rms": 0.06450965679237645,
+          "center": [
+            0.032997205270173205,
+            -0.05543176222914342
+          ],
+          "coefficients": [
+            0.6622825961635002,
+            -0.05893238632993821,
+            0.7469328863160284,
+            -0.04697367557157764,
+            0.08475221635958592,
+            -0.6961949128914184
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 17,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 1.2428322397231277,
+          "normalized_sampson_median": 0.22873372404674172,
+          "major_minor_ratio": 1.0320084242976648,
+          "eccentricity": 0.24712214062815346,
+          "major_axis": 0.3930809846835327,
+          "minor_axis": 0.38088931778928514,
+          "orientation_rad_mod_pi": 1.7889502131682693,
+          "center_offset_rms": 0.13088680572439032,
+          "center": [
+            0.5002663450993887,
+            0.5727216946781284
+          ],
+          "coefficients": [
+            0.7268668893528617,
+            0.018812551542618988,
+            0.6865206574218659,
+            -0.7380284406213442,
+            -0.7957818351026076,
+            0.3067322124082396
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.2428322397231562,
+          "normalized_sampson_median": 0.22873372404673903,
+          "major_minor_ratio": 1.0320084242976604,
+          "eccentricity": 0.24712214062813687,
+          "major_axis": 1.0243348062518944,
+          "minor_axis": 0.9925643842965833,
+          "orientation_rad_mod_pi": 1.7889502131682202,
+          "center_offset_rms": 0.1308868057243888,
+          "center": [
+            0.04878605669197183,
+            0.12145483351922036
+          ],
+          "coefficients": [
+            0.7268668893528601,
+            0.01881255154261251,
+            0.6865206574218679,
+            -0.07320681385865145,
+            -0.1676802945154359,
+            -0.7061834497601569
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.2428322397231566,
+          "normalized_sampson_median": 0.2287337240467387,
+          "major_minor_ratio": 1.0320084242976606,
+          "eccentricity": 0.2471221406281373,
+          "major_axis": 1.0243348062518947,
+          "minor_axis": 0.9925643842965834,
+          "orientation_rad_mod_pi": 2.5213094784226553,
+          "center_offset_rms": 0.13088680572438882,
+          "center": [
+            0.044930576927181755,
+            -0.12293331187975222
+          ],
+          "coefficients": [
+            0.6992281929957063,
+            0.04209636452342767,
+            0.7136580625298575,
+            -0.05765840672113348,
+            0.17357328440839082,
+            -0.7059329851338928
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 18,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8814496122311766,
+          "normalized_sampson_median": 0.27127677010242074,
+          "major_minor_ratio": 1.269861981586597,
+          "eccentricity": 0.6163310633266903,
+          "major_axis": 0.4392161253600387,
+          "minor_axis": 0.3458770572934794,
+          "orientation_rad_mod_pi": 0.7399710177509431,
+          "center_offset_rms": 0.020128983360680128,
+          "center": [
+            0.4783371374034741,
+            0.5546078713326424
+          ],
+          "coefficients": [
+            0.6570283361596483,
+            -0.31349755289548487,
+            0.6855895636689834,
+            -0.45469389654378994,
+            -0.6105092149936396,
+            0.17890611204729653
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8814496122311994,
+          "normalized_sampson_median": 0.2712767701024208,
+          "major_minor_ratio": 1.2698619815866126,
+          "eccentricity": 0.6163310633267026,
+          "major_axis": 1.109526411989757,
+          "minor_axis": 0.8737377983420479,
+          "orientation_rad_mod_pi": 0.7399710177509489,
+          "center_offset_rms": 0.020128983360675007,
+          "center": [
+            0.020119265321602006,
+            -0.000625407110063466
+          ],
+          "coefficients": [
+            0.6570283361596461,
+            -0.31349755289549913,
+            0.6855895636689788,
+            -0.02663391843658161,
+            0.007164885619785284,
+            -0.6323793813859978
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8814496122312,
+          "normalized_sampson_median": 0.27127677010242096,
+          "major_minor_ratio": 1.2698619815866132,
+          "eccentricity": 0.6163310633267033,
+          "major_axis": 1.1095264119897574,
+          "minor_axis": 0.8737377983420478,
+          "orientation_rad_mod_pi": 0.029403045858601207,
+          "center_offset_rms": 0.02012898336067497,
+          "center": [
+            -0.014842301922527688,
+            0.013597133697028373
+          ],
+          "coefficients": [
+            0.5272547339028825,
+            -0.01897159122305269,
+            0.849495452785632,
+            0.01590930716364237,
+            -0.023382988577971105,
+            -0.6484558499423172
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 19,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8224656223668563,
+          "normalized_sampson_median": 0.2846456390170398,
+          "major_minor_ratio": 1.020403982872455,
+          "eccentricity": 0.19897771444819073,
+          "major_axis": 0.40871060548503385,
+          "minor_axis": 0.4005380342935417,
+          "orientation_rad_mod_pi": 2.8738797872105497,
+          "center_offset_rms": 0.08065444004539682,
+          "center": [
+            0.5264889029984977,
+            0.5047844040437319
+          ],
+          "coefficients": [
+            0.6946461844834364,
+            0.014568420112179679,
+            0.7192040319116951,
+            -0.7388009265457384,
+            -0.7337560687920711,
+            0.26397658923865713
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8224656223668649,
+          "normalized_sampson_median": 0.28464563901704226,
+          "major_minor_ratio": 1.0204039828724478,
+          "eccentricity": 0.19897771444815754,
+          "major_axis": 1.0130029332741577,
+          "minor_axis": 0.9927469416794551,
+          "orientation_rad_mod_pi": 2.873879787210312,
+          "center_offset_rms": 0.0806544400453962,
+          "center": [
+            0.07389135396536418,
+            0.03232965369752193
+          ],
+          "coefficients": [
+            0.6946461844834441,
+            0.014568420112186477,
+            0.7192040319116877,
+            -0.10312768617385867,
+            -0.04757971486635845,
+            -0.7061989303571793
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.8224656223668648,
+          "normalized_sampson_median": 0.284645639017042,
+          "major_minor_ratio": 1.0204039828724483,
+          "eccentricity": 0.19897771444815948,
+          "major_axis": 1.013002933274158,
+          "minor_axis": 0.9927469416794549,
+          "orientation_rad_mod_pi": 0.2698394676485192,
+          "center_offset_rms": 0.0806544400453962,
+          "center": [
+            -0.04691613669228859,
+            -0.06560499079267466
+          ],
+          "coefficients": [
+            0.6946767469181053,
+            -0.014672726337802732,
+            0.7191723912895256,
+            0.0642204943544334,
+            0.0936742085832774,
+            -0.7061983918172046
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 20,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 1.2793821304845165,
+          "normalized_sampson_median": 0.18507275142454727,
+          "major_minor_ratio": 1.085214214308066,
+          "eccentricity": 0.38843279229188016,
+          "major_axis": 0.4475271873866975,
+          "minor_axis": 0.4123860353893737,
+          "orientation_rad_mod_pi": 2.133460430029088,
+          "center_offset_rms": 0.07042708859412283,
+          "center": [
+            0.5528958412535091,
+            0.5134281953693569
+          ],
+          "coefficients": [
+            0.7275859150320424,
+            0.10350892425814745,
+            0.6781626934931667,
+            -0.8577028533381748,
+            -0.7536053495289919,
+            0.30128559242642683
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.2793821304845208,
+          "normalized_sampson_median": 0.18507275142454316,
+          "major_minor_ratio": 1.0852142143080756,
+          "eccentricity": 0.3884327922918992,
+          "major_axis": 1.0352263641491812,
+          "minor_axis": 0.953937342968949,
+          "orientation_rad_mod_pi": 2.1334604300290705,
+          "center_offset_rms": 0.07042708859412275,
+          "center": [
+            0.06764348758209683,
+            0.019604422857485777
+          ],
+          "coefficients": [
+            0.727585915032046,
+            0.10350892425815694,
+            0.6781626934931614,
+            -0.1004621303374379,
+            -0.03359168105151575,
+            -0.6880756576321644
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.2793821304845205,
+          "normalized_sampson_median": 0.18507275142454344,
+          "major_minor_ratio": 1.085214214308075,
+          "eccentricity": 0.3884327922918979,
+          "major_axis": 1.0352263641491808,
+          "minor_axis": 0.9539373429689492,
+          "orientation_rad_mod_pi": 3.0564167956404593,
+          "center_offset_rms": 0.07042708859412285,
+          "center": [
+            -0.025188151467953977,
+            -0.06576877552054487
+          ],
+          "coefficients": [
+            0.6480296845788941,
+            0.01949590643985403,
+            0.761365508502104,
+            0.03392756159601955,
+            0.10063922027993286,
+            -0.6898605614557358
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 21,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 2.0558625701397166,
+          "normalized_sampson_median": 0.2050223433024305,
+          "major_minor_ratio": 1.2666008430839943,
+          "eccentricity": 0.6137316346287603,
+          "major_axis": 0.45954540247360015,
+          "minor_axis": 0.36281785614059114,
+          "orientation_rad_mod_pi": 1.939743250265084,
+          "center_offset_rms": 0.02094693880505808,
+          "center": [
+            0.4763808034931198,
+            0.4942516134370618
+          ],
+          "coefficients": [
+            0.797889239808303,
+            0.2125960005442074,
+            0.5640706529777414,
+            -0.8652741505960287,
+            -0.6588623142121646,
+            0.2584799762314203
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 2.0558625701398077,
+          "normalized_sampson_median": 0.20502234330242913,
+          "major_minor_ratio": 1.266600843083994,
+          "eccentricity": 0.6137316346287599,
+          "major_axis": 1.0878449787120559,
+          "minor_axis": 0.8588696152004031,
+          "orientation_rad_mod_pi": 1.9397432502650844,
+          "center_offset_rms": 0.020946938805055174,
+          "center": [
+            0.01440181394924443,
+            0.015210588426292677
+          ],
+          "coefficients": [
+            0.7978892398083028,
+            0.2125960005442072,
+            0.5640706529777418,
+            -0.02621581503300033,
+            -0.02022146113778033,
+            -0.6185439901800509
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 2.0558625701398054,
+          "normalized_sampson_median": 0.20502234330242927,
+          "major_minor_ratio": 1.266600843083994,
+          "eccentricity": 0.6137316346287599,
+          "major_axis": 1.087844978712056,
+          "minor_axis": 0.8588696152004032,
+          "orientation_rad_mod_pi": 3.1036495494454415,
+          "center_offset_rms": 0.020946938805055212,
+          "center": [
+            0.008269143363713718,
+            -0.01924566219523432
+          ],
+          "coefficients": [
+            0.5293638196584554,
+            0.024230327679733217,
+            0.8480488415516781,
+            -0.008288441931233742,
+            0.03244215900579331,
+            -0.6255619773403129
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 22,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6265025475151573,
+          "normalized_sampson_median": 0.25567289903844115,
+          "major_minor_ratio": 1.125263176568638,
+          "eccentricity": 0.45852599507783365,
+          "major_axis": 0.4346073811422044,
+          "minor_axis": 0.3862273201434442,
+          "orientation_rad_mod_pi": 2.477975184307094,
+          "center_offset_rms": 0.06884155177812441,
+          "center": [
+            0.478387650732093,
+            0.5049928386172093
+          ],
+          "coefficients": [
+            0.6780499917583325,
+            0.15910956675440904,
+            0.717587872280287,
+            -0.7290906770388308,
+            -0.800869525008854,
+            0.26028772625726876
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6265025475151588,
+          "normalized_sampson_median": 0.25567289903844187,
+          "major_minor_ratio": 1.1252631765686405,
+          "eccentricity": 0.45852599507783703,
+          "major_axis": 1.0617320121230729,
+          "minor_axis": 0.9435410615325577,
+          "orientation_rad_mod_pi": 2.4779751843071574,
+          "center_offset_rms": 0.06884155177811915,
+          "center": [
+            0.06399365700110132,
+            0.025376585957232592
+          ],
+          "coefficients": [
+            0.678049991758322,
+            0.15910956675440666,
+            0.7175878722802974,
+            -0.09081945480172453,
+            -0.046601863686052555,
+            -0.690729019868811
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6265025475151588,
+          "normalized_sampson_median": 0.2556728990384421,
+          "major_minor_ratio": 1.1252631765686403,
+          "eccentricity": 0.4585259950778369,
+          "major_axis": 1.0617320121230727,
+          "minor_axis": 0.9435410615325577,
+          "orientation_rad_mod_pi": 0.36773824516509324,
+          "center_offset_rms": 0.06884155177811917,
+          "center": [
+            -0.011097720520801567,
+            -0.06794114990535266
+          ],
+          "coefficients": [
+            0.6391493643036971,
+            -0.11036492015946887,
+            0.7611226409116825,
+            0.006687882447334078,
+            0.10219829584584668,
+            -0.693022548781601
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 23,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.77407455505726,
+          "normalized_sampson_median": 0.14566698772660017,
+          "major_minor_ratio": 1.0544833599931243,
+          "eccentricity": 0.3172806046794502,
+          "major_axis": 0.41628490526913714,
+          "minor_axis": 0.3947761729230621,
+          "orientation_rad_mod_pi": 2.562435752827218,
+          "center_offset_rms": 0.11457522967737095,
+          "center": [
+            0.5893352881402445,
+            0.5176770916034144
+          ],
+          "coefficients": [
+            0.6903015767739256,
+            0.0684917439762826,
+            0.7202725970842702,
+            -0.8490947641239407,
+            -0.7861018481119361,
+            0.3379306958538194
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7740745550572451,
+          "normalized_sampson_median": 0.14566698772660158,
+          "major_minor_ratio": 1.0544833599931196,
+          "eccentricity": 0.3172806046794379,
+          "major_axis": 1.03664963109685,
+          "minor_axis": 0.983087709514557,
+          "orientation_rad_mod_pi": 2.562435752827284,
+          "center_offset_rms": 0.11457522967737035,
+          "center": [
+            0.10492181565633986,
+            0.046031465922770194
+          ],
+          "coefficients": [
+            0.6903015767739228,
+            0.06849174397627306,
+            0.7202725970842739,
+            -0.14800816494994343,
+            -0.07349668515103963,
+            -0.7083039282519695
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.7740745550572465,
+          "normalized_sampson_median": 0.14566698772660136,
+          "major_minor_ratio": 1.054483359993119,
+          "eccentricity": 0.31728060467943614,
+          "major_axis": 1.03664963109685,
+          "minor_axis": 0.9830877095145576,
+          "orientation_rad_mod_pi": 1.2725453714993158,
+          "center_offset_rms": 0.1145752296773701,
+          "center": [
+            0.07331432405457798,
+            -0.08804824327629932
+          ],
+          "coefficients": [
+            0.7367520418471075,
+            -0.04202855811380496,
+            0.6748555616848634,
+            -0.11172949659705807,
+            0.12192098867228711,
+            -0.7088228533188484
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 24,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.607249662582401,
+          "normalized_sampson_median": 0.2565747297095037,
+          "major_minor_ratio": 1.0217547288401236,
+          "eccentricity": 0.20525531633876123,
+          "major_axis": 0.41806978184400584,
+          "minor_axis": 0.4091684335227796,
+          "orientation_rad_mod_pi": 1.3051705208700812,
+          "center_offset_rms": 0.08743491003001747,
+          "center": [
+            0.48030478373057856,
+            0.48550927503885427
+          ],
+          "coefficients": [
+            0.7200158485827018,
+            -0.015412383270975268,
+            0.6937864485788409,
+            -0.684171257843695,
+            -0.6662768699488502,
+            0.20515197538377644
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.607249662582402,
+          "normalized_sampson_median": 0.2565747297095034,
+          "major_minor_ratio": 1.02175472884012,
+          "eccentricity": 0.20525531633874503,
+          "major_axis": 1.0148068434990887,
+          "minor_axis": 0.9932000458183164,
+          "orientation_rad_mod_pi": 1.3051705208701696,
+          "center_offset_rms": 0.0874349100300149,
+          "center": [
+            -0.03727799423947916,
+            -0.0790899148908264
+          ],
+          "coefficients": [
+            0.720015848582701,
+            -0.01541238327096806,
+            0.6937864485788416,
+            0.05246252923043359,
+            0.10916847960622678,
+            -0.7070301695721622
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.6072496625824022,
+          "normalized_sampson_median": 0.2565747297095035,
+          "major_minor_ratio": 1.0217547288401208,
+          "eccentricity": 0.205255316338748,
+          "major_axis": 1.0148068434990891,
+          "minor_axis": 0.9932000458183161,
+          "orientation_rad_mod_pi": 0.8664478258936152,
+          "center_offset_rms": 0.08743491003001493,
+          "center": [
+            0.06734366984743477,
+            0.055764626990920635
+          ],
+          "coefficients": [
+            0.7092383888960156,
+            -0.03001860939815014,
+            0.7043293198539907,
+            -0.09385145525400565,
+            -0.07653176028026512,
+            -0.7069128539582883
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 25,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.411457774820131,
+          "normalized_sampson_median": 0.19828884470881522,
+          "major_minor_ratio": 1.0561035963208711,
+          "eccentricity": 0.32159650871796114,
+          "major_axis": 0.433661931455532,
+          "minor_axis": 0.4106244245036871,
+          "orientation_rad_mod_pi": 2.1723625565571307,
+          "center_offset_rms": 0.12592506508658124,
+          "center": [
+            0.474351226370113,
+            0.48311355129282435
+          ],
+          "coefficients": [
+            0.7189695106247904,
+            0.07176675899122226,
+            0.6913265329031174,
+            -0.7167596319762043,
+            -0.7020210829676559,
+            0.2141954502895277
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4114577748201333,
+          "normalized_sampson_median": 0.198288844708803,
+          "major_minor_ratio": 1.056103596320893,
+          "eccentricity": 0.3215965087180185,
+          "major_axis": 1.0395953228721988,
+          "minor_axis": 0.9843686987657241,
+          "orientation_rad_mod_pi": 2.1723625565571076,
+          "center_offset_rms": 0.12592506508657617,
+          "center": [
+            -0.10009489962862085,
+            -0.07640767687474033
+          ],
+          "coefficients": [
+            0.7189695106247959,
+            0.0717667589912477,
+            0.6913265329031092,
+            0.1494138933354058,
+            0.11282879521989096,
+            -0.7087477484919339
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4114577748201332,
+          "normalized_sampson_median": 0.19828884470880315,
+          "major_minor_ratio": 1.0561035963208927,
+          "eccentricity": 0.32159650871801776,
+          "major_axis": 1.0395953228721988,
+          "minor_axis": 0.9843686987657243,
+          "orientation_rad_mod_pi": 1.218710199829823,
+          "center_offset_rms": 0.12592506508657614,
+          "center": [
+            -0.12023885582521401,
+            0.03741309352221243
+          ],
+          "coefficients": [
+            0.7349460699441799,
+            -0.049822766413429476,
+            0.6762928110075676,
+            0.1786021729060128,
+            -0.05659504480084977,
+            -0.7092215737603298
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 26,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 1.025355081627867,
+          "normalized_sampson_median": 0.2636490233807752,
+          "major_minor_ratio": 1.0686200878128236,
+          "eccentricity": 0.3525678196111761,
+          "major_axis": 0.39772792387090933,
+          "minor_axis": 0.3721883281128945,
+          "orientation_rad_mod_pi": 0.594734726147244,
+          "center_offset_rms": 0.14426184581417054,
+          "center": [
+            0.4673311665734647,
+            0.5261553497531727
+          ],
+          "coefficients": [
+            0.6868655078691734,
+            -0.08663595194116669,
+            0.7216023738395476,
+            -0.5964033485483486,
+            -0.7188622182926656,
+            0.22445717534851178
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.025355081627857,
+          "normalized_sampson_median": 0.2636490233807745,
+          "major_minor_ratio": 1.0686200878128322,
+          "eccentricity": 0.3525678196111961,
+          "major_axis": 1.0452189430630938,
+          "minor_axis": 0.9781015301727726,
+          "orientation_rad_mod_pi": 0.5947347261471845,
+          "center_offset_rms": 0.14426184581417265,
+          "center": [
+            -0.1244405970872338,
+            0.07297957217115465
+          ],
+          "coefficients": [
+            0.6868655078691657,
+            -0.08663595194117257,
+            0.7216023738395542,
+            0.17727056254303764,
+            -0.11610549462978093,
+            -0.7031104562027828
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.025355081627857,
+          "normalized_sampson_median": 0.26364902338077445,
+          "major_minor_ratio": 1.0686200878128318,
+          "eccentricity": 0.3525678196111953,
+          "major_axis": 1.0452189430630934,
+          "minor_axis": 0.9781015301727726,
+          "orientation_rad_mod_pi": 0.5013092373166672,
+          "center_offset_rms": 0.14426184581417267,
+          "center": [
+            0.11708967516005006,
+            -0.08427032768789963
+          ],
+          "coefficients": [
+            0.6793443761028893,
+            -0.07870095624103993,
+            0.7295871285488266,
+            -0.16572058001117188,
+            0.13218016220041542,
+            -0.703341897858776
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 27,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 2.629268978687078,
+          "normalized_sampson_median": 0.18337224448052222,
+          "major_minor_ratio": 1.0675956023702788,
+          "eccentricity": 0.3501750868173248,
+          "major_axis": 0.427989958126067,
+          "minor_axis": 0.4008914585034281,
+          "orientation_rad_mod_pi": 0.8907437264380036,
+          "center_offset_rms": 0.1294056813236136,
+          "center": [
+            0.5383215692656332,
+            0.4882091060194604
+          ],
+          "coefficients": [
+            0.7137934050819691,
+            -0.08995341702818173,
+            0.6945555108315261,
+            -0.7245846945996465,
+            -0.6297527854324813,
+            0.2281927966693454
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 2.6292689786875494,
+          "normalized_sampson_median": 0.18337224448052458,
+          "major_minor_ratio": 1.067595602370259,
+          "eccentricity": 0.3501750868172785,
+          "major_axis": 1.043210711090065,
+          "minor_axis": 0.9771590560826073,
+          "orientation_rad_mod_pi": 0.8907437264380436,
+          "center_offset_rms": 0.12940568132361832,
+          "center": [
+            0.12778419315843143,
+            -0.02042132066440656
+          ],
+          "coefficients": [
+            0.7137934050819716,
+            -0.08995341702815492,
+            0.6945555108315269,
+            -0.18425999627440937,
+            0.039862106428629314,
+            -0.7041107368443889
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 2.629268978687557,
+          "normalized_sampson_median": 0.18337224448052442,
+          "major_minor_ratio": 1.0675956023702586,
+          "eccentricity": 0.35017508681727727,
+          "major_axis": 1.0432107110900646,
+          "minor_axis": 0.9771590560826073,
+          "orientation_rad_mod_pi": 0.7395731386361719,
+          "center_offset_rms": 0.12940568132361838,
+          "center": [
+            -0.12325151605526476,
+            0.039432146136225844
+          ],
+          "coefficients": [
+            0.6999126690148763,
+            -0.09159465763643256,
+            0.7083309074471741,
+            0.17614236904995784,
+            -0.06715119612677811,
+            -0.7040580718847754
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 28,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.3803378655600957,
+          "normalized_sampson_median": 0.22128807194520345,
+          "major_minor_ratio": 1.1615140008665588,
+          "eccentricity": 0.5086975721915672,
+          "major_axis": 0.43514626871525913,
+          "minor_axis": 0.37463712739632415,
+          "orientation_rad_mod_pi": 0.6292648173220394,
+          "center_offset_rms": 0.03008302215846047,
+          "center": [
+            0.5198088790659086,
+            0.47540656562344785
+          ],
+          "coefficients": [
+            0.6610542928311673,
+            -0.19592921967648935,
+            0.724305848938449,
+            -0.5940977444848701,
+            -0.5868337641533136,
+            0.18223289128572848
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.38033786556009475,
+          "normalized_sampson_median": 0.22128807194520528,
+          "major_minor_ratio": 1.1615140008665545,
+          "eccentricity": 0.508697572191562,
+          "major_axis": 1.0779635353392574,
+          "minor_axis": 0.9280676208250922,
+          "orientation_rad_mod_pi": 0.6292648173220172,
+          "center_offset_rms": 0.030083022158459115,
+          "center": [
+            -0.029993783065808494,
+            -0.0023154264375171967
+          ],
+          "coefficients": [
+            0.6610542928311647,
+            -0.19592921967648194,
+            0.7243058489384535,
+            0.039201378412677755,
+            -0.0025225046882686726,
+            -0.6846927101705744
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.38033786556009475,
+          "normalized_sampson_median": 0.2212880719452054,
+          "major_minor_ratio": 1.1615140008665539,
+          "eccentricity": 0.5086975721915612,
+          "major_axis": 1.077963535339257,
+          "minor_axis": 0.9280676208250923,
+          "orientation_rad_mod_pi": 3.1259721631959616,
+          "center_offset_rms": 0.030083022158459274,
+          "center": [
+            0.025361911595372155,
+            -0.016179050108546773
+          ],
+          "coefficients": [
+            0.5955240924078372,
+            0.006493585841786738,
+            0.8033112029000574,
+            -0.030102198718405193,
+            0.025828934658897667,
+            -0.6913525952920718
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 29,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.503738592125592,
+          "normalized_sampson_median": 0.2481670629737685,
+          "major_minor_ratio": 1.0211119443934016,
+          "eccentricity": 0.20229537074704576,
+          "major_axis": 0.4133181901989233,
+          "minor_axis": 0.4047726524680482,
+          "orientation_rad_mod_pi": 1.0517070307140481,
+          "center_offset_rms": 0.08961385677442175,
+          "center": [
+            0.5049308769630808,
+            0.5052416774476974
+          ],
+          "coefficients": [
+            0.7143358075241719,
+            -0.025439937850411546,
+            0.6993405205269866,
+            -0.7085270946049143,
+            -0.6938265452677067,
+            0.2359254963654118
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5037385921255917,
+          "normalized_sampson_median": 0.2481670629737693,
+          "major_minor_ratio": 1.0211119443934062,
+          "eccentricity": 0.20229537074706772,
+          "major_axis": 1.0149831959645517,
+          "minor_axis": 0.9939979661754956,
+          "orientation_rad_mod_pi": 1.051707030714193,
+          "center_offset_rms": 0.08961385677442057,
+          "center": [
+            -0.05750777992408903,
+            0.06872771329084723
+          ],
+          "coefficients": [
+            0.7143358075241772,
+            -0.025439937850413003,
+            0.6993405205269811,
+            0.08390816157671377,
+            -0.09759114392208448,
+            -0.7072009276624849
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5037385921255915,
+          "normalized_sampson_median": 0.24816706297376934,
+          "major_minor_ratio": 1.0211119443934062,
+          "eccentricity": 0.20229537074706772,
+          "major_axis": 1.0149831959645517,
+          "minor_axis": 0.9939979661754956,
+          "orientation_rad_mod_pi": 2.0053715335329554,
+          "center_offset_rms": 0.08961385677442056,
+          "center": [
+            0.08932997227790301,
+            0.007127368295200993
+          ],
+          "coefficients": [
+            0.7163935666900529,
+            0.02255559290698195,
+            0.6973317021573874,
+            -0.12815159692274566,
+            -0.011955170219482574,
+            -0.7072254106193289
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 30,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.510354876658584,
+          "normalized_sampson_median": 0.23062227955566422,
+          "major_minor_ratio": 1.1234901914229574,
+          "eccentricity": 0.45579764439443576,
+          "major_axis": 0.43154746813491474,
+          "minor_axis": 0.38411324943419217,
+          "orientation_rad_mod_pi": 2.4081985344901367,
+          "center_offset_rms": 0.0822289443376273,
+          "center": [
+            0.46975010334520484,
+            0.4926337420769849
+          ],
+          "coefficients": [
+            0.6894439220653267,
+            0.16090881352203878,
+            0.7062403500637084,
+            -0.7270018182203508,
+            -0.771422584696421,
+            0.24587229291052093
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5103548766585839,
+          "normalized_sampson_median": 0.23062227955566206,
+          "major_minor_ratio": 1.1234901914229478,
+          "eccentricity": 0.4557976443944213,
+          "major_axis": 1.0576359808302305,
+          "minor_axis": 0.9413842585405127,
+          "orientation_rad_mod_pi": 2.408198534490143,
+          "center_offset_rms": 0.08222894433762691,
+          "center": [
+            -0.05502476314678808,
+            0.061105439426620826
+          ],
+          "coefficients": [
+            0.6894439220653276,
+            0.16090881352202743,
+            0.7062403500637102,
+            0.06604057327139486,
+            -0.07745628451062682,
+            -0.6859337177551393
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.5103548766585839,
+          "normalized_sampson_median": 0.23062227955566175,
+          "major_minor_ratio": 1.1234901914229483,
+          "eccentricity": 0.4557976443944216,
+          "major_axis": 1.057635980830231,
+          "minor_axis": 0.9413842585405128,
+          "orientation_rad_mod_pi": 2.973852451169856,
+          "center_offset_rms": 0.08222894433762698,
+          "center": [
+            0.07920457231081358,
+            -0.022096040639482794
+          ],
+          "coefficients": [
+            0.6250732819667862,
+            0.05357235402797118,
+            0.778725494031865,
+            -0.09783358701043697,
+            0.03017032493778986,
+            -0.6899217341841932
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 31,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 1.9765552278210101,
+          "normalized_sampson_median": 0.2541377725163827,
+          "major_minor_ratio": 1.026358902038156,
+          "eccentricity": 0.22517625341725908,
+          "major_axis": 0.38854077336065773,
+          "minor_axis": 0.3785622871191439,
+          "orientation_rad_mod_pi": 0.6053466457460881,
+          "center_offset_rms": 0.15540821417487047,
+          "center": [
+            0.4881496559858138,
+            0.4954683316951927
+          ],
+          "coefficients": [
+            0.7001814354732614,
+            -0.03440473049544016,
+            0.7131355214390454,
+            -0.6665401992868532,
+            -0.6898774768043365,
+            0.2296868813905795
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.9765552278210847,
+          "normalized_sampson_median": 0.25413777251637987,
+          "major_minor_ratio": 1.0263589020381645,
+          "eccentricity": 0.22517625341729408,
+          "major_axis": 1.0274897128611287,
+          "minor_axis": 1.0011017693915047,
+          "orientation_rad_mod_pi": 0.6053466457461467,
+          "center_offset_rms": 0.155408214174869,
+          "center": [
+            -0.08815347069184355,
+            0.12798702527211153
+          ],
+          "coefficients": [
+            0.7001814354732611,
+            -0.034404730495452604,
+            0.7131355214390451,
+            0.1278502064133318,
+            -0.18557708441111068,
+            -0.7091273971610078
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 1.9765552278210843,
+          "normalized_sampson_median": 0.2541377725163797,
+          "major_minor_ratio": 1.0263589020381643,
+          "eccentricity": 0.22517625341729308,
+          "major_axis": 1.0274897128611284,
+          "minor_axis": 1.0011017693915047,
+          "orientation_rad_mod_pi": 1.7718955589249181,
+          "center_offset_rms": 0.15540821417486902,
+          "center": [
+            0.15234423612333986,
+            0.0307074380731755
+          ],
+          "coefficients": [
+            0.7237497561397975,
+            0.0143939790910012,
+            0.6899123885345961,
+            -0.22096020970870545,
+            -0.04456372364307932,
+            -0.7093005940494084
+          ]
+        }
+      }
+    },
+    {
+      "cycle_sample": 32,
+      "fits": {
+        "raw": {
+          "success": true,
+          "normalized_sampson_rmse": 0.46914038573413896,
+          "normalized_sampson_median": 0.20130084980772373,
+          "major_minor_ratio": 1.0963192969789695,
+          "eccentricity": 0.409872055400056,
+          "major_axis": 0.4031478802248107,
+          "minor_axis": 0.36772852702285713,
+          "orientation_rad_mod_pi": 1.081924492826504,
+          "center_offset_rms": 0.0640487349813036,
+          "center": [
+            0.5303905817573564,
+            0.48877260592276645
+          ],
+          "coefficients": [
+            0.7381275296249954,
+            -0.10678358325416468,
+            0.6661569007051586,
+            -0.7307988894409345,
+            -0.5945614817778764,
+            0.23545381571630095
+          ]
+        },
+        "centered_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4691403857341375,
+          "normalized_sampson_median": 0.20130084980771795,
+          "major_minor_ratio": 1.0963192969789786,
+          "eccentricity": 0.4098720554000731,
+          "major_axis": 1.0444714923986385,
+          "minor_axis": 0.9527073866863311,
+          "orientation_rad_mod_pi": 1.0819244928265328,
+          "center_offset_rms": 0.06404873498130638,
+          "center": [
+            0.04073435892910368,
+            -0.04942623246152341
+          ],
+          "coefficients": [
+            0.7381275296250009,
+            -0.10678358325417014,
+            0.6661569007051514,
+            -0.06541221366338985,
+            0.07020101246821275,
+            -0.6926737207355678
+          ]
+        },
+        "pca_rotated_uniform": {
+          "success": true,
+          "normalized_sampson_rmse": 0.4691403857341377,
+          "normalized_sampson_median": 0.20130084980771795,
+          "major_minor_ratio": 1.0963192969789783,
+          "eccentricity": 0.40987205540007254,
+          "major_axis": 1.0444714923986385,
+          "minor_axis": 0.9527073866863314,
+          "orientation_rad_mod_pi": 2.748169869624023,
+          "center_offset_rms": 0.06404873498130643,
+          "center": [
+            -0.045319099128851494,
+            -0.04525947090781037
+          ],
+          "coefficients": [
+            0.6571874620232068,
+            0.0912584819886528,
+            0.7481821497634268,
+            0.06369659808599244,
+            0.07186040867351394,
+            -0.6932089945454167
+          ]
+        }
+      }
+    }
+  ]
+}
