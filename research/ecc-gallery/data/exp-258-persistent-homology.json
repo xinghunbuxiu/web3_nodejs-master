@@ -16,9 +16,9 @@
     "h1_count": {
       "count": 32,
       "mean": 11.6875,
-      "median": 11.0,
-      "p05": 8.0,
-      "p95": 15.0
+      "median": 11,
+      "p05": 8,
+      "p95": 15
     },
     "max_persistence": {
       "count": 32,
@@ -53,9 +53,9 @@
     "h1_count": {
       "count": 200,
       "mean": 11.4,
-      "median": 11.0,
-      "p05": 8.0,
-      "p95": 15.0
+      "median": 11,
+      "p05": 8,
+      "p95": 15
     },
     "max_persistence": {
       "count": 200,
@@ -18612,5 +18612,43 @@
       "edge_count": 2016,
       "triangle_count": 41664
     }
-  ]
+  ],
+  "empirical_null_test": {
+    "method": "Monte Carlo null reference: 50,000 groups of 32 sampled with replacement from the 200 uniform-square random clouds; compare group means with the ECC mean. Exploratory, not an exact permutation test.",
+    "metrics": {
+      "h1_count": {
+        "observed_mean": 11.6875,
+        "random_cloud_mean": 11.4,
+        "random_group_size": 32,
+        "draws": 50000,
+        "upper_tail_p": 0.26056,
+        "two_sided_p": 0.52112
+      },
+      "max_persistence": {
+        "observed_mean": 1.937326142238082,
+        "random_cloud_mean": 1.767813596997825,
+        "random_group_size": 32,
+        "draws": 50000,
+        "upper_tail_p": 0.05824,
+        "two_sided_p": 0.11648
+      },
+      "total_persistence": {
+        "observed_mean": 6.730007537920686,
+        "random_cloud_mean": 6.222832936788493,
+        "random_group_size": 32,
+        "draws": 50000,
+        "upper_tail_p": 0.01534,
+        "two_sided_p": 0.03068
+      },
+      "top3_sum": {
+        "observed_mean": 4.046615935006912,
+        "random_cloud_mean": 3.8008495272169482,
+        "random_group_size": 32,
+        "draws": 50000,
+        "upper_tail_p": 0.0678,
+        "two_sided_p": 0.1356
+      }
+    },
+    "multiple_comparison": "Four prespecified summary metrics; Bonferroni-adjusted two-sided p for total_persistence = 0.12272"
+  }
 }
