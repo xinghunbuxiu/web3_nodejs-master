@@ -2610,4 +2610,14 @@ init();})();
 (()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp255";b.innerHTML='<span class="num">255</span><span><strong>ECC 点云空间基线</strong><small>无序坐标 / 随机对照 / 多尺度入口</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp255");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 255 · ECC 点云空间基线";});if(location.hash==="#exp255"&&typeof show==="function")show("exp255");})();
 </script>
 
+
+<section class="experiment" id="exp257"><div class="panel">
+<h2>实验 257 · 约束椭圆拟合与跨窗口稳定性</h2>
+<p>使用 Halíř–Flusser 约束直接最小二乘椭圆拟合，比较 32 组 ECC 无序点云与 2,000 组随机云的拟合成功率、残差、偏心率、长短轴比及方向稳定性。</p>
+<div class="grid"><div class="metric"><b>32 × 64</b><span>ECC 窗口 / 每组点数</span></div><div class="metric"><b>2,000</b><span>随机对照点云</span></div><div class="metric"><b>3 种</b><span>相似变换表示</span></div><div class="metric"><b>严格约束</b><span>正定二次型 / 实中心</span></div></div>
+<div class="callout">本实验不把“拟合成功”当成几何结构证据；必须同时检查残差和参数跨窗口稳定性，并与随机基线比较。</div>
+<p><a href="./exp257-constrained-ellipse.html">打开 EXP257 实测结果页面</a> · <a href="./reports/exp-257-constrained-ellipse-stability.md">实验报告</a> · <a href="./scripts/exp257_constrained_ellipse_stability.py">复现脚本</a></p>
+</div></section>
+<script id="EXP257_NAV">(()=>{const wrap=document.querySelector(".navwrap");if(!wrap)return;const b=document.createElement("button");b.className="nav";b.dataset.id="exp257";b.innerHTML='<span class="num">257</span><span><strong>约束椭圆稳定性</strong><small>严格拟合 / 参数离散 / 随机基线</small></span>';wrap.appendChild(b);b.addEventListener("click",()=>{if(typeof show==="function")show("exp257");const t=document.getElementById("pageTitle");if(t)t.textContent="实验 257 · 约束椭圆稳定性";});if(location.hash==="#exp257"&&typeof show==="function")show("exp257");})();</script>
+
 </body></html>
