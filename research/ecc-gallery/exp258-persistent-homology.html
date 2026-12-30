@@ -7,6 +7,10 @@ document.getElementById("status").innerHTML="<h2>结果已加载</h2><div class=
 let html="<section class='panel'><h2>ECC 与随机云：H1 持久性对比</h2><div class='scroll'><table><thead><tr><th>指标</th><th>ECC 中位数</th><th>随机中位数</th><th>ECC P05–P95</th><th>随机 P05–P95</th></tr></thead><tbody>";
 for(const [key,label] of [["h1_count","有限 H1 区间数"],["max_persistence","最大持续时间"],["total_persistence","总持续时间"],["top1","最长环持续时间"],["top3_sum","最长三个环持续时间之和"]])html+="<tr><td>"+label+"</td><td>"+fmt(e[key].median)+"</td><td>"+fmt(r[key].median)+"</td><td>"+fmt(e[key].p05)+" – "+fmt(e[key].p95)+"</td><td>"+fmt(r[key].p05)+" – "+fmt(r[key].p95)+"</td></tr>";
 html+="</tbody></table></div><p class='muted'>注意：H1 区间数量包含由有限样本与复形构造产生的拓扑环，不等于真实世界的物理通道数量。</p></section>";
+const t=d.empirical_null_test.metrics;
+html+="<section class='panel'><h2>随机零假设检验（50,000 次重抽样）</h2><p>每次从 200 个随机云中有放回抽取 32 个，比较随机组均值与 ECC 均值；这是探索性 Monte Carlo 参考，不是精确置换检验。</p><div class='scroll'><table><thead><tr><th>指标</th><th>ECC 均值</th><th>随机均值</th><th>单侧 p</th><th>双侧 p</th></tr></thead><tbody>";
+for(const [key,label] of [["h1_count","H1 区间数"],["max_persistence","最大持续时间"],["total_persistence","总持续时间"],["top3_sum","最长三个区间之和"]]){const x=t[key];html+="<tr><td>"+label+"</td><td>"+fmt(x.observed_mean)+"</td><td>"+fmt(x.random_cloud_mean)+"</td><td>"+fmt(x.upper_tail_p)+"</td><td>"+fmt(x.two_sided_p)+"</td></tr>"}
+html+="</tbody></table></div><div class='note'>总持续时间的未校正双侧 p="+fmt(t.total_persistence.two_sided_p)+"；四项指标 Bonferroni 校正后 p="+fmt(d.empirical_null_test.multiple_comparison.match(/[0-9.]+$/)?.[0]*1)+"。目前属于弱信号，不能据此断言 ECC 存在独特迷宫拓扑。</div></section>";
 html+="<section class='panel'><h2>ECC 各窗口最长 H1 区间</h2><div class='bars'>";
 for(const x of d.ecc_per_window){const v=x.max_persistence, max=e.max_persistence.p95||1;html+="<div class='bar' title='窗口 "+x.window+"："+fmt(v)+"' style='height:"+Math.max(2,Math.min(100,v/max*100))+"%'></div>"}
 html+="</div><p class='muted'>每根柱代表一个窗口；悬停查看该窗口最大持久区间。</p></section>";
