@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXP256 · 缩放坐标与椭圆公式检验</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--line:#25334d;--muted:#93a4bd;--text:#e8eef8;--accent:#70a7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 22px}.eyebrow{color:var(--accent);letter-spacing:.14em;font-size:11px}h1{font-size:30px;margin:8px 0}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{background:#0c1425;border:1px solid var(--line);border-radius:10px;padding:16px}.metric b{display:block;font:700 26px ui-monospace,monospace}.metric span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.callout{border-left:3px solid #e6a85d;padding:12px 16px;background:#201b18;border-radius:0 8px 8px 0}code{color:#c5d8ff}a{color:#91baff}
+footer{margin-top:30px;color:var(--muted);font-size:12px}
+</style></head><body><main>
+<div class="eyebrow">ECC RESEARCH LAB / EXP256</div><h1>缩放坐标是否存在固定椭圆公式？</h1>
+<p class="muted">secp256k1 · 32 组公开点集 · 每组 64 点 · 无序 X/Y 分析</p>
+<div class="callout"><b>当前结论：没有发现可描述全部点云的固定椭圆方程。</b><br>所有窗口的二次曲线拟合都被分类为椭圆型，但合并点云的拟合残差很大；随机点云也会产生类似分类，因此“椭圆型”不能作为结构证据。</div>
+<section class="panel"><h2>2048 点合并拟合</h2><div class="grid">
+<div class="metric"><b>1.3286</b><span>原始坐标归一化 Sampson RMSE</span></div>
+<div class="metric"><b>1.3169</b><span>质心平移 + 统一缩放</span></div>
+<div class="metric"><b>1.3169</b><span>PCA 旋转 + 统一缩放</span></div>
+<div class="metric"><b>1.3162</b><span>PCA 轴向分别标准化</span></div>
+</div><p class="muted">残差约为点云自身 RMS 尺度的 1.32 倍，说明拟合曲线并没有贴合整个点云。</p></section>
+<section class="panel"><h2>32 组窗口逐组拟合</h2><table><thead><tr><th>坐标表示</th><th>椭圆型比例</th><th>RMSE 均值</th><th>RMSE 中位数</th></tr></thead><tbody>
+<tr><td>原始坐标</td><td>100%</td><td>0.8430</td><td>0.7110</td></tr>
+<tr><td>质心平移 + 统一缩放</td><td>100%</td><td>1.2933</td><td>1.0251</td></tr>
+<tr><td>PCA 旋转 + 统一缩放</td><td>100%</td><td>1.2933</td><td>1.0251</td></tr>
+<tr><td>PCA 轴向分别标准化</td><td>100%</td><td>1.2949</td><td>1.0206</td></tr>
+</tbody></table><p>原始坐标随机对照：RMSE 均值 1.0047，中位数 0.7847。ECC 与随机对照分布重叠明显。</p></section>
+<section class="panel"><h2>这说明什么？</h2><ul>
+<li>二次曲线判别式为椭圆型，不等于点云真的贴近椭圆。</li>
+<li>2048 点合并拟合失败，当前不支持一个跨窗口的共同椭圆方程。</li>
+<li>平移、旋转、统一缩放不会创造新的几何规律；PCA 轴向分别标准化则会改变形状。</li>
+<li>下一步应检查更一般的低复杂度模型，并继续使用随机基线，不能只看拟合图像。</li>
+</ul></section>
+<section class="panel"><h2>复现材料</h2><p><a href="./reports/exp-256-conic-scaling-stability.md">实验报告</a> · <a href="./scripts/exp256_conic_scaling_test.py">分析脚本</a> · <a href="https://github.com/xinghunbuxiu/web3_nodejs-master/actions/runs/52671971552">GitHub Actions 运行记录</a></p><p class="muted">只使用公开点集的 X/Y 坐标；不读取 step、顺序或延迟坐标，不尝试恢复隐藏序列。</p></section>
+<footer>EXP256 · 2026-12-30 · ECC Research Lab</footer>
+</main></body></html>
