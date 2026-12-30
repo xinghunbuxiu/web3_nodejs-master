@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""EXP257: constrained ellipse fitting on unordered public ECC X/Y clouds."""
+"""EXP257: constrained ellipse fitting on unordered public ECC X/Y clouds.
+The result artifact is committed by its dedicated workflow for Pages publication.
+"""
 import json, math, random
 from pathlib import Path
 import numpy as np
