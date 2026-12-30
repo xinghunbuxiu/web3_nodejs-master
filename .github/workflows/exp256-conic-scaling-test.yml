@@ -7,7 +7,7 @@ on:
       - 'research/ecc-gallery/data/exp-237-coordinate-archive.json'
       - '.github/workflows/exp256-conic-scaling-test.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   conic-test:
     runs-on: ubuntu-latest
