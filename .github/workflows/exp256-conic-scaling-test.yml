@@ -18,6 +18,15 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy
       - run: python research/ecc-gallery/scripts/exp256_conic_scaling_test.py
+      - name: Run EXP258 persistent homology
+        run: python research/ecc-gallery/scripts/exp258_persistent_homology.py
+      - name: Commit EXP258 measured data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ecc-gallery/data/exp-258-persistent-homology.json
+          git diff --cached --quiet || git commit -m "Add EXP258 persistent homology measurements"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: exp-256-conic-scaling-test
