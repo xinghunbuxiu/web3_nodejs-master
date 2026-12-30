@@ -27,4 +27,5 @@ jobs:
           git add research/ecc-gallery/data/exp-258-persistent-homology.json
           git diff --cached --quiet || git commit -m "Add EXP258 persistent homology measurements"
           git push
-\n# Trigger measurement run for EXP258.\n
+
+# Trigger measurement run for EXP258.
